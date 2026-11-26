@@ -53,8 +53,8 @@ public static class FileHelper
     /// <summary>
     /// Converts the specified path according to the environment.
     /// </summary>
-    /// <param key="path">The path to consider.</param>
-    /// <param key="rootPath">The root path to consider.</param>
+    /// <param name="path">The path to consider.</param>
+    /// <param name="rootPath">The root path to consider.</param>
     /// <returns></returns>
     public static string GetConcatenatedPath(this string path, string rootPath)
     {
@@ -103,9 +103,9 @@ public static class FileHelper
     /// <summary>
     /// Delete the files that are older than the specified day number.
     /// </summary>
-    /// <param key="folderPath">The folder path to consider.</param>
-    /// <param key="expirationDayNumber">The number of expiration days to consider.</param>
-    /// <param key="fileFormat">The file format to consider.</param>
+    /// <param name="folderPath">The folder path to consider.</param>
+    /// <param name="expirationDayNumber">The number of expiration days to consider.</param>
+    /// <param name="fileFormat">The file format to consider.</param>
     /// <remarks>With expiration day number equaling to -1, no files expires. Equaling to 0, all files except the current one expires.</remarks>
     public static int DeleteExpiredFiles(
         string folderPath,

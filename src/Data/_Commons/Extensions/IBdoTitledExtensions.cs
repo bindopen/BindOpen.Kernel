@@ -25,9 +25,9 @@ public static class IBdoTitledExtensions
     /// 
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    /// <param key="obj"></param>
-    /// <param key="key"></param>
-    /// <param key="defaultKey"></param>
+    /// <param name="obj"></param>
+    /// <param name="key"></param>
+    /// <param name="defaultKey"></param>
     /// <returns></returns>
     public static string GetTitleText<T>(
         this T obj,

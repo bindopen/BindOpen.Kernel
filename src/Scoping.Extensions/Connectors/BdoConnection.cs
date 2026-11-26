@@ -60,7 +60,7 @@ public abstract class BdoConnection : BdoObject, IBdoConnection
     /// <summary>
     /// Disposes this instance. 
     /// </summary>
-    /// <param key="isDisposing">Indicates whether this instance is disposing</param>
+    /// <param name="isDisposing">Indicates whether this instance is disposing</param>
     protected override void Dispose(bool isDisposing)
     {
         if (_isDisposed)

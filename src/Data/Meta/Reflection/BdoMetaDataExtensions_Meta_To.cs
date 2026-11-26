@@ -16,8 +16,8 @@ namespace BindOpen.Data.Meta.Reflection
         /// <summary>
         /// Creates a meta data of the specified object.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="items">The items to consider.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="items">The items to consider.</param>
         public static IBdoMetaData ToMeta(
             this object obj,
             IBdoScope scope,
@@ -62,8 +62,8 @@ namespace BindOpen.Data.Meta.Reflection
         /// <summary>
         /// Creates a meta data of the specified object.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="items">The items to consider.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="items">The items to consider.</param>
         public static IBdoMetaData ToMeta(
             this object obj,
             IBdoScope scope,
@@ -84,8 +84,8 @@ namespace BindOpen.Data.Meta.Reflection
         /// <summary>
         /// Creates a meta data of the specified object.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="items">The items to consider.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="items">The items to consider.</param>
         public static T ToMeta<T>(
             this object obj,
             IBdoScope scope,
@@ -108,8 +108,8 @@ namespace BindOpen.Data.Meta.Reflection
         /// <summary>
         /// Creates a meta data of the specified object.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="items">The items to consider.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="items">The items to consider.</param>
         public static T ToSpec<T>(
             this Type type,
             string name = null,
@@ -126,8 +126,8 @@ namespace BindOpen.Data.Meta.Reflection
         /// <summary>
         /// Creates a meta data of the specified object.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="items">The items to consider.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="items">The items to consider.</param>
         public static IBdoSchema ToSpec(
             this Type type,
             string name = null,

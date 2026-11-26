@@ -10,7 +10,7 @@ public static class ClassReferenceDbConverter
     /// <summary>
     /// Converts an assembly reference poco into a database entity one.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
+    /// <param name="poco">The poco to consider.</param>
     /// <returns>The database entity object.</returns>
     public static ClassReferenceDb ToDb(
         this IBdoClassReference poco)
@@ -46,7 +46,7 @@ public static class ClassReferenceDbConverter
     /// <summary>
     /// Converts an assembly reference database entity into a poco one.
     /// </summary>
-    /// <param key="dbItem">The database entity to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoClassReference ToPoco(
         this ClassReferenceDb dbItem)

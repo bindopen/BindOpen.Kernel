@@ -16,8 +16,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates a assembly reference from the specified extension one.
     /// </summary>
-    /// <param key="assemblyName">The name to consider.</param>
-    /// <param key="assemblyVersion">The version to consider.</param>
+    /// <param name="assemblyName">The name to consider.</param>
+    /// <param name="assemblyVersion">The version to consider.</param>
     /// <returns>Returns the itemized list of the specified library list.</returns>
     public static BdoAssemblyReference Assembly(
         string assemblyName,
@@ -64,7 +64,7 @@ public static partial class BdoData
     /// <summary>
     /// Gets the distinct list of the specified library reference list.
     /// </summary>
-    /// <param key="references">The references to consider.</param>
+    /// <param name="references">The references to consider.</param>
     /// <returns>Returns the itemized list of the specified library list.</returns>
     public static IEnumerable<BdoAssemblyReference> GetDistinctReferences(
         this IEnumerable<BdoAssemblyReference> references)
@@ -152,7 +152,7 @@ public static partial class BdoData
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="detail"></param>
+    /// <param name="detail"></param>
     public static BdoDataType NewDataType(
         BdoExtensionKinds definitionExtensionKind,
         string definitionUniqueName = null)

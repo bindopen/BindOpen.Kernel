@@ -10,10 +10,10 @@ namespace BindOpen.Data
         /// <summary>
         /// Updates this object with the specified item.
         /// </summary>
-        /// <param key="item">The item to consider.</param>
-        /// <param key="areas">The areas of update.</param>
-        /// <param key="updateModes">The update modes to consider.</param>
-        /// <param key="log">The BindOpen log used for tracking.</param>
+        /// <param name="item">The item to consider.</param>
+        /// <param name="areas">The areas of update.</param>
+        /// <param name="updateModes">The update modes to consider.</param>
+        /// <param name="log">The BindOpen log used for tracking.</param>
         /// <returns></returns>
         void Update(
             object item,

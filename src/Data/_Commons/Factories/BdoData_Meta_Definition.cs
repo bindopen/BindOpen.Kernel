@@ -12,7 +12,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseDefinition class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static BdoDefinition NewDefinition(
         params IBdoSchema[] items)
     {
@@ -23,8 +23,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseDefinition class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static BdoDefinition NewDefinition(
         string name,
         params IBdoSchema[] items)
@@ -36,8 +36,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseDefinition class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static BdoDefinition NewDefinition(
         string name,
         string[] usingIds,
@@ -52,8 +52,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseDefinition class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static T NewDefinition<T>(
         string name,
         params IBdoSchema[] items)
@@ -63,7 +63,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseDefinition class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static T NewDefinition<T>(
         params IBdoSchema[] items)
         where T : IBdoDefinition, new()
@@ -72,8 +72,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseDefinition class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static T NewDefinition<T>(
         string name,
         string[] usingIds,

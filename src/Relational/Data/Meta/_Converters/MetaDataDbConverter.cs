@@ -14,7 +14,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Converts a metadata poco into a DTO one.
         /// </summary>
-        /// <param key="poco">The poco to consider.</param>
+        /// <param name="poco">The poco to consider.</param>
         /// <returns>The DTO object.</returns>
         public static MetaDataDb ToDb(
             this IBdoMetaData poco,
@@ -139,7 +139,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Converts a meta data DTO to a poco one.
         /// </summary>
-        /// <param key="dbItem">The DTO to consider.</param>
+        /// <param name="dbItem">The DTO to consider.</param>
         /// <returns>The poco object.</returns>
         public static IBdoMetaData ToPoco(
             this MetaDataDb dbItem)

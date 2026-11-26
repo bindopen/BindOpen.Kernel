@@ -17,9 +17,9 @@ public abstract class BdoExtensionDefinition : BdoDefinition,
     /// <summary>
     /// Instantiates a new instance of the BdoExtensionDefinition class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="preffix">The preffix to consider.</param>
-    /// <param key="extensionDefinition">The extensition definition to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="preffix">The preffix to consider.</param>
+    /// <param name="extensionDefinition">The extensition definition to consider.</param>
     protected BdoExtensionDefinition(
         string name,
         string preffix,

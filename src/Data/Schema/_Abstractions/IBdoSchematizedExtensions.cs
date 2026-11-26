@@ -46,7 +46,7 @@ public static class IBdoSchematizedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="level"></param>
+    /// <param name="level"></param>
     public static T WithSchemaRuleRequirements<T>(
         this T obj,
         params (string Reference, object Value, IBdoCondition Condition)[] rules)

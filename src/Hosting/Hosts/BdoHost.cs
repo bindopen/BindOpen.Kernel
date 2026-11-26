@@ -26,7 +26,7 @@ public partial class BdoHost : BdoScope, IBdoHost
     /// <summary>
     /// Instantiates a new instance of the BdoHost class.
     /// </summary>
-    /// <param key="log"></param>
+    /// <param name="log"></param>
     public BdoHost()
     {
     }

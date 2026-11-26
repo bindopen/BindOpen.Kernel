@@ -10,7 +10,7 @@ public static class IBdoConfigurableExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="name"></param>
+    /// <param name="name"></param>
     public static T WithConfig<T>(
         this T obj,
         IBdoConfiguration config)

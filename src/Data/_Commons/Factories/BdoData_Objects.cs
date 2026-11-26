@@ -22,7 +22,7 @@ public static partial class BdoData
     /// <summary>
     /// Get the key values from the specified string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
+    /// <param name="st">The string to consider.</param>
     /// <returns>Returns the added string items.</returns>
     public static IEnumerable<KeyValuePair<string, string>> ToKeyValues(this string st)
     {
@@ -44,9 +44,9 @@ public static partial class BdoData
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="name"></param>
-    /// <param key="namePreffix"></param>
-    /// <param key="asClone"></param>
+    /// <param name="name"></param>
+    /// <param name="namePreffix"></param>
+    /// <param name="asClone"></param>
     /// <returns></returns>
     public static string NewName(
         string name,

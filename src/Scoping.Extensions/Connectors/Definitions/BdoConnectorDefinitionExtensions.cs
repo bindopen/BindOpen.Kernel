@@ -33,8 +33,8 @@ public static partial class BdoConnectorDefinitionExtensions
     /// <summary>
     /// Updates this instance with the specified attribute information.
     /// </summary>
-    /// <param key="definition">The definition to consider.</param>
-    /// <param key="attribute">The attribute to consider.</param>
+    /// <param name="definition">The definition to consider.</param>
+    /// <param name="attribute">The attribute to consider.</param>
     public static void Update(
         this IBdoConnectorDefinition definition,
         IBdoConnectorDefinition refDef)

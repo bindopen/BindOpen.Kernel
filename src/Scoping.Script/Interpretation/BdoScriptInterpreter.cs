@@ -40,7 +40,7 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
     /// <summary>
     /// Instantiates a new instance of the BdoScriptInterpreter class.
     /// </summary>
-    /// <param key="scope">The application scope used to interprete.</param>
+    /// <param name="scope">The application scope used to interprete.</param>
     public BdoScriptInterpreter(IBdoScope scope)
     {
         _scope = scope;
@@ -59,9 +59,9 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
     /// <summary>
     /// Evaluates the specified data reference.
     /// </summary>
-    /// <param key="exp">The data exp to consider.</param>
-    /// <param key="metaSet">The variable element set to consider.</param>
-    /// <param key="log">The log to consider.</param>
+    /// <param name="exp">The data exp to consider.</param>
+    /// <param name="metaSet">The variable element set to consider.</param>
+    /// <param name="log">The log to consider.</param>
     /// <returns>Literal or script value according to the specified default mode.</returns>
     public object Evaluate(
         IBdoExpression exp,
@@ -322,12 +322,12 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
     /// <summary>
     /// Finds the next script words at the specified index.
     /// </summary>
-    /// <param key="script">The script to consider.</param>
-    /// <param key="parentScriptword">The parent script word to consider.</param>
-    /// <param key="index">The index to consider.</param>
-    /// <param key="offsetIndex">The offset index to consider.</param>
-    /// <param key="metaSet">The variable element set to consider.</param>
-    /// <param key="log">The BindOpen log used for tracking.</param>
+    /// <param name="script">The script to consider.</param>
+    /// <param name="parentScriptword">The parent script word to consider.</param>
+    /// <param name="index">The index to consider.</param>
+    /// <param name="offsetIndex">The offset index to consider.</param>
+    /// <param name="metaSet">The variable element set to consider.</param>
+    /// <param name="log">The BindOpen log used for tracking.</param>
     /// <returns></returns>
     private IBdoScriptword FindNextWord(
         string script,

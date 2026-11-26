@@ -12,7 +12,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseConfiguration class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static BdoConfiguration NewConfig(
         params IBdoMetaData[] items)
     {
@@ -23,8 +23,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseConfiguration class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static BdoConfiguration NewConfig(
         string name,
         params IBdoMetaData[] items)
@@ -36,8 +36,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseConfiguration class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static BdoConfiguration NewConfig(
         string name,
         string[] usingIds,
@@ -52,8 +52,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseConfiguration class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static T NewConfig<T>(
         string name,
         params IBdoMetaData[] items)
@@ -63,7 +63,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseConfiguration class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static T NewConfig<T>(
         params IBdoMetaData[] items)
         where T : IBdoConfiguration, new()
@@ -72,8 +72,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseConfiguration class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static T NewConfig<T>(
         string name,
         string[] usingIds,

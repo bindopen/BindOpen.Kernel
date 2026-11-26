@@ -13,7 +13,7 @@ public static partial class StringHelper
     /// <summary>
     /// Generates a password.
     /// </summary>
-    /// <param key="charNumber">The character number to consider.</param>
+    /// <param name="charNumber">The character number to consider.</param>
     /// <returns>Returns the generated password.</returns>
     public static string GeneratePassword(int charNumber)
     {

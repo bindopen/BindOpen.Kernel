@@ -10,7 +10,7 @@ public static class IIdentifiedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="id"></param>
+    /// <param name="id"></param>
     public static T WithId<T>(
         this T obj,
         string id = null)

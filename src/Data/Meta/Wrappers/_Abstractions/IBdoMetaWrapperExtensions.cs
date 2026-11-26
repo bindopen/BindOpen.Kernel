@@ -15,7 +15,7 @@ namespace BindOpen.Data.Meta
         /// Gets the specified value.
         /// </summary>
         /// <typeparam name="T"></typeparam>
-        /// <param key="propertyName">The calling property name to consider.</param>
+        /// <param name="propertyName">The calling property name to consider.</param>
         public static object GetData<T>(this T obj, Expression<Func<T, string>> expr)
             where T : IBdoMetaWrapper
         {
@@ -51,8 +51,8 @@ namespace BindOpen.Data.Meta
         /// Gets the specified value.
         /// </summary>
         /// <typeparam name="T"></typeparam>
-        /// <param key="defaultValue">The default value to consider.</param>
-        /// <param key="propertyName">The calling property name to consider.</param>
+        /// <param name="defaultValue">The default value to consider.</param>
+        /// <param name="propertyName">The calling property name to consider.</param>
         public static Q GetProperty<T, Q>(this T obj, Expression<Func<T, string>> expr, Q defaultValue)
             where T : IBdoMetaWrapper
             where Q : struct, IConvertible
@@ -88,8 +88,8 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Sets the specified value.
         /// </summary>
-        /// <param key="value">The value to set.</param>
-        /// <param key="propertyName">The calling property name to consider.</param>
+        /// <param name="value">The value to set.</param>
+        /// <param name="propertyName">The calling property name to consider.</param>
         public static void SetProperty<T, TResult>(this T obj, Expression<Func<T, TResult>> expr, TResult value)
             where T : IBdoMetaWrapper
         {

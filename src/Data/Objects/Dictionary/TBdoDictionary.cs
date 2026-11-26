@@ -22,7 +22,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="items"></param>
+    /// <param name="items"></param>
     public static implicit operator TBdoDictionary<TItem>((string Key, TItem Value)[] items)
     {
         var dico = BdoData.NewDictionary<TItem>();
@@ -37,7 +37,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="items"></param>
+    /// <param name="items"></param>
     public static implicit operator TBdoDictionary<TItem>(TItem item)
     {
         var dico = BdoData.NewDictionary<TItem>();
@@ -98,7 +98,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// Text of the specified key.
     /// </summary>
-    /// <param key="key">The key to consider.</param>
+    /// <param name="key">The key to consider.</param>
     /// <returns>Returns the specified text.</returns>
     public new TItem this[string key]
     {
@@ -109,8 +109,8 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// Text of the specified key.
     /// </summary>
-    /// <param key="key">The key to consider.</param>
-    /// <param key="defaultKey">The default key to consider.</param>
+    /// <param name="key">The key to consider.</param>
+    /// <param name="defaultKey">The default key to consider.</param>
     /// <returns>Returns the specified text.</returns>
     public TItem this[string key, string defaultKey]
     {
@@ -120,9 +120,9 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="key">The key to consider.</param>
-    /// <param key="text">The text to consider.</param>
-    /// <param key="availableKeys">The available keys to consider.</param>
+    /// <param name="key">The key to consider.</param>
+    /// <param name="text">The text to consider.</param>
+    /// <param name="availableKeys">The available keys to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public new ITBdoDictionary<TItem> Add(string key, TItem item)
     {
@@ -137,7 +137,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// Removes the value with the specified key.
     /// </summary>
-    /// <param key="key">The key to consider.</param>
+    /// <param name="key">The key to consider.</param>
     public void Remove(params string[] keys)
     {
         foreach (var key in keys)
@@ -149,8 +149,8 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="key"></param>
-    /// <param key="alternateName"></param>
+    /// <param name="key"></param>
+    /// <param name="alternateName"></param>
     /// <returns></returns>
     public TItem Get(string key = StringHelper.__Star, string alternateName = null)
     {
@@ -162,7 +162,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// Indicates whether this intance equals the specified dico.
     /// </summary>
-    /// <param key="dico">The dictionar to consider.</param>
+    /// <param name="dico">The dictionar to consider.</param>
     /// <returns>Returns true if this instance equals the specified dico. False otherwise.</returns>
     public bool Equals(ITBdoDictionary<TItem> dico)
     {
@@ -196,8 +196,8 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// Returns the content corresponding to the specified key.
     /// </summary>
-    /// <param key="key">The key to consider.</param>
-    /// <param key="alternateName">The alternate key to used if the key is not found.</param>
+    /// <param name="key">The key to consider.</param>
+    /// <param name="alternateName">The alternate key to used if the key is not found.</param>
     /// <returns>Returns the text corresponding to the specified user interface language ID.
     /// Returns empty if there is none.</returns>
     private TItem GetValue(string key = StringHelper.__Star, string alternateName = null)
@@ -235,7 +235,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// Clones this instance.
     /// </summary>
-    /// <param key="areas">The areas to consider.</param>
+    /// <param name="areas">The areas to consider.</param>
     /// <returns>Returns a cloned instance.</returns>
     public T Clone<T>()
     {
@@ -264,7 +264,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// Disposes specifying whether this instance is disposing.
     /// </summary>
-    /// <param key="isDisposing">Indicates whether this instance is disposing</param>
+    /// <param name="isDisposing">Indicates whether this instance is disposing</param>
     protected virtual void Dispose(bool isDisposing)
     {
         if (_isDisposed)

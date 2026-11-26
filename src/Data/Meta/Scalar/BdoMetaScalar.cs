@@ -27,8 +27,8 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Initializes a new instance of the ScalarElement class.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="id">The ID to consider.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="id">The ID to consider.</param>
         public BdoMetaScalar(string name = null, string id = null)
             : base(name, "scalar_", id)
         {
@@ -68,9 +68,9 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the item TItem of this instance.
         /// </summary>
-        /// <param key="log">The log to populate.</param>
-        /// <param key="scope">The scope to consider.</param>
-        /// <param key="metaSet">The variable meta set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="metaSet">The variable meta set to use.</param>
         /// <returns>Returns the items of this instance.</returns>
         public override Q GetData<Q>(
             IBdoScope scope = null,

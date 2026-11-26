@@ -4,15 +4,16 @@ using System;
 namespace BindOpen.Data;
 
 /// <summary>
-/// This class represents a data element set.
+/// Provides extension methods for <see cref="IBdoDataType"/>.
 /// </summary>
 public static partial class BdoDataTypeExtensions
 {
     /// <summary>
-    /// Indicates whether the specified data type is a scalar.
+    /// Indicates whether the specified data type is compatible with the given runtime type.
     /// </summary>
-    /// <param key="dataType">The data type to consider.</param>
-    /// <returns>True if the specified data type is a scalar.</returns>
+    /// <param name="dataType">The data type to consider.</param>
+    /// <param name="type">The runtime type to compare against.</param>
+    /// <returns>True if the types are compatible.</returns>
     public static bool IsCompatibleWithType(
         this IBdoDataType dataType,
         Type type)

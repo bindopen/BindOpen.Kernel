@@ -10,7 +10,7 @@ public static class IDatedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="date"></param>
+    /// <param name="date"></param>
     /// <returns></returns>
     public static T WithCreationDate<T>(
         this T obj,
@@ -28,7 +28,7 @@ public static class IDatedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="date"></param>
+    /// <param name="date"></param>
     /// <returns></returns>
     public static T WithLastModificationDate<T>(
         this T obj,

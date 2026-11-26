@@ -10,7 +10,7 @@ public static partial class StringHelper
     /// <summary>
     /// Indicates whether the specified string is quoted.
     /// </summary>
-    /// <param key="st">The string to normalize.</param>
+    /// <param name="st">The string to normalize.</param>
     /// <returns>Returns the quoted string.</returns>
     public static bool IsQuoted(this string st, char quote = '\'')
     {
@@ -20,7 +20,7 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the quoted string.
     /// </summary>
-    /// <param key="st">The string to normalize.</param>
+    /// <param name="st">The string to normalize.</param>
     /// <returns>Returns the quoted string.</returns>
     public static string ToQuoted(this string st, char quote = '\'')
     {
@@ -31,8 +31,8 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the unquoted string.
     /// </summary>
-    /// <param key="st">The string to normalize.</param>
-    /// <param key="quoteChar">The quote character to consider.</param>
+    /// <param name="st">The string to normalize.</param>
+    /// <param name="quoteChar">The quote character to consider.</param>
     /// <returns>Returns the quoted string.</returns>
     public static string ToUnquoted(this string st, char quote = '\'')
     {
@@ -49,9 +49,9 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the specified sub string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
-    /// <param key="startIndex">The start index to consider.</param>
-    /// <param key="endIndex">The end index to consider.</param>
+    /// <param name="st">The string to consider.</param>
+    /// <param name="startIndex">The start index to consider.</param>
+    /// <param name="endIndex">The end index to consider.</param>
     /// <returns>The formated path.</returns>
     public static string ToSubstring(this string st, int startIndex, int endIndex = -1)
     {
@@ -67,8 +67,8 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the string with the specified starting string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
-    /// <param key="startingString">The starting string to consider.</param>
+    /// <param name="st">The string to consider.</param>
+    /// <param name="startingString">The starting string to consider.</param>
     /// <returns>The formated path.</returns>
     public static string StartingWith(this string st, string startingString)
     {
@@ -79,8 +79,8 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the string with the specified ending string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
-    /// <param key="endingString">The ending string to consider.</param>
+    /// <param name="st">The string to consider.</param>
+    /// <param name="endingString">The ending string to consider.</param>
     /// <returns>The formated path.</returns>
     public static string EndingWith(this string st, string endingString)
     {
@@ -91,9 +91,9 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the index of the last sub string in the specified string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
-    /// <param key="stv">The string to search.</param>
-    /// <param key="startIndex">The start index to consider.</param>
+    /// <param name="st">The string to consider.</param>
+    /// <param name="stv">The string to search.</param>
+    /// <param name="startIndex">The start index to consider.</param>
     /// <returns>The formated string.</returns>
     public static void IndexOfLastString(this string st, string stv, ref int startIndex)
     {
@@ -103,9 +103,9 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the index of the last sub string in the specified string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
-    /// <param key="stv">The string to search.</param>
-    /// <param key="startIndex">The start index to consider.</param>
+    /// <param name="st">The string to consider.</param>
+    /// <param name="stv">The string to search.</param>
+    /// <param name="startIndex">The start index to consider.</param>
     /// <returns>The formated string.</returns>
     public static int IndexOfLastString(this string st, string stv, int startIndex)
     {
@@ -176,9 +176,9 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the index of the next sub string in the specified string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
-    /// <param key="stv">The string to search.</param>
-    /// <param key="startIndex">The start index to consider.</param>
+    /// <param name="st">The string to consider.</param>
+    /// <param name="stv">The string to search.</param>
+    /// <param name="startIndex">The start index to consider.</param>
     /// <returns>The formated string.</returns>
     public static void IndexOfNextString(this string st, string stv, ref int startIndex)
     {
@@ -188,10 +188,10 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the index of the next sub string in the specified string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
-    /// <param key="stv">The string to search.</param>
-    /// <param key="startIndex">The start index to consider.</param>
-    /// <param key="stringComparison">The string comparison to consider.</param>
+    /// <param name="st">The string to consider.</param>
+    /// <param name="stv">The string to search.</param>
+    /// <param name="startIndex">The start index to consider.</param>
+    /// <param name="stringComparison">The string comparison to consider.</param>
     /// <returns>The formated string.</returns>
     public static int IndexOfNextString(
         this string st,

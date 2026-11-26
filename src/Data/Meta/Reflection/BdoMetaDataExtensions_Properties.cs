@@ -12,10 +12,10 @@ namespace BindOpen.Data.Meta.Reflection
         /// <summary>
         /// Gets information of the specified property.
         /// </summary>
-        /// <param key="objectType">The object type to consider.</param>
-        /// <param key="propertyName">The property name to consider.</param>
-        /// <param key="attributeTypes"></param>
-        /// <param key="attribute">The attribute to return.</param>
+        /// <param name="objectType">The object type to consider.</param>
+        /// <param name="propertyName">The property name to consider.</param>
+        /// <param name="attributeTypes"></param>
+        /// <param name="attribute">The attribute to return.</param>
         public static object GetPropertyValue(
             this object obj,
             string propertyName,

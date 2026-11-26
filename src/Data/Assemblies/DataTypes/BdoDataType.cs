@@ -24,10 +24,14 @@ public class BdoDataType : BdoClassReference, IBdoDataType
 
 
     /// <summary>
-    /// The etension kind of this instance.
+    /// The unique name of the definition that further qualifies this data type.
     /// </summary>
     public string DefinitionUniqueName { get; set; }
 
+    /// <summary>
+    /// Returns a key describing this data type.
+    /// </summary>
+    /// <returns>A string identifying the data type.</returns>
     public override string Key()
         => DefinitionUniqueName == null ?
         base.Key() :
@@ -45,11 +49,18 @@ public class BdoDataType : BdoClassReference, IBdoDataType
 
     #region Constructors
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="BdoDataType"/> class.
+    /// </summary>
     public BdoDataType()
     {
 
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="BdoDataType"/> class from the specified class reference.
+    /// </summary>
+    /// <param name="reference">The class reference to copy from.</param>
     public BdoDataType(IBdoClassReference reference)
     {
         AssemblyName = reference?.AssemblyName;
@@ -61,11 +72,17 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     #endregion
 
     /// <summary>
-    /// Indicates whether the specified poco can be specified as DTO.
+    /// Indicates whether this data type has been specified.
     /// </summary>
-    /// <returns>True if the poco can be specified as DTO.</returns>
+    /// <returns>True if this data type has been specified; otherwise, false.</returns>
     public override bool IsSpecified() => base.IsSpecified() || DefinitionUniqueName !=null;
 
+    /// <summary>
+    /// Resolves and returns the actual .NET type of this data type.
+    /// </summary>
+    /// <param name="scope">The scope to use for assembly resolution.</param>
+    /// <param name="log">The log to record any resolution errors (e.g., TypeNotFound).</param>
+    /// <returns>The resolved type if found; otherwise, null.</returns>
     public override Type GetRuntimeType(IBdoScope scope = null, IBdoLog log = null)
     {
         if (!string.IsNullOrEmpty(DefinitionUniqueName))
@@ -90,6 +107,10 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     }
 
 
+    /// <summary>
+    /// Returns the string representation of this data type.
+    /// </summary>
+    /// <returns>A string describing the data type.</returns>
     public override string ToString()
     {
         var baseKey = base.Key();
@@ -106,14 +127,20 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     #region Converts
 
     /// <summary>
-    /// Converts to string.
+    /// Converts a data type to its fundamental value type.
     /// </summary>
-    /// <param key="meta">The meta to consider.</param>
+    /// <param name="dataType">The data type to convert.</param>
+    /// <returns>The value type of the specified data type.</returns>
     public static explicit operator DataValueTypes(BdoDataType dataType)
     {
         return dataType.ValueType;
     }
 
+    /// <summary>
+    /// Converts a value type to a data type.
+    /// </summary>
+    /// <param name="valueType">The value type to convert.</param>
+    /// <returns>A data type with the specified value type.</returns>
     public static explicit operator BdoDataType(DataValueTypes valueType)
     {
         return new BdoDataType() { ValueType = valueType };
@@ -127,6 +154,12 @@ public class BdoDataType : BdoClassReference, IBdoDataType
 
     #region Operators
 
+    /// <summary>
+    /// Determines whether two data types are equal.
+    /// </summary>
+    /// <param name="left">The first data type.</param>
+    /// <param name="right">The second data type.</param>
+    /// <returns>True if the data types are equal; otherwise, false.</returns>
     public static bool operator ==(BdoDataType left, BdoDataType right)
     {
         var leftValueType = left?.ValueType ?? DataValueTypes.Any;
@@ -149,52 +182,111 @@ public class BdoDataType : BdoClassReference, IBdoDataType
             && (left?.DefinitionUniqueName == null && (BdoClassReference)left == (BdoClassReference)right);
     }
 
+    /// <summary>
+    /// Determines whether two data types are not equal.
+    /// </summary>
+    /// <param name="left">The first data type.</param>
+    /// <param name="right">The second data type.</param>
+    /// <returns>True if the data types are not equal; otherwise, false.</returns>
     public static bool operator !=(BdoDataType left, BdoDataType right)
     {
         return !(left == right);
     }
 
+    /// <summary>
+    /// Determines whether a data type is equal to a value type.
+    /// </summary>
+    /// <param name="left">The data type.</param>
+    /// <param name="valueType">The value type.</param>
+    /// <returns>True if the data type is equal to the value type; otherwise, false.</returns>
     public static bool operator ==(BdoDataType left, DataValueTypes valueType)
     {
         return left.ValueType == DataValueTypes.Any
             || left.ValueType == valueType;
     }
 
+    /// <summary>
+    /// Determines whether a data type is not equal to a value type.
+    /// </summary>
+    /// <param name="left">The data type.</param>
+    /// <param name="valueType">The value type.</param>
+    /// <returns>True if the data type is not equal to the value type; otherwise, false.</returns>
     public static bool operator !=(BdoDataType left, DataValueTypes valueType)
     {
         return !(left == valueType);
     }
 
+    /// <summary>
+    /// Determines whether a data type is equal to a runtime type.
+    /// </summary>
+    /// <param name="left">The data type.</param>
+    /// <param name="type">The runtime type.</param>
+    /// <returns>True if the data type is equal to the runtime type; otherwise, false.</returns>
     public static bool operator ==(BdoDataType left, Type type)
     {
         return left == BdoData.NewDataType(type);
     }
 
+    /// <summary>
+    /// Determines whether a data type is not equal to a runtime type.
+    /// </summary>
+    /// <param name="left">The data type.</param>
+    /// <param name="type">The runtime type.</param>
+    /// <returns>True if the data type is not equal to the runtime type; otherwise, false.</returns>
     public static bool operator !=(BdoDataType left, Type type)
     {
         return !(left == type);
     }
 
+    /// <summary>
+    /// Determines whether the left data type is compatible with the right data type.
+    /// </summary>
+    /// <param name="left">The source data type.</param>
+    /// <param name="right">The target data type.</param>
+    /// <returns>True if the data types are compatible; otherwise, false.</returns>
     public static bool operator >=(BdoDataType left, BdoDataType right)
     {
         return left.IsCompatibleWithType(right);
     }
 
+    /// <summary>
+    /// Determines whether the right data type is compatible with the left data type.
+    /// </summary>
+    /// <param name="left">The source data type.</param>
+    /// <param name="right">The target data type.</param>
+    /// <returns>True if the data types are compatible; otherwise, false.</returns>
     public static bool operator <=(BdoDataType left, BdoDataType right)
     {
         return right.IsCompatibleWithType(left);
     }
 
+    /// <summary>
+    /// Determines whether the right runtime type is compatible with the left data type.
+    /// </summary>
+    /// <param name="left">The source data type.</param>
+    /// <param name="right">The target runtime type.</param>
+    /// <returns>True if the types are compatible; otherwise, false.</returns>
     public static bool operator <=(BdoDataType left, Type right)
     {
         return left <= BdoData.NewDataType(right);
     }
 
+    /// <summary>
+    /// Determines whether the left data type is compatible with the right runtime type.
+    /// </summary>
+    /// <param name="left">The source data type.</param>
+    /// <param name="right">The target runtime type.</param>
+    /// <returns>True if the types are compatible; otherwise, false.</returns>
     public static bool operator >=(BdoDataType left, Type right)
     {
         return left >= BdoData.NewDataType(right);
     }
 
+    /// <summary>
+    /// Determines whether this data type is compatible with another specified data type.
+    /// </summary>
+    /// <param name="dataType">The data type to compare against.</param>
+    /// <returns>True if the types are compatible; otherwise, false.</returns>
     public bool IsCompatibleWithType(IBdoDataType dataType)
     {
         var leftValueType = ValueType;
@@ -227,6 +319,11 @@ public class BdoDataType : BdoClassReference, IBdoDataType
         return b;
     }
 
+    /// <summary>
+    /// Determines whether a specific object instance is compatible with this data type.
+    /// </summary>
+    /// <param name="data">The data instance to check.</param>
+    /// <returns>True if the data matches the type requirements; otherwise, false.</returns>
     public bool IsCompatibleWithData(object data)
     {
         if (ValueType == DataValueTypes.Null)
@@ -237,6 +334,11 @@ public class BdoDataType : BdoClassReference, IBdoDataType
         return data == null || IsCompatibleWithType(BdoData.NewDataType(data.GetType()));
     }
 
+    /// <summary>
+    /// Determines whether this data type is equal to the specified object.
+    /// </summary>
+    /// <param name="obj">The object to compare to.</param>
+    /// <returns>True if the objects are equal; otherwise, false.</returns>
     public override bool Equals(object obj)
     {
         if (obj is BdoDataType dataType)
@@ -255,6 +357,10 @@ public class BdoDataType : BdoClassReference, IBdoDataType
         return false;
     }
 
+    /// <summary>
+    /// Returns the hash code for this data type.
+    /// </summary>
+    /// <returns>A 32-bit signed integer hash code.</returns>
     public override int GetHashCode()
     {
         return (ValueType + "_" + ToString())?.GetHashCode() ?? 0;

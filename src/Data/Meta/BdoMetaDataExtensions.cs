@@ -118,8 +118,8 @@ public static partial class BdoMetaDataExtensions
     /// <summary>
     /// Creates a meta data of the specified object.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static IBdoMetaSet AsMetaSet(
         this IBdoMetaData meta)
         => meta as IBdoMetaSet;
@@ -127,7 +127,7 @@ public static partial class BdoMetaDataExtensions
     /// <summary>
     /// Creates a data element list from a dynamic object.
     /// </summary>
-    /// <param key="obj">The objet to consider.</param>
+    /// <param name="obj">The objet to consider.</param>
     public static IBdoMetaData[] ToArray(
         this IBdoMetaData meta)
         => meta.ToList()?.ToArray();
@@ -135,7 +135,7 @@ public static partial class BdoMetaDataExtensions
     /// <summary>
     /// Creates a data element list from a dynamic object.
     /// </summary>
-    /// <param key="obj">The objet to consider.</param>
+    /// <param name="obj">The objet to consider.</param>
     public static IList<IBdoMetaData> ToList(
         this IBdoMetaData meta)
     {

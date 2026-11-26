@@ -64,7 +64,7 @@ namespace BindOpen.Data.Meta
         /// Gets the specified value.
         /// </summary>
         /// <typeparam name="T"></typeparam>
-        /// <param key="name">The name to consider.</param>
+        /// <param name="name">The name to consider.</param>
         public T GetData<T>(string name)
         {
             return Detail == null ? default : Detail.GetData<T>(name, Scope);
@@ -73,7 +73,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Gets the specified value.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
+        /// <param name="name">The name to consider.</param>
         public object GetData(string name)
         {
             return Detail?.GetData(name, Scope);
@@ -83,7 +83,7 @@ namespace BindOpen.Data.Meta
         /// Gets the specified value.
         /// </summary>
         /// <typeparam name="T"></typeparam>
-        /// <param key="propertyName">The calling property name to consider.</param>
+        /// <param name="propertyName">The calling property name to consider.</param>
         public void UpdateDetail(
             IBdoMetaSet detail = null,
             bool onlyMetaAttributes = true)
@@ -98,7 +98,7 @@ namespace BindOpen.Data.Meta
         /// Gets the specified value.
         /// </summary>
         /// <typeparam name="T"></typeparam>
-        /// <param key="propertyName">The calling property name to consider.</param>
+        /// <param name="propertyName">The calling property name to consider.</param>
         public void UpdateProperties(
             bool onlyMetaAttributes = true)
         {
@@ -118,7 +118,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Disposes this instance. 
         /// </summary>
-        /// <param key="isDisposing">Indicates whether this instance is disposing</param>
+        /// <param name="isDisposing">Indicates whether this instance is disposing</param>
         protected override void Dispose(bool isDisposing)
         {
             if (_isDisposed)

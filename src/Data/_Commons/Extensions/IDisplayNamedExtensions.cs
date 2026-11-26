@@ -8,7 +8,7 @@ public static class IDisplayNamedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="name"></param>
+    /// <param name="name"></param>
     public static T WithDisplayName<T>(
         this T obj,
         string displayName)

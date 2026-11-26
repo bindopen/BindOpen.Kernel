@@ -13,9 +13,9 @@ public static class BdoDatasourceDepotExtensions
     /// <summary>
     /// Adds sources from connection strings.
     /// </summary>
-    /// <param key="depot">The datasource depot to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="keyName">The key name to consider.</param>
+    /// <param name="depot">The datasource depot to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="keyName">The key name to consider.</param>
     public static IBdoDatasourceDepot AddFromConnectionStrings<T>(
         this T depot,
         IConfiguration config,
@@ -43,9 +43,9 @@ public static class BdoDatasourceDepotExtensions
     /// <summary>
     /// Adds sources from connection strings.
     /// </summary>
-    /// <param key="depot">The datasource depot to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="keyName">The key name to consider.</param>
+    /// <param name="depot">The datasource depot to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="keyName">The key name to consider.</param>
     public static IBdoDatasourceDepot AddFromSettings<T>(
         this T depot,
         IBdoSettings settings,

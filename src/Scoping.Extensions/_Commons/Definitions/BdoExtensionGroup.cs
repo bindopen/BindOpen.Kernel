@@ -39,7 +39,7 @@ public class BdoExtensionGroup : BdoObject, IBdoExtensionGroup
     /// <summary>
     /// Returns the group with the specified name.
     /// </summary>
-    /// <param key="name">The name of the sub group to return.</param>
+    /// <param name="name">The name of the sub group to return.</param>
     /// <returns>Returns the sub group with the specified name.</returns>
     public IBdoExtensionGroup GetGroupWithName(string name)
     {

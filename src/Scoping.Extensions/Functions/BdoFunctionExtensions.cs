@@ -234,8 +234,8 @@ public static class BdoFunctionExtensions
     /// <summary>
     /// Returns the word definitions with the specified name.
     /// </summary>
-    /// <param key="name">The name of the script words to return.</param>
-    /// <param key="parentDefinition">The parent definition.</param>
+    /// <param name="name">The name of the script words to return.</param>
+    /// <param name="parentDefinition">The parent definition.</param>
     /// <returns>The script words with the specified name.</returns>
     public static IEnumerable<IBdoFunctionDefinition> GetFunctionDefinitionsWithName(
         this IBdoScope scope,

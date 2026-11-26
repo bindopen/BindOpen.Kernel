@@ -10,8 +10,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param key="kind">The kind of exp to consider.</param>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="kind">The kind of exp to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoExpression NewExpression(
         string text,
@@ -26,8 +26,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param key="kind">The kind of exp to consider.</param>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="kind">The kind of exp to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoExpression NewExp(
         string text,

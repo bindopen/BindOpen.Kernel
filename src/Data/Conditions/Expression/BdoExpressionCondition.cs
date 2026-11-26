@@ -23,8 +23,8 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Instantiates a new instance of the ExpressionCondition class.
         /// </summary>
-        /// <param key="trueValue">The true value to consider.</param>
-        /// <param key="exp">The exp to consider.</param>
+        /// <param name="trueValue">The true value to consider.</param>
+        /// <param name="exp">The exp to consider.</param>
         public BdoExpressionCondition(IBdoExpression exp) : base()
         {
             Expression = exp;
@@ -41,7 +41,7 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Converts from string.
         /// </summary>
-        /// <param key="st">The string to consider.</param>
+        /// <param name="st">The string to consider.</param>
         public static explicit operator string(BdoExpressionCondition condition)
         {
             return condition?.Expression?.ToString();
@@ -50,7 +50,7 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Converts from string.
         /// </summary>
-        /// <param key="st">The string to consider.</param>
+        /// <param name="st">The string to consider.</param>
         public static explicit operator BdoExpressionCondition(string script)
         {
             return BdoData.NewCondition(script);
@@ -59,7 +59,7 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Converts from string.
         /// </summary>
-        /// <param key="st">The string to consider.</param>
+        /// <param name="st">The string to consider.</param>
         public static explicit operator BdoExpression(BdoExpressionCondition condition)
         {
             return condition?.Expression as BdoExpression;
@@ -68,7 +68,7 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Converts from string.
         /// </summary>
-        /// <param key="st">The string to consider.</param>
+        /// <param name="st">The string to consider.</param>
         public static explicit operator BdoExpressionCondition(BdoExpression exp)
         {
             return BdoData.NewCondition(exp);

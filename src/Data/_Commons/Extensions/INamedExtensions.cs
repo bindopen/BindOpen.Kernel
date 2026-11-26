@@ -8,7 +8,7 @@ public static class INamedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="name"></param>
+    /// <param name="name"></param>
     public static T WithName<T>(
         this T obj,
         string name)

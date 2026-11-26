@@ -12,8 +12,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param key="kind">The kind of exp to consider.</param>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="kind">The kind of exp to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewReference(
         BdoReferenceKind kind)
@@ -25,8 +25,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param key="kind">The kind of exp to consider.</param>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="kind">The kind of exp to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewReference(
         IBdoExpression exp)
@@ -39,7 +39,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param key="word">The word of exp to consider.</param>
+    /// <param name="word">The word of exp to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewReference(
         IBdoScriptword word)
@@ -52,7 +52,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param key="word">The word of exp to consider.</param>
+    /// <param name="word">The word of exp to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewReference(
         string identifier)
@@ -65,7 +65,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param key="word">The word of exp to consider.</param>
+    /// <param name="word">The word of exp to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewReference(
         IBdoMetaData meta)
@@ -80,8 +80,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param key="kind">The kind of exp to consider.</param>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="kind">The kind of exp to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewRef(
         IBdoExpression exp)
@@ -90,7 +90,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param key="word">The word of exp to consider.</param>
+    /// <param name="word">The word of exp to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewRef(
         IBdoScriptword word)
@@ -99,7 +99,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param key="word">The word of exp to consider.</param>
+    /// <param name="word">The word of exp to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewRef(
         string identifier)
@@ -108,7 +108,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param key="word">The word of exp to consider.</param>
+    /// <param name="word">The word of exp to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewRef(
         IBdoMetaData meta)
@@ -117,8 +117,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param key="kind">The kind of exp to consider.</param>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="kind">The kind of exp to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewRef(
         BdoReferenceKind kind)

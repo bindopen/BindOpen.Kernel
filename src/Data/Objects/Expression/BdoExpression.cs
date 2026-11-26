@@ -52,7 +52,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Converts from string.
         /// </summary>
-        /// <param key="st">The string to consider.</param>
+        /// <param name="st">The string to consider.</param>
         public static explicit operator string(BdoExpression exp)
         {
             return exp?.ToString();

@@ -79,7 +79,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance.
     /// </summary>
-    /// <param key="pairs">The value to add.</param>
+    /// <param name="pairs">The value to add.</param>
     public static T WithProperties<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
@@ -93,7 +93,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T WithProperties<T>(
         this T obj,
@@ -108,7 +108,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T WithProperties<T>(
         this T obj,
@@ -138,7 +138,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance.
     /// </summary>
-    /// <param key="pairs">The value to add.</param>
+    /// <param name="pairs">The value to add.</param>
     public static T AddProperties<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
@@ -152,7 +152,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T AddProperties<T>(
         this T obj,
@@ -167,7 +167,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T AddProperties<T>(
         this T obj,
@@ -198,7 +198,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance.
     /// </summary>
-    /// <param key="pairs">The value to add.</param>
+    /// <param name="pairs">The value to add.</param>
     public static T WithInputs<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
@@ -212,7 +212,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T WithInputs<T>(
         this T obj,
@@ -227,7 +227,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T WithInputs<T>(
         this T obj,
@@ -257,7 +257,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance.
     /// </summary>
-    /// <param key="pairs">The value to add.</param>
+    /// <param name="pairs">The value to add.</param>
     public static T AddInputs<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
@@ -271,7 +271,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T AddInputs<T>(
         this T obj,
@@ -286,7 +286,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T AddInputs<T>(
         this T obj,
@@ -317,7 +317,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance.
     /// </summary>
-    /// <param key="pairs">The value to add.</param>
+    /// <param name="pairs">The value to add.</param>
     public static T WithOutputs<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
@@ -331,7 +331,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T WithOutputs<T>(
         this T obj,
@@ -346,7 +346,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T WithOutputs<T>(
         this T obj,
@@ -375,7 +375,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance.
     /// </summary>
-    /// <param key="pairs">The value to add.</param>
+    /// <param name="pairs">The value to add.</param>
     public static T AddOutputs<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
@@ -389,7 +389,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T AddOutputs<T>(
         this T obj,
@@ -404,7 +404,7 @@ public static class BdoTaskExtensions_Configuration
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T AddOutputs<T>(
         this T obj,

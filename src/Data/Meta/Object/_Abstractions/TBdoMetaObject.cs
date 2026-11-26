@@ -27,8 +27,8 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Initializes a new instance of the CollectionElement class.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="id">The ID to consider.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="id">The ID to consider.</param>
         public TBdoMetaObject(
             string name = null,
             string namePreffix = "object_",

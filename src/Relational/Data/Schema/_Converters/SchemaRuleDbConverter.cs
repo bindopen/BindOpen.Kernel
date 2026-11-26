@@ -11,7 +11,7 @@ public static class SchemaRuleDbConverter
     /// <summary>
     /// Converts a requirement level conditional statement poco into a DTO one.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
+    /// <param name="poco">The poco to consider.</param>
     /// <returns>The DTO object.</returns>
     public static SchemaRuleDb ToDb(
         this IBdoSchemaRule poco,
@@ -39,7 +39,7 @@ public static class SchemaRuleDbConverter
     /// <summary>
     /// Converts a string conditional statement DTO into a poco one.
     /// </summary>
-    /// <param key="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The DTO to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoSchemaRule ToPoco(this SchemaRuleDb dbItem)
     {

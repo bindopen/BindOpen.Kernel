@@ -52,7 +52,7 @@ public static partial class IBdoSchemaExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="level"></param>
+    /// <param name="level"></param>
     public static T WithRequirement<T>(
         this T schema,
         params (RequirementLevels Level, IBdoCondition Condition)[] rules)

@@ -13,8 +13,8 @@ namespace BindOpen.Data.Stores
         /// <summary>
         /// Add a datasource depot into the specified data store executing the specified action.
         /// </summary>
-        /// <param key="depotStore">The data store to consider.</param>
-        /// <param key="action">The action to execute on the created depot.</param>
+        /// <param name="depotStore">The data store to consider.</param>
+        /// <param name="action">The action to execute on the created depot.</param>
         /// <returns>Returns the data store to update.</returns>
         public static T RegisterDatasources<T>(
             this T depotStore,
@@ -25,8 +25,8 @@ namespace BindOpen.Data.Stores
         /// <summary>
         /// Add a data source depot into the specified data store using the specified options.
         /// </summary>
-        /// <param key="depotStore">The data store to consider.</param>
-        /// <param key="action">The action to execute on the created depot.</param>
+        /// <param name="depotStore">The data store to consider.</param>
+        /// <param name="action">The action to execute on the created depot.</param>
         /// <returns>Returns the data store to update.</returns>
         public static T RegisterDatasources<T>(
             this T depotStore,
@@ -65,7 +65,7 @@ namespace BindOpen.Data.Stores
         /// <summary>
         /// Gets the datasource depot of the specified data store.
         /// </summary>
-        /// <param key="depotStore">The data store to consider.</param>
+        /// <param name="depotStore">The data store to consider.</param>
         /// <returns>Returns the datasource depot of the specified data store.</returns>
         public static IBdoDatasourceDepot GetDatasourceDepot(this IBdoDepotStore depotStore)
         {
@@ -75,7 +75,7 @@ namespace BindOpen.Data.Stores
         /// <summary>
         /// Gets the datasource depot of the specified scope.
         /// </summary>
-        /// <param key="scope">The data store to consider.</param>
+        /// <param name="scope">The data store to consider.</param>
         /// <returns>Returns the datasource depot of the specified scope.</returns>
         public static IBdoDatasourceDepot GetDatasourceDepot(this IBdoScope scope)
         {
@@ -85,9 +85,9 @@ namespace BindOpen.Data.Stores
         /// <summary>
         /// Adds sources from connection strings.
         /// </summary>
-        /// <param key="depot">The datasource depot to consider.</param>
-        /// <param key="config">The config to consider.</param>
-        /// <param key="keyName">The key name to consider.</param>
+        /// <param name="depot">The datasource depot to consider.</param>
+        /// <param name="config">The config to consider.</param>
+        /// <param name="keyName">The key name to consider.</param>
         public static IBdoDatasourceDepot Add<T>(
             this T depot,
             IBdoDatasource source)

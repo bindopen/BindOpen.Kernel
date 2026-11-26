@@ -12,7 +12,7 @@ public static class ConditionDbConverter
     /// <summary>
     /// Converts a basic condition poco into a DTO one.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
+    /// <param name="poco">The poco to consider.</param>
     /// <returns>The DTO object.</returns>
     public static ConditionDb ToDb(
         this IBdoCondition poco,
@@ -93,7 +93,7 @@ public static class ConditionDbConverter
     /// <summary>
     /// Converts a basic condition DTO into a poco one.
     /// </summary>
-    /// <param key="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The DTO to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoCondition ToPoco(
         this ConditionDb dbItem)

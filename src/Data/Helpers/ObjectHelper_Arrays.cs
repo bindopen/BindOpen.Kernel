@@ -64,8 +64,8 @@ public static partial class ObjectHelper
     /// <summary>
     /// Gets the object at the specified index from the specified index.
     /// </summary>
-    /// <param key="objects">The objects to consider.</param>
-    /// <param key="index">The index to consider.</param>
+    /// <param name="objects">The objects to consider.</param>
+    /// <param name="index">The index to consider.</param>
     /// <returns>Returns the normalized string.</returns>
     public static T First<T>(
         this IList<object> objects,
@@ -84,7 +84,7 @@ public static partial class ObjectHelper
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="type"></param>
+    /// <param name="type"></param>
     /// <returns></returns>
     public static object[] ToObjectArray(this object obj)
         => obj.ToObjectList()?.ToArray() ?? Array.Empty<object>();

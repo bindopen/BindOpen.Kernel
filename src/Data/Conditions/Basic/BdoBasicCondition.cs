@@ -47,9 +47,9 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Instantiates a new instance of the BasicCondition class.
         /// </summary>
-        /// <param key="arg1">The argument 1 to consider.</param>
-        /// <param key="ope">The operator to consider.</param>
-        /// <param key="arg2">The argument 2 to consider.</param>
+        /// <param name="arg1">The argument 1 to consider.</param>
+        /// <param name="ope">The operator to consider.</param>
+        /// <param name="arg2">The argument 2 to consider.</param>
         public BdoBasicCondition(
             IBdoMetaData arg1,
             DataOperators ope,

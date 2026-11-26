@@ -10,7 +10,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Creates a new literal exp into auto mode.
         /// </summary>
-        /// <param key="text">The script text to consider.</param>
+        /// <param name="text">The script text to consider.</param>
         /// <returns>Returns the script exp.</returns>
         public static BdoExpression ToExpression(
             this string text,
@@ -23,7 +23,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Creates a new literal exp into auto mode.
         /// </summary>
-        /// <param key="text">The script text to consider.</param>
+        /// <param name="text">The script text to consider.</param>
         /// <returns>Returns the script exp.</returns>
         public static BdoExpression ToExp(
             this string text,

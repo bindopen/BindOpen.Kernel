@@ -108,7 +108,7 @@ public class BdoPackageDefinition : BdoObject, IBdoPackageDefinition
     /// <summary>
     /// Disposes this instance. 
     /// </summary>
-    /// <param key="isDisposing">Indicates whether this instance is disposing</param>
+    /// <param name="isDisposing">Indicates whether this instance is disposing</param>
     protected override void Dispose(bool isDisposing)
     {
         if (_isDisposed)

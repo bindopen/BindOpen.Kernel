@@ -14,7 +14,7 @@ public static class LogDbConverter
     /// <summary>
     /// Converts an assembly reference poco into a database entity one.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
+    /// <param name="poco">The poco to consider.</param>
     /// <returns>The database entity object.</returns>
     public static LogDb ToDb(
         this IBdoCompleteLog poco,
@@ -75,7 +75,7 @@ public static class LogDbConverter
     /// <summary>
     /// Converts an assembly reference database entity into a poco one.
     /// </summary>
-    /// <param key="dbItem">The database entity to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoCompleteLog ToPoco(
         this LogDb dbItem)

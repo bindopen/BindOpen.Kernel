@@ -10,7 +10,7 @@ public static class IGroupedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="groupId"></param>
+    /// <param name="groupId"></param>
     public static T WithGroupId<T>(
         this T obj,
         string groupId)

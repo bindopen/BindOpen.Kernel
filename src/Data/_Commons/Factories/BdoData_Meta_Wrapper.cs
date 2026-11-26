@@ -12,7 +12,7 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
-    /// <param key="metas">The parameters to consider.</param>
+    /// <param name="metas">The parameters to consider.</param>
     /// <returns>Return this instance.</returns>
     public static T NewMetaWrapper<T>(
         this IBdoScope scope,

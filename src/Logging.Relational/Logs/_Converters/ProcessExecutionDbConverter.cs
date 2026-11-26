@@ -11,7 +11,7 @@ public static class ProcessExecutionDbConverter
     /// <summary>
     /// Converts an assembly reference poco into a database entity one.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
+    /// <param name="poco">The poco to consider.</param>
     /// <returns>The database entity object.</returns>
     public static ProcessExecutionDb ToDb(
         this IBdoProcessExecution poco,
@@ -55,7 +55,7 @@ public static class ProcessExecutionDbConverter
     /// <summary>
     /// Converts an assembly reference database entity into a poco one.
     /// </summary>
-    /// <param key="dbItem">The database entity to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoProcessExecution ToPoco(
         this ProcessExecutionDb dbItem)

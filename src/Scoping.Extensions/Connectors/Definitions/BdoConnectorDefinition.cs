@@ -31,8 +31,8 @@ public class BdoConnectorDefinition : BdoEntityDefinition,
     /// <summary>
     /// Instantiates a new instance of the ConnectorDefinition class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="extensionDefinition">The extensition definition to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="extensionDefinition">The extensition definition to consider.</param>
     public BdoConnectorDefinition(
         string name,
         IBdoPackageDefinition extensionDefinition)

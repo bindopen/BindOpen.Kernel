@@ -14,8 +14,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data meta with specified items.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static IBdoMetaData NewMeta(
         object data = null)
     {
@@ -25,8 +25,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data meta with specified items.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static IBdoMetaData NewMeta(
         string name,
         object data)
@@ -42,8 +42,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data meta with specified items.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static IBdoMetaData NewMeta(
         string name,
         DataValueTypes valueType,
@@ -55,8 +55,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data meta with specified items.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static IBdoMetaData NewMeta(
         string name,
         Type type,
@@ -68,8 +68,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data meta with specified items.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     private static IBdoMetaData NewMeta(
         string name,
         Type type,

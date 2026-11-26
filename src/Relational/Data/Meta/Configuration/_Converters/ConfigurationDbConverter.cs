@@ -11,7 +11,7 @@ public static class ConfigurationDbConverter
     /// Converts a configuration poco of the specified class into a DTO one.
     /// </summary>
     /// <typeparam name="T">The type of configuration to consider.</typeparam>
-    /// <param key="poco">The poco to consider.</param>
+    /// <param name="poco">The poco to consider.</param>
     /// <returns>The DTO object.</returns>
     public static ConfigurationDb ToDb(
         this IBdoConfiguration poco,
@@ -62,7 +62,7 @@ public static class ConfigurationDbConverter
     /// Converts a configuration DTO of the specified class to a poco one.
     /// </summary>
     /// <typeparam name="T">The type of configuration DTO to consider.</typeparam>
-    /// <param key="db">The DTO to consider.</param>
+    /// <param name="db">The DTO to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoConfiguration ToPoco(this ConfigurationDb db)
     {

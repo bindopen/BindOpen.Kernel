@@ -54,7 +54,7 @@ namespace BindOpen.Data.Stores
         /// <summary>
         /// Add the items from all the assemblies.
         /// </summary>
-        /// <param key="log">The log to append.</param>
+        /// <param name="log">The log to append.</param>
         public IBdoDepot AddFromAllAssemblies(IBdoLog log = null)
         {
             foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
@@ -68,8 +68,8 @@ namespace BindOpen.Data.Stores
         /// <summary>
         /// Add the items from the specified assembly.
         /// </summary>
-        /// <param key="assemblyName">The name of the assembly.</param>
-        /// <param key="log">The log to append.</param>
+        /// <param name="assemblyName">The name of the assembly.</param>
+        /// <param name="log">The log to append.</param>
         public virtual IBdoDepot AddFromAssembly(
             IBdoAssemblyReference reference,
             IBdoLog log = null) => this;
@@ -77,14 +77,14 @@ namespace BindOpen.Data.Stores
         /// <summary>
         /// Add the items from the assembly of the specified type.
         /// </summary>
-        /// <param key="log">The log to append.</param>
+        /// <param name="log">The log to append.</param>
         public IBdoDepot AddFromAssembly<T1>(IBdoLog log = null) where T1 : class
             => AddFromAssembly(BdoData.AssemblyFrom<T1>(), log);
 
         /// <summary>
         /// Loads this instance.
         /// </summary>
-        /// <param key="log">The log to append.</param>
+        /// <param name="log">The log to append.</param>
         public bool LoadLazy(IBdoLog log)
         {
             return LazyLoadFunction?.Invoke(this, log) > -1;

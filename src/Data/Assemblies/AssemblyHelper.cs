@@ -8,18 +8,18 @@ using System.Reflection;
 namespace BindOpen.Data.Assemblies;
 
 /// <summary>
-/// This structure represents a string manager.
+/// Provides helper methods for working with assembly references.
 /// </summary>
 public static class AssemblyHelper
 {
     // Assemblies --------------------------------
 
     /// <summary>
-    /// Gets the specified assembly.
+    /// Gets the assembly matching the specified reference.
     /// </summary>
-    /// <param key="appDomain">The application domain to consider.</param>
-    /// <param key="assemblyName">The name of the assembly to consider.</param>
-    /// <returns></returns>
+    /// <param name="appDomain">The application domain to search.</param>
+    /// <param name="reference">The assembly reference to match.</param>
+    /// <returns>The matching assembly, or null if not found.</returns>
     public static Assembly GetAssembly(
         this AppDomain appDomain,
         IBdoAssemblyReference reference)
@@ -37,6 +37,13 @@ public static class AssemblyHelper
         return assembly;
     }
 
+    /// <summary>
+    /// Gets the collection of the specified assembly references.
+    /// If a reference matches all assemblies, all loaded assemblies are returned.
+    /// </summary>
+    /// <param name="appDomain">The application domain to consider.</param>
+    /// <param name="references">The assembly references to consider.</param>
+    /// <returns>The resolved collection of assembly references.</returns>
     public static IEnumerable<IBdoAssemblyReference> GetAssemblyReferences(
         this AppDomain appDomain,
         params IBdoAssemblyReference[] references)
@@ -49,6 +56,11 @@ public static class AssemblyHelper
         return references;
     }
 
+    /// <summary>
+    /// Converts the specified assemblies to assembly references.
+    /// </summary>
+    /// <param name="assemblies">The assemblies to convert.</param>
+    /// <returns>The corresponding collection of assembly references.</returns>
     public static IEnumerable<IBdoAssemblyReference> ToReferences(
         this Assembly[] assemblies)
     {
@@ -56,6 +68,11 @@ public static class AssemblyHelper
             .Cast<IBdoAssemblyReference>() ?? Enumerable.Empty<IBdoAssemblyReference>();
     }
 
+    /// <summary>
+    /// Converts the specified assembly names to assembly references.
+    /// </summary>
+    /// <param name="assemblies">The assembly names to convert.</param>
+    /// <returns>The corresponding collection of assembly references.</returns>
     public static IEnumerable<IBdoAssemblyReference> ToReferences(
         this AssemblyName[] assemblies)
     {
@@ -66,10 +83,11 @@ public static class AssemblyHelper
     // Create instance
 
     /// <summary>
-    /// Creates the instance of the specified extension object instance type.
+    /// Creates a new instance of the specified type.
     /// </summary>
-    /// <param key="type">The type to consider.</param>
-    /// <param key="obj">The object to consider.</param>
+    /// <typeparam name="T">The type to create.</typeparam>
+    /// <param name="log">Optional log used to track errors.</param>
+    /// <returns>The created instance.</returns>
     public static T CreateInstance<T>(IBdoLog log = null)
         where T : class, new()
     {
@@ -77,10 +95,11 @@ public static class AssemblyHelper
     }
 
     /// <summary>
-    /// Creates the instance of the specified extension object instance type.
+    /// Creates a new instance of the specified type.
     /// </summary>
-    /// <param key="type">The type to consider.</param>
-    /// <param key="obj">The object to consider.</param>
+    /// <param name="type">The type to create.</param>
+    /// <param name="log">Optional log used to track errors.</param>
+    /// <returns>The created instance, or null if creation failed.</returns>
     public static object CreateInstance(
         this Type type,
         IBdoLog log = null)
@@ -106,10 +125,11 @@ public static class AssemblyHelper
     }
 
     /// <summary>
-    /// Creates the instance of the specified extension object instance type.
+    /// Creates a new instance of the type identified by its fully qualified name.
     /// </summary>
-    /// <param key="fullyQualifiedName">The type fully qualified name to consider.</param>
-    /// <param key="obj">The object to consider.</param>
+    /// <param name="fullyQualifiedName">The fully qualified name of the type to create.</param>
+    /// <param name="obj">The created instance, set to null if creation failed.</param>
+    /// <param name="log">Optional log used to track errors.</param>
     public static void CreateInstance(
         string fullyQualifiedName,
         out object obj,

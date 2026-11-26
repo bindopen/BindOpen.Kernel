@@ -12,7 +12,7 @@ public static class LogEventDbConverter
     /// <summary>
     /// Converts an assembly reference poco into a database entity one.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
+    /// <param name="poco">The poco to consider.</param>
     /// <returns>The database entity object.</returns>
     public static LogEventDb ToDb(
         this IBdoLogEvent poco,
@@ -63,7 +63,7 @@ public static class LogEventDbConverter
     /// <summary>
     /// Converts an assembly reference database entity into a poco one.
     /// </summary>
-    /// <param key="dbItem">The database entity to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoLogEvent ToPoco(
         this LogEventDb dbItem)

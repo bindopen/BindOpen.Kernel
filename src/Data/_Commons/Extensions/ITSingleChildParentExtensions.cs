@@ -8,7 +8,7 @@ public static class ITSingleChildParentExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="name"></param>
+    /// <param name="name"></param>
     public static Q WithChild<Q, T>(this Q item, T child)
         where Q : ITSingleChildParent<T>
         where T : IReferenced

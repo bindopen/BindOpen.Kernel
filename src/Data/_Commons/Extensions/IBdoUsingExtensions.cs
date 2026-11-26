@@ -8,7 +8,7 @@ public static class IBdoUsingExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="detail"></param>
+    /// <param name="detail"></param>
     public static T Using<T>(
         this T obj,
         params string[] usedItemIds)

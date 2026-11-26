@@ -1,7 +1,7 @@
 ﻿namespace BindOpen.Scoping;
 
 /// <summary>
-/// This static class provides extension methods and constants for <see cref="IBdoTask"/>.
+/// This static class provides extension methods and constants for <see cref="BindOpen.Scoping.Tasks.IBdoTask"/>.
 /// </summary>
 public static class IBdoTaskExtensions
 {

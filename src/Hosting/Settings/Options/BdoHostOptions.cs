@@ -70,16 +70,16 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
     /// <summary>
     /// Sets the options settings applying action on it.
     /// </summary>
-    /// <param key="optionsSettings">The options settings to consider.</param>
-    /// <param key="action">The action to apply on the settings.</param>
+    /// <param name="optionsSettings">The options settings to consider.</param>
+    /// <param name="action">The action to apply on the settings.</param>
     public IBdoHostOptions SetSettings(Action<IBdoSettings> action = null)
         => SetSettings<BdoHostSettings>(action);
 
     /// <summary>
     /// Sets the options settings applying action on it.
     /// </summary>
-    /// <param key="optionsSettings">The options settings to consider.</param>
-    /// <param key="action">The action to apply on the settings.</param>
+    /// <param name="optionsSettings">The options settings to consider.</param>
+    /// <param name="action">The action to apply on the settings.</param>
     public IBdoHostOptions SetSettings<T>(Action<T> action = null)
         where T : class, IBdoSettings, new()
     {
@@ -124,9 +124,9 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
     /// <summary>
     /// Updates this instance.
     /// </summary>
-    /// <param key="item">The item to consider.</param>
-    /// <param key="specificationAreas">The specification areas to consider.</param>
-    /// <param key="updateModes">The update modes to consider.</param>
+    /// <param name="item">The item to consider.</param>
+    /// <param name="specificationAreas">The specification areas to consider.</param>
+    /// <param name="updateModes">The update modes to consider.</param>
     /// <returns>The log of the operation.</returns>
     /// <remarks>Put reference sets as null if you do not want to repair this instance.</remarks>
     public void Update()
@@ -217,7 +217,7 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
     /// <summary>
     /// Disposes this instance. 
     /// </summary>
-    /// <param key="isDisposing">Indicates whether this instance is disposing</param>
+    /// <param name="isDisposing">Indicates whether this instance is disposing</param>
     protected override void Dispose(bool isDisposing)
     {
         if (_isDisposed)

@@ -34,7 +34,7 @@ public static class LabelFormatsExtensions
     /// <summary>
     /// Sanitizes the specified string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
+    /// <param name="st">The string to consider.</param>
     /// <returns>The formated string.</returns>
     public static string GetScript(this LabelFormats label)
     {

@@ -12,7 +12,7 @@ public static class BdoHostExtensions
     /// <summary>
     /// Configures the application host.
     /// </summary>
-    /// <param key="setupOptions">The action to setup the application host.</param>
+    /// <param name="setupOptions">The action to setup the application host.</param>
     /// <returns>Returns the application host.</returns>
     public static T Configure<T>(this T host, Action<IBdoHostOptions> setupOptions)
         where T : IBdoHost

@@ -18,7 +18,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="metas">The parameters to consider.</param>
+//        /// <param name="metas">The parameters to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static BdoMetaSet NewSet(string name)
 //            => NewSet<BdoMetaSet>(name);
@@ -26,7 +26,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="metas">The parameters to consider.</param>
+//        /// <param name="metas">The parameters to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static BdoMetaSet NewSet(
 //            params IBdoMetaData[] metas)
@@ -35,7 +35,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="metas">The parameters to consider.</param>
+//        /// <param name="metas">The parameters to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static BdoMetaSet NewSet(
 //            string name,
@@ -45,7 +45,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="pairs">The pairs to consider.</param>
+//        /// <param name="pairs">The pairs to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static BdoMetaSet NewSet(
 //            string name,
@@ -55,7 +55,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="pairs">The pairs to consider.</param>
+//        /// <param name="pairs">The pairs to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static BdoMetaSet NewSet(
 //            params (string Name, object Value)[] pairs)
@@ -64,7 +64,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="pairs">The pairs to consider.</param>
+//        /// <param name="pairs">The pairs to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static BdoMetaSet NewSet(
 //            string name,
@@ -74,7 +74,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="pairs">The pairs to consider.</param>
+//        /// <param name="pairs">The pairs to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static BdoMetaSet NewSet(
 //            params (string Name, DataValueTypes ValueType, object Value)[] triplets)
@@ -93,7 +93,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="items">The items to consider.</param>
+//        /// <param name="items">The items to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static T NewSet<T>(string name)
 //            where T : class, IBdoMetaSet, new()
@@ -102,7 +102,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="metas">The parameters to consider.</param>
+//        /// <param name="metas">The parameters to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static T NewSet<T>(
 //            string name,
@@ -120,7 +120,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="metas">The parameters to consider.</param>
+//        /// <param name="metas">The parameters to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static T NewSet<T>(
 //            params IBdoMetaData[] metas)
@@ -130,7 +130,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="pairs">The pairs to consider.</param>
+//        /// <param name="pairs">The pairs to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static T NewSet<T>(
 //            string name,
@@ -147,7 +147,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="pairs">The pairs to consider.</param>
+//        /// <param name="pairs">The pairs to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static T NewSet<T>(
 //            params (string Name, object Value)[] pairs)
@@ -157,7 +157,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="pairs">The pairs to consider.</param>
+//        /// <param name="pairs">The pairs to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static T NewSet<T>(
 //            string name,
@@ -174,7 +174,7 @@
 //        /// <summary>
 //        /// Defines the parameters of this instance.
 //        /// </summary>
-//        /// <param key="pairs">The pairs to consider.</param>
+//        /// <param name="pairs">The pairs to consider.</param>
 //        /// <returns>Return this instance.</returns>
 //        public static T NewSet<T>(
 //            params (string Name, DataValueTypes ValueType, object Value)[] triplets)

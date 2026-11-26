@@ -37,7 +37,7 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Instantiates a new instance of the CompositeCondition class.
         /// </summary>
-        /// <param key="conditions">The conditions to consider.</param>
+        /// <param name="conditions">The conditions to consider.</param>
         public BdoCompositeCondition(
             BdoCompositeConditionKind kind,
             params IBdoCondition[] conditions)
@@ -56,7 +56,7 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Clones this instance.
         /// </summary>
-        /// <param key="areas">The areas to consider.</param>
+        /// <param name="areas">The areas to consider.</param>
         public override object Clone()
         {
             var condition = new BdoCompositeCondition();

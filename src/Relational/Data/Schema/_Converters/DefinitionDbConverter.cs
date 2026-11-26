@@ -10,7 +10,7 @@ public static class DefinitionDbConverter
     /// <summary>
     /// Converts a definition poco into a DTO one.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
+    /// <param name="poco">The poco to consider.</param>
     /// <returns>The DTO object.</returns>
     public static DefinitionDb ToDb(
         this IBdoDefinition poco,
@@ -20,7 +20,7 @@ public static class DefinitionDbConverter
     /// Converts a definition poco of the specified class into a DTO one.
     /// </summary>
     /// <typeparam name="T">The type of configuration to consider.</typeparam>
-    /// <param key="poco">The poco to consider.</param>
+    /// <param name="poco">The poco to consider.</param>
     /// <returns>The DTO object.</returns>
     public static T ToDb<T>(
         this IBdoDefinition poco,
@@ -45,7 +45,7 @@ public static class DefinitionDbConverter
     /// <summary>
     /// Converts a definition DTO to a poco one.
     /// </summary>
-    /// <param key="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The DTO to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoDefinition ToPoco(
         this DefinitionDb dbItem) => dbItem.ToPoco<BdoDefinition>();
@@ -54,7 +54,7 @@ public static class DefinitionDbConverter
     /// Converts a definition DTO of the specified class to a poco one.
     /// </summary>
     /// <typeparam name="T">The type of configuration to consider.</typeparam>
-    /// <param key="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The DTO to consider.</param>
     /// <returns>The poco object.</returns>
     public static T ToPoco<T>(
         this DefinitionDb dbItem)

@@ -10,7 +10,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates a new instance of the ScalarElement class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static BdoMetaScalar NewScalar(
         params object[] items)
         => NewScalar(
@@ -21,8 +21,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates a new instance of the ScalarElement class.
     /// </summary>
-    /// <param key="valueType">The value type to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="valueType">The value type to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static BdoMetaScalar NewScalar(
         DataValueTypes valueType,
         params object[] items)
@@ -34,8 +34,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates a new instance of the ScalarElement class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static BdoMetaScalar NewScalar(
         string name,
         params object[] items)
@@ -47,9 +47,9 @@ public static partial class BdoData
     /// <summary>
     /// Creates a new instance of the ScalarElement class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="valueType">The value type to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="valueType">The value type to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static BdoMetaScalar NewScalar(
         string name,
         DataValueTypes valueType,
@@ -65,7 +65,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates a new instance of the ScalarElement class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static TBdoMetaScalar<TItem> NewScalar<TItem>(
         params object[] items)
         => NewScalar<TItem, TBdoMetaScalar<TItem>>(items);
@@ -73,9 +73,9 @@ public static partial class BdoData
     /// <summary>
     /// Creates a new instance of the ScalarElement class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="valueType">The value type to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="valueType">The value type to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static TBdoMetaScalar<TItem> NewScalar<TItem>(
         string name,
         params object[] items)
@@ -89,7 +89,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates a new instance of the ScalarElement class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static TMeta NewScalar<TItem, TMeta>(
         params object[] items)
         where TMeta : BdoMetaScalar, new()
@@ -101,9 +101,9 @@ public static partial class BdoData
     /// <summary>
     /// Creates a new instance of the ScalarElement class.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="valueType">The value type to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="valueType">The value type to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static TMeta NewScalar<TItem, TMeta>(
         string name,
         DataValueTypes valueType,

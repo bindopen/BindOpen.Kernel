@@ -8,7 +8,7 @@
         /// <summary>
         /// Clones this instance.
         /// </summary>
-        /// <param key="areas">The areas to consider.</param>
+        /// <param name="areas">The areas to consider.</param>
         /// <returns>Returns a cloned instance.</returns>
         TChild Clone(TParent parent);
     }

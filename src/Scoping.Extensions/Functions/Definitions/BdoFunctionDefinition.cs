@@ -59,8 +59,8 @@ public class BdoFunctionDefinition : BdoExtensionDefinition, IBdoFunctionDefinit
     /// <summary>
     /// Instantiates a new instance of the FunctionDefinition class. 
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="extensionDefinition">The extensition definition to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="extensionDefinition">The extensition definition to consider.</param>
     public BdoFunctionDefinition(
         string name,
         IBdoPackageDefinition extensionDefinition,

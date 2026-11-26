@@ -16,11 +16,11 @@ public static class ConfigurationExtension
     /// 
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    /// <param key="config"></param>
-    /// <param key="key"></param>
-    /// <param key="scope"></param>
-    /// <param key="varSet"></param>
-    /// <param key="log"></param>
+    /// <param name="config"></param>
+    /// <param name="key"></param>
+    /// <param name="scope"></param>
+    /// <param name="varSet"></param>
+    /// <param name="log"></param>
     /// <returns></returns>
     public static T GetBdoValue<T>(
         this IConfiguration config,
@@ -36,12 +36,12 @@ public static class ConfigurationExtension
     /// 
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    /// <param key="config"></param>
-    /// <param key="key"></param>
-    /// <param key="defaultValue"></param>
-    /// <param key="scope"></param>
-    /// <param key="scriptVariableSet">The script variable set to consider.</param>
-    /// <param key="log"></param>
+    /// <param name="config"></param>
+    /// <param name="key"></param>
+    /// <param name="defaultValue"></param>
+    /// <param name="scope"></param>
+    /// <param name="scriptVariableSet">The script variable set to consider.</param>
+    /// <param name="log"></param>
     /// <returns></returns>
     public static T GetBdoValue<T>(
         this IConfiguration config,
@@ -58,9 +58,9 @@ public static class ConfigurationExtension
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="config"></param>
-    /// <param key="type"></param>
-    /// <param key="key"></param>
+    /// <param name="config"></param>
+    /// <param name="type"></param>
+    /// <param name="key"></param>
     /// <returns></returns>
     public static object GetBdoValue(
         this IConfiguration config,
@@ -74,13 +74,13 @@ public static class ConfigurationExtension
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="config"></param>
-    /// <param key="type"></param>
-    /// <param key="key"></param>
-    /// <param key="defaultValue"></param>
-    /// <param key="scope"></param>
-    /// <param key="varSet">The script variable set to consider.</param>
-    /// <param key="log"></param>
+    /// <param name="config"></param>
+    /// <param name="type"></param>
+    /// <param name="key"></param>
+    /// <param name="defaultValue"></param>
+    /// <param name="scope"></param>
+    /// <param name="varSet">The script variable set to consider.</param>
+    /// <param name="log"></param>
     /// <returns></returns>
     public static object GetBdoValue(
         this IConfiguration config,

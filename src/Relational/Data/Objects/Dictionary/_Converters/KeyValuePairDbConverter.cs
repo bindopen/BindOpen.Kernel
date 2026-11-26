@@ -11,7 +11,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Converts a key value pair poco into a DTO one.
         /// </summary>
-        /// <param key="poco">The poco to consider.</param>
+        /// <param name="poco">The poco to consider.</param>
         /// <returns>The DTO object.</returns>
         public static KeyValuePairDb ToDb<TItem>(
             this KeyValuePair<string, TItem> poco)
@@ -39,7 +39,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Converts a key value pair DTO to a poco one.
         /// </summary>
-        /// <param key="dbItem">The DTO to consider.</param>
+        /// <param name="dbItem">The DTO to consider.</param>
         /// <returns>The poco object.</returns>
         public static KeyValuePair<string, TItem> ToPoco<TItem>(this KeyValuePairDb dbItem)
         {
