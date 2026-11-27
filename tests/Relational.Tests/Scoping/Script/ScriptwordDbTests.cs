@@ -7,7 +7,7 @@ namespace BindOpen.Scoping.Script;
 /// <summary>
 /// Verifies that <see cref="BdoScriptword"/> instances are correctly persisted to the relational database.
 /// </summary>
-[TestFixture, Order(304)]
+[TestFixture]
 public class ScriptwordFromDbTests
 {
     private BdoScriptwordTests _dataTests;
@@ -25,7 +25,7 @@ public class ScriptwordFromDbTests
     /// <summary>
     /// Inserts a scriptword and verifies the stored value matches the original.
     /// </summary>
-    [Test, Order(1)]
+    [Test]
     public void InsertTest()
     {
         var word = _dataTests._scriptwordA;
@@ -43,7 +43,7 @@ public class ScriptwordFromDbTests
     /// <summary>
     /// Updates a scriptword and verifies the persisted value matches the updated original.
     /// </summary>
-    [Test, Order(2)]
+    [Test]
     public void Update2Test()
     {
         if (_dataTests._scriptwordA == null)
@@ -69,7 +69,7 @@ public class ScriptwordFromDbTests
     /// <summary>
     /// Updates a scriptword a second time and verifies the persisted value.
     /// </summary>
-    [Test, Order(3)]
+    [Test]
     public void Update3Test()
     {
         if (_dataTests._scriptwordA == null)
@@ -95,7 +95,7 @@ public class ScriptwordFromDbTests
     /// <summary>
     /// Deletes a scriptword and verifies it is removed from the database.
     /// </summary>
-    [Test, Order(4)]
+    [Test]
     public void DeleteTest()
     {
         if (_dataTests._scriptwordA == null)

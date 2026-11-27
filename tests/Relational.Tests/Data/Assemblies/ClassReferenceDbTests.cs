@@ -6,7 +6,7 @@ namespace BindOpen.Data.Assemblies;
 /// <summary>
 /// Verifies that <see cref="IBdoClassReference"/> instances are correctly persisted to the relational database.
 /// </summary>
-[TestFixture, Order(304)]
+[TestFixture]
 public class ClassReferenceDbTests
 {
     private BdoClassReferenceTests _dataTests;
@@ -24,7 +24,7 @@ public class ClassReferenceDbTests
     /// <summary>
     /// Inserts a class reference and verifies the stored value matches the original.
     /// </summary>
-    [Test, Order(1)]
+    [Test]
     public void InsertTest()
     {
         _dataTests.Create1Test();
@@ -43,7 +43,7 @@ public class ClassReferenceDbTests
     /// <summary>
     /// Updates an existing class reference and verifies the persisted value.
     /// </summary>
-    [Test, Order(2)]
+    [Test]
     public void UpdateTest()
     {
         if (_dataTests._classRef1 == null)
@@ -69,7 +69,7 @@ public class ClassReferenceDbTests
     /// <summary>
     /// Deletes a class reference and verifies it is removed from the database.
     /// </summary>
-    [Test, Order(4)]
+    [Test]
     public void DeleteTest()
     {
         if (_dataTests._classRef1 == null)

@@ -6,7 +6,7 @@ namespace BindOpen.Data;
 /// <summary>
 /// Verifies that <see cref="BdoMerger"/> instances are correctly persisted to the relational database.
 /// </summary>
-[TestFixture, Order(303)]
+[TestFixture]
 public class MergerDbTests
 {
     private BdoMergerTests _dataTests;
@@ -24,7 +24,7 @@ public class MergerDbTests
     /// <summary>
     /// Inserts a merger and verifies the stored value matches the original.
     /// </summary>
-    [Test, Order(1)]
+    [Test]
     public void InsertTest()
     {
         if (_dataTests._merger == null)
@@ -45,7 +45,7 @@ public class MergerDbTests
     /// <summary>
     /// Updates a merger and verifies the persisted value matches the updated original.
     /// </summary>
-    [Test, Order(2)]
+    [Test]
     public void Update2Test()
     {
         if (_dataTests._merger == null)
@@ -70,7 +70,7 @@ public class MergerDbTests
     /// <summary>
     /// Updates a merger a second time and verifies the persisted value.
     /// </summary>
-    [Test, Order(3)]
+    [Test]
     public void Update3Test()
     {
         if (_dataTests._merger == null)
@@ -96,7 +96,7 @@ public class MergerDbTests
     /// <summary>
     /// Deletes a merger and verifies it is removed from the database.
     /// </summary>
-    [Test, Order(4)]
+    [Test]
     public void DeleteTest()
     {
         if (_dataTests._merger == null)

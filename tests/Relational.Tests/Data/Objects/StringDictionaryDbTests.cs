@@ -6,7 +6,7 @@ namespace BindOpen.Data;
 /// <summary>
 /// Verifies that string dictionaries are correctly persisted to the relational database.
 /// </summary>
-[TestFixture, Order(301)]
+[TestFixture]
 public class StringDictionaryDbTests
 {
     private BdoStringDictionaryTests _dataTests;
@@ -24,7 +24,7 @@ public class StringDictionaryDbTests
     /// <summary>
     /// Inserts a string dictionary into the database.
     /// </summary>
-    [Test, Order(1)]
+    [Test]
     public void InsertTest()
     {
         if (_dataTests._dico == null)
@@ -40,7 +40,7 @@ public class StringDictionaryDbTests
     /// <summary>
     /// Updates a string dictionary and verifies the persisted value matches the original.
     /// </summary>
-    [Test, Order(2)]
+    [Test]
     public void UpdateTest()
     {
         if (_dataTests._dico == null)
@@ -64,7 +64,7 @@ public class StringDictionaryDbTests
     /// <summary>
     /// Deletes a string dictionary and verifies it is removed from the database.
     /// </summary>
-    [Test, Order(3)]
+    [Test]
     public void DeleteTest()
     {
         if (_dataTests._dico == null)
