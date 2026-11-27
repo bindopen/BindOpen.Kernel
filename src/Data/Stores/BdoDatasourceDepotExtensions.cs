@@ -85,6 +85,7 @@ namespace BindOpen.Data.Stores
         /// <summary>
         /// Adds sources from connection strings.
         /// </summary>
+        /// <param name="source">The source parameter.</param>
         /// <param name="depot">The datasource depot to consider.</param>
         /// <param name="config">The config to consider.</param>
         /// <param name="keyName">The key name to consider.</param>

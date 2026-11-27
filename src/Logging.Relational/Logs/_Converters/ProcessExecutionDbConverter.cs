@@ -4,12 +4,12 @@ using BindOpen.Data.Helpers;
 namespace BindOpen.Logging;
 
 /// <summary>
-/// This class represents a Db converter of assembly references.
+/// This class represents a Db converter of process executions.
 /// </summary>
 public static class ProcessExecutionDbConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a database entity one.
+    /// Converts a process execution poco into a database entity.
     /// </summary>
     /// <param name="poco">The poco to consider.</param>
     /// <returns>The database entity object.</returns>
@@ -25,6 +25,14 @@ public static class ProcessExecutionDbConverter
         return dbItem;
     }
 
+    /// <summary>
+    /// Updates a process execution database entity from the given process execution poco.
+    /// </summary>
+    /// <typeparam name="T">The type of the database entity.</typeparam>
+    /// <param name="dbItem">The database entity to update.</param>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The logging data context to consider.</param>
+    /// <returns>The updated database entity.</returns>
     public static ProcessExecutionDb UpdateFromPoco<T>(
         this T dbItem,
         IBdoProcessExecution poco,
@@ -53,7 +61,7 @@ public static class ProcessExecutionDbConverter
     }
 
     /// <summary>
-    /// Converts an assembly reference database entity into a poco one.
+    /// Converts a process execution database entity into a process execution poco.
     /// </summary>
     /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>

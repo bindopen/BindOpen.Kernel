@@ -42,13 +42,13 @@ public class ConditionDb : IBdoDb, IIdentified
     // Basic
 
     /// <summary>
-    /// The arugment 1 of this instance.
+    /// The first argument meta data entity of this instance.
     /// </summary>
     [ForeignKey(nameof(ArgumentMetaData1Id))]
     public MetaDataDb ArgumentMetaData1 { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the first argument meta data entity.
     /// </summary>
     public string ArgumentMetaData1Id { get; set; }
 
@@ -58,13 +58,13 @@ public class ConditionDb : IBdoDb, IIdentified
     public DataOperators Operator { get; set; }
 
     /// <summary>
-    /// The arugment 2 of this instance.
+    /// The second argument meta data entity of this instance.
     /// </summary>
     [ForeignKey(nameof(ArgumentMetaData2Id))]
     public MetaDataDb ArgumentMetaData2 { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the second argument meta data entity.
     /// </summary>
     public string ArgumentMetaData2Id { get; set; }
 
@@ -76,7 +76,7 @@ public class ConditionDb : IBdoDb, IIdentified
     public BdoCompositeConditionKind CompositionKind { get; set; } = BdoCompositeConditionKind.And;
 
     /// <summary>
-    /// THe conditions of this instance.
+    /// The sub-conditions of this instance, for composite conditions.
     /// </summary>
     [ForeignKey(nameof(ParentId))]
     public List<ConditionDb> Conditions { get; set; }
@@ -84,13 +84,13 @@ public class ConditionDb : IBdoDb, IIdentified
     // Expression
 
     /// <summary>
-    /// The expression of this instance.
+    /// The associated expression item entity, for expression conditions.
     /// </summary>
     [ForeignKey(nameof(ExpressionItemId))]
     public ExpressionDb ExpressionItem { get; set; }
 
     /// <summary>
-    /// The expression of this instance.
+    /// The identifier of the associated expression item.
     /// </summary>
     public string ExpressionItemId { get; set; }
 

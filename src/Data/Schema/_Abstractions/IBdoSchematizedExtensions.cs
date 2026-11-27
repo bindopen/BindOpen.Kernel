@@ -46,6 +46,8 @@ public static class IBdoSchematizedExtensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
+    /// <param name="rules">The rules parameter.</param>
     /// <param name="level"></param>
     public static T WithSchemaRuleRequirements<T>(
         this T obj,

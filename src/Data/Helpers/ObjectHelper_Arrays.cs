@@ -64,6 +64,7 @@ public static partial class ObjectHelper
     /// <summary>
     /// Gets the object at the specified index from the specified index.
     /// </summary>
+    /// <param name="converter">The converter parameter.</param>
     /// <param name="objects">The objects to consider.</param>
     /// <param name="index">The index to consider.</param>
     /// <returns>Returns the normalized string.</returns>
@@ -84,6 +85,7 @@ public static partial class ObjectHelper
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
     /// <param name="type"></param>
     /// <returns></returns>
     public static object[] ToObjectArray(this object obj)

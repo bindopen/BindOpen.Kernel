@@ -9,10 +9,11 @@ namespace BindOpen.Data
     public static class KeyValuePairDbConverter
     {
         /// <summary>
-        /// Converts a key value pair poco into a DTO one.
+        /// Converts a key value pair poco into a database entity one.
         /// </summary>
+        /// <typeparam name="TItem">The type of value to consider.</typeparam>
         /// <param name="poco">The poco to consider.</param>
-        /// <returns>The DTO object.</returns>
+        /// <returns>The database entity object.</returns>
         public static KeyValuePairDb ToDb<TItem>(
             this KeyValuePair<string, TItem> poco)
         {
@@ -22,6 +23,13 @@ namespace BindOpen.Data
             return dbItem;
         }
 
+        /// <summary>
+        /// Updates a key value pair database entity from a poco.
+        /// </summary>
+        /// <typeparam name="TItem">The type of value to consider.</typeparam>
+        /// <param name="dbItem">The database entity to update.</param>
+        /// <param name="poco">The poco to consider.</param>
+        /// <returns>The updated database entity object.</returns>
         public static KeyValuePairDb UpdateFromPoco<TItem>(
             this KeyValuePairDb dbItem,
             KeyValuePair<string, TItem> poco)
@@ -37,9 +45,10 @@ namespace BindOpen.Data
         }
 
         /// <summary>
-        /// Converts a key value pair DTO to a poco one.
+        /// Converts a key value pair database entity into a poco one.
         /// </summary>
-        /// <param name="dbItem">The DTO to consider.</param>
+        /// <typeparam name="TItem">The type of value to consider.</typeparam>
+        /// <param name="dbItem">The database entity to consider.</param>
         /// <returns>The poco object.</returns>
         public static KeyValuePair<string, TItem> ToPoco<TItem>(this KeyValuePairDb dbItem)
         {

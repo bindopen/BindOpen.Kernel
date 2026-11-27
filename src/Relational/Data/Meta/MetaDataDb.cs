@@ -27,7 +27,7 @@ namespace BindOpen.Data.Meta
         public string Identifier { get; set; }
 
         /// <summary>
-        /// Name of this instance.
+        /// The kind of this instance.
         /// </summary>
         public BdoMetaDataKind Kind { get; set; } = BdoMetaDataKind.None;
 
@@ -37,24 +37,24 @@ namespace BindOpen.Data.Meta
         public string ParentId { get; set; }
 
         /// <summary>
-        /// The parent identifier of this instance.
+        /// The parent data element of this instance.
         /// </summary>
         [ForeignKey(nameof(ParentId))]
         public MetaDataDb Parent { get; set; }
 
         /// <summary>
-        /// The parent identifier of this instance.
+        /// The meta parent identifier of this instance.
         /// </summary>
         public string MetaParentId { get; set; }
 
         /// <summary>
-        /// The parent identifier of this instance.
+        /// The meta parent data element of this instance.
         /// </summary>
         [ForeignKey(nameof(MetaParentId))]
         public MetaDataDb MetaParent { get; set; }
 
         /// <summary>
-        /// Name of this instance.
+        /// The name of this instance.
         /// </summary>
         public string Name { get; set; }
 
@@ -68,18 +68,18 @@ namespace BindOpen.Data.Meta
         // Items
 
         /// <summary>
-        /// The expression of this instance.
+        /// The associated reference entity of this instance.
         /// </summary>
         public ReferenceDb Reference { get; set; }
 
         /// <summary>
-        /// The elements of this instance.
+        /// The associated schema entity of this instance.
         /// </summary>
         [ForeignKey(nameof(SchemaId))]
         public SchemaDb Schema { get; set; }
 
         /// <summary>
-        /// The class name of this instance.
+        /// The identifier of the associated schema entity.
         /// </summary>
         [JsonIgnore]
         [XmlIgnore]
@@ -91,21 +91,24 @@ namespace BindOpen.Data.Meta
         public DataValueTypes ValueType { get; set; } = DataValueTypes.Any;
 
         /// <summary>
-        /// Creation date of this instance.
+        /// The unique definition name of this instance.
         /// </summary>
         public string DefinitionUniqueName { get; set; }
 
         /// <summary>
-        /// The class reference of this instance.
+        /// The associated class reference entity of this instance.
         /// </summary>
         public ClassReferenceDb ClassReference { get; set; }
 
+        /// <summary>
+        /// The sets that include this instance.
+        /// </summary>
         public List<MetaSetDb> Sets { get; set; }
 
         // Node ------------------------
 
         /// <summary>
-        /// The elements of this instance.
+        /// The child data elements of this instance.
         /// </summary>
         [NotMapped]
         public List<MetaDataDb> MetaItems { get; set; }
@@ -115,7 +118,7 @@ namespace BindOpen.Data.Meta
         // Scalar ------------------------
 
         /// <summary>
-        /// The values of this instance.
+        /// The stored values of this instance.
         /// </summary>
         public List<string> Items { get; set; }
 

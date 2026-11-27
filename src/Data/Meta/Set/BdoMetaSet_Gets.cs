@@ -68,6 +68,8 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="varSet">The variable set used for rule evaluation.</param>
+        /// <param name="key">The key parameter.</param>
         /// <param name="elementSet"></param>
         /// <param name="scope"></param>
         /// <param name="metaSet"></param>
@@ -93,6 +95,8 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="varSet">The variable set used for rule evaluation.</param>
+        /// <param name="key">The key parameter.</param>
         /// <typeparam name="Q"></typeparam>
         /// <param name="elementSet"></param>
         /// <param name="scope"></param>
@@ -119,6 +123,8 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="varSet">The variable set used for rule evaluation.</param>
+        /// <param name="key">The key parameter.</param>
         /// <param name="element"></param>
         /// <param name="scope"></param>
         /// <param name="metaSet"></param>
@@ -144,6 +150,8 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="varSet">The variable set used for rule evaluation.</param>
+        /// <param name="key">The key parameter.</param>
         /// <param name="elementSet"></param>
         /// <param name="scope"></param>
         /// <param name="metaSet"></param>

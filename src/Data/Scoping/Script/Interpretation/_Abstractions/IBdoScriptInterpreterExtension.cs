@@ -16,6 +16,8 @@ public static partial class IBdoScriptInterpreterExtension
     /// Evaluates the specified script word using the defined script words of this instance
     /// of the specified libraries.
     /// </summary>
+    /// <param name="exp">The exp parameter.</param>
+    /// <param name="interpreter">The interpreter parameter.</param>
     /// <param name="scriptword">The script word to consider.</param>
     /// <param name="varSet">The variable element set to use.</param>
     /// <param name="log">The log to consider.</param>
@@ -35,6 +37,8 @@ public static partial class IBdoScriptInterpreterExtension
     /// Evaluates the specified script word using the defined script words of this instance
     /// of the specified libraries.
     /// </summary>
+    /// <param name="interpreter">The interpreter parameter.</param>
+    /// <param name="word">The word parameter.</param>
     /// <param name="scriptword">The script word to consider.</param>
     /// <param name="varSet">The variable element set to use.</param>
     /// <param name="log">The log to consider.</param>
@@ -54,6 +58,8 @@ public static partial class IBdoScriptInterpreterExtension
     /// Evaluates the specified script word using the defined script words of this instance
     /// of the specified libraries.
     /// </summary>
+    /// <param name="reference">The reference parameter.</param>
+    /// <param name="interpreter">The interpreter parameter.</param>
     /// <param name="scriptword">The script word to consider.</param>
     /// <param name="varSet">The variable element set to use.</param>
     /// <param name="log">The log to consider.</param>

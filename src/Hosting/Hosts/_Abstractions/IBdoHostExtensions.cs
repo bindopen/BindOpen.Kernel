@@ -5,14 +5,15 @@ using System;
 namespace BindOpen.Hosting;
 
 /// <summary>
-/// This class represents a host.
+/// This static class provides extension methods for <see cref="IBdoHost"/>.
 /// </summary>
 public static class IBdoHostExtensions
 {
     /// <summary>
-    /// Sets the specfied options
+    /// Sets the specified options.
     /// </summary>
-    /// <param name="options"></param>
+    /// <param name="host">The host to consider.</param>
+    /// <param name="options">The options to consider.</param>
     /// <returns>Returns this instance.</returns>
     public static T WithSettings<T>(this T host, IBdoHostOptions options)
         where T : IBdoHost

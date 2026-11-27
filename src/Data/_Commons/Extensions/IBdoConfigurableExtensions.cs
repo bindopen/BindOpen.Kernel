@@ -10,6 +10,8 @@ public static class IBdoConfigurableExtensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
+    /// <param name="config">The config parameter.</param>
     /// <param name="name"></param>
     public static T WithConfig<T>(
         this T obj,

@@ -152,6 +152,8 @@ public static partial class BdoData
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="definitionExtensionKind">The definitionExtensionKind parameter.</param>
+    /// <param name="definitionUniqueName">The definitionUniqueName parameter.</param>
     /// <param name="detail"></param>
     public static BdoDataType NewDataType(
         BdoExtensionKinds definitionExtensionKind,

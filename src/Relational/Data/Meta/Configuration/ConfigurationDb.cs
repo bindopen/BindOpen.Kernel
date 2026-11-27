@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// This class represents a config database entity.
+/// This class represents a configuration database entity.
 /// </summary>
 public class ConfigurationDb : MetaSetDb
 {
@@ -15,15 +15,18 @@ public class ConfigurationDb : MetaSetDb
 
     #region Properties
 
+    /// <summary>
+    /// The ID of the parent configuration.
+    /// </summary>
     public string ParentId { get; set; }
 
     /// <summary>
-    /// Creation date of this instance.
+    /// The creation date of this instance.
     /// </summary>
     public DateTime? CreationDate { get; set; }
 
     /// <summary>
-    /// Last modification date of this instance.
+    /// The last modification date of this instance.
     /// </summary>
     public DateTime? LastModificationDate { get; set; }
 
@@ -34,7 +37,7 @@ public class ConfigurationDb : MetaSetDb
     public StringDictionaryDb Title { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The ID of the string dictionary entry storing the title.
     /// </summary>
     public string TitleStringDictionaryId { get; set; }
 
@@ -45,7 +48,7 @@ public class ConfigurationDb : MetaSetDb
     public StringDictionaryDb Description { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The ID of the string dictionary entry storing the description.
     /// </summary>
     public string DescriptionStringDictionaryId { get; set; }
 
@@ -69,7 +72,7 @@ public class ConfigurationDb : MetaSetDb
     #region Constructors
 
     /// <summary>
-    /// Instantiates a new instance of the BdoBaseConfigurationDb class.
+    /// Instantiates a new instance of the ConfigurationDb class.
     /// </summary>
     public ConfigurationDb() : base()
     {

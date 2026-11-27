@@ -82,6 +82,8 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Gets the specified value.
         /// </summary>
+        /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
+        /// <param name="detail">The detail parameter.</param>
         /// <typeparam name="T"></typeparam>
         /// <param name="propertyName">The calling property name to consider.</param>
         public void UpdateDetail(
@@ -97,6 +99,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Gets the specified value.
         /// </summary>
+        /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
         /// <typeparam name="T"></typeparam>
         /// <param name="propertyName">The calling property name to consider.</param>
         public void UpdateProperties(

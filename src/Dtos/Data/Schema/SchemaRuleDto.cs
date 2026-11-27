@@ -8,7 +8,8 @@ using System.Xml.Serialization;
 namespace BindOpen.Data.Schema;
 
 /// <summary>
-/// This class represents a data key value.
+/// This class represents a schema rule.
+/// A schema rule defines a check applied to a data element, with a resulting code, event level and messages.
 /// </summary>
 [XmlType("rule", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "rule", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
@@ -28,7 +29,7 @@ public class SchemaRuleDto
     public string Identifier { get; set; }
 
     /// <summary>
-    /// The kind of this instance.
+    /// The kind of this instance, as defined by <see cref="BdoSchemaRuleKinds"/>.
     /// </summary>
     [JsonPropertyName("kind")]
     [XmlAttribute("kind")]
@@ -43,7 +44,7 @@ public class SchemaRuleDto
     public string GroupId { get; set; }
 
     /// <summary>
-    /// Values of this instance.
+    /// The value to be checked by this instance.
     /// </summary>
     [JsonPropertyName("value")]
     [XmlElement("value")]
@@ -57,7 +58,7 @@ public class SchemaRuleDto
     public ReferenceDto Reference { get; set; }
 
     /// <summary>
-    /// Default items of this instance.
+    /// The condition that must be satisfied for this instance to be applied.
     /// </summary>
     [JsonPropertyName("condition")]
     [XmlElement("condition", Type = typeof(BasicConditionDto))]
@@ -66,21 +67,30 @@ public class SchemaRuleDto
     public ConditionDto Condition { get; set; }
 
     /// <summary>
-    /// The result code of this instance.
+    /// The result code produced by this instance when it is evaluated.
     /// </summary>
     [JsonPropertyName("resultCode")]
     [XmlElement("resultCode")]
     public string ResultCode { get; set; }
 
+    /// <summary>
+    /// The event level of the result of this instance.
+    /// </summary>
     [JsonPropertyName("resultEventLevel")]
     [XmlElement("resultEventLevel")]
     [DefaultValue(BdoEventKinds.None)]
     public BdoEventKinds ResultEventLevel { get; set; }
 
+    /// <summary>
+    /// The localized title of the result of this instance.
+    /// </summary>
     [JsonPropertyName("resultTitle")]
     [XmlElement("resultTitle")]
     public string ResultTitle { get; set; }
 
+    /// <summary>
+    /// The localized description of the result of this instance.
+    /// </summary>
     [JsonPropertyName("resultDescription")]
     [XmlElement("resultDescription")]
     public string ResultDescription { get; set; }
@@ -94,7 +104,7 @@ public class SchemaRuleDto
     #region Constructors
 
     /// <summary>
-    /// Instantiates a new instance of SchemaRuleDto class.
+    /// Instantiates a new instance of the <see cref="SchemaRuleDto"/> class.
     /// </summary>
     public SchemaRuleDto()
     {

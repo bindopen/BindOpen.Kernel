@@ -11,10 +11,12 @@ namespace BindOpen.Data;
 public static class StringDictionaryDbConverter
 {
     /// <summary>
-    /// Converts a dictionary poco into a DTO one.
+    /// Converts a dictionary poco into a database entity one.
     /// </summary>
+    /// <typeparam name="TItem">The type of value to consider.</typeparam>
     /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="context">The database context to use.</param>
+    /// <returns>The database entity object.</returns>
     public static StringDictionaryDb ToDb<TItem>(
         this ITBdoDictionary<TItem> poco,
         DataDbContext context)
@@ -27,6 +29,14 @@ public static class StringDictionaryDbConverter
         return dbItem;
     }
 
+    /// <summary>
+    /// Updates a dictionary database entity from a poco.
+    /// </summary>
+    /// <typeparam name="TItem">The type of value to consider.</typeparam>
+    /// <param name="dbItem">The database entity to update.</param>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The database context to use.</param>
+    /// <returns>The updated database entity object.</returns>
     public static StringDictionaryDb UpdateFromPoco<TItem>(
         this StringDictionaryDb dbItem,
         ITBdoDictionary<TItem> poco,
@@ -83,9 +93,10 @@ public static class StringDictionaryDbConverter
     }
 
     /// <summary>
-    /// Converts a dictionary DTO to a poco one.
+    /// Converts a dictionary database entity into a poco one.
     /// </summary>
-    /// <param name="dbItem">The DTO to consider.</param>
+    /// <typeparam name="TItem">The type of value to consider.</typeparam>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static ITBdoDictionary<TItem> ToPoco<TItem>(this StringDictionaryDb dbItem)
     {

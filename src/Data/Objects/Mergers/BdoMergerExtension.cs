@@ -11,6 +11,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds the specified strings.
         /// </summary>
+        /// <param name="filter">The filter parameter.</param>
         /// <param name="values">The string values to consider.</param>
         /// <returns>Returns the script exp.</returns>
         public static T Adding<T>(
@@ -33,6 +34,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds the specified strings.
         /// </summary>
+        /// <param name="filter">The filter parameter.</param>
         /// <param name="values">The string values to consider.</param>
         /// <returns>Returns the script exp.</returns>
         public static T Removing<T>(

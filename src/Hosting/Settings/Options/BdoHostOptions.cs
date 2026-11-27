@@ -11,7 +11,7 @@ using System.Linq;
 namespace BindOpen.Hosting.Settings;
 
 /// <summary>
-/// This class represents a host options.
+/// This class represents the options of a BindOpen host.
 /// </summary>
 public class BdoHostOptions : BdoObject, IBdoHostOptions
 {
@@ -23,6 +23,9 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
 
     // Root ----------------------
 
+    /// <summary>
+    /// Gets the root folder path of this instance.
+    /// </summary>
     public string RootFolderPath => _rootFolderPath;
 
     private string _rootFolderPath;
@@ -34,6 +37,9 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
 
     // Library ----------------------
 
+    /// <summary>
+    /// Gets or sets the library folder path of this instance.
+    /// </summary>
     public string LibraryFolderPath { get; set; }
 
     // Extensions ----------------------
@@ -58,7 +64,7 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
     public IBdoSettings Settings { get; set; }
 
     /// <summary>
-    /// 
+    /// Gets or sets the path of the configuration file.
     /// </summary>
     public string ConfigurationFilePath { get; set; }
 
@@ -70,7 +76,6 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
     /// <summary>
     /// Sets the options settings applying action on it.
     /// </summary>
-    /// <param name="optionsSettings">The options settings to consider.</param>
     /// <param name="action">The action to apply on the settings.</param>
     public IBdoHostOptions SetSettings(Action<IBdoSettings> action = null)
         => SetSettings<BdoHostSettings>(action);
@@ -78,7 +83,7 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
     /// <summary>
     /// Sets the options settings applying action on it.
     /// </summary>
-    /// <param name="optionsSettings">The options settings to consider.</param>
+    /// <typeparam name="T">The type of the settings.</typeparam>
     /// <param name="action">The action to apply on the settings.</param>
     public IBdoHostOptions SetSettings<T>(Action<T> action = null)
         where T : class, IBdoSettings, new()
@@ -98,6 +103,9 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
 
     // Trigger actions ----------------------
 
+    /// <summary>
+    /// Gets or sets the actions that are executed when the host events occur.
+    /// </summary>
     public List<(HostBdoEventKinds EventKind, Action<IBdoHost> _Action)> EventActions { get; set; }
 
     #endregion
@@ -122,13 +130,9 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
 
 
     /// <summary>
-    /// Updates this instance.
+    /// Updates this instance by resolving the root folder path,
+    /// configuration file paths and the library folder path.
     /// </summary>
-    /// <param name="item">The item to consider.</param>
-    /// <param name="specificationAreas">The specification areas to consider.</param>
-    /// <param name="updateModes">The update modes to consider.</param>
-    /// <returns>The log of the operation.</returns>
-    /// <remarks>Put reference sets as null if you do not want to repair this instance.</remarks>
     public void Update()
     {
         var appRootFolderPath = FileHelper.GetAppRootFolderPath();

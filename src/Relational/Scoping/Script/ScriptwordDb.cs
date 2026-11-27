@@ -18,7 +18,7 @@ namespace BindOpen.Scoping.Script
         #region Properties
 
         /// <summary>
-        /// The kind of this instance.
+        /// The kind of the script token handled by this instance.
         /// </summary>
         /// <example>Script word, syntax, text...</example>
         public ScriptTokenKinds TokenKind { get; set; } = ScriptTokenKinds.None;
@@ -32,7 +32,7 @@ namespace BindOpen.Scoping.Script
         public ExpressionDb Expression { get; set; }
 
         /// <summary>
-        /// The class name of this instance.
+        /// The identifier of the expression associated with this instance.
         /// </summary>
         [Column("ExpressionItemId")]
         public string ExpressionIdentifier { get; set; }
@@ -46,7 +46,7 @@ namespace BindOpen.Scoping.Script
         public ScriptwordDb Child { get; set; }
 
         /// <summary>
-        /// The class name of this instance.
+        /// The ID of the child script word.
         /// </summary>
         [JsonIgnore]
         [XmlIgnore]
@@ -55,7 +55,7 @@ namespace BindOpen.Scoping.Script
         // Expression
 
         /// <summary>
-        /// The text of this instance.
+        /// The token text of this instance.
         /// </summary>
         public string Text { get; set; }
 
@@ -76,6 +76,10 @@ namespace BindOpen.Scoping.Script
 
         #endregion
 
+        /// <summary>
+        /// Recalculates the parent links in the tree of child script words and returns the current instance.
+        /// </summary>
+        /// <returns>The current instance.</returns>
         public MetaDataDb UpdateTree()
         {
             if (Child != null)

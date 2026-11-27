@@ -25,6 +25,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
+    /// <param name="exp">The exp parameter.</param>
     /// <param name="kind">The kind of exp to consider.</param>
     /// <param name="text">The text to consider.</param>
     /// <returns>Returns the created exp.</returns>
@@ -52,6 +53,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
+    /// <param name="identifier">The identifier parameter.</param>
     /// <param name="word">The word of exp to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewReference(
@@ -65,6 +67,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
+    /// <param name="meta">The meta data.</param>
     /// <param name="word">The word of exp to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewReference(
@@ -80,6 +83,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
+    /// <param name="exp">The exp parameter.</param>
     /// <param name="kind">The kind of exp to consider.</param>
     /// <param name="text">The text to consider.</param>
     /// <returns>Returns the created exp.</returns>
@@ -99,6 +103,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
+    /// <param name="identifier">The identifier parameter.</param>
     /// <param name="word">The word of exp to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewRef(
@@ -108,6 +113,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
+    /// <param name="meta">The meta data.</param>
     /// <param name="word">The word of exp to consider.</param>
     /// <returns>Returns the created exp.</returns>
     public static BdoReference NewRef(

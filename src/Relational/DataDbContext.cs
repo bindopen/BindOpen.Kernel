@@ -9,68 +9,125 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BindOpen.Data;
 
+/// <summary>
+/// This class provides the relational database context of BindOpen.
+/// </summary>
 public partial class DataDbContext : DbContext
 {
     // Assemblies
 
     //public DbSet<AssemblyReferenceDb> AssemblyReferences { get; set; }
 
+    /// <summary>
+    /// The set of class reference database entities.
+    /// </summary>
     public DbSet<ClassReferenceDb> ClassReferences { get; set; }
 
     // Conditions
 
+    /// <summary>
+    /// The set of condition database entities.
+    /// </summary>
     public DbSet<ConditionDb> Conditions { get; set; }
 
     // Meta
 
+    /// <summary>
+    /// The set of metadata database entities.
+    /// </summary>
     public DbSet<MetaDataDb> MetaDatas { get; set; }
 
+    /// <summary>
+    /// The set of metadata set database entities.
+    /// </summary>
     public DbSet<MetaSetDb> MetaSets { get; set; }
 
     // Meta.Configuration
 
+    /// <summary>
+    /// The set of configuration database entities.
+    /// </summary>
     public DbSet<ConfigurationDb> Configurations { get; set; }
 
     // Meta.Definition
 
+    /// <summary>
+    /// The set of definition database entities.
+    /// </summary>
     public DbSet<DefinitionDb> Definitions { get; set; }
 
+    /// <summary>
+    /// The set of schema database entities.
+    /// </summary>
     public DbSet<SchemaDb> Specs { get; set; }
 
+    /// <summary>
+    /// The set of schema rule database entities.
+    /// </summary>
     public DbSet<SchemaRuleDb> SchemaRules { get; set; }
 
+    /// <summary>
+    /// The set of schema set database entities.
+    /// </summary>
     public DbSet<SchemaSetDb> SpecSets { get; set; }
 
     // Objects.Dictionary
 
+    /// <summary>
+    /// The set of key value pair database entities.
+    /// </summary>
     public DbSet<KeyValuePairDb> KeyValuePairs { get; set; }
 
+    /// <summary>
+    /// The set of string dictionary database entities.
+    /// </summary>
     public DbSet<StringDictionaryDb> StringDictionaries { get; set; }
 
     // Objects.Expression
 
+    /// <summary>
+    /// The set of expression database entities.
+    /// </summary>
     public DbSet<ExpressionDb> Expressions { get; set; }
 
     // Objects.Mergers
 
+    /// <summary>
+    /// The set of merger database entities.
+    /// </summary>
     public DbSet<MergerDb> Mergers { get; set; }
 
     // Objects.Reference
 
+    /// <summary>
+    /// The set of reference database entities.
+    /// </summary>
     public DbSet<ReferenceDb> References { get; set; }
 
     // Scoping.Extensions
 
     //public DbSet<ExtensionDefinitionDb> ExtensionDefinitions { get; set; }
 
+    /// <summary>
+    /// The set of extension group database entities.
+    /// </summary>
     public DbSet<ExtensionGroupDb> ExtensionGroups { get; set; }
 
+    /// <summary>
+    /// The set of package definition database entities.
+    /// </summary>
     public DbSet<PackageDefinitionDb> PackageDefinitions { get; set; }
 
     // Scoping.Connectors
 
+    /// <summary>
+    /// The set of connector definition database entities.
+    /// </summary>
     public DbSet<ConnectorDefinitionDb> ConnectorDefinitions { get; set; }
 
+    /// <summary>
+    /// The set of connector dictionary database entities.
+    /// </summary>
     public DbSet<ConnectorDictionaryDb> ConnectorDictionaries { get; set; }
 
     //public DbSet<EntityDefinitionDb> EntityDefinitions { get; set; }
@@ -81,20 +138,34 @@ public partial class DataDbContext : DbContext
 
     //public DbSet<FunctionDictionaryDb> FunctionDictionaries { get; set; }
 
+    /// <summary>
+    /// The set of scriptword database entities.
+    /// </summary>
     public DbSet<ScriptwordDb> Scriptwords { get; set; }
 
     //public DbSet<TaskDefinitionDb> TaskDefinitions { get; set; }
 
     //public DbSet<TaskDictionaryDb> TaskDictionaries { get; set; }
 
-    public DataDbContext(DbContextOptions<DataDbContext> options) : base(options)
+    /// <summary>
+    /// Instantiates a new instance of the DataDbContext class from options.
+    /// </summary>
+    /// <param name="options">The options to consider.</param>
+    public DataDbContext(DbContextOptions<DataDbContext> options)
     {
         ChangeTracker.LazyLoadingEnabled = false;
         ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;
     }
 
+    /// <summary>
+    /// The connection string of the database to consider.
+    /// </summary>
     private string _connectionString;
 
+    /// <summary>
+    /// Instantiates a new instance of the DataDbContext class from a connection string.
+    /// </summary>
+    /// <param name="connectionString">The connection string to consider.</param>
     public DataDbContext(string connectionString) : base()
     {
         _connectionString = connectionString;
@@ -104,6 +175,10 @@ public partial class DataDbContext : DbContext
     //=> optionsBuilder
     //    .AddInterceptors(new DataDbContextInterceptor());
 
+    /// <summary>
+    /// Creates the database model.
+    /// </summary>
+    /// <param name="modelBuilder">The model builder to consider.</param>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // table names

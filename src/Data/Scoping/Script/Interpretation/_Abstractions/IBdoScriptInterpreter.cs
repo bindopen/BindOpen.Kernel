@@ -13,6 +13,7 @@ public interface IBdoScriptInterpreter : IBdoObject
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
     /// <param name="exp"></param>
     /// <param name="metaSet">The variable element set to consider.</param>
     /// <param name="log">The BindOpen log used for tracking.</param>
@@ -25,6 +26,9 @@ public interface IBdoScriptInterpreter : IBdoObject
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="word">The word parameter.</param>
+    /// <param name="root">The root parameter.</param>
     /// <param name="exp"></param>
     /// <param name="metaSet">The variable element set to consider.</param>
     /// <param name="log">The BindOpen log used for tracking.</param>
@@ -38,6 +42,8 @@ public interface IBdoScriptInterpreter : IBdoObject
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="reference">The reference parameter.</param>
     /// <param name="exp"></param>
     /// <param name="metaSet">The variable element set to consider.</param>
     /// <param name="log">The BindOpen log used for tracking.</param>

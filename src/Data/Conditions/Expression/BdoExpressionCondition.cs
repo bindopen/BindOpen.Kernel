@@ -41,6 +41,7 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Converts from string.
         /// </summary>
+        /// <param name="condition">The condition parameter.</param>
         /// <param name="st">The string to consider.</param>
         public static explicit operator string(BdoExpressionCondition condition)
         {
@@ -50,6 +51,7 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Converts from string.
         /// </summary>
+        /// <param name="script">The script parameter.</param>
         /// <param name="st">The string to consider.</param>
         public static explicit operator BdoExpressionCondition(string script)
         {
@@ -59,6 +61,7 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Converts from string.
         /// </summary>
+        /// <param name="condition">The condition parameter.</param>
         /// <param name="st">The string to consider.</param>
         public static explicit operator BdoExpression(BdoExpressionCondition condition)
         {
@@ -68,6 +71,7 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Converts from string.
         /// </summary>
+        /// <param name="exp">The exp parameter.</param>
         /// <param name="st">The string to consider.</param>
         public static explicit operator BdoExpressionCondition(BdoExpression exp)
         {

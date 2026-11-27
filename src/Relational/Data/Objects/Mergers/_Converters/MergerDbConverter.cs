@@ -10,10 +10,10 @@ namespace BindOpen.Data;
 public static class MergerDbConverter
 {
     /// <summary>
-    /// Converts a merger poco into a DTO one.
+    /// Converts a merger poco into a database entity one.
     /// </summary>
     /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <returns>The database entity object.</returns>
     public static MergerDb ToDb(
         this IBdoMerger poco)
     {
@@ -25,6 +25,12 @@ public static class MergerDbConverter
         return dbItem;
     }
 
+    /// <summary>
+    /// Updates a merger database entity from a poco.
+    /// </summary>
+    /// <param name="dbItem">The database entity to update.</param>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The updated database entity object.</returns>
     public static MergerDb UpdateFromPoco(
         this MergerDb dbItem,
         IBdoMerger poco)
@@ -43,9 +49,9 @@ public static class MergerDbConverter
     }
 
     /// <summary>
-    /// Converts a merger DTO to a poco one.
+    /// Converts a merger database entity into a poco one.
     /// </summary>
-    /// <param name="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoMerger ToPoco(this MergerDb dbItem)
     {

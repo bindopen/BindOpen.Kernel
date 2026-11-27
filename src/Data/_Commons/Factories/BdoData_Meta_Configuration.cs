@@ -36,6 +36,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseConfiguration class.
     /// </summary>
+    /// <param name="usingIds">The usingIds parameter.</param>
     /// <param name="name">The name to consider.</param>
     /// <param name="items">The items to consider.</param>
     public static BdoConfiguration NewConfig(
@@ -72,6 +73,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseConfiguration class.
     /// </summary>
+    /// <param name="usingIds">The usingIds parameter.</param>
     /// <param name="name">The name to consider.</param>
     /// <param name="items">The items to consider.</param>
     public static T NewConfig<T>(

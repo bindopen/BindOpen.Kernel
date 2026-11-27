@@ -12,6 +12,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
+    /// <param name="conditions">The conditions parameter.</param>
     /// <param name="kind">The kind of exp to consider.</param>
     /// <param name="text">The text to consider.</param>
     /// <returns>Returns the created exp.</returns>

@@ -21,6 +21,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
     /// </summary>
+    /// <param name="pairs">The pairs parameter.</param>
     /// <param name="values">The values to consider.</param>
     public static TBdoDictionary<T> NewDictionary<T>(params KeyValuePair<string, T>[] pairs)
     {
@@ -33,6 +34,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
     /// </summary>
+    /// <param name="pairs">The pairs parameter.</param>
     /// <param name="values">The values to consider.</param>
     public static TBdoDictionary<T> NewDictionary<T>(params (string Key, T Value)[] pairs)
     {
@@ -48,6 +50,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
     /// </summary>
+    /// <param name="item">The item parameter.</param>
     /// <param name="values">The values to consider.</param>
     public static TBdoDictionary<T> NewDictionary<T>(T item)
     {
@@ -60,6 +63,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
     /// </summary>
+    /// <param name="item">The item parameter.</param>
+    /// <param name="name">The name.</param>
     /// <param name="values">The values to consider.</param>
     public static KeyValuePair<string, T> NewKeyPair<T>(string name, T item)
     {

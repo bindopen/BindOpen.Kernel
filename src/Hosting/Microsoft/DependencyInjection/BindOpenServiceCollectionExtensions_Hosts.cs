@@ -16,7 +16,7 @@ public static partial class BindOpenServiceCollectionExtensions
     /// </summary>
     /// <param name="services">The set of services to populate.</param>
     /// <param name="setupAction">The setup action to consider.</param>
-    /// <returns></returns>
+    /// <returns>Returns the updated service set.</returns>
     public static IServiceCollection AddBindOpen(
         this IServiceCollection services,
         Action<IBdoHostOptions> setupAction = null)

@@ -19,6 +19,7 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
+    /// <param name="name">The name.</param>
     /// <param name="metas">The parameters to consider.</param>
     /// <returns>Return this instance.</returns>
     public static BdoSchemaSet NewSchemaSet(string name)
@@ -27,6 +28,7 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
+    /// <param name="specs">The specs parameter.</param>
     /// <param name="metas">The parameters to consider.</param>
     /// <returns>Return this instance.</returns>
     public static BdoSchemaSet NewSchemaSet(
@@ -36,6 +38,8 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
+    /// <param name="specs">The specs parameter.</param>
+    /// <param name="name">The name.</param>
     /// <param name="metas">The parameters to consider.</param>
     /// <returns>Return this instance.</returns>
     public static BdoSchemaSet NewSchemaSet(
@@ -46,6 +50,7 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
+    /// <param name="name">The name.</param>
     /// <param name="pairs">The pairs to consider.</param>
     /// <returns>Return this instance.</returns>
     public static BdoSchemaSet NewSchemaSet(
@@ -75,6 +80,7 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
+    /// <param name="name">The name.</param>
     /// <param name="items">The items to consider.</param>
     /// <returns>Return this instance.</returns>
     public static T NewSchemaSet<T>(string name)
@@ -84,6 +90,7 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
+    /// <param name="name">The name.</param>
     /// <param name="metas">The parameters to consider.</param>
     /// <returns>Return this instance.</returns>
     public static T NewSchemaSet<T>(
@@ -101,6 +108,7 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
+    /// <param name="specs">The specs parameter.</param>
     /// <param name="metas">The parameters to consider.</param>
     /// <returns>Return this instance.</returns>
     public static T NewSchemaSet<T>(
@@ -111,6 +119,7 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
+    /// <param name="name">The name.</param>
     /// <param name="pairs">The pairs to consider.</param>
     /// <returns>Return this instance.</returns>
     public static T NewSchemaSet<T>(

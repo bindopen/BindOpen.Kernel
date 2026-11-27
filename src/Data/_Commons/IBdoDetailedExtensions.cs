@@ -12,6 +12,7 @@ namespace BindOpen.Data
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="obj">The obj parameter.</param>
         /// <param name="detail"></param>
         public static T WithDetail<T>(
             this T obj,
@@ -27,6 +28,8 @@ namespace BindOpen.Data
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="flagName">The flagName parameter.</param>
+        /// <param name="detailed">The detailed parameter.</param>
         /// <param name="isAllocatable"></param>
         /// <returns></returns>
         public static bool GetFlagValue(
@@ -39,6 +42,7 @@ namespace BindOpen.Data
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="obj">The obj parameter.</param>
         /// <param name="detail"></param>
         public static IBdoMetaSet GetOrNewDetail(this IBdoDetailed obj)
         {
@@ -48,6 +52,8 @@ namespace BindOpen.Data
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="metas">The metas parameter.</param>
+        /// <param name="obj">The obj parameter.</param>
         /// <param name="detail"></param>
         public static T WithDetailData<T>(
             this T obj,
@@ -65,6 +71,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds a new value to this instance.
         /// </summary>
+        /// <param name="obj">The obj parameter.</param>
         /// <param name="pairs">The value to add.</param>
         public static T WithDetail<T>(
             this T obj,
@@ -79,6 +86,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds a new value to this instance with the specified key and text.
         /// </summary>
+        /// <param name="pairs">The pairs parameter.</param>
+        /// <param name="obj">The obj parameter.</param>
         /// <param name="text">The text to consider.</param>
         /// <returns>Returns the added data key value.</returns>
         public static T WithDetail<T>(
@@ -94,6 +103,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds a new value to this instance with the specified key and text.
         /// </summary>
+        /// <param name="pairs">The pairs parameter.</param>
+        /// <param name="obj">The obj parameter.</param>
         /// <param name="text">The text to consider.</param>
         /// <returns>Returns the added data key value.</returns>
         public static T WithDetail<T>(
@@ -111,6 +122,9 @@ namespace BindOpen.Data
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="isFlag">The isFlag parameter.</param>
+        /// <param name="flagName">The flagName parameter.</param>
+        /// <param name="schema">The schema to consider.</param>
         /// <param name="isAllocatable"></param>
         /// <returns></returns>
         public static T SetFlagValue<T>(

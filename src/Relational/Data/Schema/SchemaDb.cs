@@ -26,8 +26,14 @@ public class SchemaDb : IBdoDb, IIdentified
     [Column("SchemaId")]
     public string Identifier { get; set; }
 
+    /// <summary>
+    /// ID of the parent instance.
+    /// </summary>
     public string ParentId { get; set; }
 
+    /// <summary>
+    /// The parent schemas of this instance.
+    /// </summary>
     public List<SchemaDb> Supers { get; set; }
 
     /// <summary>
@@ -61,7 +67,7 @@ public class SchemaDb : IBdoDb, IIdentified
     public ConditionDb Condition { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the condition database entity.
     /// </summary>
     public string ConditionId { get; set; }
 
@@ -72,7 +78,7 @@ public class SchemaDb : IBdoDb, IIdentified
     public ReferenceDb Reference { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the reference database entity.
     /// </summary>
     public string ReferenceId { get; set; }
 
@@ -83,7 +89,7 @@ public class SchemaDb : IBdoDb, IIdentified
     public StringDictionaryDb Title { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the title database entity.
     /// </summary>
     public string TitleStringDictionaryId { get; set; }
 
@@ -94,7 +100,7 @@ public class SchemaDb : IBdoDb, IIdentified
     public StringDictionaryDb Description { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the description database entity.
     /// </summary>
     public string DescriptionStringDictionaryId { get; set; }
 
@@ -105,7 +111,7 @@ public class SchemaDb : IBdoDb, IIdentified
     public MetaSetDb Detail { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the detail metadata set database entity.
     /// </summary>
     public string DetailMetaSetId { get; set; }
 
@@ -116,7 +122,7 @@ public class SchemaDb : IBdoDb, IIdentified
     public DataValueTypes ValueType { get; set; } = DataValueTypes.Any;
 
     /// <summary>
-    /// Creation date of this instance.
+    /// The unique name of the related definition.
     /// </summary>
     public string DefinitionUniqueName { get; set; }
 
@@ -169,10 +175,13 @@ public class SchemaDb : IBdoDb, IIdentified
     /// </summary>
     public bool? IsAllocatable { get; set; }
 
+    /// <summary>
+    /// Indicates whether the instance is static.
+    /// </summary>
     public bool? IsStatic { get; set; }
 
     /// <summary>
-    /// Indicates whether the instance can be allocated.
+    /// The label of this instance.
     /// </summary>
     public string Label { get; set; }
 
@@ -197,7 +206,7 @@ public class SchemaDb : IBdoDb, IIdentified
     #region Constructors
 
     /// <summary>
-    /// Initializes a new instance of the SpecDb class.
+    /// Initializes a new instance of the SchemaDb class.
     /// </summary>
     public SchemaDb()
     {

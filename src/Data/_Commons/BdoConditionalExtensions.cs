@@ -12,6 +12,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Creates the exp.
         /// </summary>
+        /// <param name="obj">The obj parameter.</param>
+        /// <param name="conditions">The conditions parameter.</param>
         /// <param name="kind">The kind of exp to consider.</param>
         /// <param name="text">The text to consider.</param>
         /// <returns>Returns the created exp.</returns>

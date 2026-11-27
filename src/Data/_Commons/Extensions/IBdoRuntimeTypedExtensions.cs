@@ -10,6 +10,7 @@ public static class IBdoRuntimeTypedExtensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
     /// <param name="runtimeType"></param>
     public static T WithRuntimeType<T>(
         this T obj,

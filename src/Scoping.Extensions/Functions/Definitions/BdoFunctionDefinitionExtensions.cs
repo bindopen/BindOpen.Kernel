@@ -8,6 +8,11 @@ namespace BindOpen.Scoping;
 /// </summary>
 public static class BdoFunctionDefinitionExtensions
 {
+    /// <summary>
+    /// Updates this instance with the information of the specified member.
+    /// </summary>
+    /// <param name="definition">The definition to update.</param>
+    /// <param name="info">The member information to consider.</param>
     public static void UpdateFrom(
         this IBdoFunctionDefinition definition,
         MemberInfo info)

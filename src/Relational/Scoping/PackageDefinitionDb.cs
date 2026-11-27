@@ -17,20 +17,20 @@ namespace BindOpen.Scoping
         #region Properties
 
         /// <summary>
-        /// The expression of this instance.
+        /// The identifier of this instance.
         /// </summary>
         [Key]
         [Column("PackageDefinitionId")]
         public string Identifier { get; set; }
 
         /// <summary>
-        /// Description of this instance.
+        /// The description of this instance.
         /// </summary>
         [ForeignKey(nameof(DescriptionStringDictionaryId))]
         public StringDictionaryDb Description { get; set; }
 
         /// <summary>
-        /// The class name of this instance.
+        /// The ID of the string dictionary entry storing the description.
         /// </summary>
         public string DescriptionStringDictionaryId { get; set; }
 
@@ -45,7 +45,7 @@ namespace BindOpen.Scoping
         public string AssemblyName { get; set; }
 
         /// <summary>
-        /// Root name space of this intance.
+        /// The root namespace of this instance.
         /// </summary>
         public string RootNamespace { get; set; }
 
@@ -57,7 +57,7 @@ namespace BindOpen.Scoping
         // Files -------------------------------------
 
         /// <summary>
-        /// File name of this instance.
+        /// The file name of this instance.
         /// </summary>
         public string FileName { get; set; }
 
@@ -69,13 +69,13 @@ namespace BindOpen.Scoping
         // Dictionary full names -------------------------------------
 
         /// <summary>
-        /// Dictionary full names of this instance.
+        /// The full names of the dictionary items indexed by this instance.
         /// </summary>
         [ForeignKey(nameof(ItemIndexFullNameDictionaryId))]
         public StringDictionaryDb ItemIndexFullNameDictionary { get; set; }
 
         /// <summary>
-        /// The class name of this instance.
+        /// The ID of the string dictionary entry storing the item index full names.
         /// </summary>
         public string ItemIndexFullNameDictionaryId { get; set; }
 
@@ -88,7 +88,7 @@ namespace BindOpen.Scoping
         #region Constructors
 
         /// <summary>
-        /// Instantiates a new instance of BdoPackageDefinitionDb class.
+        /// Instantiates a new instance of the PackageDefinitionDb class.
         /// </summary>
         public PackageDefinitionDb()
         {

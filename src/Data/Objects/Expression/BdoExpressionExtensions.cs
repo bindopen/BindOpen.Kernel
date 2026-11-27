@@ -10,6 +10,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Creates a new literal exp into auto mode.
         /// </summary>
+        /// <param name="kind">The kind parameter.</param>
         /// <param name="text">The script text to consider.</param>
         /// <returns>Returns the script exp.</returns>
         public static BdoExpression ToExpression(
@@ -23,6 +24,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Creates a new literal exp into auto mode.
         /// </summary>
+        /// <param name="kind">The kind parameter.</param>
         /// <param name="text">The script text to consider.</param>
         /// <returns>Returns the script exp.</returns>
         public static BdoExpression ToExp(

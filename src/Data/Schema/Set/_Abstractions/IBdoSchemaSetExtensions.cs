@@ -49,6 +49,9 @@ public static partial class IBdoSchemaSetExtensions
     /// <summary>
     /// Adds the specified item.
     /// </summary>
+    /// <param name="valueType">The valueType parameter.</param>
+    /// <param name="key">The key parameter.</param>
+    /// <param name="set">The set parameter.</param>
     /// <param name="items">The items of the item to add.</param>
     /// <returns>Returns the new item that has been added.
     /// Returns null if the new item is null or else its name is null.</returns>
@@ -67,6 +70,7 @@ public static partial class IBdoSchemaSetExtensions
     /// <summary>
     /// Adds a new value to this instance.
     /// </summary>
+    /// <param name="set">The set parameter.</param>
     /// <param name="pairs">The value to add.</param>
     public static T With<T>(
         this T set,
@@ -81,6 +85,8 @@ public static partial class IBdoSchemaSetExtensions
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
+    /// <param name="pairs">The pairs parameter.</param>
+    /// <param name="set">The set parameter.</param>
     /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T With<T>(

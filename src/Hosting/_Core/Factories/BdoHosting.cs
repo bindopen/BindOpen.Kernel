@@ -13,7 +13,7 @@ public static class BdoHosting
     /// Adds a BindOpen host.
     /// </summary>
     /// <param name="setupAction">The setup action to consider.</param>
-    /// <returns></returns>
+    /// <returns>Returns the new host.</returns>
     public static BdoHost NewHost(
         Action<IBdoHostOptions> setupAction = null)
     {

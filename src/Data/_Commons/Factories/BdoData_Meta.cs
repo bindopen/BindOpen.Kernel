@@ -14,6 +14,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data meta with specified items.
     /// </summary>
+    /// <param name="data">The data parameter.</param>
     /// <param name="name">The name to consider.</param>
     /// <param name="items">The items to consider.</param>
     public static IBdoMetaData NewMeta(
@@ -25,6 +26,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data meta with specified items.
     /// </summary>
+    /// <param name="data">The data parameter.</param>
     /// <param name="name">The name to consider.</param>
     /// <param name="items">The items to consider.</param>
     public static IBdoMetaData NewMeta(
@@ -42,6 +44,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data meta with specified items.
     /// </summary>
+    /// <param name="data">The data parameter.</param>
+    /// <param name="valueType">The valueType parameter.</param>
     /// <param name="name">The name to consider.</param>
     /// <param name="items">The items to consider.</param>
     public static IBdoMetaData NewMeta(
@@ -55,6 +59,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data meta with specified items.
     /// </summary>
+    /// <param name="type">The type parameter.</param>
+    /// <param name="data">The data parameter.</param>
     /// <param name="name">The name to consider.</param>
     /// <param name="items">The items to consider.</param>
     public static IBdoMetaData NewMeta(
@@ -68,6 +74,9 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data meta with specified items.
     /// </summary>
+    /// <param name="data">The data parameter.</param>
+    /// <param name="valueType">The valueType parameter.</param>
+    /// <param name="type">The type parameter.</param>
     /// <param name="name">The name to consider.</param>
     /// <param name="items">The items to consider.</param>
     private static IBdoMetaData NewMeta(

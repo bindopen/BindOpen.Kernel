@@ -19,6 +19,15 @@ public static class BdoFunctionExtensions
 {
     // Call function
 
+    /// <summary>
+    /// Calls the function with the specified name using the provided parameters.
+    /// </summary>
+    /// <param name="scope">The scope in which the function is invoked.</param>
+    /// <param name="functionName">The name of the function to call.</param>
+    /// <param name="paramSet">The parameters to pass to the function.</param>
+    /// <param name="varSet">The variables to pass to the function.</param>
+    /// <param name="log">The log to report events to.</param>
+    /// <returns>Returns the result returned by the function.</returns>
     public static object CallFunction(
         this IBdoScope scope,
         string functionName,
@@ -45,6 +54,15 @@ public static class BdoFunctionExtensions
         return result;
     }
 
+    /// <summary>
+    /// Calls the function with the specified name and returns a strongly-typed result.
+    /// </summary>
+    /// <typeparam name="T">The type of the expected result.</typeparam>
+    /// <param name="scope">The scope in which the function is invoked.</param>
+    /// <param name="functionName">The name of the function to call.</param>
+    /// <param name="paramSet">The parameters to pass to the function.</param>
+    /// <param name="metaSet">The variables to pass to the function.</param>
+    /// <returns>Returns the strongly-typed result of the function.</returns>
     public static T CallFunction<T>(
         this IBdoScope scope,
         string functionName,
@@ -55,6 +73,14 @@ public static class BdoFunctionExtensions
         return result.As<T>();
     }
 
+    /// <summary>
+    /// Calls the function represented by the specified script word.
+    /// </summary>
+    /// <param name="scope">The scope in which the function is invoked.</param>
+    /// <param name="word">The script word that represents the function.</param>
+    /// <param name="varSet">The variables to pass to the function.</param>
+    /// <param name="log">The log to report events to.</param>
+    /// <returns>Returns the result returned by the function.</returns>
     public static object CallFunction(
         this IBdoScope scope,
         IBdoScriptword word,
@@ -94,6 +120,15 @@ public static class BdoFunctionExtensions
         return result;
     }
 
+    /// <summary>
+    /// Calls the function represented by the specified script word and returns a strongly-typed result.
+    /// </summary>
+    /// <typeparam name="T">The type of the expected result.</typeparam>
+    /// <param name="scope">The scope in which the function is invoked.</param>
+    /// <param name="word">The script word that represents the function.</param>
+    /// <param name="varSet">The variables to pass to the function.</param>
+    /// <param name="log">The log to report events to.</param>
+    /// <returns>Returns the strongly-typed result of the function.</returns>
     public static T CallFunction<T>(
         this IBdoScope scope,
         IBdoScriptword word,

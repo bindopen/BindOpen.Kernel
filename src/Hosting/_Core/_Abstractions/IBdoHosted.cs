@@ -1,7 +1,7 @@
 ﻿namespace BindOpen.Hosting;
 
 /// <summary>
-/// The interface defines a hosted item.
+/// This interface defines a hosted item.
 /// </summary>
 public interface IBdoHosted
 {

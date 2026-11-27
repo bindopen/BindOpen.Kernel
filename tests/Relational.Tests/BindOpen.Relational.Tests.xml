@@ -4,14 +4,248 @@
         <name>BindOpen.Relational.Tests</name>
     </assembly>
     <members>
+        <member name="T:BindOpen.Data.Assemblies.ClassReferenceDbTests">
+            <summary>
+            Verifies that <see cref="T:BindOpen.Data.Assemblies.IBdoClassReference"/> instances are correctly persisted to the relational database.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDbTests.OneTimeSetUp">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDbTests.InsertTest">
+            <summary>
+            Inserts a class reference and verifies the stored value matches the original.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDbTests.UpdateTest">
+            <summary>
+            Updates an existing class reference and verifies the persisted value.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDbTests.DeleteTest">
+            <summary>
+            Deletes a class reference and verifies it is removed from the database.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Meta.ConfigurationDbTests">
+            <summary>
+            Verifies that <see cref="T:BindOpen.Data.Meta.IBdoConfiguration"/> instances are correctly persisted to the relational database.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.ConfigurationDbTests.OneTimeSetUp">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.ConfigurationDbTests.InsertTest">
+            <summary>
+            Inserts a configuration and verifies the stored value matches the original.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.ConfigurationDbTests.Update2Test">
+            <summary>
+            Updates a configuration and verifies the persisted value matches the updated original.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.ConfigurationDbTests.Update3Test">
+            <summary>
+            Updates a configuration a second time and verifies the persisted value.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.ConfigurationDbTests.DeleteTest">
+            <summary>
+            Deletes a configuration and verifies it is removed from the database.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.ExpressionDbTests">
+            <summary>
+            Verifies that <c>IBdoExpression</c> instances are correctly persisted to the relational database.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.ExpressionDbTests.OneTimeSetUp">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.ExpressionDbTests.InsertTest">
+            <summary>
+            Inserts an expression and verifies the stored value matches the original.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.ExpressionDbTests.Update2Test">
+            <summary>
+            Updates an expression and verifies the persisted value matches the updated original.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.ExpressionDbTests.Update3Test">
+            <summary>
+            Updates an expression a second time and verifies the persisted value.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.ExpressionDbTests.DeleteTest">
+            <summary>
+            Deletes an expression and verifies it is removed from the database.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.MergerDbTests">
+            <summary>
+            Verifies that <see cref="T:BindOpen.Data.BdoMerger"/> instances are correctly persisted to the relational database.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.MergerDbTests.OneTimeSetUp">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.MergerDbTests.InsertTest">
+            <summary>
+            Inserts a merger and verifies the stored value matches the original.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.MergerDbTests.Update2Test">
+            <summary>
+            Updates a merger and verifies the persisted value matches the updated original.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.MergerDbTests.Update3Test">
+            <summary>
+            Updates a merger a second time and verifies the persisted value.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.MergerDbTests.DeleteTest">
+            <summary>
+            Deletes a merger and verifies it is removed from the database.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.ReferenceDbTests">
+            <summary>
+            Verifies that <see cref="T:BindOpen.Data.IBdoReference"/> instances are correctly persisted to the relational database.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.ReferenceDbTests.OneTimeSetUp">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.ReferenceDbTests.InsertTest">
+            <summary>
+            Inserts a reference and verifies the stored value matches the original.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.ReferenceDbTests.Update2Test">
+            <summary>
+            Updates a reference and verifies the persisted value matches the updated original.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.ReferenceDbTests.Update3Test">
+            <summary>
+            Updates a reference a second time and verifies the persisted value.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.ReferenceDbTests.DeleteTest">
+            <summary>
+            Deletes a reference and verifies it is removed from the database.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.StringDictionaryDbTests">
+            <summary>
+            Verifies that string dictionaries are correctly persisted to the relational database.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.StringDictionaryDbTests.OneTimeSetUp">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.StringDictionaryDbTests.InsertTest">
+            <summary>
+            Inserts a string dictionary into the database.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.StringDictionaryDbTests.UpdateTest">
+            <summary>
+            Updates a string dictionary and verifies the persisted value matches the original.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.StringDictionaryDbTests.DeleteTest">
+            <summary>
+            Deletes a string dictionary and verifies it is removed from the database.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.SqliteDataDbContext">
+            <summary>
+            Provides a SQLite-backed <see cref="T:BindOpen.Data.DataDbContext"/> used by the relational database tests.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.SqliteDataDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{BindOpen.Data.DataDbContext})">
+            <summary>
+            Initializes a new instance of the <see cref="T:BindOpen.Data.SqliteDataDbContext"/> class with the specified options.
+            </summary>
+            <param name="options">The context options.</param>
+        </member>
+        <member name="M:BindOpen.Data.SqliteDataDbContext.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BindOpen.Data.SqliteDataDbContext"/> class using the specified connection string.
+            </summary>
+            <param name="connectionString">The SQLite connection string.</param>
+        </member>
+        <member name="M:BindOpen.Data.SqliteDataDbContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            Builds the entity model by delegating to the base <see cref="T:BindOpen.Data.DataDbContext"/> model configuration.
+            </summary>
+            <param name="modelBuilder">The builder that describes the model to be configured.</param>
+        </member>
+        <member name="M:BindOpen.Data.SqliteDataDbContext.OnConfiguring(Microsoft.EntityFrameworkCore.DbContextOptionsBuilder)">
+            <summary>
+            Configures the context to use the SQLite database for testing.
+            </summary>
+            <param name="optionsBuilder">The options builder for the context.</param>
+        </member>
+        <member name="T:BindOpen.Scoping.Script.ScriptwordFromDbTests">
+            <summary>
+            Verifies that <see cref="T:BindOpen.Scoping.Script.BdoScriptword"/> instances are correctly persisted to the relational database.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.ScriptwordFromDbTests.OneTimeSetUp">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.ScriptwordFromDbTests.InsertTest">
+            <summary>
+            Inserts a scriptword and verifies the stored value matches the original.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.ScriptwordFromDbTests.Update2Test">
+            <summary>
+            Updates a scriptword and verifies the persisted value matches the updated original.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.ScriptwordFromDbTests.Update3Test">
+            <summary>
+            Updates a scriptword a second time and verifies the persisted value.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.ScriptwordFromDbTests.DeleteTest">
+            <summary>
+            Deletes a scriptword and verifies it is removed from the database.
+            </summary>
+        </member>
+        <member name="T:BindOpen.GlobalRelationalTestData">
+            <summary>
+            Provides shared helpers for creating the SQLite database used by the relational tests.
+            </summary>
+        </member>
         <member name="M:BindOpen.GlobalRelationalTestData.GetDbFilePath">
             <summary>
-            
+            Gets the file path of the test database.
             </summary>
         </member>
         <member name="M:BindOpen.GlobalRelationalTestData.CreateDbContext">
             <summary>
-            
+            Creates a new <see cref="T:BindOpen.Data.SqliteDataDbContext"/> connected to the test database file.
             </summary>
         </member>
         <member name="T:BindOpen.GlobalRelationalTestSetup">

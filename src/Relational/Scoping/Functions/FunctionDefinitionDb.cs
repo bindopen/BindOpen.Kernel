@@ -18,12 +18,12 @@ namespace BindOpen.Scoping.Functions
         #region Properties
 
         /// <summary>
-        /// The calling class of this instance.
+        /// The fully qualified name of the class invoking this function.
         /// </summary>
         public string CallingClass { get; set; }
 
         /// <summary>
-        /// The kind of this instance.
+        /// The kind of the script token handled by this instance.
         /// </summary>
         public ScriptTokenKinds Kind { get; set; } = ScriptTokenKinds.None;
 
@@ -38,21 +38,21 @@ namespace BindOpen.Scoping.Functions
         public int MinParameterNumber { get; set; } = -1;
 
         /// <summary>
-        /// The name of repeated parameters of this instance.
+        /// The name of repeated parameters.
         /// </summary>
         /// <seealso cref="IsRepeatedParameters"/>
         /// <seealso cref="RepeatedParameterValueType"/>
         public string RepeatedParameterName { get; set; }
 
         /// <summary>
-        /// The value type of repeated parameters of this instance.
+        /// The value type of repeated parameters.
         /// </summary>
         /// <seealso cref="IsRepeatedParameters"/>
         /// <seealso cref="RepeatedParameterName"/>
         public DataValueTypes RepeatedParameterValueType { get; set; }
 
         /// <summary>
-        /// The description of repeated parameters of this instance.
+        /// The description of repeated parameters.
         /// </summary>
         /// <seealso cref="IsRepeatedParameters"/>
         /// <seealso cref="RepeatedParameterName"/>
@@ -60,33 +60,33 @@ namespace BindOpen.Scoping.Functions
         public StringDictionaryDb RepeatedParameterDescription { get; set; }
 
         /// <summary>
-        /// The class name of this instance.
+        /// The ID of the string dictionary entry storing the description of repeated parameters.
         /// </summary>
         public string RepeatedParameterDescriptionId { get; set; }
 
         /// <summary>
-        /// The rference unique name of this instance.
+        /// The reference unique name of this instance.
         /// </summary>
         public string ReferenceUniqueName { get; set; }
 
         /// <summary>
-        /// The return value type of this instance.
+        /// The return value type.
         /// </summary>
         public DataValueTypes ReturnValueType { get; set; } = DataValueTypes.Text;
 
         /// <summary>
-        /// The name of the runtime function.
+        /// The name of the runtime function implementing this instance.
         /// </summary>
         public string RuntimeFunctionName { get; set; }
 
         /// <summary>
-        /// The children of this instance.
+        /// The child functions of this instance.
         /// </summary>
         [ForeignKey("RepeatedParameterDescriptionId")]
         public new List<FunctionDefinitionDb> Children { get; set; }
 
         /// <summary>
-        /// The parameters of this instance.
+        /// The parameter specification of this instance.
         /// </summary>
         public List<MetaDataDb> ParameterSpecification { get; set; }
 

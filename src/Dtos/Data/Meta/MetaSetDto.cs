@@ -19,7 +19,7 @@ namespace BindOpen.Data.Meta
         #region Properties
 
         /// <summary>
-        /// The elements of this instance.
+        /// The meta items contained in this instance.
         /// </summary>
         [JsonPropertyName("items")]
         [XmlElement("set", Type = typeof(MetaSetDto))]
@@ -29,7 +29,7 @@ namespace BindOpen.Data.Meta
         public List<MetaDataDto> MetaItems { get; set; }
 
         /// <summary>
-        /// Indicates whether the entities property must be ignored.
+        /// Indicates whether the <see cref="MetaItems"/> property is set.
         /// </summary>
         [JsonIgnore]
         [XmlIgnore]
@@ -44,7 +44,7 @@ namespace BindOpen.Data.Meta
         #region Constructors
 
         /// <summary>
-        /// Instantiates a new instance of the MetaSetDto class.
+        /// Instantiates a new instance of the <see cref="MetaSetDto"/> class.
         /// </summary>
         public MetaSetDto() : base()
         {

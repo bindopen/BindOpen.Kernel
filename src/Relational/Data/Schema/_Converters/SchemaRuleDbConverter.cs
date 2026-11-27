@@ -9,10 +9,10 @@ namespace BindOpen.Data.Schema;
 public static class SchemaRuleDbConverter
 {
     /// <summary>
-    /// Converts a requirement level conditional statement poco into a DTO one.
+    /// Converts a schema rule poco into a database entity.
     /// </summary>
     /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <returns>The database entity object.</returns>
     public static SchemaRuleDb ToDb(
         this IBdoSchemaRule poco,
         DataDbContext context)
@@ -37,9 +37,9 @@ public static class SchemaRuleDbConverter
     }
 
     /// <summary>
-    /// Converts a string conditional statement DTO into a poco one.
+    /// Converts a schema rule database entity into a poco one.
     /// </summary>
-    /// <param name="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoSchemaRule ToPoco(this SchemaRuleDb dbItem)
     {

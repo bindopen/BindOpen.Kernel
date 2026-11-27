@@ -11,6 +11,7 @@ public static partial class BdoData
     /// <summary>
     /// Initializes a new object el.
     /// </summary>
+    /// <param name="name">The name.</param>
     /// <param name="items">The items to consider.</param>
     public static BdoMetaObject NewObject(
         string name = null)
@@ -19,6 +20,7 @@ public static partial class BdoData
     /// <summary>
     /// Initializes a new object el.
     /// </summary>
+    /// <param name="item">The item parameter.</param>
     /// <param name="name">The name to consider.</param>
     /// <param name="items">The items to consider.</param>
     public static BdoMetaObject NewObject(
@@ -29,6 +31,8 @@ public static partial class BdoData
     /// <summary>
     /// Initializes a new object el.
     /// </summary>
+    /// <param name="type">The type parameter.</param>
+    /// <param name="item">The item parameter.</param>
     /// <param name="name">The name to consider.</param>
     /// <param name="classFullName">The class full name to consider.</param>
     /// <param name="items">The items to consider.</param>
@@ -57,6 +61,7 @@ public static partial class BdoData
     /// <summary>
     /// Initializes a new object el.
     /// </summary>
+    /// <param name="item">The item parameter.</param>
     /// <param name="name">The name to consider.</param>
     /// <param name="items">The items to consider.</param>
     public static TBdoMetaObject<T> NewObject<T>(
@@ -79,6 +84,7 @@ public static partial class BdoData
     /// <summary>
     /// Creates a new instance of the ScalarElement class.
     /// </summary>
+    /// <param name="item">The item parameter.</param>
     /// <param name="name">The name to consider.</param>
     /// <param name="valueType">The value type to consider.</param>
     /// <param name="items">The items to consider.</param>

@@ -28,6 +28,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Converts from data element array.
         /// </summary>
+        /// <param name="metaSet">The metaSet parameter.</param>
         /// <param name="elems">The elems to consider.</param>
         public static explicit operator IBdoMetaData[](BdoMetaSet metaSet)
         {
@@ -112,6 +113,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the item object of this instance.
         /// </summary>
+        /// <param name="index">The index parameter.</param>
         /// <param name="log">The log to populate.</param>
         /// <param name="scope">The scope to consider.</param>
         /// <param name="varSet">The variable element set to use.</param>
@@ -129,6 +131,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the item object of this instance.
         /// </summary>
+        /// <param name="index">The index parameter.</param>
         /// <param name="log">The log to populate.</param>
         /// <param name="scope">The scope to consider.</param>
         /// <param name="varSet">The variable element set to use.</param>

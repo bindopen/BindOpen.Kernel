@@ -33,6 +33,7 @@ public static class EventLevelExtensions
     /// <summary>
     /// Gets the maximum kind of events of the specified event levels.
     /// </summary>
+    /// <param name="kind">The kind parameter.</param>
     /// <param name="eventLevels">The event levels to consider.</param>
     /// <returns>True if this instance has the specified events. False otherwise.</returns>
     public static bool Has(this IEnumerable<BdoEventKinds> eventLevels, BdoEventKinds kind)

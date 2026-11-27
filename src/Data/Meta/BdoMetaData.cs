@@ -100,6 +100,7 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="item">The item parameter.</param>
     /// <param name="items"></param>
     public static implicit operator BdoMetaData((string Name, object Value) item)
     {
@@ -111,6 +112,7 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="item">The item parameter.</param>
     /// <param name="items"></param>
     public static implicit operator BdoMetaData((string Name, DataValueTypes ValueType, object Value) item)
     {
@@ -271,6 +273,7 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Returns the item TItem of this instance.
     /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
     /// <param name="log">The log to populate.</param>
     /// <param name="scope">The scope to consider.</param>
     /// <param name="metaSet">The variable meta set to use.</param>
@@ -294,6 +297,7 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Returns the item TItem of this instance.
     /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
     /// <param name="log">The log to populate.</param>
     /// <param name="scope">The scope to consider.</param>
     /// <param name="metaSet">The variable meta set to use.</param>

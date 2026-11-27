@@ -5,7 +5,8 @@ using System.Xml.Serialization;
 namespace BindOpen.Data.Conditions;
 
 /// <summary>
-/// This class represents an compisite condition DTO.
+/// This class represents a composite condition DTO.
+/// A composite condition combines several nested <see cref="ConditionDto"/> instances.
 /// </summary>
 [XmlType("CompositeCondition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "condition.composite", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
@@ -18,14 +19,15 @@ public class CompositeConditionDto : ConditionDto
     #region Properties
 
     /// <summary>
-    /// The composite kind of this instance.
+    /// The composition kind of this instance, defining how the child conditions are combined:
+/// all (<see cref="BdoCompositeConditionKind.And"/>) or at least one (<see cref="BdoCompositeConditionKind.Or"/>).
     /// </summary>
     [JsonPropertyName("compositionKind")]
     [XmlElement("compositionKind")]
     public BdoCompositeConditionKind CompositionKind { get; set; } = BdoCompositeConditionKind.And;
 
     /// <summary>
-    /// THe children of this instance.
+    /// The child conditions of this instance, combined according to <see cref="CompositionKind"/>.
     /// </summary>
     [JsonPropertyName("children")]
     [XmlArray("children")]
@@ -41,7 +43,7 @@ public class CompositeConditionDto : ConditionDto
     #region Constructors
 
     /// <summary>
-    /// Instantiates a new instance of the CompositeConditionDto class.
+    /// Instantiates a new instance of the <see cref="CompositeConditionDto"/> class.
     /// </summary>
     public CompositeConditionDto()
     {

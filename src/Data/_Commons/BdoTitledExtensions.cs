@@ -24,6 +24,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
         /// </summary>
+        /// <param name="st">The st parameter.</param>
+        /// <param name="obj">The obj parameter.</param>
         /// <param name="values">The values to consider.</param>
         public static T WithTitle<T>(
             this T obj,
@@ -41,6 +43,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
         /// </summary>
+        /// <param name="obj">The obj parameter.</param>
+        /// <param name="pairs">The pairs parameter.</param>
         /// <param name="values">The values to consider.</param>
         public static T WithTitle<T>(
             this T obj,
@@ -58,6 +62,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
         /// </summary>
+        /// <param name="pairs">The pairs parameter.</param>
+        /// <param name="obj">The obj parameter.</param>
         /// <param name="values">The values to consider.</param>
         public static T WithTitle<T>(
             this T obj,

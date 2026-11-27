@@ -37,6 +37,7 @@ namespace BindOpen.Data.Conditions
         /// <summary>
         /// Instantiates a new instance of the CompositeCondition class.
         /// </summary>
+        /// <param name="kind">The kind parameter.</param>
         /// <param name="conditions">The conditions to consider.</param>
         public BdoCompositeCondition(
             BdoCompositeConditionKind kind,

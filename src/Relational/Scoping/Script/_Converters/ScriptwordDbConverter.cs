@@ -9,15 +9,17 @@ using System.Linq;
 namespace BindOpen.Scoping.Script;
 
 /// <summary>
-/// This class represents a Db converter of script words.
+/// This class provides operations to convert between the script word database entity and its poco.
 /// </summary>
 public static class ScriptwordDbConverter
 {
     /// <summary>
-    /// Converts a script word poco into a DTO one.
+    /// Converts the script word poco into a database entity.
     /// </summary>
     /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="context">The database context to consider.</param>
+    /// <param name="root">Indicates whether to consider the root of the poco tree.</param>
+    /// <returns>The database entity object.</returns>
     public static ScriptwordDb ToDb(
         this IBdoScriptword poco,
         DataDbContext context,
@@ -34,6 +36,13 @@ public static class ScriptwordDbConverter
         return dbItem;
     }
 
+    /// <summary>
+    /// Creates or updates a script word database entity from the specified poco.
+    /// </summary>
+    /// <param name="dbItem">The database entity to update.</param>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The database context to consider.</param>
+    /// <returns>The updated database entity object.</returns>
     public static ScriptwordDb UpdateFromPoco(
         this ScriptwordDb dbItem,
         IBdoScriptword poco,
@@ -67,9 +76,9 @@ public static class ScriptwordDbConverter
     }
 
     /// <summary>
-    /// Converts a script word DTO into a poco one.
+    /// Converts the script word database entity into a poco.
     /// </summary>
-    /// <param name="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoScriptword ToPoco(
         this ScriptwordDb dbItem)

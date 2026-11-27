@@ -10,6 +10,11 @@ namespace BindOpen.Scoping;
 /// </summary>
 public static class BdoEntityDefinitionExtensions
 {
+    /// <summary>
+    /// Updates this instance with the definition of the specified type.
+    /// </summary>
+    /// <param name="definition">The definition to update.</param>
+    /// <param name="type">The type to consider.</param>
     public static void UpdateFrom(
         this IBdoEntityDefinition definition,
         Type type)

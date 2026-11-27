@@ -3,7 +3,7 @@
 namespace BindOpen.Hosting;
 
 /// <summary>
-/// This static class lists the BindOpen host load exceptions.
+/// This class represents the exception thrown when a BindOpen host fails to load.
 /// </summary>
 public class BdoHostLoadException : Exception
 {

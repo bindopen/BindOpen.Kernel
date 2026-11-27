@@ -10,6 +10,7 @@ public static class IBdoProcessExecutionExtensions
     /// <summary>
     /// Sets the custom status of the specified execution.
     /// </summary>
+    /// <param name="execution">The execution parameter.</param>
     /// <param name="status">The custom status to set.</param>
     public static T WithCustomStatus<T>(
         this T execution,
@@ -27,6 +28,7 @@ public static class IBdoProcessExecutionExtensions
     /// <summary>
     /// Sets the end date of the specified execution.
     /// </summary>
+    /// <param name="execution">The execution parameter.</param>
     /// <param name="endDate">The end date to set.</param>
     public static T WithEndDate<T>(
         this T execution,
@@ -44,6 +46,7 @@ public static class IBdoProcessExecutionExtensions
     /// <summary>
     /// Sets the location of the specified execution.
     /// </summary>
+    /// <param name="execution">The execution parameter.</param>
     /// <param name="location">The location (e.g., server name, URI) to set.</param>
     public static T WithLocation<T>(
         this T execution,
@@ -61,6 +64,7 @@ public static class IBdoProcessExecutionExtensions
     /// <summary>
     /// Sets the progress index of the specified execution.
     /// </summary>
+    /// <param name="execution">The execution parameter.</param>
     /// <param name="index">The current progress index.</param>
     public static T WithProgressIndex<T>(
         this T execution,
@@ -78,6 +82,7 @@ public static class IBdoProcessExecutionExtensions
     /// <summary>
     /// Sets the maximum progress value of the specified execution.
     /// </summary>
+    /// <param name="execution">The execution parameter.</param>
     /// <param name="max">The maximum progress value.</param>
     public static T WithProgressMax<T>(
         this T execution,
@@ -95,6 +100,7 @@ public static class IBdoProcessExecutionExtensions
     /// <summary>
     /// Sets the restart date of the specified execution.
     /// </summary>
+    /// <param name="execution">The execution parameter.</param>
     /// <param name="date">The restart date to set.</param>
     public static T WithRestartDate<T>(
         this T execution,
@@ -112,6 +118,7 @@ public static class IBdoProcessExecutionExtensions
     /// <summary>
     /// Sets the result level of the specified execution.
     /// </summary>
+    /// <param name="execution">The execution parameter.</param>
     /// <param name="level">The result level to set.</param>
     public static T WithResultLevel<T>(
         this T execution,
@@ -129,6 +136,7 @@ public static class IBdoProcessExecutionExtensions
     /// <summary>
     /// Sets the start date of the specified execution.
     /// </summary>
+    /// <param name="execution">The execution parameter.</param>
     /// <param name="date">The start date to set.</param>
     public static T WithStartDate<T>(
         this T execution,
@@ -146,6 +154,7 @@ public static class IBdoProcessExecutionExtensions
     /// <summary>
     /// Sets the high-level state of the specified execution.
     /// </summary>
+    /// <param name="execution">The execution parameter.</param>
     /// <param name="state">The execution state to set.</param>
     public static T WithState<T>(
         this T execution,
@@ -163,6 +172,7 @@ public static class IBdoProcessExecutionExtensions
     /// <summary>
     /// Sets the detailed status of the specified execution.
     /// </summary>
+    /// <param name="execution">The execution parameter.</param>
     /// <param name="status">The execution status to set.</param>
     public static T WithStatus<T>(
         this T execution,
@@ -274,6 +284,7 @@ public static class IBdoProcessExecutionExtensions
     /// <summary>
     /// Sets the execution as ended with the specified final status.
     /// </summary>
+    /// <param name="execution">The execution parameter.</param>
     /// <param name="status">The final status (e.g., Completed, Stopped_Error).</param>
     public static void SetAsEnded<T>(
         this T execution,

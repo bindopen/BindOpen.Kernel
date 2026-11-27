@@ -8,6 +8,7 @@ public static class IBdoExtensionDefinitionExtensions
     /// <summary>
     /// Sets the package definition of this instance.
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
     /// <param name="definition">The package definition to set.</param>
     public static T WithPackage<T>(
         this T obj,
@@ -24,6 +25,7 @@ public static class IBdoExtensionDefinitionExtensions
     /// <summary>
     /// Sets the image URI of this instance.
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
     /// <param name="imageUri">The image URI to set.</param>
     public static T WithImageUri<T>(
         this T obj,
@@ -40,6 +42,7 @@ public static class IBdoExtensionDefinitionExtensions
     /// <summary>
     /// Sets whether this instance is editable.
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
     /// <param name="isEditable">Indicates whether the extension is editable.</param>
     public static T AsEditable<T>(
         this T obj,
@@ -56,6 +59,7 @@ public static class IBdoExtensionDefinitionExtensions
     /// <summary>
     /// Sets whether this instance is indexed.
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
     /// <param name="isIndexed">Indicates whether the extension should be indexed.</param>
     public static T AsIndexed<T>(
         this T obj,
@@ -72,6 +76,7 @@ public static class IBdoExtensionDefinitionExtensions
     /// <summary>
     /// Sets the library ID of this instance.
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
     /// <param name="libraryId">The library ID to set.</param>
     public static T WithLibraryId<T>(
         this T obj,

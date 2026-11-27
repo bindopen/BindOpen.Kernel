@@ -10,7 +10,8 @@ using System.Xml.Serialization;
 namespace BindOpen.Data.Meta
 {
     /// <summary>
-    /// This class represents a data element.
+    /// This abstract class represents a metadata item.
+    /// Derived types include <see cref="MetaSetDto"/>, <see cref="MetaObjectDto"/>, <see cref="MetaScalarDto"/> and <see cref="ScriptwordDto"/>.
     /// </summary>
     [XmlType("MetaData", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
     [XmlInclude(typeof(MetaSetDto))]
@@ -31,14 +32,14 @@ namespace BindOpen.Data.Meta
         #region Properties
 
         /// <summary>
-        /// ID of this instance.
+        /// The unique identifier of this instance.
         /// </summary>
         [JsonPropertyName("id")]
         [XmlAttribute("id")]
         public string Identifier { get; set; }
 
         /// <summary>
-        /// Name of this instance.
+        /// The name of this instance.
         /// </summary>
         [JsonPropertyName("name")]
         [XmlAttribute("name")]
@@ -55,7 +56,7 @@ namespace BindOpen.Data.Meta
         public int? Index { get; set; }
 
         /// <summary>
-        /// 
+        /// Indicates whether the <see cref="Index"/> property is set.
         /// </summary>
         [NotMapped]
         [JsonIgnore()]
@@ -65,21 +66,21 @@ namespace BindOpen.Data.Meta
         // Items
 
         /// <summary>
-        /// The expression of this instance.
+        /// The reference to the data item this instance points to.
         /// </summary>
         [JsonPropertyName("ref")]
         [XmlElement("ref")]
         public ReferenceDto Reference { get; set; }
 
         /// <summary>
-        /// The elements of this instance.
+        /// The schema applied to this instance.
         /// </summary>
         [JsonPropertyName("schema")]
         [XmlElement("schema")]
         public SchemaDto Schema { get; set; }
 
         /// <summary>
-        /// The value type of this instance.
+        /// The value type of this instance, as defined by <see cref="DataValueTypes"/>.
         /// </summary>
         [JsonPropertyName("valueType")]
         [XmlAttribute("valueType")]
@@ -87,7 +88,7 @@ namespace BindOpen.Data.Meta
         public DataValueTypes ValueType { get; set; } = DataValueTypes.Any;
 
         /// <summary>
-        /// Creation date of this instance.
+        /// The unique name of the definition this instance belongs to.
         /// </summary>
         [JsonPropertyName("definition")]
         [XmlAttribute("definition")]
@@ -109,7 +110,7 @@ namespace BindOpen.Data.Meta
         #region Constructors
 
         /// <summary>
-        /// Initializes a new DTO data element.
+        /// Initializes a new instance of the <see cref="MetaDataDto"/> class.
         /// </summary>
         public MetaDataDto()
         {

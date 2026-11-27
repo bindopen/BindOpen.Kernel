@@ -10,6 +10,8 @@ public static class IBdoReferencedExtensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
+    /// <param name="reference">The reference parameter.</param>
     /// <param name="date"></param>
     /// <returns></returns>
     public static T WithReference<T>(

@@ -26,6 +26,7 @@ public partial class BdoSchemaSet : TBdoSet<IBdoSchema>, IBdoSchemaSet
     /// <summary>
     /// Converts from data element array.
     /// </summary>
+    /// <param name="metaSet">The metaSet parameter.</param>
     /// <param name="elems">The elems to consider.</param>
     public static explicit operator IBdoSchema[](BdoSchemaSet metaSet)
     {

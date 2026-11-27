@@ -6,7 +6,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace BindOpen.Logging.Events;
 
 /// <summary>
-/// This class represents a class reference database entity.
+/// This class represents a log event database entity.
 /// </summary>
 public class LogEventDb : IBdoDb
 {
@@ -17,7 +17,7 @@ public class LogEventDb : IBdoDb
     #region Properties
 
     /// <summary>
-    /// The class name of this instance.
+    /// The log event identifier of this instance.
     /// </summary>
     [Key]
     [Column("EventId")]
@@ -25,7 +25,7 @@ public class LogEventDb : IBdoDb
     public string Identifier { get; set; }
 
     /// <summary>
-    /// 
+    /// The name of this instance.
     /// </summary>
     public string Name { get; set; }
 
@@ -70,13 +70,13 @@ public class LogEventDb : IBdoDb
     public Criticalities Criticality { get; set; } = Criticalities.None;
 
     /// <summary>
-    /// The metaset of this instance.
+    /// The detail metadata set of this instance.
     /// </summary>
     [ForeignKey(nameof(DetailId))]
     public MetaSetDb Detail { get; set; }
 
     /// <summary>
-    /// The metaset identifier of this instance.
+    /// The detail metadata set identifier of this instance.
     /// </summary>
     public string DetailId { get; set; }
 
@@ -98,13 +98,13 @@ public class LogEventDb : IBdoDb
     // Tree ----------------------------------
 
     /// <summary>
-    /// The metaset of this instance.
+    /// The log of this instance.
     /// </summary>
     [ForeignKey(nameof(LogId))]
     public LogDb Log { get; set; }
 
     /// <summary>
-    /// The metaset identifier of this instance.
+    /// The log identifier of this instance.
     /// </summary>
     public string LogId { get; set; }
 

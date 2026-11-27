@@ -31,6 +31,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Initializes a new instance of the BdoMetaObject class.
         /// </summary>
+        /// <param name="namePreffix">The namePreffix parameter.</param>
         /// <param name="name">The name to consider.</param>
         /// <param name="id">The ID to consider.</param>
         public BdoMetaObject(
@@ -160,6 +161,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="alternateName">The alternateName parameter.</param>
         /// <param name="key"></param>
         /// <returns></returns>
         public IBdoMetaData this[string key, string alternateName]
@@ -226,6 +228,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
+        /// <param name="alternateName">The alternateName parameter.</param>
         /// <param name="key">The key to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public virtual IBdoMetaData Get(string key, string alternateName = null)
@@ -234,6 +237,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
+        /// <param name="index">The index parameter.</param>
         /// <param name="key">The key to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public IBdoMetaData Get(int index = 0)
@@ -258,6 +262,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
+        /// <param name="alternateName">The alternateName parameter.</param>
         /// <param name="key">The key to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public virtual Q Get<Q>(string key, string alternateName = null)

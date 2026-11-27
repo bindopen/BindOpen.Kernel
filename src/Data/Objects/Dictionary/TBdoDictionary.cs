@@ -37,6 +37,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="item">The item parameter.</param>
     /// <param name="items"></param>
     public static implicit operator TBdoDictionary<TItem>(TItem item)
     {
@@ -120,6 +121,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
+    /// <param name="item">The item parameter.</param>
     /// <param name="key">The key to consider.</param>
     /// <param name="text">The text to consider.</param>
     /// <param name="availableKeys">The available keys to consider.</param>
@@ -137,6 +139,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <summary>
     /// Removes the value with the specified key.
     /// </summary>
+    /// <param name="keys">The keys parameter.</param>
     /// <param name="key">The key to consider.</param>
     public void Remove(params string[] keys)
     {

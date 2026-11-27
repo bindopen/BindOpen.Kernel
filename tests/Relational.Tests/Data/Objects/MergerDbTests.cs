@@ -3,11 +3,17 @@ using NUnit.Framework;
 
 namespace BindOpen.Data;
 
+/// <summary>
+/// Verifies that <see cref="BdoMerger"/> instances are correctly persisted to the relational database.
+/// </summary>
 [TestFixture, Order(303)]
 public class MergerDbTests
 {
     private BdoMergerTests _dataTests;
 
+    /// <summary>
+    /// Performs one-time setup before any tests in this fixture are executed.
+    /// </summary>
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
@@ -15,6 +21,9 @@ public class MergerDbTests
         _dataTests.OneTimeSetUp();
     }
 
+    /// <summary>
+    /// Inserts a merger and verifies the stored value matches the original.
+    /// </summary>
     [Test, Order(1)]
     public void InsertTest()
     {
@@ -33,6 +42,9 @@ public class MergerDbTests
         Assert.That(merger.IsDeepEqual(mergerDb) == true, "Bad item storage");
     }
 
+    /// <summary>
+    /// Updates a merger and verifies the persisted value matches the updated original.
+    /// </summary>
     [Test, Order(2)]
     public void Update2Test()
     {
@@ -55,6 +67,9 @@ public class MergerDbTests
         Assert.That(merger.IsDeepEqual(mergerDb) == true, "Bad item storage");
     }
 
+    /// <summary>
+    /// Updates a merger a second time and verifies the persisted value.
+    /// </summary>
     [Test, Order(3)]
     public void Update3Test()
     {
@@ -78,6 +93,9 @@ public class MergerDbTests
         Assert.That(merger.IsDeepEqual(mergerDb) == true, "Bad item storage");
     }
 
+    /// <summary>
+    /// Deletes a merger and verifies it is removed from the database.
+    /// </summary>
     [Test, Order(4)]
     public void DeleteTest()
     {

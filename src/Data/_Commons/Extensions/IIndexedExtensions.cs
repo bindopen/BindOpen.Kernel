@@ -8,6 +8,7 @@ public static class IIndexedExtensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
     /// <param name="index"></param>
     public static T WithIndex<T>(
         this T obj,
@@ -25,6 +26,7 @@ public static class IIndexedExtensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
     /// <param name="index"></param>
     public static int? GetIndexValue(this IIndexed obj)
     {

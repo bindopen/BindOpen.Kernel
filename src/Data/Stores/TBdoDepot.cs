@@ -68,6 +68,7 @@ namespace BindOpen.Data.Stores
         /// <summary>
         /// Add the items from the specified assembly.
         /// </summary>
+        /// <param name="reference">The reference parameter.</param>
         /// <param name="assemblyName">The name of the assembly.</param>
         /// <param name="log">The log to append.</param>
         public virtual IBdoDepot AddFromAssembly(

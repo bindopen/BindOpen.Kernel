@@ -14,6 +14,9 @@ public static class IBdoConditionExtensions
     /// <summary>
     /// Evaluates this instance.
     /// </summary>
+    /// <param name="log">The log to record events.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="interpreter">The interpreter parameter.</param>
     /// <param name="condition">The condition to consider.</param>
     /// <param name="scriptInterpreter">Script interpreter.</param>
     /// <param name="metaSet">The variable element set used to evaluate.</param>
@@ -43,6 +46,9 @@ public static class IBdoConditionExtensions
     /// <summary>
     /// Evaluates this instance.
     /// </summary>
+    /// <param name="interpreter">The interpreter parameter.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to record events.</param>
     /// <param name="condition">The condition to consider.</param>
     /// <param name="scriptInterpreter">Script interpreter.</param>
     /// <param name="metaSet">The variable element set used to evaluate.</param>
@@ -113,6 +119,9 @@ public static class IBdoConditionExtensions
     /// <summary>
     /// Evaluates this instance.
     /// </summary>
+    /// <param name="log">The log to record events.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="interpreter">The interpreter parameter.</param>
     /// <param name="condition">The condition to consider.</param>
     /// <param name="scriptInterpreter">Script interpreter.</param>
     /// <param name="metaSet">The variable element set used to evaluate.</param>

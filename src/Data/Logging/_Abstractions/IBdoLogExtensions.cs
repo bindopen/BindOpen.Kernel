@@ -58,6 +58,7 @@ public static class IBdoLogExtensions
     /// <summary>
     /// Checks if the log contains events of the specified kinds.
     /// </summary>
+    /// <param name="log">The log to record events.</param>
     /// <param name="kinds">The event kinds to look for (e.g., Error, Warning).</param>
     /// <returns>True if at least one matching event is found.</returns>
     public static bool HasEvent<T>(
@@ -71,6 +72,7 @@ public static class IBdoLogExtensions
     /// <summary>
     /// Adds an exception event to the log.
     /// </summary>
+    /// <param name="log">The log to record events.</param>
     /// <param name="exception">The exception to record.</param>
     /// <param name="title">The title of the event. Defaults to Exception.ToString().</param>
     /// <param name="date">The date of the event.</param>

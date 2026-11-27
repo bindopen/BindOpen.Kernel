@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace BindOpen.Logging;
 
 /// <summary>
-/// This class represents a class reference database entity.
+/// This class represents a log database entity.
 /// </summary>
 public class LogDb : IBdoDb
 {
@@ -25,12 +25,12 @@ public class LogDb : IBdoDb
     public string Identifier { get; set; }
 
     /// <summary>
-    /// 
+    /// The name of this instance.
     /// </summary>
     public string Name { get; set; }
 
     /// <summary>
-    /// 
+    /// The result code of this instance.
     /// </summary>
     public string ResultCode { get; set; }
 
@@ -43,13 +43,13 @@ public class LogDb : IBdoDb
     #region ITDetailedPoco
 
     /// <summary>
-    /// The class reference of this instance.
+    /// The parent log of this instance.
     /// </summary>
     [ForeignKey(nameof(ParentId))]
     public LogDb Parent { get; set; }
 
     /// <summary>
-    /// The conifugration identifier of this instance.
+    /// The parent log identifier of this instance.
     /// </summary>
     public string ParentId { get; set; }
 
@@ -64,35 +64,35 @@ public class LogDb : IBdoDb
     public string Description { get; set; }
 
     /// <summary>
-    /// The metaset of this instance.
+    /// The process execution of this instance.
     /// </summary>
     [ForeignKey(nameof(ProcessExecutionId))]
     public ProcessExecutionDb ProcessExecution { get; set; }
 
     /// <summary>
-    /// The metaset identifier of this instance.
+    /// The process execution identifier of this instance.
     /// </summary>
     public string ProcessExecutionId { get; set; }
 
     /// <summary>
-    /// The metaset of this instance.
+    /// The detail metadata set of this instance.
     /// </summary>
     [ForeignKey(nameof(DetailId))]
     public MetaSetDb Detail { get; set; }
 
     /// <summary>
-    /// The metaset identifier of this instance.
+    /// The detail metadata set identifier of this instance.
     /// </summary>
     public string DetailId { get; set; }
 
     /// <summary>
-    /// The class reference of this instance.
+    /// The task configuration of this instance.
     /// </summary>
     [ForeignKey(nameof(TaskConfigurationId))]
     public ConfigurationDb TaskConfiguration { get; set; }
 
     /// <summary>
-    /// The conifugration identifier of this instance.
+    /// The task configuration identifier of this instance.
     /// </summary>
     public string TaskConfigurationId { get; set; }
 

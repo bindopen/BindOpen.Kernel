@@ -19,7 +19,7 @@ namespace BindOpen.Data
         #region Properties
 
         /// <summary>
-        /// The expression of this instance.
+        /// The unique identifier of this instance.
         /// </summary>
         [Key]
         public string Identifier { get; set; }

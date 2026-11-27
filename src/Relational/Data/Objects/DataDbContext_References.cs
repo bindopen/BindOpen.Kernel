@@ -5,6 +5,11 @@ namespace BindOpen.Data;
 
 public partial class DataDbContext : DbContext
 {
+    /// <summary>
+    /// Gets the reference entity by its identifier, including its expression and meta data.
+    /// </summary>
+    /// <param name="identifier">The identifier to look for.</param>
+    /// <returns>The reference entity, or null if not found.</returns>
     public ReferenceDb GetReference(string identifier)
     {
         return References
@@ -13,6 +18,11 @@ public partial class DataDbContext : DbContext
             .FirstOrDefault(q => q.Identifier == identifier);
     }
 
+    /// <summary>
+    /// Inserts or updates a reference entity from a poco.
+    /// </summary>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The resulting reference entity.</returns>
     public ReferenceDb Upsert(IBdoReference poco)
     {
         if (poco == null) return default;
@@ -32,6 +42,11 @@ public partial class DataDbContext : DbContext
         return dbItem;
     }
 
+    /// <summary>
+    /// Deletes a reference entity from the database.
+    /// </summary>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The deleted reference poco.</returns>
     public IBdoReference Delete(IBdoReference poco)
     {
         if (poco == null) return null;

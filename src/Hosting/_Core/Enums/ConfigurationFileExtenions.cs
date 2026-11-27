@@ -3,7 +3,7 @@
 namespace BindOpen.Hosting;
 
 /// <summary>
-/// The interface defines a hosted item.
+/// This enumeration lists all the possible kinds of configuration file extension.
 /// </summary>
 [Flags]
 public enum ConfigurationFileExtenions

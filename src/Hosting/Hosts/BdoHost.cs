@@ -13,7 +13,8 @@ using System.Linq;
 namespace BindOpen.Hosting;
 
 /// <summary>
-/// This class represents a host.
+/// This class represents a BindOpen host, which orchestrates the loading
+/// of settings, extensions and data stores at start-up.
 /// </summary>
 public partial class BdoHost : BdoScope, IBdoHost
 {
@@ -24,9 +25,8 @@ public partial class BdoHost : BdoScope, IBdoHost
     #region Constructors
 
     /// <summary>
-    /// Instantiates a new instance of the BdoHost class.
+    /// Instantiates a new instance of the <see cref="BdoHost"/> class.
     /// </summary>
-    /// <param name="log"></param>
     public BdoHost()
     {
     }
@@ -44,10 +44,19 @@ public partial class BdoHost : BdoScope, IBdoHost
     /// </summary>
     public IBdoHostOptions Options { get; set; }
 
+    /// <summary>
+    /// Gets or sets the main logger used by the host.
+    /// </summary>
     public IBdoLogger Logger { get; set; }
 
+    /// <summary>
+    /// Gets or sets the collection of loggers used by the host.
+    /// </summary>
     public List<IBdoLogger> Loggers { get; set; }
 
+    /// <summary>
+    /// Gets the current execution state of the host.
+    /// </summary>
     public ProcessExecutionState State => _state;
 
     protected ProcessExecutionState _state;
@@ -55,7 +64,6 @@ public partial class BdoHost : BdoScope, IBdoHost
     /// <summary>
     /// Starts the application.
     /// </summary>
-    /// <returns>Returns true if this instance is started.</returns>
     public virtual void Start()
     {
         // we start the application instance
@@ -102,6 +110,9 @@ public partial class BdoHost : BdoScope, IBdoHost
 
     // Trigger actions --------------------------------------
 
+    /// <summary>
+    /// Occurs when the host initialization succeeds.
+    /// </summary>
     public event EventHandler OnInitSucceeds;
 
     /// <summary>
@@ -114,6 +125,9 @@ public partial class BdoHost : BdoScope, IBdoHost
         OnInitSucceeds?.Invoke(this, new EventArgs());
     }
 
+    /// <summary>
+    /// Occurs when the host initialization fails.
+    /// </summary>
     public event EventHandler OnInitFails;
 
     /// <summary>
@@ -126,6 +140,9 @@ public partial class BdoHost : BdoScope, IBdoHost
         OnInitFails?.Invoke(this, new EventArgs());
     }
 
+    /// <summary>
+    /// Occurs when the host execution succeeds.
+    /// </summary>
     public event EventHandler OnExecutionSucceeds;
 
     /// <summary>
@@ -138,6 +155,9 @@ public partial class BdoHost : BdoScope, IBdoHost
         OnExecutionSucceeds?.Invoke(this, new EventArgs());
     }
 
+    /// <summary>
+    /// Occurs when the host execution fails.
+    /// </summary>
     public event EventHandler OnExecutionFails;
 
     /// <summary>
@@ -159,9 +179,10 @@ public partial class BdoHost : BdoScope, IBdoHost
     // Paths --------------------------------------
 
     /// <summary>
-    /// Initializes information.
+    /// Initializes the host by updating its options,
+    /// loading settings, extensions and the data store.
     /// </summary>
-    /// <returns>Returns the log of the task.</returns>
+    /// <returns>True if the host was initialized successfully; otherwise, false.</returns>
     protected virtual bool Initialize()
     {
         var loaded = true;

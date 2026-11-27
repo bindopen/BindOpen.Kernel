@@ -9,6 +9,11 @@ namespace BindOpen.Scoping.Tasks;
 /// </summary>
 public static class BdoTaskDefinitionExtensions
 {
+    /// <summary>
+    /// Updates this instance with the definition of the specified type.
+    /// </summary>
+    /// <param name="definition">The definition to update.</param>
+    /// <param name="type">The type to consider.</param>
     public static void UpdateFrom(
         this IBdoTaskDefinition definition,
         Type type)

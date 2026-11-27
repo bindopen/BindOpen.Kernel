@@ -52,6 +52,8 @@ public static partial class IBdoSchemaExtensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="schema">The schema to consider.</param>
+    /// <param name="rules">The rules parameter.</param>
     /// <param name="level"></param>
     public static T WithRequirement<T>(
         this T schema,

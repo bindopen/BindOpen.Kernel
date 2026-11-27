@@ -11,6 +11,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the BdoBaseConfiguration class.
     /// </summary>
+    /// <param name="initializer">The initializer parameter.</param>
     /// <param name="items">The items to consider.</param>
     public static BdoDepotStore NewDepotStore(
         Action<IBdoDepotStore> initializer = null)

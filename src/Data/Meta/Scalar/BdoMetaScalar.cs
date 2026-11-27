@@ -68,6 +68,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the item TItem of this instance.
         /// </summary>
+        /// <param name="varSet">The variable set used for rule evaluation.</param>
         /// <param name="log">The log to populate.</param>
         /// <param name="scope">The scope to consider.</param>
         /// <param name="metaSet">The variable meta set to use.</param>

@@ -16,6 +16,9 @@ public class BdoFunctionDefinition : BdoExtensionDefinition, IBdoFunctionDefinit
 
     #region Properties
 
+    /// <summary>
+    /// Gets or sets the additional schemas associated with this function definition.
+    /// </summary>
     public ITBdoSet<IBdoSchema> AdditionalSchemas { get; set; }
 
     /// <summary>

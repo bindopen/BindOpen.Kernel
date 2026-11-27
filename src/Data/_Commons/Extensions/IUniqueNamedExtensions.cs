@@ -8,6 +8,7 @@ public static class IUniqueNamedExtensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
     /// <param name="name"></param>
     public static T WithUniqueName<T>(
         this T obj,

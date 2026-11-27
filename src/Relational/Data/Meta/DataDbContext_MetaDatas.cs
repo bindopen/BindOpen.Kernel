@@ -6,6 +6,11 @@ namespace BindOpen.Data;
 
 public partial class DataDbContext : DbContext
 {
+    /// <summary>
+    /// Gets the data element entity by its identifier, including related entities.
+    /// </summary>
+    /// <param name="identifier">The identifier to look for.</param>
+    /// <returns>The data element entity, or null if not found.</returns>
     public MetaDataDb GetMetaData(string identifier)
     {
         var metaData = MetaDatas
@@ -18,6 +23,11 @@ public partial class DataDbContext : DbContext
         return metaData;
     }
 
+    /// <summary>
+    /// Inserts or updates a data element entity from a poco.
+    /// </summary>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The resulting data element entity.</returns>
     public MetaDataDb Upsert(IBdoMetaData poco)
     {
         if (poco == null) return default;
@@ -37,6 +47,11 @@ public partial class DataDbContext : DbContext
         return dbItem;
     }
 
+    /// <summary>
+    /// Deletes a data element entity from the database.
+    /// </summary>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The poco, or null if none was provided.</returns>
     public IBdoMetaData Delete(IBdoMetaData poco)
     {
         if (poco == null) return null;

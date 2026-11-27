@@ -12,6 +12,8 @@ namespace BindOpen.Data.Meta.Reflection
         /// <summary>
         /// Gets information of the specified property.
         /// </summary>
+        /// <param name="obj">The obj parameter.</param>
+        /// <param name="attributeType">The attributeType parameter.</param>
         /// <param name="objectType">The object type to consider.</param>
         /// <param name="propertyName">The property name to consider.</param>
         /// <param name="attributeTypes"></param>

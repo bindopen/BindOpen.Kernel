@@ -23,6 +23,12 @@ public static class ClassReferenceDbConverter
         return dbItem;
     }
 
+    /// <summary>
+    /// Updates an assembly reference database entity from a poco.
+    /// </summary>
+    /// <param name="dbItem">The database entity to update.</param>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The updated database entity object.</returns>
     public static ClassReferenceDb UpdateFromPoco(
         this ClassReferenceDb dbItem,
         IBdoClassReference poco)

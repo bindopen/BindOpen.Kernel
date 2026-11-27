@@ -10,6 +10,7 @@ public static partial class StringHelper
     /// <summary>
     /// Indicates whether the specified string is quoted.
     /// </summary>
+    /// <param name="quote">The quote parameter.</param>
     /// <param name="st">The string to normalize.</param>
     /// <returns>Returns the quoted string.</returns>
     public static bool IsQuoted(this string st, char quote = '\'')
@@ -20,6 +21,7 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the quoted string.
     /// </summary>
+    /// <param name="quote">The quote parameter.</param>
     /// <param name="st">The string to normalize.</param>
     /// <returns>Returns the quoted string.</returns>
     public static string ToQuoted(this string st, char quote = '\'')
@@ -31,6 +33,7 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the unquoted string.
     /// </summary>
+    /// <param name="quote">The quote parameter.</param>
     /// <param name="st">The string to normalize.</param>
     /// <param name="quoteChar">The quote character to consider.</param>
     /// <returns>Returns the quoted string.</returns>
@@ -188,6 +191,7 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the index of the next sub string in the specified string.
     /// </summary>
+    /// <param name="quote">The quote parameter.</param>
     /// <param name="st">The string to consider.</param>
     /// <param name="stv">The string to search.</param>
     /// <param name="startIndex">The start index to consider.</param>

@@ -5,12 +5,12 @@ using BindOpen.Data.Meta;
 namespace BindOpen.Logging.Events;
 
 /// <summary>
-/// This class represents a Db converter of assembly references.
+/// This class represents a Db converter of log events.
 /// </summary>
 public static class LogEventDbConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a database entity one.
+    /// Converts a log event poco into a database entity.
     /// </summary>
     /// <param name="poco">The poco to consider.</param>
     /// <returns>The database entity object.</returns>
@@ -26,6 +26,14 @@ public static class LogEventDbConverter
         return dbItem;
     }
 
+    /// <summary>
+    /// Updates a log event database entity from the given log event poco.
+    /// </summary>
+    /// <typeparam name="T">The type of the database entity.</typeparam>
+    /// <param name="dbItem">The database entity to update.</param>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The logging data context to consider.</param>
+    /// <returns>The updated database entity.</returns>
     public static LogEventDb UpdateFromPoco<T>(
         this T dbItem,
         IBdoLogEvent poco,
@@ -61,7 +69,7 @@ public static class LogEventDbConverter
     }
 
     /// <summary>
-    /// Converts an assembly reference database entity into a poco one.
+    /// Converts a log event database entity into a log event poco.
     /// </summary>
     /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>

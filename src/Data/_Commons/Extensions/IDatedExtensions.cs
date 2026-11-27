@@ -10,6 +10,7 @@ public static class IDatedExtensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
     /// <param name="date"></param>
     /// <returns></returns>
     public static T WithCreationDate<T>(
@@ -28,6 +29,7 @@ public static class IDatedExtensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
     /// <param name="date"></param>
     /// <returns></returns>
     public static T WithLastModificationDate<T>(

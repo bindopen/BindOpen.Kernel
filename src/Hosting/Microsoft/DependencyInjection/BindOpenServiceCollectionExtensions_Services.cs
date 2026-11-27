@@ -12,7 +12,7 @@ public static partial class BindOpenServiceCollectionExtensions
     // BindOpen hosted services --------------------------
 
     /// <summary>
-    /// Adds a BidnOpen hosted service as singleton.
+    /// Adds a BindOpen hosted service as singleton.
     /// </summary>
     /// <typeparam name="TService">The interface of BindOpen hosted service to consider.</typeparam>
     /// <typeparam name="TImplementation">The service implementation to consider.</typeparam>
@@ -27,7 +27,7 @@ public static partial class BindOpenServiceCollectionExtensions
         => services.AddBdoService<TService, TImplementation>(ServiceLifetime.Singleton, setupAction);
 
     /// <summary>
-    /// Adds a BidnOpen scoped service as scoped.
+    /// Adds a BindOpen scoped service as scoped.
     /// </summary>
     /// <typeparam name="TService">The interface of BindOpen hosted service to consider.</typeparam>
     /// <typeparam name="TImplementation">The service implementation to consider.</typeparam>
@@ -42,7 +42,7 @@ public static partial class BindOpenServiceCollectionExtensions
         => services.AddBdoService<TService, TImplementation>(ServiceLifetime.Scoped, setupAction);
 
     /// <summary>
-    /// Adds a BidnOpen scoped service as transient.
+    /// Adds a BindOpen scoped service as transient.
     /// </summary>
     /// <typeparam name="TService">The interface of BindOpen hosted service to consider.</typeparam>
     /// <typeparam name="TImplementation">The service implementation to consider.</typeparam>
@@ -57,7 +57,7 @@ public static partial class BindOpenServiceCollectionExtensions
         => services.AddBdoService<TService, TImplementation>(ServiceLifetime.Transient, setupAction);
 
     /// <summary>
-    /// Adds a BidnOpen hosted service.
+    /// Adds a BindOpen hosted service.
     /// </summary>
     /// <typeparam name="TService">The interface of BindOpen hosted service to consider.</typeparam>
     /// <typeparam name="TImplementation">The service implementation to consider.</typeparam>

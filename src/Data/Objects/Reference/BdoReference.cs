@@ -51,6 +51,7 @@ public class BdoReference : BdoObject, IBdoReference
     /// <summary>
     /// Converts from string.
     /// </summary>
+    /// <param name="reference">The reference parameter.</param>
     /// <param name="st">The string to consider.</param>
     public static explicit operator string(BdoReference reference)
     {
@@ -60,6 +61,7 @@ public class BdoReference : BdoObject, IBdoReference
     /// <summary>
     /// Converts from string.
     /// </summary>
+    /// <param name="exp">The exp parameter.</param>
     /// <param name="st">The string to consider.</param>
     public static explicit operator BdoReference(BdoExpression exp)
     {

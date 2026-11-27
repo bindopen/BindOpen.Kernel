@@ -23,6 +23,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Converts from string.
         /// </summary>
+        /// <param name="items">The items parameter.</param>
         /// <param name="st">The string to consider.</param>
         public static implicit operator TBdoSet<T>(T[] items)
         {
@@ -94,6 +95,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Returns the item of the specified name.
         /// </summary>
+        /// <param name="alternateName">The alternateName parameter.</param>
         /// <param name="name">The name to consider.</param>
         /// <param name="defaultKey">The default name to consider.</param>
         /// <returns>Returns the specified text.</returns>
@@ -166,6 +168,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Checks if this instance has an item with the specified name.
         /// </summary>
+        /// <param name="key">The key parameter.</param>
         /// <param name="name">The name of the item to check.</param>
         /// <returns>Returns true if the instance has an item with the specified name.</returns>
         public bool Has(string key = null)
@@ -182,6 +185,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
+        /// <param name="key">The key parameter.</param>
         /// <param name="name">The name to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public virtual T Get(string key)
@@ -200,6 +204,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
+        /// <param name="alternateName">The alternateName parameter.</param>
+        /// <param name="key">The key parameter.</param>
         /// <param name="name">The name to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public T Get(string key, string alternateName = null)
@@ -241,6 +247,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
+        /// <param name="alternateName">The alternateName parameter.</param>
+        /// <param name="key">The key parameter.</param>
         /// <param name="name">The name to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public Q Get<Q>(string key, string alternateName = null)

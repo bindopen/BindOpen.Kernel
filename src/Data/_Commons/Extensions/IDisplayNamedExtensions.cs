@@ -8,6 +8,8 @@ public static class IDisplayNamedExtensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="obj">The obj parameter.</param>
+    /// <param name="displayName">The displayName parameter.</param>
     /// <param name="name"></param>
     public static T WithDisplayName<T>(
         this T obj,

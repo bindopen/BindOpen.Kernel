@@ -12,6 +12,10 @@ public static partial class BdoDataValidatorExtensions
     /// <summary>
     /// Checks this instance.
     /// </summary>
+    /// <param name="schemaified">The schemaified parameter.</param>
+    /// <param name="scope">The scope of this instance.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="defaultSchema">The schema to consider.</param>
     /// <param name="paramSet">The set of options to consider.</param>
     /// <param name="optionSet">The set of option schemas to consider.</param>
     /// <param name="allowMissingItems">Indicates whether the items can be missing.</param>

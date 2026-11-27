@@ -9,18 +9,18 @@ using System.Collections.Generic;
 namespace BindOpen.Hosting;
 
 /// <summary>
-/// This class represents a options options.
+/// This static class provides extension methods for <see cref="IBdoHostOptions"/>.
 /// </summary>
 public static class BdoHostOptionsExtensions
 {
     // Paths -------------------------------------------
 
     /// <summary>
-    /// Set the root folder.
+    /// Adds a root folder path assignment.
     /// </summary>
     /// <param name="predicate">The condition that must be satisfied.</param>
     /// <param name="rootFolderPath">The root folder path.</param>
-    /// <returns>Returns the options option.</returns>
+    /// <returns>Returns the options instance.</returns>
     public static T AddRootFolder<T>(this T options, Predicate<IBdoHostOptions> predicate, string rootFolderPath)
         where T : IBdoHostOptions
     {
@@ -37,7 +37,7 @@ public static class BdoHostOptionsExtensions
     /// Sets the specified root folder path.
     /// </summary>
     /// <param name="path">The path to consider.</param>
-    /// <returns>Returns this instance.</returns>
+    /// <returns>Returns the options instance.</returns>
     public static T SetRootFolder<T>(this T options, string path)
         where T : IBdoHostOptions
     {
@@ -54,11 +54,11 @@ public static class BdoHostOptionsExtensions
     // Settings -------------------------------------------
 
     /// <summary>
-    /// Set the specified options options file path.
+    /// Adds the specified configuration file path.
     /// </summary>
-    /// <param name="path">The options file path.</param>
-    /// <param name="isRequired">Indicates whether the options options file is required.</param>
-    /// <returns>Returns the options option.</returns>
+    /// <param name="path">The configuration file path.</param>
+    /// <param name="isRequired">Indicates whether the configuration file is required.</param>
+    /// <returns>Returns the options instance.</returns>
     public static T AddConfigurationFile<T>(
         this T options,
         string path = null,
@@ -78,10 +78,10 @@ public static class BdoHostOptionsExtensions
     // Logs -------------------------------------------
 
     /// <summary>
-    /// Adds the specified logger.
+    /// Sets the logger initialization function.
     /// </summary>
     /// <param name="initLogger">The logger initialization to consider.</param>
-    /// <returns>Returns the options option.</returns>
+    /// <returns>Returns the options instance.</returns>
     public static T SetLogger<T>(this T options, Func<IBdoHost, IBdoLogger> initLogger)
         where T : IBdoHostOptions
     {
@@ -160,8 +160,10 @@ public static class BdoHostOptionsExtensions
     }
 
     /// <summary>
-    /// Throws an exception when start fails.
+    /// Throws an exception when initialization fails.
     /// </summary>
+    /// <param name="throwException">Indicates whether the exception should be thrown.</param>
+    /// <returns>Returns the options instance.</returns>
     public static T ThrowExceptionOnInitFailure<T>(this T options, bool throwException = false)
         where T : IBdoHostOptions
     {
@@ -174,8 +176,10 @@ public static class BdoHostOptionsExtensions
     }
 
     /// <summary>
-    /// Throws an exception when start fails.
+    /// Throws an exception when execution fails.
     /// </summary>
+    /// <param name="throwException">Indicates whether the exception should be thrown.</param>
+    /// <returns>Returns the options instance.</returns>
     public static T ThrowExceptionOnExecutionFailure<T>(this T options, bool throwException = false)
         where T : IBdoHostOptions
     {
