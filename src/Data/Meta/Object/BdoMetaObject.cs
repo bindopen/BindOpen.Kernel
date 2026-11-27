@@ -173,6 +173,11 @@ namespace BindOpen.Data.Meta
         public int Count
             => _propertySet?.Count ?? 0;
 
+        /// <summary>
+        /// Inserts the specified item into this instance.
+        /// </summary>
+        /// <param name="item">The item to insert.</param>
+        /// <returns>Returns the inserted item.</returns>
         public virtual IBdoMetaData Insert(IBdoMetaData item)
         {
             _propertySet ??= BdoData.NewSet();
@@ -183,6 +188,9 @@ namespace BindOpen.Data.Meta
             return item;
         }
 
+        /// <summary>
+        /// Removes all the items of this instance.
+        /// </summary>
         public override void Clear()
         {
             //base.Clear();
@@ -190,6 +198,11 @@ namespace BindOpen.Data.Meta
             _propertySet.Clear();
         }
 
+        /// <summary>
+        /// Adds the specified items to this instance.
+        /// </summary>
+        /// <param name="items">The items to add.</param>
+        /// <returns>Returns this instance.</returns>
         public IBdoMetaSet Add(
             params IBdoMetaData[] items)
         {
@@ -206,11 +219,21 @@ namespace BindOpen.Data.Meta
             return _propertySet?.Remove(keys) ?? 0;
         }
 
+        /// <summary>
+        /// Removes the items of this instance matching the specified filter.
+        /// </summary>
+        /// <param name="filter">The filter used to select the items to remove.</param>
+        /// <returns>Returns the number of items removed.</returns>
         public int Remove(Predicate<IBdoMetaData> filter)
         {
             return _propertySet?.Remove(filter) ?? 0;
         }
 
+        /// <summary>
+        /// Specifies whether this instance contains the item with the specified key.
+        /// </summary>
+        /// <param name="key">The key to consider.</param>
+        /// <returns>Returns true if the item is found, otherwise false.</returns>
         public bool Has(string key = null)
             => _propertySet?.Has(key) ?? false;
 

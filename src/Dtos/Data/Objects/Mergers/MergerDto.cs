@@ -7,8 +7,8 @@ namespace BindOpen.Data;
 /// <summary>
 /// This class specifies a merger DTO.
 /// </summary>
-[XmlType("Merger", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "merger", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("Merger", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "merger", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class MergerDto : IBdoDto
 {
     // ------------------------------------------

@@ -4,6 +4,10 @@ using BindOpen.Scoping;
 
 namespace BindOpen.Data.Meta
 {
+    /// <summary>
+    /// This class represents a meta wrapper around a detail meta set.
+    /// </summary>
+    /// <typeparam name="TDetail">The type of the detail meta set.</typeparam>
     public abstract class TBdoMetaWrapper<TDetail> : BdoObject, ITBdoMetaWrapper<TDetail>
         where TDetail : IBdoMetaSet, new()
     {

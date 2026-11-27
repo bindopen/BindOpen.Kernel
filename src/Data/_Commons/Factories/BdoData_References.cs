@@ -131,6 +131,11 @@ public static partial class BdoData
             .WithValueType(valueType);
     }
 
+    /// <summary>
+    /// Creates a data type of the specified type.
+    /// </summary>
+    /// <param name="type">The type of the data.</param>
+    /// <returns>Returns the created data type.</returns>
     public static BdoDataType NewDataType(Type type)
     {
         var valueType = type.GetValueType();

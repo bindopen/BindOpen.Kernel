@@ -50,6 +50,13 @@ namespace BindOpen.Data.Meta
 
         // Data ----------------------------
 
+        /// <summary>
+        /// Returns the number of items of this instance.
+        /// </summary>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the number of items of this instance.</returns>
         public int Count(
             IBdoScope scope = null,
             IBdoMetaSet varSet = null,
@@ -82,6 +89,14 @@ namespace BindOpen.Data.Meta
             return list.FirstOrDefault();
         }
 
+        /// <summary>
+        /// Returns the item of this instance at the specified index.
+        /// </summary>
+        /// <param name="index">The index to consider.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the item of this instance.</returns>
         public object GetData(
             int index,
             IBdoScope scope = null,
@@ -92,6 +107,14 @@ namespace BindOpen.Data.Meta
             return obj;
         }
 
+        /// <summary>
+        /// Returns the item Q of this instance at the specified index.
+        /// </summary>
+        /// <param name="index">The index to consider.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the item of this instance.</returns>
         public Q GetData<Q>(
             int index,
             IBdoScope scope = null,

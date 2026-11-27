@@ -9,7 +9,7 @@ namespace BindOpen.Logging;
 /// This scale is used to prioritize log events and determine the urgency 
 /// of system notifications or automated recovery actions.
 /// </remarks>
-[XmlType("Criticalities", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("Criticalities", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
 public enum Criticalities
 {
     /// <summary>

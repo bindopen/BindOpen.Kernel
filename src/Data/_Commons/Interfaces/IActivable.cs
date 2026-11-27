@@ -5,5 +5,8 @@
 /// </summary>
 public interface IActivable
 {
+    /// <summary>
+    /// Gets or sets a value indicating whether the object is active.
+    /// </summary>
     bool IsActive { get; set; }
 }

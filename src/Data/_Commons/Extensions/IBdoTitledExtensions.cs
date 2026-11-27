@@ -8,6 +8,13 @@ namespace BindOpen.Data;
 /// </summary>
 public static class IBdoTitledExtensions
 {
+    /// <summary>
+    /// Assigns the given title dictionary to the titled object.
+    /// </summary>
+    /// <typeparam name="T">The type of the titled object.</typeparam>
+    /// <param name="obj">The titled object.</param>
+    /// <param name="dictionary">The title dictionary to assign.</param>
+    /// <returns>Returns the object with the title assigned.</returns>
     public static T WithTitle<T>(
         this T obj,
         ITBdoDictionary<string> dictionary)

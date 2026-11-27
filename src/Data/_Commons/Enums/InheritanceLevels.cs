@@ -6,7 +6,7 @@ namespace BindOpen.Data;
 /// <summary>
 /// This enumerates the possible levels of inheritance.
 /// </summary>
-[XmlType("InheritanceLevels", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("InheritanceLevels", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
 [Flags]
 public enum InheritanceLevels
 {

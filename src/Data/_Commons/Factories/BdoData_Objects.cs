@@ -10,6 +10,12 @@ namespace BindOpen.Data;
 /// <example>Titles, Descriptions.</example>
 public static partial class BdoData
 {
+    /// <summary>
+    /// Creates a new data object of the specified type.
+    /// </summary>
+    /// <typeparam name="T">The type of the object to create.</typeparam>
+    /// <param name="updater">The updater action to apply to the new object, if any.</param>
+    /// <returns>Returns the created object.</returns>
     public static T New<T>(Action<T> updater = null) where T : IBdoObject, new()
     {
         T obj = new();

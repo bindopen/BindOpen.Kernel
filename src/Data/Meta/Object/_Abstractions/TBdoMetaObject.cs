@@ -41,11 +41,22 @@ namespace BindOpen.Data.Meta
 
         #region TBdoMetaObject
 
+        /// <summary>
+        /// Sets the data of this instance.
+        /// </summary>
+        /// <param name="obj">The item to set as the data of this instance.</param>
         public void SetData(TItem obj)
         {
             base.SetData(obj);
         }
 
+        /// <summary>
+        /// Returns the item of this instance.
+        /// </summary>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable set used for rule evaluation.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the item of this instance.</returns>
         public new TItem GetData(
             IBdoScope scope,
             IBdoMetaSet varSet,

@@ -234,7 +234,7 @@ public static class BdoFunctionExtensions
         this IBdoScope scope,
         string functionName,
         IBdoMetaSet paramSet,
-        BdoDataType parentDataType = null,
+        IBdoDataType parentDataType = null,
         IBdoLog log = null)
     {
         if (scope?.ExtensionStore != null)
@@ -251,7 +251,7 @@ public static class BdoFunctionExtensions
                 {
                     var schema = BdoData.NewSchema().WithChildren(definition.Items?.ToArray());
 
-                    if ((parentDataType == (BdoDataType)null || parentDataType.IsCompatibleWithType(definition?.ParentDataType) == true)
+                    if ((parentDataType == null || parentDataType.IsCompatibleWithType(definition?.ParentDataType) == true)
                         && (definition.RuntimeFunction != null || (validator?.Check(paramSet, schema, log: log) ?? false)))
                     {
                         functionDefinition = definition;

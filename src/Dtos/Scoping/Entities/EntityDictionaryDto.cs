@@ -7,8 +7,8 @@ namespace BindOpen.Scoping.Entities
     /// <summary>
     /// This class represents a DTO entity dico.
     /// </summary>
-    [XmlType("EntityDictionary", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "entry.dico", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("EntityDictionary", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+    [XmlRoot(ElementName = "entry.dico", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class EntityDictionaryDto
         : TBdoExtensionDictionaryDto<EntityDefinitionDto>
     {

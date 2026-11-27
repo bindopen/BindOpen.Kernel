@@ -11,8 +11,8 @@ namespace BindOpen.Scoping.Entities
     /// <summary>
     /// This class represents the entity definition DTO.
     /// </summary>
-    [XmlType("EntityDefinition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "entity.definition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("EntityDefinition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+    [XmlRoot(ElementName = "entity.definition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class EntityDefinitionDto : ExtensionDefinitionDto
     {
         // --------------------------------------------------

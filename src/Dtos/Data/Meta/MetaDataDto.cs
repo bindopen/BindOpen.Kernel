@@ -13,7 +13,7 @@ namespace BindOpen.Data.Meta
     /// This abstract class represents a metadata item.
     /// Derived types include <see cref="MetaSetDto"/>, <see cref="MetaObjectDto"/>, <see cref="MetaScalarDto"/> and <see cref="ScriptwordDto"/>.
     /// </summary>
-    [XmlType("MetaData", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+    [XmlType("MetaData", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
     [XmlInclude(typeof(MetaSetDto))]
     [XmlInclude(typeof(MetaObjectDto))]
     [XmlInclude(typeof(MetaScalarDto))]

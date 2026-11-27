@@ -37,15 +37,15 @@ BindOpen __Publication.Version__ Update - __Publication.Date__
 
 | Packages                 |                                      Command                            |
 |--------------------------|:-----------------------------------------------------------------------:|
-| BindOpen.Abstractions            | [v__Publication.Version__ (zip)](https://storage.bindopen.org/releases/packages/bindopen.data/BindOpen.Abstractions-__Publication.Version__.zip) |
-| BindOpen.Data            | [v__Publication.Version__ (zip)](https://storage.bindopen.org/releases/packages/bindopen.data/BindOpen.Data-__Publication.Version__.zip) |
-| BindOpen.Dtos            | [v__Publication.Version__ (zip)](https://storage.bindopen.org/releases/packages/bindopen.data/BindOpen.Dtos-__Publication.Version__.zip) |
-| BindOpen.Dtos.Converters | [v__Publication.Version__ (zip)](https://storage.bindopen.org/releases/packages/bindopen.data/BindOpen.Dtos.Converters-__Publication.Version__.zip) |
-| BindOpen.Relational            | [v__Publication.Version__ (zip)](https://storage.bindopen.org/releases/packages/bindopen.data/BindOpen.Relational-__Publication.Version__.zip) |
-| BindOpen.Relational.Converters | [v__Publication.Version__ (zip)](https://storage.bindopen.org/releases/packages/bindopen.data/BindOpen.Relational.Converters-__Publication.Version__.zip) |
-| BindOpen.Scoping         | [v__Publication.Version__ (zip)](https://storage.bindopen.org/releases/packages/bindopen.extensions/BindOpen.Scoping-__Publication.Version__.zip) |
-| BindOpen.Scoping.Extensions | [v__Publication.Version__ (zip)](https://storage.bindopen.org/releases/packages/bindopen.scopes/BindOpen.Scoping.Extensions-__Publication.Version__.zip) |
-| BindOpen.Scoping.Script | [v__Publication.Version__ (zip)](https://storage.bindopen.org/releases/packages/bindopen.script/BindOpen.Scoping.Script-__Publication.Version__.zip) |
+| BindOpen.Abstractions            | [v__Publication.Version__ (zip)](https://bindopen.blob.core.windows.net/ress/releases/packages/bindopen.data/BindOpen.Abstractions-__Publication.Version__.zip) |
+| BindOpen.Data            | [v__Publication.Version__ (zip)](https://bindopen.blob.core.windows.net/ress/releases/packages/bindopen.data/BindOpen.Data-__Publication.Version__.zip) |
+| BindOpen.Dtos            | [v__Publication.Version__ (zip)](https://bindopen.blob.core.windows.net/ress/releases/packages/bindopen.data/BindOpen.Dtos-__Publication.Version__.zip) |
+| BindOpen.Dtos.Converters | [v__Publication.Version__ (zip)](https://bindopen.blob.core.windows.net/ress/releases/packages/bindopen.data/BindOpen.Dtos.Converters-__Publication.Version__.zip) |
+| BindOpen.Relational            | [v__Publication.Version__ (zip)](https://bindopen.blob.core.windows.net/ress/releases/packages/bindopen.data/BindOpen.Relational-__Publication.Version__.zip) |
+| BindOpen.Relational.Converters | [v__Publication.Version__ (zip)](https://bindopen.blob.core.windows.net/ress/releases/packages/bindopen.data/BindOpen.Relational.Converters-__Publication.Version__.zip) |
+| BindOpen.Scoping         | [v__Publication.Version__ (zip)](https://bindopen.blob.core.windows.net/ress/releases/packages/bindopen.extensions/BindOpen.Scoping-__Publication.Version__.zip) |
+| BindOpen.Scoping.Extensions | [v__Publication.Version__ (zip)](https://bindopen.blob.core.windows.net/ress/releases/packages/bindopen.scopes/BindOpen.Scoping.Extensions-__Publication.Version__.zip) |
+| BindOpen.Scoping.Script | [v__Publication.Version__ (zip)](https://bindopen.blob.core.windows.net/ress/releases/packages/bindopen.script/BindOpen.Scoping.Script-__Publication.Version__.zip) |
 
 
 # Packages updated in this release

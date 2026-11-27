@@ -120,6 +120,12 @@ public class BdoClassReference : BdoAssemblyReference, IBdoClassReference
         return !(left == right);
     }
 
+    /// <summary>
+    /// Determines whether a class reference is greater than or equal to another class reference.
+    /// </summary>
+    /// <param name="left">The left class reference.</param>
+    /// <param name="right">The right class reference.</param>
+    /// <returns>True if the left reference is greater than or equal to the right one; otherwise, false.</returns>
     public static bool operator >=(BdoClassReference left, IBdoClassReference right)
     {
         return
@@ -133,6 +139,12 @@ public class BdoClassReference : BdoAssemblyReference, IBdoClassReference
             );
     }
 
+    /// <summary>
+    /// Determines whether a class reference is less than or equal to another class reference.
+    /// </summary>
+    /// <param name="left">The left class reference.</param>
+    /// <param name="right">The right class reference.</param>
+    /// <returns>True if the left reference is less than or equal to the right one; otherwise, false.</returns>
     public static bool operator <=(BdoClassReference left, IBdoClassReference right)
     {
         return
@@ -146,11 +158,23 @@ public class BdoClassReference : BdoAssemblyReference, IBdoClassReference
             );
     }
 
+    /// <summary>
+    /// Determines whether a class reference is equal to a type.
+    /// </summary>
+    /// <param name="left">The left class reference.</param>
+    /// <param name="right">The right type.</param>
+    /// <returns>True if the references are equal; otherwise, false.</returns>
     public static bool operator ==(BdoClassReference left, Type right)
     {
         return left == BdoData.Class(right);
     }
 
+    /// <summary>
+    /// Determines whether a class reference is not equal to a type.
+    /// </summary>
+    /// <param name="left">The left class reference.</param>
+    /// <param name="right">The right type.</param>
+    /// <returns>True if the references are not equal; otherwise, false.</returns>
     public static bool operator !=(BdoClassReference left, Type right)
     {
         return !(left == right);

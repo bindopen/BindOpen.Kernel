@@ -25,6 +25,9 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// </summary>
     protected object _data;
 
+    /// <summary>
+    /// The name prefix of this instance.
+    /// </summary>
     protected readonly string _namePreffix;
 
     #endregion
@@ -215,6 +218,10 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         _data = null;
     }
 
+    /// <summary>
+    /// Sets the data of this instance.
+    /// </summary>
+    /// <param name="obj">The item to set as the data of this instance.</param>
     public virtual void SetData(object obj)
     {
         if (obj is IBdoReference reference)
@@ -265,6 +272,12 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         IBdoLog log = null)
         => DataObject(scope, varSet, log).As<T>();
 
+    /// <summary>
+    /// Returns the item TItem of this instance.
+    /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns the items of this instance.</returns>
     public virtual T GetData<T>(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
@@ -289,6 +302,12 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         return list;
     }
 
+    /// <summary>
+    /// Returns the items of this instance as an object list.
+    /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns the items of this instance.</returns>
     public IList<object> GetDataList(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
@@ -317,6 +336,12 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         }).ToList();
     }
 
+    /// <summary>
+    /// Returns the item TItem of this instance.
+    /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns the items of this instance.</returns>
     public IList<Q> GetDataList<Q>(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
@@ -345,6 +370,14 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         return null;
     }
 
+    /// <summary>
+    /// The item requirement level of this instance.
+    /// </summary>
+    /// <param name="groupId">The group identifier to consider.</param>
+    /// <param name="ruleKind">The rule kind to consider.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns the schema rule of this instance.</returns>
     public IBdoSchemaRule GetSchemaRule(
         string groupId,
         BdoSchemaRuleKinds ruleKind = BdoSchemaRuleKinds.Requirement,
@@ -472,6 +505,12 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         return true;
     }
 
+    /// <summary>
+    /// Returns the condition value of this instance.
+    /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns true if the condition of this instance is met, otherwise false.</returns>
     public bool GetConditionValue(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)

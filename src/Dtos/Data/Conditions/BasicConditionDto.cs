@@ -10,8 +10,8 @@ namespace BindOpen.Data.Conditions;
 /// This class represents a basic condition DTO.
 /// A basic condition compares two metadata arguments with a <see cref="DataOperators"/> operator.
 /// </summary>
-[XmlType("BasicCondition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "condition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("BasicCondition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "condition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class BasicConditionDto : ConditionDto
 {
     // ------------------------------------------

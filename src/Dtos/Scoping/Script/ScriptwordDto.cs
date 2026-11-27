@@ -7,8 +7,8 @@ namespace BindOpen.Scoping.Script
     /// <summary>
     /// This class represents a script word DTO.
     /// </summary>
-    [XmlType("Scriptword", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "word", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("Scriptword", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+    [XmlRoot(ElementName = "word", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class ScriptwordDto : MetaObjectDto
     {
         // ------------------------------------------

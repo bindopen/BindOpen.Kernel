@@ -8,8 +8,8 @@ namespace BindOpen.Data.Conditions;
 /// This class represents a composite condition DTO.
 /// A composite condition combines several nested <see cref="ConditionDto"/> instances.
 /// </summary>
-[XmlType("CompositeCondition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "condition.composite", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("CompositeCondition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "condition.composite", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class CompositeConditionDto : ConditionDto
 {
     // ------------------------------------------

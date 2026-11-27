@@ -7,6 +7,13 @@ namespace BindOpen.Data
     /// </summary>
     public static class BdoDescribedExtensions
     {
+        /// <summary>
+        /// Adds a description entry to the described object.
+        /// </summary>
+        /// <typeparam name="T">The type of the described object.</typeparam>
+        /// <param name="obj">The described object.</param>
+        /// <param name="item">The description entry to add.</param>
+        /// <returns>Returns the object with the description entry added.</returns>
         public static T AddDescription<T>(
             this T obj,
             KeyValuePair<string, string> item)

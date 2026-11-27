@@ -34,6 +34,13 @@ public static partial class BdoData
         return rule;
     }
 
+    /// <summary>
+    /// Creates a constraint rule.
+    /// </summary>
+    /// <param name="groupId">The group id of the constraint.</param>
+    /// <param name="reference">The reference of the constraint, if any.</param>
+    /// <param name="condition">The condition of the constraint, if any.</param>
+    /// <returns>Returns the created constraint rule.</returns>
     public static BdoSchemaRule NewConstraint(
         string groupId,
         IBdoReference reference = null,

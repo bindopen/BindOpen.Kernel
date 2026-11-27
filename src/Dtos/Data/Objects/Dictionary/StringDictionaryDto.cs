@@ -9,8 +9,8 @@ namespace BindOpen.Data;
 /// </summary>
 /// <example>Titles, Descriptions.</example>
 /// <seealso cref="KeyValuePairDto"/>
-[XmlType("Dictionary", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "dictionary", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("Dictionary", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "dictionary", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class StringDictionaryDto : IBdoDto
 {
     // --------------------------------------------------

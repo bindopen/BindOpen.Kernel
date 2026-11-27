@@ -1,14 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns="https://storage.bindopen.org/xsd/bindopen/kernel" elementFormDefault="qualified" targetNamespace="https://storage.bindopen.org/xsd/bindopen/kernel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/StoredDataItem.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/EntityElement.xsd" />
-  <!--<xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/DocumentElement.xsd" />-->
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/EntityElement.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/MetaBdoElement.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/ObjectElement.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/ScalarElement.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/SchemaElement.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/SourceElement.xsd" />
+<xs:schema xmlns="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel" elementFormDefault="qualified" targetNamespace="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/StoredDataItem.xsd" />
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/EntityElement.xsd" />
+  <!--<xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/DocumentElement.xsd" />-->
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/EntityElement.xsd" />
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/MetaBdoElement.xsd" />
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/ObjectElement.xsd" />
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/ScalarElement.xsd" />
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/SchemaElement.xsd" />
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/SourceElement.xsd" />
 
   <xs:complexType name="BdoElementSet">
     <xs:complexContent mixed="false">

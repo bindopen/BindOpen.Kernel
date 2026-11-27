@@ -24,6 +24,15 @@ namespace BindOpen.Data
             where T : IBdoConditional
             => obj.WithCondition(new BdoCompositeCondition(kind, conditions));
 
+        /// <summary>
+        /// Creates a basic condition from the given data arguments and applies it to the object.
+        /// </summary>
+        /// <typeparam name="T">The type of the conditional object.</typeparam>
+        /// <param name="obj">The conditional object.</param>
+        /// <param name="arg1">The first data argument.</param>
+        /// <param name="ope">The operator to apply.</param>
+        /// <param name="arg2">The optional second data argument.</param>
+        /// <returns>Returns the object with the condition applied.</returns>
         public static T WithCondition<T>(
             this T obj,
             IBdoMetaData arg1,
@@ -32,6 +41,13 @@ namespace BindOpen.Data
             where T : IBdoConditional
             => obj.WithCondition(new BdoBasicCondition(arg1, ope, arg2));
 
+        /// <summary>
+        /// Creates a condition from the given expression and applies it to the object.
+        /// </summary>
+        /// <typeparam name="T">The type of the conditional object.</typeparam>
+        /// <param name="obj">The conditional object.</param>
+        /// <param name="exp">The expression to wrap in the condition.</param>
+        /// <returns>Returns the object with the condition applied.</returns>
         public static T WithCondition<T>(
             this T obj,
             IBdoExpression exp)

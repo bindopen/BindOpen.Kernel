@@ -8,8 +8,8 @@ namespace BindOpen.Data.Meta
     /// <summary>
     /// This class represents a scalar metadata item, holding a single value or a collection of values.
     /// </summary>
-    [XmlType("MetaScalar", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "scalar", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("MetaScalar", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+    [XmlRoot(ElementName = "scalar", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class MetaScalarDto : MetaDataDto
     {
         // --------------------------------------------------

@@ -5,7 +5,7 @@ namespace BindOpen.Data;
 /// <summary>
 /// This enumerates the possible data source kinds.
 /// </summary>
-[XmlType("DatasourceKind", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("DatasourceKind", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
 public enum DatasourceKind
 {
     /// <summary>

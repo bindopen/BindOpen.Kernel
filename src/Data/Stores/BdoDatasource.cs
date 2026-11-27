@@ -14,16 +14,31 @@ namespace BindOpen.Data.Stores
 
         #region Properties
 
+        /// <summary>
+        /// The name of this data source.
+        /// </summary>
         public string Name { get; set; }
 
+        /// <summary>
+        /// The data type of the items managed by this data source.
+        /// </summary>
         public IBdoDataType DataType { get; set; }
 
+        /// <summary>
+        /// The kind of this data source.
+        /// </summary>
         [BdoProperty("datasourceKind")]
         public DatasourceKind DatasourceKind { get; set; }
 
+        /// <summary>
+        /// The connection string of this data source.
+        /// </summary>
         [BdoProperty("connectionString")]
         public string ConnectionString { get; set; }
 
+        /// <summary>
+        /// The detail of this data source.
+        /// </summary>
         public new IBdoMetaSet Detail
         {
             get => base.Detail;

@@ -1390,6 +1390,26 @@
             This class represents a helper for objects.
             </summary>
         </member>
+        <member name="P:BindOpen.Data.Helpers.StringHelper._Regex">
+            <remarks>
+            Pattern:<br/>
+            <code>[/+=]</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match a character in the set [+/=].<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="P:BindOpen.Data.Helpers.StringHelper._Regex1">
+            <remarks>
+            Pattern:<br/>
+            <code>\d+</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match a Unicode digit atomically at least once.<br/>
+            </code>
+            </remarks>
+        </member>
         <member name="M:BindOpen.Data.Helpers.StringHelper.GeneratePassword(System.Int32)">
             <summary>
             Generates a password.
@@ -1511,6 +1531,16 @@
             <summary>
             The string that presents all items.
             </summary>
+        </member>
+        <member name="P:BindOpen.Data.Helpers.StringHelper._Regex2">
+            <remarks>
+            Pattern:<br/>
+            <code>[^0-9a-zA-Z_]</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match a character in the set [^0-9A-Z_a-z].<br/>
+            </code>
+            </remarks>
         </member>
         <member name="M:BindOpen.Data.Helpers.StringHelper.ToString(System.DateTime)">
             <summary>
@@ -2574,19 +2604,28 @@
             <summary>
             This class represents a catalog el that is an el whose els are carriers.
             </summary>
+            <remarks>
+            Initializes a new instance of the CollectionElement class.
+            </remarks>
+            <param name="namePreffix">The namePreffix parameter.</param>
+            <param name="name">The name to consider.</param>
+            <param name="id">The ID to consider.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.TBdoMetaObject`1.#ctor(System.String,System.String,System.String)">
+            <summary>
+            This class represents a catalog el that is an el whose els are carriers.
+            </summary>
+            <remarks>
+            Initializes a new instance of the CollectionElement class.
+            </remarks>
+            <param name="namePreffix">The namePreffix parameter.</param>
+            <param name="name">The name to consider.</param>
+            <param name="id">The ID to consider.</param>
         </member>
         <member name="M:BindOpen.Data.Meta.TBdoMetaObject`1.#ctor">
             <summary>
             Initializes a new instance of the CollectionElement class.
             </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.TBdoMetaObject`1.#ctor(System.String,System.String,System.String)">
-            <summary>
-            Initializes a new instance of the CollectionElement class.
-            </summary>
-            <param name="namePreffix">The namePreffix parameter.</param>
-            <param name="name">The name to consider.</param>
-            <param name="id">The ID to consider.</param>
         </member>
         <member name="T:BindOpen.Data.Meta.Reflection.BdoMetaDataExtensions">
             <summary>
@@ -2702,21 +2741,29 @@
             <summary>
             This class represents a scalar meta that is an meta whose items are scalars.
             </summary>
+            <remarks>
+            Initializes a new instance of the ScalarElement class.
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="id">The ID to consider.</param>
             <summary>
             This class represents a catalog el that is an el whose els are carriers.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.#ctor(System.String,System.String)">
+            <summary>
+            This class represents a scalar meta that is an meta whose items are scalars.
+            </summary>
+            <remarks>
+            Initializes a new instance of the ScalarElement class.
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="id">The ID to consider.</param>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaScalar.#ctor">
             <summary>
             Initializes a new instance of the ScalarElement class.
             </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.#ctor(System.String,System.String)">
-            <summary>
-            Initializes a new instance of the ScalarElement class.
-            </summary>
-            <param name="name">The name to consider.</param>
-            <param name="id">The ID to consider.</param>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaScalar.ToString">
             <summary>
@@ -2808,18 +2855,26 @@
             <summary>
             This class represents a scalar meta that is an meta whose items are scalars.
             </summary>
+            <remarks>
+            Initializes a new instance of the TBdoMetaScalar class.
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="id">The ID to consider.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.TBdoMetaScalar`1.#ctor(System.String,System.String)">
+            <summary>
+            This class represents a scalar meta that is an meta whose items are scalars.
+            </summary>
+            <remarks>
+            Initializes a new instance of the TBdoMetaScalar class.
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="id">The ID to consider.</param>
         </member>
         <member name="M:BindOpen.Data.Meta.TBdoMetaScalar`1.#ctor">
             <summary>
             Initializes a new instance of the TBdoMetaScalar class.
             </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.TBdoMetaScalar`1.#ctor(System.String,System.String)">
-            <summary>
-            Initializes a new instance of the TBdoMetaScalar class.
-            </summary>
-            <param name="name">The name to consider.</param>
-            <param name="id">The ID to consider.</param>
         </member>
         <member name="M:BindOpen.Data.Meta.TBdoMetaScalar`1.ToString">
             <summary>
@@ -5974,10 +6029,39 @@
             <param name="text">The text to consider.</param>
             <returns>Returns the created exp.</returns>
         </member>
+        <member name="M:BindOpen.Data.BdoConditionalExtensions.WithCondition``1(``0,BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.DataOperators,BindOpen.Data.Meta.IBdoMetaData)">
+            <summary>
+            Creates a basic condition from the given data arguments and applies it to the object.
+            </summary>
+            <typeparam name="T">The type of the conditional object.</typeparam>
+            <param name="obj">The conditional object.</param>
+            <param name="arg1">The first data argument.</param>
+            <param name="ope">The operator to apply.</param>
+            <param name="arg2">The optional second data argument.</param>
+            <returns>Returns the object with the condition applied.</returns>
+        </member>
+        <member name="M:BindOpen.Data.BdoConditionalExtensions.WithCondition``1(``0,BindOpen.Data.Objects.IBdoExpression)">
+            <summary>
+            Creates a condition from the given expression and applies it to the object.
+            </summary>
+            <typeparam name="T">The type of the conditional object.</typeparam>
+            <param name="obj">The conditional object.</param>
+            <param name="exp">The expression to wrap in the condition.</param>
+            <returns>Returns the object with the condition applied.</returns>
+        </member>
         <member name="T:BindOpen.Data.BdoDescribedExtensions">
             <summary>
             This interface defines an described data item.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.BdoDescribedExtensions.AddDescription``1(``0,System.Collections.Generic.KeyValuePair{System.String,System.String})">
+            <summary>
+            Adds a description entry to the described object.
+            </summary>
+            <typeparam name="T">The type of the described object.</typeparam>
+            <param name="obj">The described object.</param>
+            <param name="item">The description entry to add.</param>
+            <returns>Returns the object with the description entry added.</returns>
         </member>
         <member name="M:BindOpen.Data.BdoDescribedExtensions.WithDescription``1(``0,System.String)">
             <summary>
@@ -6007,6 +6091,15 @@
             <summary>
             This interface defines an described data item.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.BdoTitledExtensions.AddTitle``1(``0,System.Collections.Generic.KeyValuePair{System.String,System.String})">
+            <summary>
+            Adds a title entry to the titled object.
+            </summary>
+            <typeparam name="T">The type of the titled object.</typeparam>
+            <param name="obj">The titled object.</param>
+            <param name="item">The title entry to add.</param>
+            <returns>Returns the object with the title entry added.</returns>
         </member>
         <member name="M:BindOpen.Data.BdoTitledExtensions.WithTitle``1(``0,System.String)">
             <summary>
@@ -6838,6 +6931,15 @@
             This static class provides methods to handle conditions.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.IBdoConditionalExtensions.WithCondition``1(``0,BindOpen.Data.Conditions.IBdoCondition)">
+            <summary>
+            Assigns the given condition to the conditional object.
+            </summary>
+            <typeparam name="T">The type of the conditional object.</typeparam>
+            <param name="obj">The conditional object.</param>
+            <param name="condition">The condition to assign.</param>
+            <returns>Returns the object with the condition assigned.</returns>
+        </member>
         <member name="T:BindOpen.Data.IBdoConfigurableExtensions">
             <summary>
             This interface defines an named data item.
@@ -6856,10 +6958,28 @@
             
             </summary>
         </member>
+        <member name="M:BindOpen.Data.IBdoDefinableExtensions.WithDefinition``1(``0,System.String)">
+            <summary>
+            Assigns the given definition unique name to the definable object.
+            </summary>
+            <typeparam name="T">The type of the definable object.</typeparam>
+            <param name="obj">The definable object.</param>
+            <param name="definitionUniqueName">The unique name of the definition to assign.</param>
+            <returns>Returns the object with the definition unique name assigned.</returns>
+        </member>
         <member name="T:BindOpen.Data.IBdoDescribedExtensions">
             <summary>
             This interface defines an described data item.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.IBdoDescribedExtensions.WithDescription``1(``0,BindOpen.Data.Objects.ITBdoDictionary{System.String})">
+            <summary>
+            Assigns the given description dictionary to the described object.
+            </summary>
+            <typeparam name="T">The type of the described object.</typeparam>
+            <param name="obj">The described object.</param>
+            <param name="dictionary">The description dictionary to assign.</param>
+            <returns>Returns the object with the description assigned.</returns>
         </member>
         <member name="M:BindOpen.Data.IBdoDescribedExtensions.GetDescriptionText``1(``0,System.String,System.String)">
             <summary>
@@ -6885,6 +7005,15 @@
             <param name="date"></param>
             <returns></returns>
         </member>
+        <member name="M:BindOpen.Data.IBdoReferencedExtensions.OfReference``1(``0,System.String)">
+            <summary>
+            Determines whether the referenced object matches the given reference identifier.
+            </summary>
+            <typeparam name="T">The type of the referenced object.</typeparam>
+            <param name="obj">The referenced object.</param>
+            <param name="reference">The reference identifier to compare against.</param>
+            <returns>Returns true if the object matches the given reference.</returns>
+        </member>
         <member name="T:BindOpen.Data.IBdoRuntimeTypedExtensions">
             <summary>
             This interface defines an named data item.
@@ -6901,6 +7030,15 @@
             <summary>
             This interface defines an described data item.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.IBdoTitledExtensions.WithTitle``1(``0,BindOpen.Data.Objects.ITBdoDictionary{System.String})">
+            <summary>
+            Assigns the given title dictionary to the titled object.
+            </summary>
+            <typeparam name="T">The type of the titled object.</typeparam>
+            <param name="obj">The titled object.</param>
+            <param name="dictionary">The title dictionary to assign.</param>
+            <returns>Returns the object with the title assigned.</returns>
         </member>
         <member name="M:BindOpen.Data.IBdoTitledExtensions.GetTitleText``1(``0,System.String,System.String)">
             <summary>
@@ -6997,6 +7135,15 @@
             <param name="obj">The obj parameter.</param>
             <param name="groupId"></param>
         </member>
+        <member name="M:BindOpen.Data.IGroupedExtensions.OfGroup``1(``0,System.String)">
+            <summary>
+            Determines whether the grouped object belongs to the given group.
+            </summary>
+            <typeparam name="T">The type of the grouped object.</typeparam>
+            <param name="obj">The grouped object.</param>
+            <param name="groupId">The group identifier to compare against.</param>
+            <returns>Returns true if the object belongs to the given group.</returns>
+        </member>
         <member name="T:BindOpen.Data.IIdentifiedExtensions">
             <summary>
             This interface defines an identified data item.
@@ -7045,6 +7192,24 @@
             This static class provides methods to handle conditions.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.IResultItemExtensions.WithKey``1(``0,System.String)">
+            <summary>
+            Assigns the given key to the result item.
+            </summary>
+            <typeparam name="T">The type of the result item.</typeparam>
+            <param name="obj">The result item.</param>
+            <param name="key">The key to assign.</param>
+            <returns>Returns the result item with the key assigned.</returns>
+        </member>
+        <member name="M:BindOpen.Data.IResultItemExtensions.WithStatus``1(``0,BindOpen.Data.ResourceStatus)">
+            <summary>
+            Assigns the given status to the result item.
+            </summary>
+            <typeparam name="T">The type of the result item.</typeparam>
+            <param name="obj">The result item.</param>
+            <param name="status">The status to assign.</param>
+            <returns>Returns the result item with the status assigned.</returns>
+        </member>
         <member name="T:BindOpen.Data.ITChildExtensions">
             <summary>
             This static class provides extension methods for the ITChild interface.
@@ -7081,6 +7246,15 @@
             <summary>
             This interface defines an described data item.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.ITitledExtensions.WithTitle``1(``0,System.String)">
+            <summary>
+            Assigns the given title text to the titled object.
+            </summary>
+            <typeparam name="T">The type of the titled object.</typeparam>
+            <param name="obj">The titled object.</param>
+            <param name="text">The title text to assign.</param>
+            <returns>Returns the object with the title assigned.</returns>
         </member>
         <member name="T:BindOpen.Data.ITSingleChildParentExtensions">
             <summary>
@@ -8286,6 +8460,11 @@
             This interface defines an object that can be activable.
             </summary>
         </member>
+        <member name="P:BindOpen.Data.IActivable.IsActive">
+            <summary>
+            Gets or sets a value indicating whether the object is active.
+            </summary>
+        </member>
         <member name="T:BindOpen.Data.IBdoConditional">
             <summary>
             This interface defines an object that can be conditional.
@@ -8527,6 +8706,16 @@
             This interface defines a conditional object.
             </summary>
         </member>
+        <member name="P:BindOpen.Data.IResultItem.Key">
+            <summary>
+            Gets or sets the key of the result item.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.IResultItem.Status">
+            <summary>
+            Gets or sets the status of the result item.
+            </summary>
+        </member>
         <member name="T:BindOpen.Data.ITBdoGroupsOf`1">
             <summary>
             This interface defines a group.
@@ -8640,6 +8829,83 @@
             <summary>
             This interface defines an described data item.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.ITParentExtensions.Children``1(BindOpen.Data.ITParent{``0},System.Predicate{``0},System.Boolean)">
+            <summary>
+            Returns the children of the given parent, optionally filtered and searched recursively.
+            </summary>
+            <typeparam name="T">The type of the referenced children.</typeparam>
+            <param name="parent">The parent object.</param>
+            <param name="filter">The optional filter to apply to the children.</param>
+            <param name="isRecursive">Whether to search recursively through the children.</param>
+            <returns>Returns the matching children.</returns>
+        </member>
+        <member name="M:BindOpen.Data.ITParentExtensions.Child``1(BindOpen.Data.ITParent{``0},System.Predicate{``0},System.Boolean)">
+            <summary>
+            Returns the first child of the given parent matching the optional filter.
+            </summary>
+            <typeparam name="T">The type of the referenced children.</typeparam>
+            <param name="parent">The parent object.</param>
+            <param name="filter">The optional filter to apply to the children.</param>
+            <param name="isRecursive">Whether to search recursively through the children.</param>
+            <returns>Returns the matching child or default if not found.</returns>
+        </member>
+        <member name="M:BindOpen.Data.ITParentExtensions.HasChild``1(BindOpen.Data.ITParent{``0},System.Predicate{``0},System.Boolean)">
+            <summary>
+            Determines whether the given parent has at least one child matching the optional filter.
+            </summary>
+            <typeparam name="T">The type of the referenced children.</typeparam>
+            <param name="parent">The parent object.</param>
+            <param name="filter">The optional filter to apply to the children.</param>
+            <param name="isRecursive">Whether to search recursively through the children.</param>
+            <returns>Returns true if the parent has a matching child.</returns>
+        </member>
+        <member name="M:BindOpen.Data.ITParentExtensions.Children``1(BindOpen.Data.ITParent{``0},System.Boolean)">
+            <summary>
+            Returns the children of the given parent, optionally searched recursively.
+            </summary>
+            <typeparam name="T">The type of the referenced children.</typeparam>
+            <param name="parent">The parent object.</param>
+            <param name="isRecursive">Whether to search recursively through the children.</param>
+            <returns>Returns the children.</returns>
+        </member>
+        <member name="M:BindOpen.Data.ITParentExtensions.FirstChild``1(BindOpen.Data.ITParent{``0})">
+            <summary>
+            Returns the first child of the given parent.
+            </summary>
+            <typeparam name="T">The type of the referenced children.</typeparam>
+            <param name="parent">The parent object.</param>
+            <returns>Returns the first child or default if not found.</returns>
+        </member>
+        <member name="M:BindOpen.Data.ITParentExtensions.Child``1(BindOpen.Data.ITParent{``0},System.String,System.Boolean)">
+            <summary>
+            Returns the child of the given parent with the given identifier.
+            </summary>
+            <typeparam name="T">The type of the referenced children.</typeparam>
+            <param name="parent">The parent object.</param>
+            <param name="id">The identifier of the child to find.</param>
+            <param name="isRecursive">Whether to search recursively through the children.</param>
+            <returns>Returns the matching child or default if not found.</returns>
+        </member>
+        <member name="M:BindOpen.Data.ITParentExtensions.WithChildren``2(``0,``1[])">
+            <summary>
+            Assigns the given children to the parent object.
+            </summary>
+            <typeparam name="TParent">The type of the parent.</typeparam>
+            <typeparam name="TChild">The type of the referenced children.</typeparam>
+            <param name="parent">The parent object.</param>
+            <param name="children">The children to assign.</param>
+            <returns>Returns the parent with the children assigned.</returns>
+        </member>
+        <member name="M:BindOpen.Data.ITParentExtensions.AddChildren``2(``0,``1[])">
+            <summary>
+            Adds the given children to the parent object.
+            </summary>
+            <typeparam name="TParent">The type of the parent.</typeparam>
+            <typeparam name="TChild">The type of the referenced children.</typeparam>
+            <param name="parent">The parent object.</param>
+            <param name="children">The children to add.</param>
+            <returns>Returns the parent with the children added.</returns>
         </member>
         <member name="T:BindOpen.Data.ReferencedExtensions">
             <summary>
@@ -10708,6 +10974,110 @@
             <summary>
             The scope of the service.
             </summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated._Regex_0">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the _Regex method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated._Regex_0.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex_0.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated._Regex_0.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex_0.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated._Regex_0.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex_0.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex_0.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated._Regex1_1">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the _Regex1 method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated._Regex1_1.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex1_1.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated._Regex1_1.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex1_1.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated._Regex1_1.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex1_1.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex1_1.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex1_1.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated._Regex2_2">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the _Regex2 method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated._Regex2_2.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex2_2.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated._Regex2_2.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex2_2.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated._Regex2_2.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex2_2.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated._Regex2_2.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Utilities">
+            <summary>Helper methods used by generated <see cref="T:System.Text.RegularExpressions.Regex"/>-derived implementations.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_defaultTimeout">
+            <summary>Default timeout value set in <see cref="T:System.AppContext"/>, or <see cref="F:System.Text.RegularExpressions.Regex.InfiniteMatchTimeout"/> if none was set.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_hasTimeout">
+            <summary>Whether <see cref="F:System.Text.RegularExpressions.Generated.Utilities.s_defaultTimeout"/> is non-infinite.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Utilities.IndexOfAnyDigit(System.ReadOnlySpan{System.Char})">
+            <summary>Finds the next index of any character that matches a Unicode digit.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_asciiExceptDigits">
+            <summary>Supports searching for characters in or not in "\0\u0001\u0002\u0003\u0004\u0005\u0006\a\b\t\n\v\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&amp;'()*+,-./:;&lt;=&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f".</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_asciiWordChars">
+            <summary>Supports searching for characters in or not in "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz".</summary>
         </member>
     </members>
 </doc>

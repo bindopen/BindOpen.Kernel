@@ -24,6 +24,13 @@ public static class IBdoReferencedExtensions
         return obj;
     }
 
+    /// <summary>
+    /// Determines whether the referenced object matches the given reference identifier.
+    /// </summary>
+    /// <typeparam name="T">The type of the referenced object.</typeparam>
+    /// <param name="obj">The referenced object.</param>
+    /// <param name="reference">The reference identifier to compare against.</param>
+    /// <returns>Returns true if the object matches the given reference.</returns>
     public static bool OfReference<T>(
         this T obj,
         string reference)

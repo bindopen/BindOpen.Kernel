@@ -230,6 +230,13 @@ namespace BindOpen.Data
             return list;
         }
 
+        /// <summary>
+        /// Adds a new set with the specified name and children to this instance.
+        /// </summary>
+        /// <param name="set">The set to add to.</param>
+        /// <param name="name">The name of the new set.</param>
+        /// <param name="children">The children to add to the new set.</param>
+        /// <returns>Returns the set that has been modified.</returns>
         public static T AddSet<T>(this T set, string name, params object[] children)
             where T : class, IBdoMetaSet
         {

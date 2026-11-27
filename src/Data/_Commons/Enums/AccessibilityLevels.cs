@@ -7,7 +7,7 @@ namespace BindOpen.Data;
 /// This enumerates the possible levels of accesibility.
 /// </summary>
 [Flags]
-[XmlType("AccessibilityLevels", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("AccessibilityLevels", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
 public enum AccessibilityLevels
 {
     /// <summary>

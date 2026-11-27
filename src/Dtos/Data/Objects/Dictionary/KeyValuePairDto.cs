@@ -8,8 +8,8 @@ namespace BindOpen.Data;
 /// <summary>
 /// This class represents a key value pair DTO.
 /// </summary>
-[XmlType("KeyValuePair", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "add.value", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("KeyValuePair", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "add.value", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class KeyValuePairDto
 {
     // --------------------------------------------------

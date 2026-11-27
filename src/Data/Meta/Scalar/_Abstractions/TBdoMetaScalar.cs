@@ -50,11 +50,22 @@ namespace BindOpen.Data.Meta
 
         // Data ----------------------------
 
+        /// <summary>
+        /// Sets the data of this instance.
+        /// </summary>
+        /// <param name="obj">The data to set.</param>
         public void SetData(TItem obj)
         {
             base.SetData(obj);
         }
 
+        /// <summary>
+        /// Returns the item TItem of this instance.
+        /// </summary>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the item of this instance.</returns>
         public new TItem GetData(
             IBdoScope scope,
             IBdoMetaSet varSet,
@@ -63,6 +74,14 @@ namespace BindOpen.Data.Meta
             return base.GetData<TItem>(scope, varSet, log);
         }
 
+        /// <summary>
+        /// Returns the item TItem at the specified index of this instance.
+        /// </summary>
+        /// <param name="index">The index to consider.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the item of this instance.</returns>
         public new TItem GetData(
             int index,
             IBdoScope scope,

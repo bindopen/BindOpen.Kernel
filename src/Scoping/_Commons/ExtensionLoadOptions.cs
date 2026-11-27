@@ -12,7 +12,7 @@ namespace BindOpen.Scoping;
 /// It specifies which sources, assembly references, and kinds of extensions 
 /// should be considered during the discovery process.
 /// </remarks>
-[XmlType("ExtensionLoadOptions", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("ExtensionLoadOptions", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
 public class ExtensionLoadOptions : BdoObject, IExtensionLoadOptions
 {
     // --------------------------------------------------

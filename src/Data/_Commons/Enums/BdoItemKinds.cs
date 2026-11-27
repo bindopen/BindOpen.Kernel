@@ -5,7 +5,7 @@ namespace BindOpen.Data;
 /// <summary>
 /// This enumerates the possible item kinds.
 /// </summary>
-[XmlType("ItemKinds", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("ItemKinds", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
 public enum BdoItemKinds
 {
     /// <summary>

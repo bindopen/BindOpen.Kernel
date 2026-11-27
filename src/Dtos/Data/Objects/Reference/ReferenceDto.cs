@@ -9,8 +9,8 @@ namespace BindOpen.Data;
 /// <summary>
 /// This class represents a reference DTO.
 /// </summary>
-[XmlType("Reference", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "reference", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("Reference", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "reference", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class ReferenceDto : IBdoDto
 {
     // ------------------------------------------

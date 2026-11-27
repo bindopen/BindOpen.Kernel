@@ -1,7 +1,7 @@
 
 # BindOpen.Kernel
 
-![BindOpen logo](https://storage.bindopen.org/img/logos/logo_bindopen.png)
+![BindOpen logo](https://bindopen.blob.core.windows.net/ress/img/logos/logo_bindopen.png)
 
 [![Nuget](https://img.shields.io/nuget/v/BindOpen.Abstractions.svg?style=flat-square)](https://www.nuget.org/packages/BindOpen.Abstractions)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/bindopen/BindOpen.Kernel/blob/master/LICENSE)

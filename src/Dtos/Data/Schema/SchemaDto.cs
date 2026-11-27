@@ -13,8 +13,8 @@ namespace BindOpen.Data.Schema;
 /// <summary>
 /// This class represents a data element schema.
 /// </summary>
-[XmlType("Schema", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "schema", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("Schema", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "schema", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class SchemaDto : IBdoDto, IIdentified
 {
     // --------------------------------------------------

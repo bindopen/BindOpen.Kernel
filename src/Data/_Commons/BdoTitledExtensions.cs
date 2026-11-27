@@ -7,6 +7,13 @@ namespace BindOpen.Data
     /// </summary>
     public static class BdoTitledExtensions
     {
+        /// <summary>
+        /// Adds a title entry to the titled object.
+        /// </summary>
+        /// <typeparam name="T">The type of the titled object.</typeparam>
+        /// <param name="obj">The titled object.</param>
+        /// <param name="item">The title entry to add.</param>
+        /// <returns>Returns the object with the title entry added.</returns>
         public static T AddTitle<T>(
             this T obj,
             KeyValuePair<string, string> item)

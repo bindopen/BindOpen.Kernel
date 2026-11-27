@@ -7,8 +7,8 @@ namespace BindOpen.Scoping.Connectors
     /// <summary>
     /// This class represents a DTO connector dico.
     /// </summary>
-    [XmlType("ConnectorDictionary", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "connector.dico", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("ConnectorDictionary", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+    [XmlRoot(ElementName = "connector.dico", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class ConnectorDictionaryDto
         : TBdoExtensionDictionaryDto<ConnectorDefinitionDto>
     {

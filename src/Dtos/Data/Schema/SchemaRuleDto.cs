@@ -11,8 +11,8 @@ namespace BindOpen.Data.Schema;
 /// This class represents a schema rule.
 /// A schema rule defines a check applied to a data element, with a resulting code, event level and messages.
 /// </summary>
-[XmlType("rule", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "rule", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("rule", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "rule", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class SchemaRuleDto
 {
     // --------------------------------------------------

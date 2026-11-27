@@ -7,8 +7,8 @@ namespace BindOpen.Logging.Events;
 /// <summary>
 /// This class represents a conditional event.
 /// </summary>
-[XmlType("ConditionalEvent", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "event", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("ConditionalEvent", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "event", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class ConditionalEventDto : EventDto
 {
     // ------------------------------------------

@@ -8,8 +8,8 @@ namespace BindOpen.Data.Conditions;
 /// This is the base class of the condition hierarchy:
 /// <see cref="BasicConditionDto"/>, <see cref="CompositeConditionDto"/> and <see cref="ExpressionConditionDto"/>.
 /// </summary>
-[XmlType("Condition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "condition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("Condition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "condition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 [XmlInclude(typeof(BasicConditionDto))]
 [XmlInclude(typeof(CompositeConditionDto))]
 [XmlInclude(typeof(ExpressionConditionDto))]

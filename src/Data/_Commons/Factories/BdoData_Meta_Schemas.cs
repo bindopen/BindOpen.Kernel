@@ -65,6 +65,13 @@ public static partial class BdoData
         return schema;
     }
 
+    /// <summary>
+    /// Creates a schema of the specified type.
+    /// </summary>
+    /// <typeparam name="T">The type of the schema to create.</typeparam>
+    /// <param name="name">The name of the schema, if any.</param>
+    /// <param name="type">The type of the data item expected by the schema.</param>
+    /// <returns>Returns the created schema.</returns>
     public static T NewSchema<T>(
         string name,
         Type type)

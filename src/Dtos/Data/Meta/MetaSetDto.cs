@@ -8,8 +8,8 @@ namespace BindOpen.Data.Meta
     /// <summary>
     /// This class represents a meta set DTO.
     /// </summary>
-    [XmlType("MetaSet", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-    [XmlRoot("set", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("MetaSet", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+    [XmlRoot("set", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class MetaSetDto : MetaDataDto, IBdoDto
     {
         // -------------------------------------------------------
