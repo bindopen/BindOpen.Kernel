@@ -21,10 +21,10 @@ public class BdoExtensionStore : BdoObject, IBdoExtensionStore
 
     #region Variables
 
-    private readonly Dictionary<string, IBdoConnectorDefinition> _connectorDictionary = new();
-    private readonly Dictionary<string, IBdoEntityDefinition> _entityDictionary = new();
-    private readonly Dictionary<string, IBdoFunctionDefinition> _functionDictionary = new();
-    private readonly Dictionary<string, IBdoTaskDefinition> _taskDictionary = new();
+    private readonly Dictionary<string, IBdoConnectorDefinition> _connectorDictionary = [];
+    private readonly Dictionary<string, IBdoEntityDefinition> _entityDictionary = [];
+    private readonly Dictionary<string, IBdoFunctionDefinition> _functionDictionary = [];
+    private readonly Dictionary<string, IBdoTaskDefinition> _taskDictionary = [];
 
     #endregion
 

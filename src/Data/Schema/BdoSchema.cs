@@ -75,7 +75,7 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     {
         _children?.Remove(filter);
 
-        if (isRecursive && _children?.Any() == true)
+        if (isRecursive && _children?.Count > 0)
         {
             foreach (var child in _children)
             {

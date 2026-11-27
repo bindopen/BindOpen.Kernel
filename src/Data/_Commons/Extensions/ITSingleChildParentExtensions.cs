@@ -15,10 +15,7 @@ public static class ITSingleChildParentExtensions
         where Q : ITSingleChildParent<T>
         where T : IReferenced
     {
-        if (item != null)
-        {
-            item.Child = child;
-        }
+        item?.Child = child;
 
         return item;
     }

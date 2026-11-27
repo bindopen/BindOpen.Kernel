@@ -43,7 +43,7 @@ public static partial class StringHelper
         if (st.Length >= 2 && st.StartsWith(quote.ToString()) && st.EndsWith(quote.ToString()))
         {
             string quotes = string.Concat(quote, quote);
-            var inner = st.Length > 2 ? st.Substring(1, st.Length - 2) : string.Empty;
+            var inner = st.Length > 2 ? st[1..^1] : string.Empty;
             st = inner.Replace(quotes, quote.ToString());
         }
         return st;

@@ -16,10 +16,7 @@ public static class IBdoUsingExtensions
         params string[] usedItemIds)
         where T : IBdoUsing
     {
-        if (obj != null)
-        {
-            obj.UsedItemIds = usedItemIds;
-        }
+        obj?.UsedItemIds = usedItemIds;
         return obj;
     }
 }

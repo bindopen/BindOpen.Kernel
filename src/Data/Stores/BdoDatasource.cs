@@ -24,7 +24,14 @@ namespace BindOpen.Data.Stores
         [BdoProperty("connectionString")]
         public string ConnectionString { get; set; }
 
-        public new IBdoMetaSet Detail { get => base.Detail; set { base.Detail = value as BdoMetaSet; } }
+        public new IBdoMetaSet Detail
+        {
+            get => base.Detail;
+            set
+            {
+                base.Detail = value as BdoMetaSet;
+            }
+        }
 
         #endregion
 

@@ -17,10 +17,7 @@ public static class IActivableExtensions
         bool active = true)
         where T : IActivable
     {
-        if (obj != null)
-        {
-            obj.IsActive = active;
-        }
+        obj?.IsActive = active;
 
         return obj;
     }

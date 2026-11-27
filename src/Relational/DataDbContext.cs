@@ -157,10 +157,7 @@ public partial class DataDbContext : DbContext
         ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;
     }
 
-    /// <summary>
-    /// The connection string of the database to consider.
-    /// </summary>
-    private string _connectionString;
+    private readonly string _connectionString;
 
     /// <summary>
     /// Instantiates a new instance of the DataDbContext class from a connection string.

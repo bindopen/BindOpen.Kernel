@@ -21,10 +21,7 @@ public static partial class BdoDataTypedExtensions
         DataValueTypes valueType)
         where T : IBdoDataTyped
     {
-        if (dataTyped != null)
-        {
-            dataTyped.DataType = BdoData.NewDataType(valueType);
-        }
+        dataTyped?.DataType = BdoData.NewDataType(valueType);
 
         return dataTyped;
     }
@@ -41,10 +38,7 @@ public static partial class BdoDataTypedExtensions
         Type type)
         where T : IBdoDataTyped
     {
-        if (dataTyped != null)
-        {
-            dataTyped.DataType = BdoData.NewDataType(type);
-        }
+        dataTyped?.DataType = BdoData.NewDataType(type);
 
         return dataTyped;
     }
@@ -59,10 +53,7 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        if (dataTyped != null)
-        {
-            dataTyped.DataType = BdoData.NewDataType<T>();
-        }
+        dataTyped?.DataType = BdoData.NewDataType<T>();
 
         return dataTyped;
     }
@@ -81,10 +72,7 @@ public static partial class BdoDataTypedExtensions
         string definitionUniqueName = null)
         where T : IBdoDataTyped
     {
-        if (dataTyped != null)
-        {
-            dataTyped.DataType = BdoData.NewDataType(definitionExtensionKind, definitionUniqueName);
-        }
+        dataTyped?.DataType = BdoData.NewDataType(definitionExtensionKind, definitionUniqueName);
 
         return dataTyped;
     }
@@ -112,10 +100,7 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        if (dataTyped != null)
-        {
-            dataTyped.DataType = BdoData.NewDataType(DataValueTypes.Null);
-        }
+        dataTyped?.DataType = BdoData.NewDataType(DataValueTypes.Null);
 
         return dataTyped;
     }
@@ -130,10 +115,7 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        if (dataTyped != null)
-        {
-            dataTyped.DataType = BdoData.NewDataType(DataValueTypes.Text);
-        }
+        dataTyped?.DataType = BdoData.NewDataType(DataValueTypes.Text);
 
         return dataTyped;
     }
@@ -148,10 +130,7 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        if (dataTyped != null)
-        {
-            dataTyped.DataType = BdoData.NewDataType(DataValueTypes.Binary);
-        }
+        dataTyped?.DataType = BdoData.NewDataType(DataValueTypes.Binary);
 
         return dataTyped;
     }
@@ -166,10 +145,7 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        if (dataTyped != null)
-        {
-            dataTyped.DataType = BdoData.NewDataType(DataValueTypes.Boolean);
-        }
+        dataTyped?.DataType = BdoData.NewDataType(DataValueTypes.Boolean);
 
         return dataTyped;
     }
@@ -184,10 +160,7 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        if (dataTyped != null)
-        {
-            dataTyped.DataType = BdoData.NewDataType(DataValueTypes.Integer);
-        }
+        dataTyped?.DataType = BdoData.NewDataType(DataValueTypes.Integer);
 
         return dataTyped;
     }
@@ -202,10 +175,7 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        if (dataTyped != null)
-        {
-            dataTyped.DataType = BdoData.NewDataType(DataValueTypes.Number);
-        }
+        dataTyped?.DataType = BdoData.NewDataType(DataValueTypes.Number);
 
         return dataTyped;
     }

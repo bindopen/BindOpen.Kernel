@@ -52,9 +52,9 @@ public static class BdoDatasourceDepotExtensions
         params object[] tokens)
         where T : IBdoDatasourceDepot
     {
-        if (tokens?.Any() != true)
+        if (!(tokens?.Length > 0))
         {
-            tokens = new object[] { "^$datasources" };
+            tokens = ["^$datasources"];
         }
 
         if (depot != null && settings != null)

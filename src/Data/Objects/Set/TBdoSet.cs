@@ -131,7 +131,7 @@ namespace BindOpen.Data
         /// <remarks>The new item must have a name.</remarks>
         public virtual T Insert(T item)
         {
-            _items ??= new List<T>();
+            _items ??= [];
 
             var key = item?.Key();
             Remove(key);
@@ -173,7 +173,7 @@ namespace BindOpen.Data
         /// <returns>Returns true if the instance has an item with the specified name.</returns>
         public bool Has(string key = null)
         {
-            if (key == null) return _items?.Any() == true;
+            if (key == null) return _items?.Count > 0;
             return _items?.Any(p => p.BdoKeyEquals(key)) == true;
         }
 

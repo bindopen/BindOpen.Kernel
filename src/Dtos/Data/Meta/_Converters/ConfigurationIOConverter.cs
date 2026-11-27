@@ -61,7 +61,7 @@ public static class ConfigurationIOConverter
     {
         if (dto == null) return null;
 
-        BdoConfiguration poco = new();
+        BdoConfiguration poco = [];
         poco.UpdateFromDto(dto);
 
         return poco;

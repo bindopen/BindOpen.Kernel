@@ -18,7 +18,7 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive = true,
         Predicate<IBdoLogEvent> filter = null)
     {
-        return (log as IBdoCompleteLog)?.Events(q => q.Kind == BdoEventKinds.Checkpoint && (filter?.Invoke(q) != false), isRecursive) ?? Enumerable.Empty<IBdoLogEvent>();
+        return (log as IBdoCompleteLog)?.Events(q => q.Kind == BdoEventKinds.Checkpoint && (filter?.Invoke(q) != false), isRecursive) ?? [];
     }
 
     /// <summary>
@@ -29,7 +29,7 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive = true,
         Predicate<IBdoLogEvent> filter = null)
     {
-        return (log as IBdoCompleteLog)?.Events(q => q.Kind == BdoEventKinds.Error && (filter?.Invoke(q) != false), isRecursive) ?? Enumerable.Empty<IBdoLogEvent>();
+        return (log as IBdoCompleteLog)?.Events(q => q.Kind == BdoEventKinds.Error && (filter?.Invoke(q) != false), isRecursive) ?? [];
     }
 
     /// <summary>
@@ -40,7 +40,7 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive = true,
         Predicate<IBdoLogEvent> filter = null)
     {
-        return (log as IBdoCompleteLog)?.Events(q => q.Kind == BdoEventKinds.Exception && (filter?.Invoke(q) != false), isRecursive) ?? Enumerable.Empty<IBdoLogEvent>();
+        return (log as IBdoCompleteLog)?.Events(q => q.Kind == BdoEventKinds.Exception && (filter?.Invoke(q) != false), isRecursive) ?? [];
     }
 
     /// <summary>
@@ -51,7 +51,7 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive = true,
         Predicate<IBdoLogEvent> filter = null)
     {
-        return (log as IBdoCompleteLog)?.Events(q => q.Kind == BdoEventKinds.Message && (filter?.Invoke(q) != false), isRecursive) ?? Enumerable.Empty<IBdoLogEvent>();
+        return (log as IBdoCompleteLog)?.Events(q => q.Kind == BdoEventKinds.Message && (filter?.Invoke(q) != false), isRecursive) ?? [];
     }
 
     /// <summary>
@@ -62,6 +62,6 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive = true,
         Predicate<IBdoLogEvent> filter = null)
     {
-        return (log as IBdoCompleteLog)?.Events(q => q.Kind == BdoEventKinds.Warning && (filter?.Invoke(q) != false), isRecursive) ?? Enumerable.Empty<IBdoLogEvent>();
+        return (log as IBdoCompleteLog)?.Events(q => q.Kind == BdoEventKinds.Warning && (filter?.Invoke(q) != false), isRecursive) ?? [];
     }
 }

@@ -39,9 +39,9 @@ public static partial class BdoData
     public static TBdoDictionary<T> NewDictionary<T>(params (string Key, T Value)[] pairs)
     {
         var dico = new TBdoDictionary<T>();
-        foreach (var pair in pairs)
+        foreach (var (Key, Value) in pairs)
         {
-            dico.Add(pair.Key, pair.Value);
+            dico.Add(Key, Value);
         }
 
         return dico;

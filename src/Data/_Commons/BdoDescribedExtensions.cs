@@ -32,10 +32,7 @@ namespace BindOpen.Data
             string st)
             where T : IBdoDescribed
         {
-            if (obj != null)
-            {
-                obj.Description = BdoData.NewDictionary<string>(st);
-            }
+            obj?.Description = BdoData.NewDictionary<string>(st);
 
             return obj;
         }
@@ -51,10 +48,7 @@ namespace BindOpen.Data
             params KeyValuePair<string, string>[] pairs)
             where T : IBdoDescribed
         {
-            if (obj != null)
-            {
-                obj.Description = BdoData.NewDictionary<string>(pairs);
-            }
+            obj?.Description = BdoData.NewDictionary<string>(pairs);
 
             return obj;
         }
@@ -70,10 +64,7 @@ namespace BindOpen.Data
             params (string Key, string Value)[] pairs)
             where T : IBdoDescribed
         {
-            if (obj != null)
-            {
-                obj.Description = BdoData.NewDictionary<string>(pairs);
-            }
+            obj?.Description = BdoData.NewDictionary<string>(pairs);
 
             return obj;
         }

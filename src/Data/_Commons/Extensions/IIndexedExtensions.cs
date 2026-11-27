@@ -15,10 +15,7 @@ public static class IIndexedExtensions
         int? index)
         where T : IIndexed
     {
-        if (obj != null)
-        {
-            obj.Index = index;
-        }
+        obj?.Index = index;
 
         return obj;
     }

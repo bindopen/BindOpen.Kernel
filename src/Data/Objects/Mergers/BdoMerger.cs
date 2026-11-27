@@ -127,8 +127,8 @@ namespace BindOpen.Data
         {
             var obj = new BdoMerger()
             {
-                AddedValues = new List<string>(AddedValues),
-                RemovedValues = new List<string>(RemovedValues),
+                AddedValues = [.. AddedValues],
+                RemovedValues = [.. RemovedValues],
             };
 
             return obj;

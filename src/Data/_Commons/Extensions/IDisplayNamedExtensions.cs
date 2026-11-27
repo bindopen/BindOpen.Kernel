@@ -16,10 +16,7 @@ public static class IDisplayNamedExtensions
         string displayName)
         where T : IDisplayNamed
     {
-        if (obj != null)
-        {
-            obj.DisplayName = displayName;
-        }
+        obj?.DisplayName = displayName;
 
         return obj;
     }

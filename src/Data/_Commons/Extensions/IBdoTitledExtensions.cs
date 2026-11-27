@@ -13,10 +13,7 @@ public static class IBdoTitledExtensions
         ITBdoDictionary<string> dictionary)
         where T : IBdoTitled
     {
-        if (obj != null)
-        {
-            obj.Title = dictionary;
-        }
+        obj?.Title = dictionary;
 
         return obj;
     }

@@ -15,10 +15,7 @@ public static class IUniqueNamedExtensions
         string name)
         where T : IUniqueNamed
     {
-        if (obj != null)
-        {
-            obj.UniqueName = name;
-        }
+        obj?.UniqueName = name;
 
         return obj;
     }

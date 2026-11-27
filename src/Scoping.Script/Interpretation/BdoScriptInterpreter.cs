@@ -262,6 +262,12 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
             // The reference points to a meta-data object that needs extraction
             case BdoReferenceKind.MetaData:
                 return reference?.MetaData?.GetData(_scope, varSet, log);
+            case BdoReferenceKind.Any:
+                break;
+            case BdoReferenceKind.None:
+                break;
+            case null:
+                break;
         }
 
         return null;
@@ -347,7 +353,7 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
 
         script = script.Trim();
         // if the script word begins and ends with a quote then it is a constant
-        if (script.StartsWith("'") && script.Trim().EndsWith("'"))
+        if (script.StartsWith('\'') && script.Trim().EndsWith('\''))
         {
             index = script.Length;
         }

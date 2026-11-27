@@ -64,7 +64,7 @@ public static class IBdoMetaSetExtensions
         this IBdoMetaSet set,
         string groupId)
     {
-        return set?.Where(p => p.OfGroup(groupId)) ?? Enumerable.Empty<IBdoMetaData>();
+        return set?.Where(p => p.OfGroup(groupId)) ?? [];
     }
 
     /// <summary>

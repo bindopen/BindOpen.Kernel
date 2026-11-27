@@ -39,10 +39,7 @@ namespace BindOpen.Data.Meta.Reflection
             {
                 meta = obj as IBdoMetaData;
 
-                if (meta != null)
-                {
-                    meta.Name = name;
-                }
+                meta?.Name = name;
             }
             else
             {

@@ -160,7 +160,10 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// 
         /// </summary>
-        public BdoMetaDataKind MetaDataKind => BdoMetaDataKind.Set;
+        public BdoMetaDataKind MetaDataKind
+        {
+            get => BdoMetaDataKind.Set;
+        }
 
         /// <summary>
         /// 
@@ -341,7 +344,7 @@ namespace BindOpen.Data.Meta
         public bool GetConditionValue(
             IBdoMetaSet varSet = null,
             IBdoLog log = null)
-            => GetConditionValue(Scope, varSet = null, log = null);
+            => GetConditionValue(Scope, varSet, log);
 
         #endregion
 

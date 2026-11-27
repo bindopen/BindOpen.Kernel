@@ -17,10 +17,7 @@ public static class IGroupedExtensions
         string groupId)
         where T : IGrouped
     {
-        if (obj != null)
-        {
-            obj.GroupId = groupId;
-        }
+        obj?.GroupId = groupId;
 
         return obj;
     }

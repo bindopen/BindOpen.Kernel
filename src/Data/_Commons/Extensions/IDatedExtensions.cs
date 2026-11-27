@@ -18,10 +18,7 @@ public static class IDatedExtensions
         DateTime? date)
         where T : IDated
     {
-        if (obj != null)
-        {
-            obj.CreationDate = date;
-        }
+        obj?.CreationDate = date;
 
         return obj;
     }
@@ -37,10 +34,7 @@ public static class IDatedExtensions
         DateTime? date)
         where T : IDated
     {
-        if (obj != null)
-        {
-            obj.LastModificationDate = date;
-        }
+        obj?.LastModificationDate = date;
 
         return obj;
     }

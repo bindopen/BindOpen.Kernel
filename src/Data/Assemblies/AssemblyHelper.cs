@@ -65,7 +65,7 @@ public static class AssemblyHelper
         this Assembly[] assemblies)
     {
         return assemblies?.Select(q => BdoData.Assembly(q))
-            .Cast<IBdoAssemblyReference>() ?? Enumerable.Empty<IBdoAssemblyReference>();
+            .Cast<IBdoAssemblyReference>() ?? [];
     }
 
     /// <summary>
@@ -77,7 +77,7 @@ public static class AssemblyHelper
         this AssemblyName[] assemblies)
     {
         return assemblies?.Select(q => BdoData.Assembly(q.Name, q.Version))
-            .Cast<IBdoAssemblyReference>() ?? Enumerable.Empty<IBdoAssemblyReference>();
+            .Cast<IBdoAssemblyReference>() ?? [];
     }
 
     // Create instance

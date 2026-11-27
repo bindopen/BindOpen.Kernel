@@ -67,7 +67,7 @@ public static class ScriptwordIOConverter
     {
         if (dto == null) return null;
 
-        BdoScriptword poco = new();
+        BdoScriptword poco = [];
         poco.UpdateFromDto(dto);
 
         return poco;

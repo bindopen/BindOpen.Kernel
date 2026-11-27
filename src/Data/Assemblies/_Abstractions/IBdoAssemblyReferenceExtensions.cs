@@ -21,10 +21,7 @@ public static partial class IBdoAssemblyReferenceExtensions
         string alias)
         where T : IBdoAssemblyReference
     {
-        if (reference != null)
-        {
-            reference.Alias = alias;
-        }
+        reference?.Alias = alias;
         return reference;
     }
 
@@ -40,10 +37,7 @@ public static partial class IBdoAssemblyReferenceExtensions
         Version assemblyVersion)
         where T : IBdoAssemblyReference
     {
-        if (reference != null)
-        {
-            reference.AssemblyVersion = assemblyVersion;
-        }
+        reference?.AssemblyVersion = assemblyVersion;
         return reference;
     }
 
@@ -59,10 +53,7 @@ public static partial class IBdoAssemblyReferenceExtensions
         string assemblyFileName)
         where T : IBdoAssemblyReference
     {
-        if (reference != null)
-        {
-            reference.AssemblyFileName = assemblyFileName;
-        }
+        reference?.AssemblyFileName = assemblyFileName;
         return reference;
     }
 }

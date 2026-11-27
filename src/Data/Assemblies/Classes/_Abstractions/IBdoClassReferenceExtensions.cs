@@ -20,10 +20,7 @@ public static partial class IBdoClassReferenceExtensions
         string className)
         where T : IBdoClassReference
     {
-        if (obj != null)
-        {
-            obj.ClassName = className;
-        }
+        obj?.ClassName = className;
         return obj;
     }
 

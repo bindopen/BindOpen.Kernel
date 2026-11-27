@@ -96,7 +96,7 @@ public static class LogDbConverter
             .WithDescription(dbItem.Description)
             .WithDetail(dbItem.Detail.ToPoco())
             .WithExecution(dbItem.ProcessExecution.ToPoco())
-            .WithEvents(dbItem.Events.Select(q => q.ToPoco()).ToArray())
+            .WithEvents([.. dbItem.Events.Select(q => q.ToPoco())])
             .WithId(dbItem.Identifier)
             .WithName(dbItem.Name)
             .WithResultCode(dbItem.ResultCode)

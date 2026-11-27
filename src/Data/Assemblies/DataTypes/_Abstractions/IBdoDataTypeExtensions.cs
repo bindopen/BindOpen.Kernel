@@ -21,10 +21,7 @@ public static class IBdoDataTypeExtensions
         DataValueTypes valueType)
         where T : IBdoDataType
     {
-        if (dataType != null)
-        {
-            dataType.ValueType = valueType;
-        }
+        dataType?.ValueType = valueType;
 
         return dataType;
     }

@@ -19,7 +19,7 @@ namespace BindOpen.Data.Stores
         /// <summary>
         /// The set of depots of this instance.
         /// </summary>
-        public Dictionary<Type, IBdoDepot> Depots { get; } = new Dictionary<Type, IBdoDepot>();
+        public Dictionary<Type, IBdoDepot> Depots { get; } = [];
 
         #endregion
 

@@ -24,8 +24,7 @@ public static partial class BdoMetaDataExtensions
     {
         if (meta != null)
         {
-            areas ??= new[] { nameof(DataAreaKind.Any) };
-            updateModes ??= new[] { UpdateModes.Incremental_AddMissingInTarget, UpdateModes.Incremental_UpdateCommon };
+            updateModes ??= [UpdateModes.Incremental_AddMissingInTarget, UpdateModes.Incremental_UpdateCommon];
 
             if (updateModes.Has(UpdateModes.Incremental_UpdateCommon))
             {
@@ -69,10 +68,7 @@ public static partial class BdoMetaDataExtensions
         string label)
         where T : IBdoMetaData
     {
-        if (meta != null)
-        {
-            meta.GetOrAddSpec().Label = label;
-        }
+        meta?.GetOrAddSpec().Label = label;
 
         return meta;
     }
@@ -85,10 +81,7 @@ public static partial class BdoMetaDataExtensions
         LabelFormats label)
         where T : IBdoMetaData
     {
-        if (meta != null)
-        {
-            meta.GetOrAddSpec().Label = label.GetScript();
-        }
+        meta?.GetOrAddSpec().Label = label.GetScript();
 
         return meta;
     }
@@ -144,7 +137,7 @@ public static partial class BdoMetaDataExtensions
     {
         if (meta is IBdoMetaSet metaSet)
         {
-            return metaSet.ToList();
+            return [.. metaSet];
         }
 
         return null;

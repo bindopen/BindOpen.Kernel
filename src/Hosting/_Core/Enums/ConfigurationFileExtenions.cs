@@ -10,9 +10,9 @@ public enum ConfigurationFileExtenions
 {
     None = 0,
 
-    Json = 0x1,
+    Json = 1,
 
-    Xml = 0x1 >> 1,
+    Xml = 2,
 
     Any = Json | Xml
 }

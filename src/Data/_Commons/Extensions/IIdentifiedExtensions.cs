@@ -17,10 +17,7 @@ public static class IIdentifiedExtensions
         string id = null)
         where T : IIdentified
     {
-        if (obj != null)
-        {
-            obj.Identifier = id ?? StringHelper.NewGuid();
-        }
+        obj?.Identifier = id ?? StringHelper.NewGuid();
 
         return obj;
     }

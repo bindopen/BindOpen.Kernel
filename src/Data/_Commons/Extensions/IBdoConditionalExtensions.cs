@@ -12,10 +12,7 @@ public static class IBdoConditionalExtensions
         IBdoCondition condition)
         where T : IBdoConditional
     {
-        if (obj != null)
-        {
-            obj.Condition = condition;
-        }
+        obj?.Condition = condition;
 
         return obj;
     }

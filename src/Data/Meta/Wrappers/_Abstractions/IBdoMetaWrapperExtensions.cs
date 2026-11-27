@@ -26,7 +26,7 @@ namespace BindOpen.Data.Meta
             var outExpr = (MemberExpression)expr.Body;
             var propInfo = (PropertyInfo)outExpr.Member;
 
-            IBdoSchema schema = BdoData.NewSchema();
+            var schema = BdoData.NewSchema();
             schema.UpdateFrom<BdoPropertyAttribute>(propInfo);
 
             var propName = schema.Name ?? propInfo.Name;
@@ -66,7 +66,7 @@ namespace BindOpen.Data.Meta
             var outExpr = (MemberExpression)expr.Body;
             var propInfo = (PropertyInfo)outExpr.Member;
 
-            IBdoSchema schema = BdoData.NewSchema();
+            var schema = BdoData.NewSchema();
             schema.UpdateFrom<BdoPropertyAttribute>(propInfo);
 
             var propName = schema.Name ?? propInfo.Name;
@@ -104,7 +104,7 @@ namespace BindOpen.Data.Meta
             var outExpr = (MemberExpression)expr.Body;
             var propInfo = (PropertyInfo)outExpr.Member;
 
-            IBdoSchema schema = BdoData.NewSchema();
+            var schema = BdoData.NewSchema();
             schema.UpdateFrom<BdoPropertyAttribute>(propInfo);
 
             var propName = schema.Name ?? propInfo.Name;

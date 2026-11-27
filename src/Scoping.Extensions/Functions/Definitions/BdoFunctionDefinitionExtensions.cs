@@ -21,7 +21,7 @@ public static class BdoFunctionDefinitionExtensions
         {
             // we update definition from function attribute
 
-            foreach (var attribute in info.GetCustomAttributes(typeof(BdoFunctionAttribute)))
+            foreach (var attribute in info.GetCustomAttributes<BdoFunctionAttribute>())
             {
                 var functionAttribute = attribute as BdoFunctionAttribute;
                 definition.UpdateFrom(functionAttribute);

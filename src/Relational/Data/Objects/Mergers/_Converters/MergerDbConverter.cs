@@ -42,8 +42,8 @@ public static class MergerDbConverter
         poco.Identifier ??= StringHelper.NewGuid();
 
         dbItem.Identifier = poco.Identifier;
-        dbItem.AddedValues = poco.AddedValues == null ? null : new List<string>(poco.AddedValues);
-        dbItem.RemovedValues = poco.RemovedValues == null ? null : new List<string>(poco.RemovedValues);
+        dbItem.AddedValues = poco.AddedValues == null ? null : [.. poco.AddedValues];
+        dbItem.RemovedValues = poco.RemovedValues == null ? null : [.. poco.RemovedValues];
 
         return dbItem;
     }

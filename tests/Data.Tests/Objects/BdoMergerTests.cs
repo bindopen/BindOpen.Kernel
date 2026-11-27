@@ -62,11 +62,11 @@ public class BdoMergerTests
             options =>
             {
                 // Exclude empty collections from the comparison to avoid false negatives
-                if (merger1?.AddedValues?.Any() != true && merger2?.AddedValues?.Any() != true)
+                if (!(merger1?.AddedValues?.Count > 0) && !(merger2?.AddedValues?.Count > 0))
                 {
                     options = options.Excluding(x => x.AddedValues);
                 }
-                if (merger1?.RemovedValues?.Any() != true && merger2?.RemovedValues?.Any() != true)
+                if ((merger1?.RemovedValues?.Count > 0) && (merger2?.RemovedValues?.Count > 0))
                 {
                     options = options.Excluding(x => x.RemovedValues);
                 }

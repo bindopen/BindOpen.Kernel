@@ -10,10 +10,7 @@ public static class IBdoDefinableExtensions
         string definitionUniqueName)
         where T : IBdoDefinable
     {
-        if (obj != null)
-        {
-            obj.DefinitionUniqueName = definitionUniqueName;
-        }
+        obj?.DefinitionUniqueName = definitionUniqueName;
         return obj;
     }
 }

@@ -18,10 +18,7 @@ public static class IBdoConfigurableExtensions
         IBdoConfiguration config)
         where T : IBdoConfigurable
     {
-        if (obj != null)
-        {
-            obj.Config = config;
-        }
+        obj?.Config = config;
 
         return obj;
     }

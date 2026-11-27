@@ -102,10 +102,7 @@ public static class ScriptwordDbConverter
             q =>
             {
                 var item = q.ToPoco();
-                if (item != null)
-                {
-                    item.Parent = poco;
-                }
+                item?.Parent = poco;
                 return item;
             }).ToArray());
 

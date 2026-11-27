@@ -195,7 +195,7 @@ public static class BdoFunctionExtensions
 
                     var method = definition.RuntimeFunction.Method;
                     var lastParam = method.GetParameters().LastOrDefault();
-                    if (lastParam?.GetCustomAttributes(typeof(ParamArrayAttribute), false).Any() == true)
+                    if (lastParam?.GetCustomAttributes(typeof(ParamArrayAttribute), false).Length != 0 == true)
                     {
                         var parameters = method.GetParameters();
 
@@ -234,7 +234,7 @@ public static class BdoFunctionExtensions
         this IBdoScope scope,
         string functionName,
         IBdoMetaSet paramSet,
-        IBdoDataType parentDataType = default,
+        BdoDataType parentDataType = null,
         IBdoLog log = null)
     {
         if (scope?.ExtensionStore != null)
@@ -251,7 +251,7 @@ public static class BdoFunctionExtensions
                 {
                     var schema = BdoData.NewSchema().WithChildren(definition.Items?.ToArray());
 
-                    if ((parentDataType == null || parentDataType.IsCompatibleWithType(definition?.ParentDataType) == true)
+                    if ((parentDataType == (BdoDataType)null || parentDataType.IsCompatibleWithType(definition?.ParentDataType) == true)
                         && (definition.RuntimeFunction != null || (validator?.Check(paramSet, schema, log: log) ?? false)))
                     {
                         functionDefinition = definition;
@@ -287,6 +287,6 @@ public static class BdoFunctionExtensions
                 return definitions.Where(p => p?.Name.IndexOf(name, StringComparison.OrdinalIgnoreCase) > 0);
         }
 
-        return Enumerable.Empty<IBdoFunctionDefinition>();
+        return [];
     }
 }

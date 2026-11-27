@@ -10,6 +10,9 @@ namespace BindOpen.Data.Helpers;
 /// </summary>
 public static partial class StringHelper
 {
+    [GeneratedRegex("[^0-9a-zA-Z_]")]
+    private static partial Regex _Regex2 { get; }
+
     /// <summary>
     /// Gets the date string of this instance.
     /// </summary>
@@ -61,7 +64,7 @@ public static partial class StringHelper
     public static string ToNormalizedName(this string st)
     {
         if (st == null) return null;
-        return Regex.Replace(st, "[^0-9a-zA-Z_]", "_");
+        return _Regex2.Replace(st, "_");
     }
 
     /// <summary>
@@ -102,7 +105,7 @@ public static partial class StringHelper
                     return aul;
                 if (double.TryParse(st, NumberStyles.Any, CultureInfo.InvariantCulture, out var ad))
                     return ad;
-                if (DateTime.TryParseExact(st, new[] { __DateTimeFormat, __DateTimeFormatShort }, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
+                if (DateTime.TryParseExact(st, [__DateTimeFormat, __DateTimeFormatShort], CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
                     return dt;
                 if (TimeSpan.TryParseExact(st, __TimeFormat, CultureInfo.InvariantCulture, out var ts))
                     return ts;

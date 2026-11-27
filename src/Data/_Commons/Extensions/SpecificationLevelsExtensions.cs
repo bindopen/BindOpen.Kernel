@@ -46,7 +46,7 @@ public static class SpecificationLevelExtensions
     {
         SpecificationLevels schemaLevel = schemaLevels.Aggregate((current, value) => current | value) & ~excludingSpecificationLevels.Aggregate((current, value) => current | value);
 
-        return Enum.GetValues(typeof(SpecificationLevels)).Cast<SpecificationLevels>().Where(p => (p & schemaLevel) == p).ToArray();
+        return [.. Enum.GetValues<SpecificationLevels>().Cast<SpecificationLevels>().Where(p => (p & schemaLevel) == p)];
     }
 
     /// <summary>

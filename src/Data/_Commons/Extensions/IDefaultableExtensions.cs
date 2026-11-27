@@ -16,10 +16,7 @@ public static class IDefaultableExtensions
         bool isDefault = true)
         where T : IDefaultable
     {
-        if (source != null)
-        {
-            source.IsDefault = isDefault;
-        }
+        source?.IsDefault = isDefault;
 
         return source;
     }

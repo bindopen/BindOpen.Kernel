@@ -8,7 +8,15 @@ namespace BindOpen.Scoping.Functions;
 /// <summary>
 /// This class represents a function definition.
 /// </summary>
-public class BdoFunctionDefinition : BdoExtensionDefinition, IBdoFunctionDefinition
+/// <remarks>
+/// Instantiates a new instance of the FunctionDefinition class. 
+/// </remarks>
+/// <param name="name">The name to consider.</param>
+/// <param name="extensionDefinition">The extensition definition to consider.</param>
+public class BdoFunctionDefinition(
+    string name,
+    IBdoPackageDefinition extensionDefinition,
+    string namePreffix = "functionDef_") : BdoExtensionDefinition(name, namePreffix, extensionDefinition), IBdoFunctionDefinition
 {
     // ------------------------------------------
     // PROPERTIES
@@ -52,25 +60,7 @@ public class BdoFunctionDefinition : BdoExtensionDefinition, IBdoFunctionDefinit
     public BdoFunctionDelegate RuntimeBasicFunction { get; set; }
 
     #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
     #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the FunctionDefinition class. 
-    /// </summary>
-    /// <param name="name">The name to consider.</param>
-    /// <param name="extensionDefinition">The extensition definition to consider.</param>
-    public BdoFunctionDefinition(
-        string name,
-        IBdoPackageDefinition extensionDefinition,
-        string namePreffix = "functionDef_")
-        : base(name, namePreffix, extensionDefinition)
-    {
-    }
 
     #endregion
 }

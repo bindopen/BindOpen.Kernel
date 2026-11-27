@@ -10,10 +10,7 @@ public static class IResultItemExtensions
         string key)
         where T : IResultItem
     {
-        if (obj != null)
-        {
-            obj.Key = key;
-        }
+        obj?.Key = key;
 
         return obj;
     }
@@ -23,10 +20,7 @@ public static class IResultItemExtensions
         ResourceStatus status)
         where T : IResultItem
     {
-        if (obj != null)
-        {
-            obj.Status = status;
-        }
+        obj?.Status = status;
 
         return obj;
     }

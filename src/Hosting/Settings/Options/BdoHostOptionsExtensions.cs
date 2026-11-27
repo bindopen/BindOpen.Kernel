@@ -26,7 +26,7 @@ public static class BdoHostOptionsExtensions
     {
         if (options != null)
         {
-            options.RootFolderPathAssignments ??= new List<(Predicate<IBdoHostOptions> Predicate, string RootFolderPath)>();
+            options.RootFolderPathAssignments ??= [];
             options.RootFolderPathAssignments.Add((predicate, rootFolderPath));
         }
 
@@ -43,7 +43,7 @@ public static class BdoHostOptionsExtensions
     {
         if (options != null)
         {
-            options.RootFolderPathAssignments ??= new List<(Predicate<IBdoHostOptions> Predicate, string RootFolderPath)>();
+            options.RootFolderPathAssignments ??= [];
             options.RootFolderPathAssignments.Add((_ => true, path?.EndingWith(@"\").ToPath()));
         }
 
@@ -85,10 +85,7 @@ public static class BdoHostOptionsExtensions
     public static T SetLogger<T>(this T options, Func<IBdoHost, IBdoLogger> initLogger)
         where T : IBdoHostOptions
     {
-        if (options != null)
-        {
-            options.LoggerInit = initLogger;
-        }
+        options?.LoggerInit = initLogger;
 
         return options;
     }
@@ -120,7 +117,7 @@ public static class BdoHostOptionsExtensions
     {
         if (options != null)
         {
-            options.EventActions ??= new();
+            options.EventActions ??= [];
             options.EventActions.Add((HostBdoEventKinds.OnInitFailure, action));
         }
 
@@ -136,7 +133,7 @@ public static class BdoHostOptionsExtensions
     {
         if (options != null)
         {
-            options.EventActions ??= new();
+            options.EventActions ??= [];
             options.EventActions.Add((HostBdoEventKinds.OnExecutionSucess, action));
         }
 
@@ -152,7 +149,7 @@ public static class BdoHostOptionsExtensions
     {
         if (options != null)
         {
-            options.EventActions ??= new();
+            options.EventActions ??= [];
             options.EventActions.Add((HostBdoEventKinds.OnExecutionFailure, action));
         }
 
@@ -167,10 +164,7 @@ public static class BdoHostOptionsExtensions
     public static T ThrowExceptionOnInitFailure<T>(this T options, bool throwException = false)
         where T : IBdoHostOptions
     {
-        if (options != null)
-        {
-            options.ExecuteOnInitFailure(_ => throw new BdoHostLoadException("BindOpen options failed while loading"));
-        }
+        options?.ExecuteOnInitFailure(_ => throw new BdoHostLoadException("BindOpen options failed while loading"));
 
         return options;
     }
@@ -183,10 +177,7 @@ public static class BdoHostOptionsExtensions
     public static T ThrowExceptionOnExecutionFailure<T>(this T options, bool throwException = false)
         where T : IBdoHostOptions
     {
-        if (options != null)
-        {
-            options.ExecuteOnExecutionFailure(_ => throw new BdoHostLoadException("BindOpen options failed while loading"));
-        }
+        options?.ExecuteOnExecutionFailure(_ => throw new BdoHostLoadException("BindOpen options failed while loading"));
 
         return options;
     }

@@ -39,7 +39,7 @@ public static class UpdateModesExtensions
     {
         UpdateModes updateMode = updateModes.Aggregate((current, value) => current | value) & ~excludingUpdateModes.Aggregate((current, value) => current | value);
 
-        return Enum.GetValues(typeof(UpdateModes)).Cast<UpdateModes>().Where(p => (p & updateMode) == p).ToArray();
+        return [.. Enum.GetValues<UpdateModes>().Cast<UpdateModes>().Where(p => (p & updateMode) == p)];
     }
 
     /// <summary>

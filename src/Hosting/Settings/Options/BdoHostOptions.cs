@@ -141,7 +141,7 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
 
         // Root path
 
-        RootFolderPathAssignments ??= new();
+        RootFolderPathAssignments ??= [];
 
         var assignments = new List<(Predicate<IBdoHostOptions> Predicate, string Path)>();
 
@@ -173,9 +173,9 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
 
         // Configuration paths
 
-        if (ConfigurationFiles?.Any() != true)
+        if (!(ConfigurationFiles?.Count> 0))
         {
-            ConfigurationFiles = new() { (null, false, ConfigurationFileExtenions.Any) };
+            ConfigurationFiles = [(null, false, ConfigurationFileExtenions.Any)];
         }
 
         var configurationFiles = new List<(string Path, bool IsRequired, ConfigurationFileExtenions Extension)>();

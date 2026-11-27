@@ -27,7 +27,7 @@ public static class BdoEntityDefinitionExtensions
 
             // we update definition from entity attribute
 
-            foreach (var attribute in type.GetCustomAttributes(typeof(BdoEntityAttribute)))
+            foreach (var attribute in type.GetCustomAttributes<BdoEntityAttribute>())
             {
                 var entityAttribute = attribute as BdoEntityAttribute;
                 definition.UpdateFrom(entityAttribute);

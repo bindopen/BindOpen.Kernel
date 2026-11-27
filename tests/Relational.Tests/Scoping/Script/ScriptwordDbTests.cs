@@ -95,7 +95,7 @@ public class ScriptwordFromDbTests
     /// <summary>
     /// Deletes a scriptword and verifies it is removed from the database.
     /// </summary>
-    [Test]
+    [Test, DependsOnTest(nameof(InsertTest))]
     public void DeleteTest()
     {
         if (_dataTests._scriptwordA == null)

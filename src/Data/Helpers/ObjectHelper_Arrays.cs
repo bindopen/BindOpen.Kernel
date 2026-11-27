@@ -89,7 +89,7 @@ public static partial class ObjectHelper
     /// <param name="type"></param>
     /// <returns></returns>
     public static object[] ToObjectArray(this object obj)
-        => obj.ToObjectList()?.ToArray() ?? Array.Empty<object>();
+        => obj.ToObjectList()?.ToArray() ?? [];
 
     /// <summary>
     /// Converts an object to a list of objects. If the object is not a list, returns a list containing it.
@@ -107,7 +107,7 @@ public static partial class ObjectHelper
         {
             try
             {
-                return enumerable.Cast<object>().ToList();
+                return [.. enumerable.Cast<object>()];
             }
             catch
             {
@@ -119,7 +119,7 @@ public static partial class ObjectHelper
             }
         }
 
-        return new List<object> { obj };
+        return [obj];
     }
 
     /// <summary>

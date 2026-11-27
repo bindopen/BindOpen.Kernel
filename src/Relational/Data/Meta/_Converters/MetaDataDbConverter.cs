@@ -188,10 +188,7 @@ namespace BindOpen.Data.Meta
                         obj.AddItems(dbItem.MetaItems?.Select(q =>
                         {
                             var item = q.ToPoco();
-                            if (item != null)
-                            {
-                                item.Parent = obj;
-                            }
+                            item?.Parent = obj;
                             return item;
                         }).ToArray());
                         return obj;
@@ -231,10 +228,7 @@ namespace BindOpen.Data.Meta
                         node.AddItems(dbItem.MetaItems?.Select(q =>
                         {
                             var item = q.ToPoco();
-                            if (item != null)
-                            {
-                                item.Parent = node;
-                            }
+                            item?.Parent = node;
                             return item;
                         }).ToArray());
                         return node;

@@ -33,10 +33,10 @@ public static class DefinitionDbConverter
         {
             CreationDate = poco.CreationDate ?? new(),
             Description = poco.Description.ToDb(context),
-            Items = poco.Items == null ? null : poco.Items.Select(q => q.ToDb(context)).ToList(),
+            Items = poco.Items?.Select(q => q.ToDb(context)).ToList(),
             LastModificationDate = poco.LastModificationDate ?? new(),
             Title = poco.Title.ToDb(context),
-            UsedItemIds = poco.UsedItemIds == null ? null : poco.UsedItemIds.Select(q => q).ToList()
+            UsedItemIds = poco.UsedItemIds?.Select(q => q).ToList()
         };
 
         return dbItem;
@@ -66,13 +66,12 @@ public static class DefinitionDbConverter
         {
             CreationDate = dbItem.CreationDate,
             LastModificationDate = dbItem.LastModificationDate,
-            UsedItemIds = dbItem.UsedItemIds == null ? null : dbItem.UsedItemIds.Select(q => q).ToList()
+            UsedItemIds = dbItem.UsedItemIds?.Select(q => q).ToList()
         };
 
         TBdoSetExtensions.AddItems(poco
             .WithTitle(dbItem.Title.ToPoco<string>())
-            .WithDescription(dbItem.Description.ToPoco<string>())
-, dbItem.Items.Select(q => q.ToPoco()).ToArray());
+            .WithDescription(dbItem.Description.ToPoco<string>()), [.. dbItem.Items.Select(q => q.ToPoco())]);
 
         return poco;
     }

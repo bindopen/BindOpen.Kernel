@@ -100,7 +100,7 @@ public class ExpressionDbTests
     /// <summary>
     /// Deletes an expression and verifies it is removed from the database.
     /// </summary>
-    [Test]
+    [Test, DependsOnTest(nameof(InsertTest))]
     public void DeleteTest()
     {
         if (_dataTests._exp == null)

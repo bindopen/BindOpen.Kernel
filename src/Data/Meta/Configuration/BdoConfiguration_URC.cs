@@ -21,7 +21,7 @@ namespace BindOpen.Data.Meta
 
                 // we update the children
 
-                if (config._Children?.Any() == true)
+                if (config._Children?.Count > 0)
                 {
                     _children ??= BdoData.NewItemSet<IBdoConfiguration>();
 

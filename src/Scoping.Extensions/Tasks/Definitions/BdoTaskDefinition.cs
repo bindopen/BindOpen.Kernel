@@ -11,7 +11,14 @@ namespace BindOpen.Scoping.Tasks;
 /// This class represents a task definition.
 /// </summary>
 /// <seealso cref="BdoConfiguration"/>
-public class BdoTaskDefinition : BdoExtensionDefinition, IBdoTaskDefinition
+/// <remarks>
+/// Instantiates a new instance of the TaskDefinition class. 
+/// </remarks>
+/// <param name="name">The name to consider.</param>
+/// <param name="extensionDefinition">The extensition definition to consider.</param>
+public class BdoTaskDefinition(
+    string name,
+    IBdoPackageDefinition extensionDefinition) : BdoExtensionDefinition(name, "task_", extensionDefinition), IBdoTaskDefinition
 {
     // ------------------------------------------
     // PROPERTIES
@@ -45,23 +52,7 @@ public class BdoTaskDefinition : BdoExtensionDefinition, IBdoTaskDefinition
     public Type RuntimeType { get; set; }
 
     #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
     #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the TaskDefinition class. 
-    /// </summary>
-    /// <param name="name">The name to consider.</param>
-    /// <param name="extensionDefinition">The extensition definition to consider.</param>
-    public BdoTaskDefinition(
-        string name,
-        IBdoPackageDefinition extensionDefinition) : base(name, "task_", extensionDefinition)
-    {
-    }
 
     #endregion
 

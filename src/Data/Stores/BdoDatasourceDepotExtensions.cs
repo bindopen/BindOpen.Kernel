@@ -35,7 +35,7 @@ namespace BindOpen.Data.Stores
         {
             var depot = new BdoDatasourceDepot()
             {
-                LazyLoadFunction = (IBdoDepot d, IBdoLog log) =>
+                LazyLoadFunction = (d, log) =>
                 {
                     var number = 0;
 

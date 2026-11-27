@@ -20,8 +20,6 @@ public class BdoMetaSetTests
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
-        // Faker is initialized here if randomized data is needed for future tests.
-        var f = new Faker();
     }
 
     /// <summary>

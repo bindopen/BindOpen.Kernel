@@ -78,7 +78,7 @@ public static class ConfigurationDbConverter
 
         poco.CreationDate = db.CreationDate;
         poco.LastModificationDate = db.CreationDate;
-        poco.UsedItemIds = db.UsedItemIds == null ? null : db.UsedItemIds.Select(q => q).ToList();
+        poco.UsedItemIds = db.UsedItemIds?.Select(q => q).ToList();
 
         poco
             .WithTitle(db.Title.ToPoco<string>())

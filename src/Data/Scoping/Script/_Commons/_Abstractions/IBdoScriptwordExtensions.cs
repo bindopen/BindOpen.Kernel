@@ -17,10 +17,7 @@ public static class IBdoScriptwordExtensions
         ScriptTokenKinds kind)
         where T : IBdoScriptword
     {
-        if (word != null)
-        {
-            word.TokenKind = kind;
-        }
+        word?.TokenKind = kind;
 
         return word;
     }
@@ -36,15 +33,9 @@ public static class IBdoScriptwordExtensions
         this T word, IBdoScriptword scriptword)
         where T : IBdoScriptword
     {
-        if (word != null)
-        {
-            word.Child = scriptword;
-        }
+        word?.Child = scriptword;
 
-        if (scriptword != null)
-        {
-            scriptword.Parent = word;
-        }
+        scriptword?.Parent = word;
 
         return word;
     }

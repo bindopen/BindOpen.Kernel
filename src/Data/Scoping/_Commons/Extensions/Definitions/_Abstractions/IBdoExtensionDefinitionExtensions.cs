@@ -15,10 +15,7 @@ public static class IBdoExtensionDefinitionExtensions
         IBdoPackageDefinition definition)
         where T : IBdoExtensionDefinition
     {
-        if (obj != null)
-        {
-            obj.PackageDefinition = definition;
-        }
+        obj?.PackageDefinition = definition;
         return obj;
     }
 
@@ -32,10 +29,7 @@ public static class IBdoExtensionDefinitionExtensions
         string imageUri)
         where T : IBdoExtensionDefinition
     {
-        if (obj != null)
-        {
-            obj.ImageUri = imageUri;
-        }
+        obj?.ImageUri = imageUri;
         return obj;
     }
 
@@ -49,10 +43,7 @@ public static class IBdoExtensionDefinitionExtensions
         bool isEditable)
         where T : IBdoExtensionDefinition
     {
-        if (obj != null)
-        {
-            obj.IsEditable = isEditable;
-        }
+        obj?.IsEditable = isEditable;
         return obj;
     }
 
@@ -66,10 +57,7 @@ public static class IBdoExtensionDefinitionExtensions
         bool isIndexed)
         where T : IBdoExtensionDefinition
     {
-        if (obj != null)
-        {
-            obj.IsIndexed = isIndexed;
-        }
+        obj?.IsIndexed = isIndexed;
         return obj;
     }
 
@@ -83,10 +71,7 @@ public static class IBdoExtensionDefinitionExtensions
         string libraryId)
         where T : IBdoExtensionDefinition
     {
-        if (obj != null)
-        {
-            obj.LibraryId = libraryId;
-        }
+        obj?.LibraryId = libraryId;
         return obj;
     }
 }

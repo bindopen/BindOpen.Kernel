@@ -16,10 +16,7 @@ public static class IBdoHostOptionsExtensions
     public static T WithLibraryFolder<T>(this T settings, string path)
         where T : IBdoHostOptions
     {
-        if (settings != null)
-        {
-            settings.LibraryFolderPath = path;
-        }
+        settings?.LibraryFolderPath = path;
 
         return settings;
     }

@@ -7,7 +7,15 @@ namespace BindOpen.Scoping.Entities;
 /// <summary>
 /// This class represents the entity definition.
 /// </summary>
-public class BdoEntityDefinition : BdoExtensionDefinition,
+/// <remarks>
+/// Instantiates a new instance of the EntityDefinition class.
+/// </remarks>
+/// <param name="name">The name to consider.</param>
+/// <param name="extensionDefinition">The extensition definition to consider.</param>
+public class BdoEntityDefinition(
+    string name,
+    IBdoPackageDefinition extensionDefinition,
+    string preffix = "entityDef_") : BdoExtensionDefinition(name, preffix, extensionDefinition),
     IBdoEntityDefinition
 {
     // --------------------------------------------------
@@ -32,25 +40,7 @@ public class BdoEntityDefinition : BdoExtensionDefinition,
     public ITBdoDictionary<string> ViewerDictionary { get; set; }
 
     #endregion
-
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
     #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the EntityDefinition class.
-    /// </summary>
-    /// <param name="name">The name to consider.</param>
-    /// <param name="extensionDefinition">The extensition definition to consider.</param>
-    public BdoEntityDefinition(
-        string name,
-        IBdoPackageDefinition extensionDefinition,
-        string preffix = "entityDef_")
-        : base(name, preffix, extensionDefinition)
-    {
-    }
 
     #endregion
 

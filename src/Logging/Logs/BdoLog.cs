@@ -254,7 +254,7 @@ public class BdoLog : BdoObject, IBdoCompleteLog
         if (ev != null && EventFilter?.Invoke(ev) != false)
         {
             ev.WithParent(this);
-            _events ??= new List<IBdoLogEvent>();
+            _events ??= [];
             _events.Add(ev);
 
             if (Loggers != null)

@@ -16,10 +16,7 @@ public static class IBdoDatasourceExtensions
         this IBdoDatasource datasource,
         DatasourceKind datasourceKind)
     {
-        if (datasource != null)
-        {
-            datasource.DatasourceKind = datasourceKind;
-        }
+        datasource?.DatasourceKind = datasourceKind;
 
         return datasource;
     }
@@ -34,10 +31,7 @@ public static class IBdoDatasourceExtensions
         this IBdoDatasource datasource,
         string connectionString)
     {
-        if (datasource != null)
-        {
-            datasource.ConnectionString = connectionString;
-        }
+        datasource?.ConnectionString = connectionString;
 
         return datasource;
     }

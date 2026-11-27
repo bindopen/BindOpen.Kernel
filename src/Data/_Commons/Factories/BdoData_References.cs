@@ -69,9 +69,9 @@ public static partial class BdoData
     public static IEnumerable<BdoAssemblyReference> GetDistinctReferences(
         this IEnumerable<BdoAssemblyReference> references)
     {
-        return references.GroupBy(
+        return [.. references.GroupBy(
             l => l.Key(),
-            (key, l) => l.FirstOrDefault()).ToList();
+            (key, l) => l.FirstOrDefault())];
     }
 
     // Class

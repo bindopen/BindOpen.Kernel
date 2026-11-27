@@ -17,10 +17,7 @@ public static class IBdoScopeExtensions
         IBdoScope scope)
         where T : IBdoScoped
     {
-        if (scoped != null)
-        {
-            scoped.Scope = scope;
-        }
+        scoped?.Scope = scope;
 
         return scoped;
     }

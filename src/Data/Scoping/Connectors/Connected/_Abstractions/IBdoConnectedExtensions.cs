@@ -23,10 +23,7 @@ public static class IBdoConnectedExtensions
         IBdoConnector connector)
         where T : IBdoConnected
     {
-        if (connected != null)
-        {
-            connected.Connector = connector;
-        }
+        connected?.Connector = connector;
 
         return connected;
     }

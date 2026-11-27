@@ -101,7 +101,7 @@ namespace BindOpen.Data
                 }
                 else
                 {
-                    parent._Children = BdoData.NewItemSet(children?.Any() == true ? children : null);
+                    parent._Children = BdoData.NewItemSet(children?.Length > 0 ? children : null);
                 }
             }
 

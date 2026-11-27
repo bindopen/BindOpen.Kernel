@@ -12,7 +12,7 @@ public static partial class BdoData
 {
     public static T New<T>(Action<T> updater = null) where T : IBdoObject, new()
     {
-        T obj = new T();
+        T obj = new();
 
         updater?.Invoke(obj);
 
@@ -31,7 +31,7 @@ public static partial class BdoData
         {
             if (subSt.Contains('='))
             {
-                int i = subSt.IndexOf("=");
+                int i = subSt.IndexOf('=');
                 pairs.Add(
                     new KeyValuePair<string, string>(subSt[..i].Trim(), subSt[(i + 1)..].Trim()));
             }

@@ -21,7 +21,7 @@ namespace BindOpen.Data
         {
             if (filter != null)
             {
-                filter.AddedValues ??= new List<string>();
+                filter.AddedValues ??= [];
                 foreach (var value in values)
                 {
                     filter.AddedValues.Add(value);
@@ -44,7 +44,7 @@ namespace BindOpen.Data
         {
             if (filter != null)
             {
-                filter.RemovedValues ??= new List<string>();
+                filter.RemovedValues ??= [];
                 foreach (var value in values)
                 {
                     filter.RemovedValues.Add(value);

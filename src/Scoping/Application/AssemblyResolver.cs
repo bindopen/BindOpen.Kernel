@@ -28,8 +28,7 @@ public class AssemblyResolver : BdoObject
     {
         if (appDomain == null) return null;
 
-        var resolver = new AssemblyResolver();
-        return resolver.AttachToDomain(appDomain);
+        return AttachToDomain(appDomain);
     }
 
     #endregion
@@ -43,7 +42,7 @@ public class AssemblyResolver : BdoObject
     /// <summary>
     /// Attaches the resolve event handler to the domain.
     /// </summary>
-    private ResolveEventHandler AttachToDomain(AppDomain appDomain)
+    private static ResolveEventHandler AttachToDomain(AppDomain appDomain)
     {
         if (appDomain == null) return null;
 
@@ -56,9 +55,9 @@ public class AssemblyResolver : BdoObject
     /// <summary>
     /// Builds the delegate responsible for resolving assemblies.
     /// </summary>
-    private ResolveEventHandler BuildResolveEventHandler()
+    private static ResolveEventHandler BuildResolveEventHandler()
     {
-        return new ResolveEventHandler((object sender, ResolveEventArgs args) =>
+        return new ResolveEventHandler((sender, args) =>
         {
             // Extract assembly short name
             var assemblyNameObject = new AssemblyName(args.Name);

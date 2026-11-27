@@ -191,7 +191,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <returns>Returns information about all the UI cultures.</returns>
     public static IEnumerable<CultureInfo> GetCultureInfoItems()
     {
-        return CultureInfo.GetCultures(CultureTypes.AllCultures).ToList();
+        return [.. CultureInfo.GetCultures(CultureTypes.AllCultures)];
     }
 
     // Text -------------------------------

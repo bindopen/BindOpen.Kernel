@@ -15,11 +15,9 @@ namespace BindOpen.Data
         /// </summary>
         /// <param name="filePath">The file path to consider.</param>
         /// <param name="scope">The scope to consider.</param>
-        /// <param name="metaSet">The set of script variables to consider.</param>
         /// <param name="log">The log to consider.</param>
         /// <param name="xmlSchemaSet">The XML schema set to consider for checking.</param>
         /// <param name="mustFileExist">Indicates whether the file must exist.</param>
-        /// <param name="isRuntimeUpdated">Indicates whether the runtime is updated.</param>
         /// <returns>The Xml operation project defined in the Xml file.</returns>
         public static TPoco LoadXml<TPoco, TDto>(
             string filePath,
@@ -32,19 +30,7 @@ namespace BindOpen.Data
         {
             TPoco unionConfiguration = new();
 
-            if (XmlHelper.LoadXml<TDto>(filePath, log, xmlSchemaSet, mustFileExist) is TDto topConfigurationDto)
-            {
-                //var topConfiguration = topConfigurationDto?.ToPoco();
-
-                //foreach (string usingFilePath in topConfiguration.)
-                //{
-                //    string completeUsingFilePath = (usingFilePath.Contains(':') ?
-                //        usingFilePath :
-                //        Path.GetDirectoryName(filePath).EndingWith(@"\") + usingFilePath).ToPath();
-                //    if (LoadXml<T>(completeUsingFilePath, scope, varSet, log, xmlSchemaSet, mustFileExist) is T usingConfiguration)
-                //        unionConfiguration.Update(usingConfiguration);
-                //}
-            }
+            XmlHelper.LoadXml<TDto>(filePath, log, xmlSchemaSet, mustFileExist);
 
             return unionConfiguration;
         }

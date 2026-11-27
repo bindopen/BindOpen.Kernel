@@ -137,6 +137,10 @@ public static class ConditionDbConverter
                     Name = dbItem.Name,
                     Parent = null
                 };
+            case BdoConditionKind.None:
+                break;
+            case BdoConditionKind.Any:
+                break;
         }
 
         return null;

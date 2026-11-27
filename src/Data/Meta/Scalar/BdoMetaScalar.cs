@@ -8,7 +8,12 @@ namespace BindOpen.Data.Meta
     /// <summary>
     /// This class represents a scalar meta that is an meta whose items are scalars.
     /// </summary>
-    public partial class BdoMetaScalar : BdoMetaData,
+    /// <remarks>
+    /// Initializes a new instance of the ScalarElement class.
+    /// </remarks>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="id">The ID to consider.</param>
+    public partial class BdoMetaScalar(string name = null, string id = null) : BdoMetaData(name, "scalar_", id),
         IBdoMetaScalar
     {
         // --------------------------------------------------
@@ -21,16 +26,6 @@ namespace BindOpen.Data.Meta
         /// Initializes a new instance of the ScalarElement class.
         /// </summary>
         public BdoMetaScalar() : this(null)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ScalarElement class.
-        /// </summary>
-        /// <param name="name">The name to consider.</param>
-        /// <param name="id">The ID to consider.</param>
-        public BdoMetaScalar(string name = null, string id = null)
-            : base(name, "scalar_", id)
         {
         }
 

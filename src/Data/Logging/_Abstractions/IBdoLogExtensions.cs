@@ -18,10 +18,7 @@ public static class IBdoLogExtensions
         IBdoProcessExecution execution)
         where T : IBdoLog
     {
-        if (log != null)
-        {
-            log.Execution = execution;
-        }
+        log?.Execution = execution;
         return log;
     }
 
@@ -33,10 +30,7 @@ public static class IBdoLogExtensions
         string resultCode)
         where T : IBdoLog
     {
-        if (log != null)
-        {
-            log.ResultCode = resultCode;
-        }
+        log?.ResultCode = resultCode;
         return log;
     }
 
@@ -48,10 +42,7 @@ public static class IBdoLogExtensions
         IBdoConfiguration config)
         where T : IBdoLog
     {
-        if (log != null)
-        {
-            log.TaskConfig = config;
-        }
+        log?.TaskConfig = config;
         return log;
     }
 

@@ -10,7 +10,18 @@ namespace BindOpen.Scoping.Script;
 /// The script domain provides the necessary environment—including scope, 
 /// variables, and logging—to evaluate a specific <see cref="IBdoScriptword"/>.
 /// </remarks>
-public class BdoScriptDomain : IBdoScriptDomain
+/// <remarks>
+/// Initializes a new instance of the <see cref="BdoScriptDomain"/> class.
+/// </remarks>
+/// <param name="scope">The scope to utilize for function lookups.</param>
+/// <param name="metaSet">The set of variables available for resolution.</param>
+/// <param name="scriptword">The scriptword to be evaluated.</param>
+/// <param name="log">The optional log for capturing execution events.</param>
+public class BdoScriptDomain(
+    IBdoScope scope,
+    IBdoMetaSet metaSet,
+    IBdoScriptword scriptword,
+    IBdoLog log = null) : IBdoScriptDomain
 {
     // ------------------------------------------
     // PROPERTIES
@@ -22,50 +33,26 @@ public class BdoScriptDomain : IBdoScriptDomain
     /// Gets or sets the scope associated with this domain.
     /// </summary>
     /// <value>The scope providing access to function dictionaries and extensions.</value>
-    public IBdoScope Scope { get; set; }
+    public IBdoScope Scope { get; set; } = scope;
 
     /// <summary>
     /// Gets or sets the set of variables available within this domain.
     /// </summary>
     /// <value>The metadata set containing variable definitions used during evaluation.</value>
-    public IBdoMetaSet VariableSet { get; set; }
+    public IBdoMetaSet VariableSet { get; set; } = metaSet;
 
     /// <summary>
     /// Gets or sets the log used to track events during script evaluation.
     /// </summary>
-    public IBdoLog Log { get; set; }
+    public IBdoLog Log { get; set; } = log;
 
     /// <summary>
     /// Gets or sets the scriptword currently being evaluated within this domain.
     /// </summary>
-    public IBdoScriptword Scriptword { get; set; }
+    public IBdoScriptword Scriptword { get; set; } = scriptword;
 
     #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
     #region Constructors
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="BdoScriptDomain"/> class.
-    /// </summary>
-    /// <param name="scope">The scope to utilize for function lookups.</param>
-    /// <param name="metaSet">The set of variables available for resolution.</param>
-    /// <param name="scriptword">The scriptword to be evaluated.</param>
-    /// <param name="log">The optional log for capturing execution events.</param>
-    public BdoScriptDomain(
-        IBdoScope scope,
-        IBdoMetaSet metaSet,
-        IBdoScriptword scriptword,
-        IBdoLog log = null)
-    {
-        Scope = scope;
-        VariableSet = metaSet;
-        Scriptword = scriptword;
-        Log = log;
-    }
 
     #endregion
 }

@@ -64,7 +64,7 @@ public static class FileHelper
 
         if (path.StartsWith(@".\") || path.StartsWith(@"./"))
         {
-            path = (normalizedRoot + path.Substring(2)).ToPath();
+            path = (string.Concat(normalizedRoot, path.AsSpan(2))).ToPath();
         }
         else if (path.StartsWith(@"..\") || path.StartsWith(@"../"))
         {

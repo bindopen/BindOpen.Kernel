@@ -26,7 +26,7 @@ public static class BdoTaskDefinitionExtensions
 
             // we update definition from task attribute
 
-            foreach (var attribute in type.GetCustomAttributes(typeof(BdoTaskAttribute)))
+            foreach (var attribute in type.GetCustomAttributes<BdoTaskAttribute>())
             {
                 var taskAttribute = attribute as BdoTaskAttribute;
                 definition.UpdateFrom(taskAttribute);

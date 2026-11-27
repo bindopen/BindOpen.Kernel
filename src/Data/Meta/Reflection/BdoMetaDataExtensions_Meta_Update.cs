@@ -61,17 +61,17 @@ namespace BindOpen.Data.Meta.Reflection
 
                 if (meta is IBdoMetaObject metaObject)
                 {
-                    list = new();
+                    list = [];
 
                     if (!type.IsScalar() && !type.IsList()
                         && !type.IsAssignableFrom(typeof(IBdoObjectNotMetable)))
                     {
                         foreach (var propInfo in type.GetProperties())
                         {
-                            var hasMetaAttribute = propInfo.GetCustomAttributes(typeof(BdoPropertyAttribute)).Any();
+                            var hasMetaAttribute = propInfo.GetCustomAttributes<BdoPropertyAttribute>().Any();
                             if (hasMetaAttribute || !onlyMetaAttributes)
                             {
-                                IBdoSchema schema = BdoData.NewSchema();
+                                var schema = BdoData.NewSchema();
                                 var change = schema.UpdateFrom<BdoPropertyAttribute>(propInfo);
 
                                 var propName = schema.Name ?? propInfo.Name;
@@ -102,7 +102,7 @@ namespace BindOpen.Data.Meta.Reflection
                 }
                 else if (type.IsList() && meta is IBdoMetaSet metaSet)
                 {
-                    list = new();
+                    list = [];
 
                     var objList = obj.ToObjectList();
 

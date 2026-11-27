@@ -33,8 +33,8 @@ public static class SchemaDbConverter
             Detail = poco.Detail.ToDb(context),
             Title = poco.Title.ToDb(context),
 
-            Aliases = poco?.Aliases == null ? null : new List<string>(poco.Aliases),
-            AvailableDataModes = poco?.AvailableDataModes == null ? null : new List<DataMode>(poco.AvailableDataModes),
+            Aliases = poco?.Aliases == null ? null : [.. poco.Aliases],
+            AvailableDataModes = poco?.AvailableDataModes == null ? null : [.. poco.AvailableDataModes],
 
             Children = poco?._Children?.Select(q => q.ToDb(context)).ToList(),
 
@@ -82,7 +82,7 @@ public static class SchemaDbConverter
             Reference = dbItem.Reference.ToPoco()
         };
 
-        poco.WithRules(dbItem?.Rules == null ? null : dbItem.Rules.Select(q => q.ToPoco()).ToArray());
+        poco.WithRules(dbItem?.Rules == null ? null : [.. dbItem.Rules.Select(q => q.ToPoco())]);
 
         poco
             .WithTitle(dbItem.Title.ToPoco<string>())

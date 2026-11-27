@@ -41,7 +41,7 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
         {
             // 2. Fetch all public methods (Static and Instance)
             var methodInfos = type.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.Instance)
-                .Where(m => m.GetCustomAttributes(typeof(BdoFunctionAttribute)).Any());
+                .Where(m => m.GetCustomAttributes<BdoFunctionAttribute>().Any());
 
             foreach (var methodInfo in methodInfos)
             {
@@ -62,11 +62,11 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
                 {
                     if (paramInfos.Length == 0)
                     {
-                        definition.RuntimeBasicFunction = methodInfo.CreateDelegate(typeof(BdoFunctionDelegate)) as BdoFunctionDelegate;
+                        definition.RuntimeBasicFunction = methodInfo.CreateDelegate<BdoFunctionDelegate>() as BdoFunctionDelegate;
                     }
                     else if (paramInfos.Length == 1 && typeof(IBdoScriptDomain).IsAssignableFrom(paramInfos[0].ParameterType))
                     {
-                        definition.RuntimeScopedFunction = methodInfo.CreateDelegate(typeof(BdoFunctionDomainedDelegate)) as BdoFunctionDomainedDelegate;
+                        definition.RuntimeScopedFunction = methodInfo.CreateDelegate<BdoFunctionDomainedDelegate>() as BdoFunctionDomainedDelegate;
                     }
                     else
                     {
@@ -159,7 +159,7 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
             throw new ArgumentException("The provided method must not be generic.", nameof(methodInfo));
 
         var parameterTypes = methodInfo.GetParameters().Select(p => p.ParameterType)
-            .Concat(new[] { methodInfo.ReturnType })
+            .Concat([methodInfo.ReturnType])
             .ToArray();
 
         return methodInfo.CreateDelegate(Expression.GetDelegateType(parameterTypes));

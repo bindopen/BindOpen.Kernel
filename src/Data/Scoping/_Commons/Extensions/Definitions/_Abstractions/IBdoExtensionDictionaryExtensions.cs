@@ -18,10 +18,7 @@ public static class IBdoExtensionDictionaryExtensions
         params IBdoExtensionGroup[] groups)
         where T : IBdoExtensionDictionary
     {
-        if (obj != null)
-        {
-            obj.Groups = groups?.ToList() ?? new List<IBdoExtensionGroup>();
-        }
+        obj?.Groups = groups?.ToList() ?? [];
         return obj;
     }
 
@@ -37,7 +34,7 @@ public static class IBdoExtensionDictionaryExtensions
     {
         if (obj != null && groups != null)
         {
-            obj.Groups ??= new List<IBdoExtensionGroup>();
+            obj.Groups ??= [];
             foreach (var group in groups)
             {
                 obj.Groups.Add(group);
@@ -56,10 +53,7 @@ public static class IBdoExtensionDictionaryExtensions
         string libraryId)
         where T : IBdoExtensionDictionary
     {
-        if (obj != null)
-        {
-            obj.LibraryId = libraryId;
-        }
+        obj?.LibraryId = libraryId;
         return obj;
     }
 
@@ -73,10 +67,7 @@ public static class IBdoExtensionDictionaryExtensions
         string libraryName)
         where T : IBdoExtensionDictionary
     {
-        if (obj != null)
-        {
-            obj.LibraryName = libraryName;
-        }
+        obj?.LibraryName = libraryName;
         return obj;
     }
 }

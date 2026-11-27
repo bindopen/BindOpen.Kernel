@@ -16,10 +16,7 @@ public static class IDescribedExtensions
         string text)
         where T : IDescribed
     {
-        if (obj != null)
-        {
-            obj.Description = text;
-        }
+        obj?.Description = text;
 
         return obj;
     }

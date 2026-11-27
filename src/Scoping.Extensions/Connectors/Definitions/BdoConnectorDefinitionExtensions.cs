@@ -27,7 +27,7 @@ public static partial class BdoConnectorDefinitionExtensions
 
             // we update definition from connector attribute
 
-            foreach (var attribute in type.GetCustomAttributes(typeof(BdoConnectorAttribute)))
+            foreach (var attribute in type.GetCustomAttributes<BdoConnectorAttribute>())
             {
                 var connectorAttribute = attribute as BdoConnectorAttribute;
                 definition.UpdateFrom(connectorAttribute);

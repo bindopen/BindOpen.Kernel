@@ -20,10 +20,7 @@ public static class IBdoCompositeConditionExtensions
         BdoCompositeConditionKind kind)
         where T : IBdoCompositeCondition
     {
-        if (obj != null)
-        {
-            obj.CompositionKind = kind;
-        }
+        obj?.CompositionKind = kind;
 
         return obj;
     }

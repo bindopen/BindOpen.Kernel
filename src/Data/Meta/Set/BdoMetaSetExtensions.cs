@@ -363,10 +363,10 @@ namespace BindOpen.Data
             if (string.IsNullOrEmpty(pattern)) return pattern;
 
             var st = pattern;
-            if (metaSet?.Any() == true)
+            if (metaSet?.Count > 0)
             {
                 int i = 0;
-                string tokenName = null;
+                string tokenName;
 
                 while (i > -1)
                 {

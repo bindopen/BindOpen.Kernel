@@ -12,10 +12,7 @@ public static class BdoConditionxtensions
         params IBdoCondition[] conditions)
         where T : IBdoCompositeCondition
     {
-        if (obj != null)
-        {
-            obj._Children = new TBdoSet<IBdoCondition>(conditions);
-        }
+        obj?._Children = new TBdoSet<IBdoCondition>(conditions);
 
         return obj;
     }

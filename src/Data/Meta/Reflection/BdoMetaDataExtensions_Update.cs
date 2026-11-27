@@ -68,10 +68,10 @@ namespace BindOpen.Data.Meta.Reflection
 
             foreach (var propInfo in obj.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public))
             {
-                var hasMetaAttribute = propInfo.GetCustomAttributes(typeof(T)).Any();
+                var hasMetaAttribute = propInfo.GetCustomAttributes<T>().Any();
                 if (hasMetaAttribute || !onlyMetaAttributes)
                 {
-                    IBdoSchema schema = BdoData.NewSchema();
+                    var schema = BdoData.NewSchema();
                     schema.UpdateFrom<T>(propInfo);
 
                     var name = schema?.Name ?? propInfo.Name;
@@ -167,7 +167,7 @@ namespace BindOpen.Data.Meta.Reflection
                                             : type;
 
                                         var dictionary = dictionaryType.CreateInstance();
-                                        var method = dictionaryType.GetMethod("Add", new Type[] { typeof(string), itemType });
+                                        var method = dictionaryType.GetMethod("Add", [typeof(string), itemType]);
 
                                         if (meta is IBdoMetaSet metaSet)
                                         {
@@ -179,7 +179,7 @@ namespace BindOpen.Data.Meta.Reflection
                                                     ? Convert.ChangeType(childValue, targetItemType, CultureInfo.InvariantCulture)
                                                     : childValue;
 
-                                                method?.Invoke(dictionary, new object[] { child?.Name, convertedChildValue });
+                                                method?.Invoke(dictionary, [child?.Name, convertedChildValue]);
                                             }
                                         }
                                         value = dictionary;
@@ -196,7 +196,7 @@ namespace BindOpen.Data.Meta.Reflection
                                             : type;
 
                                         var list = listType.CreateInstance();
-                                        var method = listType.GetMethod("Add", new Type[] { itemType });
+                                        var method = listType.GetMethod("Add", [itemType]);
 
                                         if (value is IEnumerable enumerable)
                                         {
@@ -207,7 +207,7 @@ namespace BindOpen.Data.Meta.Reflection
                                                     ? Convert.ChangeType(item, targetItemType, CultureInfo.InvariantCulture)
                                                     : item;
 
-                                                method?.Invoke(list, new object[] { convertedItem });
+                                                method?.Invoke(list, [convertedItem]);
                                             }
                                         }
                                         value = list;

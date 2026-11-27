@@ -17,7 +17,7 @@ namespace BindOpen.Hosting.Tests;
 public static class GlobalVariables
 {
     private static string _workingFolder = null;
-    private static IBdoHost _bdoHost = null;
+    private static BdoHost _bdoHost = null;
     private static IConfiguration _netCoreConfiguration;
 
     /// <summary>

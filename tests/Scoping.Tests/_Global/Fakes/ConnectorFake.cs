@@ -15,7 +15,7 @@ public class ConnectorFake : BdoConnector, ITBdoConnector<ConnectionFake>
     /// <summary>
     /// The unique name used by the scoping engine to identify this extension.
     /// </summary>
-    public static string __DefinitionUniqueName = "scoping.tests$testConnector";
+    public static readonly string __DefinitionUniqueName = "scoping.tests$testConnector";
 
     // ------------------------------------------
     // PROPERTIES

@@ -21,8 +21,8 @@ public static class BdoExtensionDefinitionExtensions
         {
             if (!string.IsNullOrEmpty(att.Name))
             {
-                def.Name = att.Name?.IndexOf("$") > 0 ?
-                    att.Name[(att.Name.IndexOf("$") + 1)..] : att.Name;
+                def.Name = att.Name?.IndexOf('$') > 0 ?
+                    att.Name[(att.Name.IndexOf('$') + 1)..] : att.Name;
             }
 
             if (!string.IsNullOrEmpty(att.Title))

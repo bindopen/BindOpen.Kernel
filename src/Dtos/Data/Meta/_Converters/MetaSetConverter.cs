@@ -67,7 +67,7 @@ public static class MetaSetConverter
     {
         if (dto == null) return null;
 
-        BdoMetaSet poco = new();
+        BdoMetaSet poco = [];
         poco.UpdateFromDto(dto);
 
         return poco;

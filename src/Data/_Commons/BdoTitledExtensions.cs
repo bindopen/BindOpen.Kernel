@@ -32,10 +32,7 @@ namespace BindOpen.Data
             string st)
             where T : IBdoTitled
         {
-            if (obj != null)
-            {
-                obj.Title = BdoData.NewDictionary(st);
-            }
+            obj?.Title = BdoData.NewDictionary(st);
 
             return obj;
         }
@@ -51,10 +48,7 @@ namespace BindOpen.Data
             params KeyValuePair<string, string>[] pairs)
             where T : IBdoTitled
         {
-            if (obj != null)
-            {
-                obj.Title = BdoData.NewDictionary(pairs);
-            }
+            obj?.Title = BdoData.NewDictionary(pairs);
 
             return obj;
         }
@@ -70,10 +64,7 @@ namespace BindOpen.Data
             params (string Key, string Value)[] pairs)
             where T : IBdoTitled
         {
-            if (obj != null)
-            {
-                obj.Title = BdoData.NewDictionary(pairs);
-            }
+            obj?.Title = BdoData.NewDictionary(pairs);
 
             return obj;
         }

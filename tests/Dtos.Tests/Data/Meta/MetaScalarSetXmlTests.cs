@@ -26,7 +26,7 @@ public class MetaScalarSetXmlTests
 
     private dynamic _testData;
 
-    private IBdoMetaSet _metaSet = null;
+    private BdoMetaSet _metaSet = null;
 
     /// <summary>
     /// Cleans up any leftover XML output file and generates randomized scalar array datasets

@@ -18,7 +18,7 @@ namespace BindOpen.Data.Meta;
 public class BdoScopingMetaSetTests_Object
 {
     private dynamic _testData;
-    private IBdoMetaSet _metaObjSet = null;
+    private BdoMetaSet _metaObjSet = null;
 
     /// <summary>
     /// Initializes randomized file and folder path test data using <see cref="Faker"/>

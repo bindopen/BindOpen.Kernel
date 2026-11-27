@@ -13,10 +13,7 @@ public static class IBdoDescribedExtensions
         ITBdoDictionary<string> dictionary)
         where T : IBdoDescribed
     {
-        if (obj != null)
-        {
-            obj.Description = dictionary;
-        }
+        obj?.Description = dictionary;
 
         return obj;
     }

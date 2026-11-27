@@ -17,7 +17,7 @@ public class SqliteDataDbContext : DataDbContext
         ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;
     }
 
-    private string _connectionString;
+    private readonly string _connectionString;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="SqliteDataDbContext"/> class using the specified connection string.

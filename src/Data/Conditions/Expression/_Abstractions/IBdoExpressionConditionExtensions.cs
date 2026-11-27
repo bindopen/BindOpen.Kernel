@@ -21,10 +21,7 @@ public static class IBdoExpressionConditionExtensions
         IBdoExpression exp)
         where T : IBdoExpressionCondition
     {
-        if (obj != null)
-        {
-            obj.Expression = exp;
-        }
+        obj?.Expression = exp;
 
         return obj;
     }

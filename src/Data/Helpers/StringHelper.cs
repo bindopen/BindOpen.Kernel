@@ -10,6 +10,12 @@ namespace BindOpen.Data.Helpers;
 /// </summary>
 public static partial class StringHelper
 {
+    [GeneratedRegex("[/+=]")]
+    private static partial Regex _Regex { get; }
+
+    [GeneratedRegex(@"\d+")]
+    private static partial Regex _Regex1 { get; }
+
     /// <summary>
     /// Generates a password.
     /// </summary>
@@ -26,7 +32,7 @@ public static partial class StringHelper
             .Replace("o", string.Empty)
             .Replace("0", string.Empty);
 
-        return s.Length <= charNumber ? s : s.Substring(0, charNumber);
+        return s.Length <= charNumber ? s : s[..charNumber];
     }
 
     /// <summary>
@@ -34,7 +40,7 @@ public static partial class StringHelper
     /// </summary>
     public static int CountOccurences(this string st, string subString)
     {
-        if (st == null) throw new ArgumentNullException(nameof(st));
+        ArgumentNullException.ThrowIfNull(st);
         if (string.IsNullOrEmpty(subString)) throw new ArgumentException("subString cannot be null or empty", nameof(subString));
 
         int count = 0;
@@ -63,7 +69,7 @@ public static partial class StringHelper
     /// </summary>
     public static string HashString(this string st, string hashName)
     {
-        if (hashName == null) throw new ArgumentNullException(nameof(hashName));
+        ArgumentNullException.ThrowIfNull(hashName);
 
         using var hashAlgorithm = (HashAlgorithm)CryptoConfig.CreateFromName(hashName) ?? throw new ArgumentException("Unrecognized hash name", nameof(hashName));
         byte[] input = Encoding.UTF8.GetBytes(st ?? string.Empty);
@@ -93,7 +99,7 @@ public static partial class StringHelper
     /// </summary>
     public static string NewShortId()
     {
-        return Regex.Replace(Convert.ToBase64String(Guid.NewGuid().ToByteArray()), "[/+=]", "");
+        return _Regex.Replace(Convert.ToBase64String(Guid.NewGuid().ToByteArray()), "");
     }
 
     /// <summary>
@@ -109,7 +115,7 @@ public static partial class StringHelper
         }
         if (st2.StartsWith(charString))
         {
-            return st1 + st2.Substring(charString.Length);
+            return string.Concat(st1, st2.AsSpan(charString.Length));
         }
         return st2;
     }
@@ -175,14 +181,13 @@ public static partial class StringHelper
     {
         if (charLists == null || charLists.Length == 0)
         {
-            charLists = new string[]
-               { "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNOPQRSTUVWXYZ0123456789!@$?_-" };
+            charLists = ["abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNOPQRSTUVWXYZ0123456789!@$?_-"];
         }
 
         int currentLength = 8;
         if (!string.IsNullOrEmpty(pattern))
         {
-            var m = Regex.Match(pattern, @"\d+");
+            var m = _Regex1.Match(pattern);
             if (m.Success && int.TryParse(m.Value, out var parsed))
             {
                 currentLength = parsed;

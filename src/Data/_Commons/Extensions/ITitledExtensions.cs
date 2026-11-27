@@ -10,10 +10,7 @@ public static class ITitledExtensions
         string text)
         where T : ITitled
     {
-        if (obj != null)
-        {
-            obj.Title = text;
-        }
+        obj?.Title = text;
 
         return obj;
     }

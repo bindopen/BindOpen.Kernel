@@ -178,10 +178,7 @@ namespace BindOpen.Data.Meta
             _propertySet ??= BdoData.NewSet();
             _propertySet.Insert(item);
 
-            if (item != null)
-            {
-                item.Parent = this;
-            }
+            item?.Parent = this;
 
             return item;
         }

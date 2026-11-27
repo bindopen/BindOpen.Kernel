@@ -23,7 +23,7 @@ public static class BdoLogEventExtension
         this List<IBdoLogEvent> logEvents,
         params BdoEventKinds[] kinds)
     {
-        return logEvents == null ? new List<IBdoLogEvent>() : logEvents.Where(p => kinds.Length == 0 || kinds.Contains(p.Kind)).ToList();
+        return logEvents == null ? [] : [.. logEvents.Where(p => kinds.Length == 0 || kinds.Contains(p.Kind))];
     }
 
     /// <summary>

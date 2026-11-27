@@ -18,10 +18,7 @@ public static class IBdoHostExtensions
     public static T WithSettings<T>(this T host, IBdoHostOptions options)
         where T : IBdoHost
     {
-        if (host != null)
-        {
-            host.Options = options;
-        }
+        host?.Options = options;
 
         return host;
     }
