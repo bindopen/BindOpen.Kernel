@@ -21,11 +21,11 @@ public static class AssemblyReferenceIOConverter
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified assembly reference DTO from the specified poco.
     /// </summary>
-    /// <param name="dto"></param>
-    /// <param name="poco"></param>
-    /// <returns></returns>
+    /// <param name="dto">The DTO to update.</param>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>Returns the specified DTO.</returns>
     public static AssemblyReferenceDto UpdateFromPoco(
         this AssemblyReferenceDto dto,
         IBdoAssemblyReference poco)
@@ -60,11 +60,11 @@ public static class AssemblyReferenceIOConverter
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified assembly reference poco from the specified DTO.
     /// </summary>
-    /// <param name="poco"></param>
-    /// <param name="dto"></param>
-    /// <returns></returns>
+    /// <param name="poco">The poco to update.</param>
+    /// <param name="dto">The DTO to consider.</param>
+    /// <returns>Returns the specified poco.</returns>
     public static IBdoAssemblyReference UpdateFromDto(
         this IBdoAssemblyReference poco,
         AssemblyReferenceDto dto)

@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel" elementFormDefault="qualified" targetNamespace="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/BdoExtensionDefinition.xsd" />
+<xs:schema xmlns="https://storage.bindopen.org/ress/xsd/bindopen/kernel" elementFormDefault="qualified" targetNamespace="https://storage.bindopen.org/ress/xsd/bindopen/kernel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:include schemaLocation="https://storage.bindopen.org/ress/xsd/bindopen/BdoExtensionDefinition.xsd" />
   
   <xs:complexType name="FunctionDefinition">
     <xs:complexContent mixed="false">

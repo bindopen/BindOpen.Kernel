@@ -12,8 +12,8 @@ namespace BindOpen.Scoping.Tasks
     /// This class represents a task definition.
     /// </summary>
     /// <seealso cref="ConfigurationDto"/>
-    [XmlType("TaskDefinition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "task.definition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("TaskDefinition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+    [XmlRoot(ElementName = "task.definition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class TaskDefinitionDto : ExtensionDefinitionDto
     {
         // ------------------------------------------

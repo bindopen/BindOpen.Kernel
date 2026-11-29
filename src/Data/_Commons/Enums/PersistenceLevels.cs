@@ -6,7 +6,7 @@ namespace BindOpen.Data;
 /// <summary>
 /// This enumerates the possible persistence levels.
 /// </summary>
-[XmlType("PersistenceLevels", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlType("PersistenceLevels", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [Flags]
 public enum PersistenceLevels
 {

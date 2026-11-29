@@ -7,7 +7,7 @@ namespace BindOpen.Data;
 /// This enumerates the possible actions of priorities.
 /// </summary>
 [Flags]
-[XmlType("ActionPriorities", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlType("ActionPriorities", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum ActionPriorities
 {
     /// <summary>

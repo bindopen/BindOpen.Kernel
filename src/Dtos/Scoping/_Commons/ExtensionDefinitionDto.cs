@@ -10,7 +10,7 @@ namespace BindOpen.Scoping
     /// <summary>
     /// This class represents the definition of BindOpen extension item.
     /// </summary>
-    [XmlType("ExtensionDefinition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+    [XmlType("ExtensionDefinition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
     public abstract class ExtensionDefinitionDto : DefinitionDto
     {
         // --------------------------------------------------

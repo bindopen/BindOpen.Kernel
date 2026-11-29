@@ -9,7 +9,7 @@ namespace BindOpen.Logging;
 /// Use this to determine if a process is still active (Pending) or has reached 
 /// a final state (Ended), regardless of whether it succeeded or failed.
 /// </remarks>
-[XmlType("ProcessExecutionState", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlType("ProcessExecutionState", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum ProcessExecutionState
 {
     /// <summary>

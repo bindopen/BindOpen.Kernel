@@ -192,7 +192,7 @@ public static class XmlHelper
         foreach (string currentXsdResource in xsdResources)
         {
             var stream = assembly.GetManifestResourceStream(currentXsdResource);
-            xmlSchemaSet.Add("https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", XmlReader.Create(new StreamReader(stream)));
+            xmlSchemaSet.Add("https://storage.bindopen.org/ress/xsd/bindopen/kernel", XmlReader.Create(new StreamReader(stream)));
         }
 
         return xmlSchemaSet;

@@ -7,7 +7,7 @@ namespace BindOpen.Data;
 /// This enumerates the possible the specification levels.
 /// </summary>
 [Flags]
-[XmlType("SpecificationLevels", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlType("SpecificationLevels", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum SpecificationLevels
 {
     /// <summary>

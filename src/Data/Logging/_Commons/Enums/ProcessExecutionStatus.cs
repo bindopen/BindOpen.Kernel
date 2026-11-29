@@ -8,7 +8,7 @@ namespace BindOpen.Logging;
 /// <remarks>
 /// These statuses provide specific context for the high-level ProcessExecutionState.
 /// </remarks>
-[XmlType("ProcessExecutionStatus", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlType("ProcessExecutionStatus", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum ProcessExecutionStatus
 {
     /// <summary>

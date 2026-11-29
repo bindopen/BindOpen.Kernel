@@ -11,7 +11,7 @@ namespace BindOpen.Scoping;
 /// and discovery of different extension types.
 /// </remarks>
 [Flags]
-[XmlType("BdoExtensionKind", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlType("BdoExtensionKind", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum BdoExtensionKinds
 {
     /// <summary>

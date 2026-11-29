@@ -7,7 +7,7 @@ namespace BindOpen.Data;
 /// This enumerates the possible label formats.
 /// </summary>
 [Flags]
-[XmlType("LabelFormats", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlType("LabelFormats", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum LabelFormats
 {
     /// <summary>

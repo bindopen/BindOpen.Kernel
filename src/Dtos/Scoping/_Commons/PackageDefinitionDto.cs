@@ -8,8 +8,8 @@ namespace BindOpen.Scoping
     /// <summary>
     /// This class represents the definition of a library.
     /// </summary>
-    [XmlType("PackageDefinition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "extension", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("PackageDefinition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+    [XmlRoot(ElementName = "extension", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class PackageDefinitionDto : IBdoDto
     {
         // ------------------------------------------

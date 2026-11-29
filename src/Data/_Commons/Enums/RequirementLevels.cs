@@ -6,7 +6,7 @@ namespace BindOpen.Data;
 /// <summary>
 /// This enumerates the possible requirement levels.
 /// </summary>
-[XmlType("RequirementLevels", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlType("RequirementLevels", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [Flags]
 public enum RequirementLevels
 {

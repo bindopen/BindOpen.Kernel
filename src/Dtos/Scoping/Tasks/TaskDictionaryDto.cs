@@ -7,8 +7,8 @@ namespace BindOpen.Scoping.Tasks
     /// <summary>
     /// This class represents a DTO task dico.
     /// </summary>
-    [XmlType("TaskDictionary", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "task.dico", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("TaskDictionary", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+    [XmlRoot(ElementName = "task.dico", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class TaskDictionaryDto : TBdoExtensionDictionaryDto<TaskDefinitionDto>
     {
         // ------------------------------------------

@@ -1,6 +1,6 @@
 # BindOpen.Dtos
 
-![BindOpen logo](https://bindopen.blob.core.windows.net/ress/img/logos/logo_bindopen.png)
+![BindOpen logo](https://storage.bindopen.org/ress/img/logos/logo_bindopen.png)
 
 ![Github release version](https://img.shields.io/nuget/v/BindOpen.Abstractions.svg?style=plastic)
 

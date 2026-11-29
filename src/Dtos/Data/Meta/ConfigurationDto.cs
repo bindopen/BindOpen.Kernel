@@ -8,8 +8,8 @@ namespace BindOpen.Data.Meta
     /// <summary>
     /// This class represents a config DTO.
     /// </summary>
-    [XmlType("Configuration", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
-    [XmlRoot("config", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("Configuration", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+    [XmlRoot("config", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class ConfigurationDto : MetaSetDto
     {
         // -------------------------------------------------------
