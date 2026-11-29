@@ -52,7 +52,7 @@
   "homepage": "https://github.com/bindopen/BindOpen.Kernel#readme",
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "tsup": "^8.5.0"
+    "tsup": "^9.0.0"
   },
   "dependencies": {
     "typescript": "^5.2.2"
