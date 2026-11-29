@@ -47,7 +47,7 @@ public class TreeFake : INamed, ITTreeNode<TreeFake>
     {
         _Children?.Remove(filter);
 
-        if (isRecursive && _Children?.Any() == true)
+        if (isRecursive && _Children?.Count > 0)
         {
             foreach (var child in _Children)
             {

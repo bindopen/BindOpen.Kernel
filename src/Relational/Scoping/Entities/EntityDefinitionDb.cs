@@ -6,7 +6,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace BindOpen.Scoping.Entities
 {
     /// <summary>
-    /// This class represents the entity definition database entity.
+    /// This class represents an entity definition database entity.
     /// </summary>
     public class EntityDefinitionDb : ExtensionDefinitionDb
     {
@@ -17,23 +17,23 @@ namespace BindOpen.Scoping.Entities
         #region Properties
 
         /// <summary>
-        /// The item class of this instance.
+        /// The item class represented by this instance.
         /// </summary>
         [ForeignKey("ItemClassId")]
         public ClassReferenceDb ItemClass { get; set; }
 
         /// <summary>
-        /// The class name of this instance.
+        /// The ID of the class reference of the item class.
         /// </summary>
         public string ItemClassId { get; set; }
 
         /// <summary>
-        /// The viewer class of this instance.
+        /// The fully qualified name of the viewer class.
         /// </summary>
         public string ViewerClass { get; set; }
 
         /// <summary>
-        /// The outputs of this instance.
+        /// The output specification of this instance.
         /// </summary>
         [ForeignKey("MetaDataId")]
         public List<MetaDataDb> OutputSpecification { get; set; }

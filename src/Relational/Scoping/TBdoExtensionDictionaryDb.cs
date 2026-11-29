@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace BindOpen.Scoping
 {
     /// <summary>
-    /// This class represents a BindOpen extension dico.
+    /// This class represents a generic BindOpen extension dictionary.
     /// </summary>
     /// <typeparam name="T">The class of extension item definition to consider.</typeparam>
     public class TBdoExtensionDictionaryDb<T> : IBdoDb where T : ExtensionDefinitionDb
@@ -17,29 +17,29 @@ namespace BindOpen.Scoping
         #region Properties
 
         /// <summary>
-        /// The expression of this instance.
+        /// The identifier of this instance.
         /// </summary>
         [Key]
         [Column("ExtensionDictionaryId")]
         public string Identifier { get; set; }
 
         /// <summary>
-        /// Creation date of this instance.
+        /// The creation date of this instance.
         /// </summary>
         public DateTime CreationDate { get; set; }
 
         /// <summary>
-        /// Last modification date of this instance.
+        /// The last modification date of this instance.
         /// </summary>
         public DateTime LastModificationDate { get; set; }
 
         /// <summary>
-        /// ID of the library of this instance.
+        /// The ID of the package this instance belongs to.
         /// </summary>
         public string LibraryId { get; set; }
 
         /// <summary>
-        /// Name of the library of this instance.
+        /// The name of the package this instance belongs to.
         /// </summary>
         public string LibraryName { get; set; }
 

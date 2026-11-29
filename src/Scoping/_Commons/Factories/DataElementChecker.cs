@@ -14,8 +14,8 @@
         ///// <summary>
         ///// Check the specified item.
         ///// </summary>
-        ///// <param key="item">The item to consider.</param>
-        ///// <param key="dataElement">The element to consider.</param>
+        ///// <param name="item">The item to consider.</param>
+        ///// <param name="dataElement">The element to consider.</param>
         ///// <returns>The log of check log.</returns>
         //public static IBdoLog CheckItem(
         //    object item,
@@ -36,8 +36,8 @@
         ///// <summary>
         ///// Check the specified item.
         ///// </summary>
-        ///// <param key="dataElement">The element to consider.</param>
-        ///// <param key="schemaAreas">The schema areas to consider.</param>
+        ///// <param name="dataElement">The element to consider.</param>
+        ///// <param name="schemaAreas">The schema areas to consider.</param>
         ///// <returns>The log of check log.</returns>
         //public virtual IBdoLog CheckElement(
         //    IBdoElement dataElement,

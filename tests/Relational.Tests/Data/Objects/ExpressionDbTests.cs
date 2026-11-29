@@ -3,12 +3,18 @@ using NUnit.Framework;
 
 namespace BindOpen.Data;
 
-[TestFixture, Order(304)]
+/// <summary>
+/// Verifies that <c>IBdoExpression</c> instances are correctly persisted to the relational database.
+/// </summary>
+[TestFixture]
 public class ExpressionDbTests
 {
     private BdoExpressionTests _dataTests;
     private BdoScopingExpressionTests _scopingTests;
 
+    /// <summary>
+    /// Performs one-time setup before any tests in this fixture are executed.
+    /// </summary>
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
@@ -19,7 +25,10 @@ public class ExpressionDbTests
         _scopingTests.OneTimeSetUp();
     }
 
-    [Test, Order(1)]
+    /// <summary>
+    /// Inserts an expression and verifies the stored value matches the original.
+    /// </summary>
+    [Test]
     public void InsertTest()
     {
         if (_dataTests._exp == null)
@@ -37,7 +46,10 @@ public class ExpressionDbTests
         Assert.That(exp.IsDeepEqual(expDb) == true, "Bad item storage");
     }
 
-    [Test, Order(2)]
+    /// <summary>
+    /// Updates an expression and verifies the persisted value matches the updated original.
+    /// </summary>
+    [Test]
     public void Update2Test()
     {
         if (_dataTests._exp == null)
@@ -59,7 +71,10 @@ public class ExpressionDbTests
         Assert.That(exp.IsDeepEqual(expDb) == true, "Bad item storage");
     }
 
-    [Test, Order(3)]
+    /// <summary>
+    /// Updates an expression a second time and verifies the persisted value.
+    /// </summary>
+    [Test]
     public void Update3Test()
     {
         if (_dataTests._exp == null)
@@ -82,7 +97,10 @@ public class ExpressionDbTests
         Assert.That(exp.IsDeepEqual(expDb) == true, "Bad item storage");
     }
 
-    [Test, Order(4)]
+    /// <summary>
+    /// Deletes an expression and verifies it is removed from the database.
+    /// </summary>
+    [Test, DependsOnTest(nameof(InsertTest))]
     public void DeleteTest()
     {
         if (_dataTests._exp == null)

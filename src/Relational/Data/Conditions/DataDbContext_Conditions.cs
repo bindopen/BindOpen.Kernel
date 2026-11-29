@@ -6,6 +6,11 @@ namespace BindOpen.Data;
 
 public partial class DataDbContext : DbContext
 {
+    /// <summary>
+    /// Gets the condition entity by its identifier, including sub-conditions.
+    /// </summary>
+    /// <param name="identifier">The identifier to look for.</param>
+    /// <returns>The condition entity, or null if not found.</returns>
     public ConditionDb GetCondition(string identifier)
     {
         return Conditions
@@ -13,6 +18,11 @@ public partial class DataDbContext : DbContext
             .FirstOrDefault(q => q.Identifier == identifier);
     }
 
+    /// <summary>
+    /// Inserts or updates a condition entity from a poco.
+    /// </summary>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The resulting condition entity.</returns>
     public ConditionDb Upsert(IBdoCondition poco)
     {
         if (poco == null) return default;
@@ -32,6 +42,11 @@ public partial class DataDbContext : DbContext
         return dbItem;
     }
 
+    /// <summary>
+    /// Deletes a condition entity from the database.
+    /// </summary>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The poco, or null if none was provided.</returns>
     public IBdoCondition Delete(IBdoCondition poco)
     {
         if (poco == null) return null;

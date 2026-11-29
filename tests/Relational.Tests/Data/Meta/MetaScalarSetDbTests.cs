@@ -3,7 +3,7 @@
 
 //namespace BindOpen.Data.Meta;
 
-//[TestFixture, Order(304)]
+//[TestFixture]
 //public class MetaScalarSetDbTests
 //{
 //    private BdoMetaScalarSetTests _dataTests;
@@ -15,7 +15,7 @@
 //        _dataTests.OneTimeSetUp();
 //    }
 
-//    [Test, Order(1)]
+//    [Test]
 //    public void InsertTest()
 //    {
 //        if (_dataTests._metaSet == null)
@@ -36,7 +36,7 @@
 //        Assert.That(set.IsDeepEqual(setDb) == true, "Bad item storage");
 //    }
 
-//    [Test, Order(2)]
+//    [Test]
 //    public void UpdateTest()
 //    {
 //        if (_dataTests._metaSet == null)
@@ -77,7 +77,7 @@
 //        Assert.That(set.IsDeepEqual(setDb) == true, "Bad item storage");
 //    }
 
-//    [Test, Order(4)]
+//    [Test]
 //    public void DeleteTest()
 //    {
 //        if (_dataTests._metaSet == null)

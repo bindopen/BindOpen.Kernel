@@ -26,7 +26,7 @@ namespace BindOpen.Scoping
         public int Index { get; set; } = -1;
 
         /// <summary>
-        /// Uri of the image representing this instance.
+        /// The URI of the image representing this instance.
         /// </summary>
         [JsonPropertyName("imageUri")]
         [XmlElement("imageUri")]
@@ -49,7 +49,7 @@ namespace BindOpen.Scoping
         public bool IsIndexed { get; set; } = true;
 
         /// <summary>
-        /// Groups of this instance.
+        /// The groups this instance belongs to.
         /// </summary>
         [NotMapped]
         [JsonPropertyName("groups")]
@@ -66,7 +66,7 @@ namespace BindOpen.Scoping
         #region Constructors
 
         /// <summary>
-        /// Instantiates a new instance of the BdoExtensionDefinitionDb class.
+        /// Instantiates a new instance of the ExtensionDefinitionDb class.
         /// </summary>
         protected ExtensionDefinitionDb()
         {

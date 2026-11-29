@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace BindOpen.Scoping.Tasks
 {
     /// <summary>
-    /// This class represents a task definition.
+    /// This class represents a task definition database entity.
     /// </summary>
     /// <seealso cref="ConfigurationDb"/>
     public class TaskDefinitionDb : ExtensionDefinitionDb
@@ -16,7 +16,7 @@ namespace BindOpen.Scoping.Tasks
         #region Properties
 
         /// <summary>
-        /// The name of the group of this instance.
+        /// The name of the group this task belongs to.
         /// </summary>
         public string GroupName { get; set; }
 
@@ -26,7 +26,7 @@ namespace BindOpen.Scoping.Tasks
         public bool IsExecutable { get; set; }
 
         /// <summary>
-        /// The item class of this instance.
+        /// The fully qualified name of the item class processed by this task.
         /// </summary>
         public string ItemClass { get; set; }
 
@@ -36,12 +36,12 @@ namespace BindOpen.Scoping.Tasks
         public float MaximumIndex { get; set; } = 100;
 
         /// <summary>
-        /// The inputs of this instance.
+        /// The input specification of this task.
         /// </summary>
         public List<MetaDataDb> InputSpecification { get; set; }
 
         /// <summary>
-        /// The outputs of this instance.
+        /// The output specification of this task.
         /// </summary>
         public List<MetaDataDb> OutputSpecification { get; set; }
 

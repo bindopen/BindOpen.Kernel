@@ -8,14 +8,21 @@ using System.Collections.Generic;
 namespace BindOpen.Hosting.Settings;
 
 /// <summary>
-/// The interface defines the base BDO host options.
+/// This interface defines the options of a BindOpen host.
 /// </summary>
 public interface IBdoHostOptions : IBdoObject
 {
+    /// <summary>
+    /// Updates the options by resolving the root folder path,
+    /// configuration file paths and the library folder path.
+    /// </summary>
     void Update();
 
     // Root ----------------------
 
+    /// <summary>
+    /// Gets the root folder path of this instance.
+    /// </summary>
     string RootFolderPath { get; }
 
     /// <summary>
@@ -25,6 +32,9 @@ public interface IBdoHostOptions : IBdoObject
 
     // Library ----------------------
 
+    /// <summary>
+    /// Gets or sets the library folder path of this instance.
+    /// </summary>
     string LibraryFolderPath { get; set; }
 
     // Extensions ----------------------
@@ -53,8 +63,17 @@ public interface IBdoHostOptions : IBdoObject
     /// </summary>
     List<(string Path, bool IsRequired, ConfigurationFileExtenions FileKind)> ConfigurationFiles { get; set; }
 
+    /// <summary>
+    /// Sets the options settings applying action on it.
+    /// </summary>
+    /// <param name="action">The action to apply on the settings.</param>
     IBdoHostOptions SetSettings(Action<IBdoSettings> action = null);
 
+    /// <summary>
+    /// Sets the options settings applying action on it.
+    /// </summary>
+    /// <typeparam name="T">The type of the settings.</typeparam>
+    /// <param name="action">The action to apply on the settings.</param>
     IBdoHostOptions SetSettings<T>(Action<T> action = null) where T : class, IBdoSettings, new();
 
     // Loggers ----------------------
@@ -66,5 +85,8 @@ public interface IBdoHostOptions : IBdoObject
 
     // Trigger actions ----------------------
 
+    /// <summary>
+    /// Gets or sets the actions that are executed when the host events occur.
+    /// </summary>
     public List<(HostBdoEventKinds EventKind, Action<IBdoHost> _Action)> EventActions { get; set; }
 }

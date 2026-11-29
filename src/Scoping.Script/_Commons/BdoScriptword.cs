@@ -94,7 +94,7 @@ public class BdoScriptword : BdoMetaObject, IBdoScriptword
     /// <summary>
     /// Adds the specified item.
     /// </summary>
-    /// <param key="item">The item of the item to add.</param>
+    /// <param name="item">The item of the item to add.</param>
     /// <returns>Returns the new item that has been added.
     /// Returns null if the new item is null or else its name is null.</returns>
     /// <remarks>The new item must have a name.</remarks>

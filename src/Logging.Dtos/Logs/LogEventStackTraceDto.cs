@@ -6,7 +6,7 @@ namespace BindOpen.Logging;
 /// <summary>
 /// This structures defines the stack trace of a task result.
 /// </summary>
-[XmlType("LogEventStackTrace", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("LogEventStackTrace", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public class LogEventStackTraceDto : IBdoDto
 {
     // ------------------------------------------

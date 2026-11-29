@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace BindOpen.Data.Schema;
 
 /// <summary>
-/// This class represents a data key value.
+/// This class represents a schema rule database entity.
 /// </summary>
 public class SchemaRuleDb
 {
@@ -24,6 +24,9 @@ public class SchemaRuleDb
     [Column("SchemaRuleId")]
     public string Identifier { get; set; }
 
+    /// <summary>
+    /// ID of the related schema.
+    /// </summary>
     public string SchemaId { get; set; }
 
     /// <summary>
@@ -43,7 +46,7 @@ public class SchemaRuleDb
     public MetaDataDb Value { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the value metadata database entity.
     /// </summary>
     public string ValueMetaDataId { get; set; }
 
@@ -54,18 +57,18 @@ public class SchemaRuleDb
     public ReferenceDb Reference { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the reference database entity.
     /// </summary>
     public string ReferenceId { get; set; }
 
     /// <summary>
-    /// Default items of this instance.
+    /// The condition of this instance.
     /// </summary>
     [ForeignKey(nameof(ConditionId))]
     public ConditionDb Condition { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the condition database entity.
     /// </summary>
     public string ConditionId { get; set; }
 
@@ -74,10 +77,19 @@ public class SchemaRuleDb
     /// </summary>
     public string ResultCode { get; set; }
 
+    /// <summary>
+    /// The event level of the rule result.
+    /// </summary>
     public BdoEventKinds ResultEventLevel { get; set; }
 
+    /// <summary>
+    /// The title of the rule result.
+    /// </summary>
     public string ResultTitle { get; set; }
 
+    /// <summary>
+    /// The description of the rule result.
+    /// </summary>
     public string ResultDescription { get; set; }
 
     #endregion

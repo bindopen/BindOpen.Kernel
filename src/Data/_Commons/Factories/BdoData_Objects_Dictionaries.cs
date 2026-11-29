@@ -21,7 +21,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
     /// </summary>
-    /// <param key="values">The values to consider.</param>
+    /// <param name="pairs">The pairs parameter.</param>
+    /// <param name="values">The values to consider.</param>
     public static TBdoDictionary<T> NewDictionary<T>(params KeyValuePair<string, T>[] pairs)
     {
         var dico = new TBdoDictionary<T>();
@@ -33,13 +34,14 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
     /// </summary>
-    /// <param key="values">The values to consider.</param>
+    /// <param name="pairs">The pairs parameter.</param>
+    /// <param name="values">The values to consider.</param>
     public static TBdoDictionary<T> NewDictionary<T>(params (string Key, T Value)[] pairs)
     {
         var dico = new TBdoDictionary<T>();
-        foreach (var pair in pairs)
+        foreach (var (Key, Value) in pairs)
         {
-            dico.Add(pair.Key, pair.Value);
+            dico.Add(Key, Value);
         }
 
         return dico;
@@ -48,7 +50,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
     /// </summary>
-    /// <param key="values">The values to consider.</param>
+    /// <param name="item">The item parameter.</param>
+    /// <param name="values">The values to consider.</param>
     public static TBdoDictionary<T> NewDictionary<T>(T item)
     {
         var dico = new TBdoDictionary<T>();
@@ -60,7 +63,9 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
     /// </summary>
-    /// <param key="values">The values to consider.</param>
+    /// <param name="item">The item parameter.</param>
+    /// <param name="name">The name.</param>
+    /// <param name="values">The values to consider.</param>
     public static KeyValuePair<string, T> NewKeyPair<T>(string name, T item)
     {
         var pair = new KeyValuePair<string, T>(name, item);

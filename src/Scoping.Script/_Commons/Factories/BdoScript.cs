@@ -113,14 +113,28 @@ public static partial class BdoScript
     public static IBdoScriptword Variable(string name)
         => NewWord(ScriptTokenKinds.Variable, name);
 
+    /// <summary>
+    /// Creates a new script variable word (alias for <see cref="Variable"/>).
+    /// </summary>
+    /// <param name="name">The name of the variable.</param>
+    /// <returns>Returns a new script variable word.</returns>
     public static IBdoScriptword Var(string name) => Variable(name);
 
     /// <summary>
     /// Appends a variable to an existing script word chain.
     /// </summary>
+    /// <param name="word">The parent word chain.</param>
+    /// <param name="name">The name of the variable.</param>
+    /// <returns>Returns the new variable word linked to the parent chain.</returns>
     public static IBdoScriptword Variable(this IBdoScriptword word, string name)
         => Variable(name).WithParent(word);
 
+    /// <summary>
+    /// Appends a variable to an existing script word chain (alias for <see cref="Variable(IBdoScriptword, string)"/>).
+    /// </summary>
+    /// <param name="word">The parent word chain.</param>
+    /// <param name="name">The name of the variable.</param>
+    /// <returns>Returns the new variable word linked to the parent chain.</returns>
     public static IBdoScriptword Var(this IBdoScriptword word, string name)
         => word.Variable(name);
 
@@ -130,14 +144,31 @@ public static partial class BdoScript
     public static ITBdoScriptword<T> Variable<T>(string name)
         => NewWord<T>(ScriptTokenKinds.Variable, name);
 
+    /// <summary>
+    /// Creates a new strongly-typed script variable word (alias for <see cref="Variable{T}"/>).
+    /// </summary>
+    /// <typeparam name="T">The type of the item associated with the word.</typeparam>
+    /// <param name="name">The name of the variable.</param>
+    /// <returns>Returns a new strongly-typed script variable word.</returns>
     public static ITBdoScriptword<T> Var<T>(string name) => Variable<T>(name);
 
     /// <summary>
     /// Appends a strongly-typed variable to an existing script word chain.
     /// </summary>
+    /// <typeparam name="T">The type of the item associated with the word.</typeparam>
+    /// <param name="word">The parent word chain.</param>
+    /// <param name="name">The name of the variable.</param>
+    /// <returns>Returns the new variable word linked to the parent chain.</returns>
     public static ITBdoScriptword<T> Variable<T>(this IBdoScriptword word, string name)
         => Variable<T>(name).WithParent(word);
 
+    /// <summary>
+    /// Appends a strongly-typed variable to an existing script word chain (alias for <see cref="Variable{T}(IBdoScriptword, string)"/>).
+    /// </summary>
+    /// <typeparam name="T">The type of the item associated with the word.</typeparam>
+    /// <param name="word">The parent word chain.</param>
+    /// <param name="name">The name of the variable.</param>
+    /// <returns>Returns the new variable word linked to the parent chain.</returns>
     public static ITBdoScriptword<T> Var<T>(this IBdoScriptword word, string name)
         => word.Variable<T>(name);
 
@@ -181,9 +212,22 @@ public static partial class BdoScript
         return word;
     }
 
+    /// <summary>
+    /// Creates a new script function with parameters (alias for <see cref="Function"/>).
+    /// </summary>
+    /// <param name="name">The name of the function.</param>
+    /// <param name="parameters">The function parameters.</param>
+    /// <returns>Returns a new function script word.</returns>
     public static IBdoScriptword Func(string name, params object[] parameters)
         => Function(name, parameters);
 
+    /// <summary>
+    /// Creates a new strongly-typed script function with parameters (alias for <see cref="Function{T}"/>).
+    /// </summary>
+    /// <typeparam name="T">The type of the item associated with the word.</typeparam>
+    /// <param name="name">The name of the function.</param>
+    /// <param name="parameters">The function parameters.</param>
+    /// <returns>Returns a new function script word.</returns>
     public static ITBdoScriptword<T> Func<T>(string name, params object[] parameters)
         => Function<T>(name, parameters);
 
@@ -193,6 +237,13 @@ public static partial class BdoScript
     public static IBdoScriptword Function(this IBdoScriptword word, string name, params object[] parameters)
         => Function(name, parameters).WithParent(word);
 
+    /// <summary>
+    /// Appends a function to an existing script word chain (alias for <see cref="Function(IBdoScriptword, string, object[])"/>).
+    /// </summary>
+    /// <param name="word">The parent word chain.</param>
+    /// <param name="name">The name of the function.</param>
+    /// <param name="parameters">The function parameters.</param>
+    /// <returns>Returns the new function word linked to the parent chain.</returns>
     public static IBdoScriptword Func(this IBdoScriptword word, string name, params object[] parameters)
         => word.Function(name, parameters);
 
@@ -202,6 +253,14 @@ public static partial class BdoScript
     public static ITBdoScriptword<T> Function<T>(this IBdoScriptword word, string name, params object[] parameters)
         => Function<T>(name, parameters).WithParent(word);
 
+    /// <summary>
+    /// Appends a strongly-typed function to an existing script word chain (alias for <see cref="Function{T}(IBdoScriptword, string, object[])"/>).
+    /// </summary>
+    /// <typeparam name="T">The type of the item associated with the word.</typeparam>
+    /// <param name="word">The parent word chain.</param>
+    /// <param name="name">The name of the function.</param>
+    /// <param name="parameters">The function parameters.</param>
+    /// <returns>Returns the new function word linked to the parent chain.</returns>
     public static ITBdoScriptword<T> Func<T>(this IBdoScriptword word, string name, params object[] parameters)
         => word.Function<T>(name, parameters);
 

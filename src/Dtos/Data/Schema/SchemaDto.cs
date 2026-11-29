@@ -13,8 +13,8 @@ namespace BindOpen.Data.Schema;
 /// <summary>
 /// This class represents a data element schema.
 /// </summary>
-[XmlType("Schema", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "schema", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("Schema", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "schema", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class SchemaDto : IBdoDto, IIdentified
 {
     // --------------------------------------------------
@@ -46,7 +46,7 @@ public class SchemaDto : IBdoDto, IIdentified
     public int? Index { get; set; }
 
     /// <summary>
-    /// Indicates whether the Index property must be ignored.
+    /// Indicates whether the <see cref="Index"/> property is set.
     /// </summary>
     [NotMapped]
     [JsonIgnore]
@@ -54,14 +54,14 @@ public class SchemaDto : IBdoDto, IIdentified
     public bool IndexSpecified => Index != null;
 
     /// <summary>
-    /// The rules of this instance.
+    /// The rules applied to this instance.
     /// </summary>
     [JsonPropertyName("rules")]
     [XmlElement("rule", Type = typeof(SchemaRuleDto))]
     public List<SchemaRuleDto> Rules { get; set; }
 
     /// <summary>
-    /// Indicates whether the Rules property must be ignored.
+    /// Indicates whether the <see cref="Rules"/> property is set.
     /// </summary>
     [NotMapped]
     [JsonIgnore]
@@ -69,14 +69,14 @@ public class SchemaDto : IBdoDto, IIdentified
     public bool RulesSpecified => Rules?.Count > 0;
 
     /// <summary>
-    /// THe children of this instance.
+    /// The child schemas of this instance.
     /// </summary>
     [JsonPropertyName("children")]
     [XmlElement("child", Type = typeof(SchemaDto))]
     public List<SchemaDto> Children { get; set; }
 
     /// <summary>
-    /// 
+    /// Indicates whether the <see cref="Children"/> property is set.
     /// </summary>
     [NotMapped]
     [JsonIgnore()]
@@ -84,7 +84,7 @@ public class SchemaDto : IBdoDto, IIdentified
     public bool ChildrenSpecficied => Children?.Count > 0;
 
     /// <summary>
-    /// THe items of this instance.
+    /// The item schemas carried by this instance.
     /// </summary>
     [JsonPropertyName("items")]
     [XmlElement("item", Type = typeof(SchemaDto))]
@@ -93,7 +93,7 @@ public class SchemaDto : IBdoDto, IIdentified
     // General ------------------------------------------
 
     /// <summary>
-    /// Default items of this instance.
+    /// The condition that must be satisfied for this instance to be applied.
     /// </summary>
     [JsonPropertyName("condition")]
     [XmlElement("condition", Type = typeof(BasicConditionDto))]
@@ -102,28 +102,28 @@ public class SchemaDto : IBdoDto, IIdentified
     public ConditionDto Condition { get; set; }
 
     /// <summary>
-    /// The expression of this instance.
+    /// The reference of this instance.
     /// </summary>
     [JsonPropertyName("ref")]
     [XmlElement("ref")]
     public ReferenceDto Reference { get; set; }
 
     /// <summary>
-    /// The description DTO of this instance.
+    /// The localized title of this instance.
     /// </summary>
     [JsonPropertyName("title")]
     [XmlElement("title")]
     public StringDictionaryDto Title { get; set; }
 
     /// <summary>
-    /// The description DTO of this instance.
+    /// The localized description of this instance.
     /// </summary>
     [JsonPropertyName("description")]
     [XmlElement("description")]
     public StringDictionaryDto Description { get; set; }
 
     /// <summary>
-    /// ID of the group of this instance.
+    /// The detailed metadata of this instance.
     /// </summary>
     [JsonPropertyName("detail")]
     [XmlElement("detail")]
@@ -138,7 +138,7 @@ public class SchemaDto : IBdoDto, IIdentified
     public DataValueTypes ValueType { get; set; } = DataValueTypes.Any;
 
     /// <summary>
-    /// Creation date of this instance.
+    /// The unique name of the definition this instance belongs to.
     /// </summary>
     [JsonPropertyName("definition")]
     [XmlAttribute("definition")]
@@ -152,14 +152,14 @@ public class SchemaDto : IBdoDto, IIdentified
     public ClassReferenceDto ClassReference { get; set; }
 
     /// <summary>
-    /// ID of the group of this instance.
+    /// The identifier of the group this instance belongs to.
     /// </summary>
     [JsonPropertyName("groupId")]
     [XmlElement("groupId")]
     public string GroupId { get; set; }
 
     /// <summary>
-    /// Default items of this instance.
+    /// The default values of the items of this instance.
     /// </summary>
     [JsonPropertyName("default.items")]
     [XmlArray("default.items")]
@@ -196,7 +196,7 @@ public class SchemaDto : IBdoDto, IIdentified
     public int? MinDataItemNumber { get; set; }
 
     /// <summary>
-    /// 
+    /// Indicates whether the <see cref="MinDataItemNumber"/> property is set.
     /// </summary>
     [JsonIgnore()]
     [XmlIgnore()]
@@ -211,7 +211,7 @@ public class SchemaDto : IBdoDto, IIdentified
     public int? MaxDataItemNumber { get; set; }
 
     /// <summary>
-    /// 
+    /// Indicates whether the <see cref="MaxDataItemNumber"/> property is set.
     /// </summary>
     [JsonIgnore()]
     [XmlIgnore()]
@@ -228,26 +228,29 @@ public class SchemaDto : IBdoDto, IIdentified
     public bool? IsAllocatable { get; set; }
 
     /// <summary>
-    /// 
+    /// Indicates whether the <see cref="IsAllocatable"/> property is set.
     /// </summary>
     [JsonIgnore()]
     [XmlIgnore()]
     public bool IsAllocatableSpecified => IsAllocatable != null;
 
+    /// <summary>
+    /// Indicates whether this instance is static.
+    /// </summary>
     [JsonPropertyName("isStatic")]
     [XmlElement("isStatic")]
     [DefaultValue(null)]
     public bool? IsStatic { get; set; }
 
     /// <summary>
-    /// 
+    /// Indicates whether the <see cref="IsStatic"/> property is set.
     /// </summary>
     [JsonIgnore()]
     [XmlIgnore()]
     public bool IsStaticSpecified => IsStatic != null;
 
     /// <summary>
-    /// Indicates whether the instance can be allocated.
+    /// The display label of this instance.
     /// </summary>
     [JsonPropertyName("label")]
     [XmlElement("label")]

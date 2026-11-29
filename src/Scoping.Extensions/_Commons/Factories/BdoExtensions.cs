@@ -9,6 +9,14 @@ namespace BindOpen.Scoping;
 /// </summary>
 public static class BdoExtensions
 {
+    /// <summary>
+    /// Converts the specified extension to a metadata object.
+    /// </summary>
+    /// <param name="extension">The extension to consider.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="name">The name to assign.</param>
+    /// <param name="onlyMetaAttributes">If <c>true</c>, only metadata attributes are copied; otherwise all properties are included.</param>
+    /// <returns>Returns the metadata object built from the extension.</returns>
     public static IBdoMetaObject ToMeta(
         this IBdoExtension extension,
         IBdoScope scope,

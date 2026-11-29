@@ -3,10 +3,10 @@
 namespace BindOpen.Data.Meta
 {
     /// <summary>
-    /// This class represents a catalog element that is an element whose elements are carriers.
+    /// This class represents a metadata object, whose items are nested metadata sets and objects.
     /// </summary>
-    [XmlType("MetaObject", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "object", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("MetaObject", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+    [XmlRoot(ElementName = "object", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class MetaObjectDto : MetaSetDto
     {
         // --------------------------------------------------
@@ -16,7 +16,7 @@ namespace BindOpen.Data.Meta
         #region Constructors
 
         /// <summary>
-        /// Initializes a new instance of the MetaObjectDto class.
+        /// Initializes a new instance of the <see cref="MetaObjectDto"/> class.
         /// </summary>
         public MetaObjectDto()
         {

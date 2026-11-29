@@ -20,12 +20,12 @@ namespace BindOpen.Data
         public string Key { get; set; } = StringHelper.__Star;
 
         /// <summary>
-        /// The class name of this instance.
+        /// The identifier of the associated string dictionary entity.
         /// </summary>
         public string StringDictionaryId { get; set; }
 
         /// <summary>
-        /// The class name of this instance.
+        /// The associated string dictionary entity.
         /// </summary>
         [ForeignKey(nameof(StringDictionaryId))]
         public StringDictionaryDb StringDictionary { get; set; }

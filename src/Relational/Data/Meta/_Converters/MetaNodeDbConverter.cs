@@ -11,10 +11,11 @@ namespace BindOpen.Data.Meta
     public static class MetaSetDbConverter
     {
         /// <summary>
-        /// Converts an expression poco into a DTO one.
+        /// Converts a meta set poco into a database entity.
         /// </summary>
-        /// <param key="poco">The poco to consider.</param>
-        /// <returns>The DTO object.</returns>
+        /// <param name="poco">The poco to consider.</param>
+        /// <param name="context">The database context to consider.</param>
+        /// <returns>The database entity object.</returns>
         public static MetaSetDb ToDb(
             this IBdoMetaSet poco,
             DataDbContext context)
@@ -27,6 +28,14 @@ namespace BindOpen.Data.Meta
             return dbItem;
         }
 
+        /// <summary>
+        /// Creates or updates a meta set database entity from the specified poco.
+        /// </summary>
+        /// <typeparam name="T">The type of the database entity to update.</typeparam>
+        /// <param name="dbItem">The database entity to update.</param>
+        /// <param name="poco">The poco to consider.</param>
+        /// <param name="context">The database context to consider.</param>
+        /// <returns>The updated database entity object.</returns>
         public static T UpdateFromPoco<T>(
             this T dbItem,
             IBdoMetaSet poco,
@@ -66,9 +75,9 @@ namespace BindOpen.Data.Meta
         }
 
         /// <summary>
-        /// Converts a meta set DTO to a poco one.
+        /// Converts a meta set database entity into a poco.
         /// </summary>
-        /// <param key="dbItem">The DTO to consider.</param>
+        /// <param name="dbItem">The database entity to consider.</param>
         /// <returns>The poco object.</returns>
         public static IBdoMetaSet ToPoco(
             this MetaSetDb dbItem)

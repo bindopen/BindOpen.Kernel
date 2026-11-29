@@ -17,20 +17,20 @@ namespace BindOpen.Scoping
         #region Properties
 
         /// <summary>
-        /// The expression of this instance.
+        /// The identifier of this instance.
         /// </summary>
         [Key]
         [Column("ExtensionGroupId")]
         public string Identifier { get; set; }
 
         /// <summary>
-        /// Description of this instance.
+        /// The description of this instance.
         /// </summary>
         [ForeignKey(nameof(DescriptionStringDictionaryId))]
         public StringDictionaryDb Description { get; set; }
 
         /// <summary>
-        /// The class name of this instance.
+        /// The ID of the string dictionary entry storing the description.
         /// </summary>
         public string DescriptionStringDictionaryId { get; set; }
 
@@ -39,9 +39,15 @@ namespace BindOpen.Scoping
         /// </summary>
         public List<ExtensionGroupDb> SubGroups { get; set; }
 
+        /// <summary>
+        /// Super groups of this instance.
+        /// </summary>
         [NotMapped]
         public List<ExtensionGroupDb> Supers { get; set; }
 
+        /// <summary>
+        /// Extension definitions belonging to this instance.
+        /// </summary>
         [NotMapped]
         public List<ExtensionDefinitionDb> Definitions { get; set; }
 
@@ -54,7 +60,7 @@ namespace BindOpen.Scoping
         #region Constructors
 
         /// <summary>
-        /// Instantiates a new instance of the BdoExtensionGroupDb class.
+        /// Instantiates a new instance of the ExtensionGroupDb class.
         /// </summary>
         public ExtensionGroupDb()
         {

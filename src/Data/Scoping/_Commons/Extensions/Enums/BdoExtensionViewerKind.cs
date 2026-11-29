@@ -9,7 +9,7 @@ namespace BindOpen.Scoping;
 /// This enumeration is used to map extensions to their corresponding UI editors, 
 /// property grids, or visualization templates.
 /// </remarks>
-[XmlType("BdoExtensionViewerKind", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("BdoExtensionViewerKind", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum BdoExtensionViewerKind
 {
     /// <summary>

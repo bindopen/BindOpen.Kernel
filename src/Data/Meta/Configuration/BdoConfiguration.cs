@@ -143,12 +143,27 @@ namespace BindOpen.Data.Meta
 
         #region ITParent
 
+        /// <summary>
+        /// The parent of this instance.
+        /// </summary>
         public new IBdoConfiguration Parent { get; set; }
 
+        /// <summary>
+        /// The children of this instance.
+        /// </summary>
         protected ITBdoSet<IBdoConfiguration> _children = null;
 
+        /// <summary>
+        /// The children of this instance.
+        /// </summary>
         public ITBdoSet<IBdoConfiguration> _Children { get => _children; set { _children = value; } }
 
+        /// <summary>
+        /// Inserts a new child of the specified type into this instance.
+        /// </summary>
+        /// <param name="updater">The updater used to configure the new child.</param>
+        /// <typeparam name="Q">The type of the new child.</typeparam>
+        /// <returns>Returns the inserted child.</returns>
         public Q InsertChild<Q>(Action<Q> updater) where Q : IBdoConfiguration, new()
         {
             var child = BdoData.NewConfig<Q>();
@@ -159,6 +174,11 @@ namespace BindOpen.Data.Meta
             return child;
         }
 
+        /// <summary>
+        /// Removes the children of this instance matching the specified filter.
+        /// </summary>
+        /// <param name="filter">The filter used to select the children to remove.</param>
+        /// <param name="isRecursive">Specifies whether to remove the children recursively.</param>
         public void RemoveChildren(Predicate<IBdoConfiguration> filter = null, bool isRecursive = false)
         {
             _children?.Remove(filter);

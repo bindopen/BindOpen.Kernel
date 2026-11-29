@@ -12,7 +12,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds the specified items.
         /// </summary>
-        /// <param key="items">The items of the item to add.</param>
+        /// <param name="set">The set parameter.</param>
+        /// <param name="items">The items of the item to add.</param>
         /// <returns>Returns the new item that has been added.
         /// Returns null if the new item is null or else its name is null.</returns>
         /// <remarks>The new item must have a name.</remarks>
@@ -35,7 +36,9 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds the specified item.
         /// </summary>
-        /// <param key="items">The items of the item to add.</param>
+        /// <param name="set">The set parameter.</param>
+        /// <param name="list">The list parameter.</param>
+        /// <param name="items">The items of the item to add.</param>
         /// <returns>Returns the new item that has been added.
         /// Returns null if the new item is null or else its name is null.</returns>
         /// <remarks>The new item must have a name.</remarks>

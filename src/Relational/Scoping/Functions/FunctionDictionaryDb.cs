@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace BindOpen.Scoping.Functions
 {
     /// <summary>
-    /// This class represents a database entity script word dico.
+    /// This class represents a function dictionary database entity.
     /// </summary>
     public class FunctionDictionaryDb : TBdoExtensionDictionaryDb<FunctionDefinitionDb>
     {
@@ -15,12 +15,12 @@ namespace BindOpen.Scoping.Functions
         #region Properties
 
         /// <summary>
-        /// The definition class of this instance.
+        /// The fully qualified name of the function definition class.
         /// </summary>
         public string DefinitionClass { get; set; }
 
         /// <summary>
-        /// Definitions of this instance.
+        /// The function definitions stored by this instance.
         /// </summary>
         [ForeignKey("ExtensionDefinitionId")]
         public List<FunctionDefinitionDb> Definitions { get; set; }
@@ -34,7 +34,7 @@ namespace BindOpen.Scoping.Functions
         #region Constructors
 
         /// <summary>
-        /// Instantiates a new instance of the BdoFunctionDictionaryDb class.
+        /// Instantiates a new instance of the FunctionDictionaryDb class.
         /// </summary>
         public FunctionDictionaryDb()
         {

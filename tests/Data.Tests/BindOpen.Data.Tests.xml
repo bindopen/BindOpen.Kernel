@@ -9,46 +9,48 @@
             Contains unit tests for assembly reference management within the BindOpen Kernel.
             </summary>
             <remarks>
-            These tests ensure that assembly identifiers, versions, and aliases are 
-            correctly handled and compared.
+            These tests verify that assembly identifiers, versions, file names, and aliases
+            are properly initialized, populated, and compared for equality.
             </remarks>
         </member>
         <member name="F:BindOpen.Data.Assemblies.BdoAssemblyReferenceTests._reference1">
             <summary>
-            The first assembly reference used for comparison.
+            Gets or sets the first assembly reference instance used in comparison tests.
             </summary>
         </member>
         <member name="F:BindOpen.Data.Assemblies.BdoAssemblyReferenceTests._reference2">
             <summary>
-            The second assembly reference used for comparison.
+            Gets or sets the second assembly reference instance used in comparison tests.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Assemblies.BdoAssemblyReferenceTests.OneTimeSetUp">
             <summary>
-            Performs one-time setup for the assembly reference tests.
+            Performs one-time setup before any tests in this fixture are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Assemblies.BdoAssemblyReferenceTests.AssertEquals(BindOpen.Data.Assemblies.IBdoAssemblyReference,BindOpen.Data.Assemblies.IBdoAssemblyReference)">
             <summary>
-            Asserts that two assembly references are equivalent.
+            Asserts that two <see cref="T:BindOpen.Data.Assemblies.IBdoAssemblyReference"/> instances are structurally equivalent.
             </summary>
             <param name="reference1">The first assembly reference to compare.</param>
             <param name="reference2">The second assembly reference to compare.</param>
-            <exception cref="T:NUnit.Framework.AssertionException">Thrown when the references are not equivalent.</exception>
+            <exception cref="T:NUnit.Framework.AssertionException">
+            Thrown when only one of the references is <see langword="null"/> or when their properties do not match.
+            </exception>
         </member>
         <member name="M:BindOpen.Data.Assemblies.BdoAssemblyReferenceTests.Create1Test">
             <summary>
-            Creates a default/null assembly reference for testing.
+            Initializes <see cref="F:BindOpen.Data.Assemblies.BdoAssemblyReferenceTests._reference1"/> with <see langword="null"/> name and version values.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Assemblies.BdoAssemblyReferenceTests.Create2Test">
             <summary>
-            Creates a randomized assembly reference populated with fake data.
+            Initializes <see cref="F:BindOpen.Data.Assemblies.BdoAssemblyReferenceTests._reference2"/> with randomized fake data for name, version, alias, file name, and identifier.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Assemblies.BdoAssemblyReferenceTests.AssemblyRefEqualsTest">
             <summary>
-            Tests that two different assembly references are not considered equal.
+            Verifies that two distinct assembly references (one empty, one populated) are not evaluated as equal.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Assemblies.BdoClassReferenceTests">
@@ -56,46 +58,49 @@
             Contains unit tests for class reference management within the BindOpen Kernel.
             </summary>
             <remarks>
-            These tests verify that class references, which combine an assembly reference 
-            with a class name, are correctly instantiated and compared.
+            These tests verify that <see cref="T:BindOpen.Data.Assemblies.IBdoClassReference"/> instances, which combine an
+            <see cref="T:BindOpen.Data.Assemblies.IBdoAssemblyReference"/> with a class name and identifier, are properly
+            initialized and compared for equality.
             </remarks>
         </member>
         <member name="F:BindOpen.Data.Assemblies.BdoClassReferenceTests._classRef1">
             <summary>
-            The first class reference used for comparison.
+            Gets or sets the first class reference instance used in comparison tests.
             </summary>
         </member>
         <member name="F:BindOpen.Data.Assemblies.BdoClassReferenceTests._classRef2">
             <summary>
-            The second class reference used for comparison.
+            Gets or sets the second class reference instance used in comparison tests.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Assemblies.BdoClassReferenceTests.OneTimeSetUp">
             <summary>
-            Performs one-time setup for the class reference tests.
+            Performs one-time setup before any tests in this fixture are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Assemblies.BdoClassReferenceTests.AssertEquals(BindOpen.Data.Assemblies.IBdoClassReference,BindOpen.Data.Assemblies.IBdoClassReference)">
             <summary>
-            Asserts that two class references are equivalent.
+            Asserts that two <see cref="T:BindOpen.Data.Assemblies.IBdoClassReference"/> instances are structurally equivalent.
             </summary>
             <param name="reference1">The first class reference to compare.</param>
             <param name="reference2">The second class reference to compare.</param>
-            <exception cref="T:NUnit.Framework.AssertionException">Thrown when the references are not equivalent.</exception>
+            <exception cref="T:NUnit.Framework.AssertionException">
+            Thrown when only one of the references is <see langword="null"/> or when their properties do not match.
+            </exception>
         </member>
         <member name="M:BindOpen.Data.Assemblies.BdoClassReferenceTests.Create1Test">
             <summary>
-            Creates a class reference using a default/null assembly reference.
+            Initializes <see cref="F:BindOpen.Data.Assemblies.BdoClassReferenceTests._classRef1"/> using an empty assembly reference and a randomized class name.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Assemblies.BdoClassReferenceTests.Create2Test">
             <summary>
-            Creates a randomized class reference using a fully populated assembly reference.
+            Initializes <see cref="F:BindOpen.Data.Assemblies.BdoClassReferenceTests._classRef2"/> using a populated assembly reference, a randomized class name, and a generated identifier.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Assemblies.BdoClassReferenceTests.ClassRefEqualsTest">
             <summary>
-            Tests that two different class references are not considered equal.
+            Verifies that two distinct class references are not evaluated as equal.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Assemblies.BdoDataValueTypeTests">
@@ -103,23 +108,23 @@
             Contains unit tests for data type management and string representation within the BindOpen Kernel.
             </summary>
             <remarks>
-            These tests verify that the framework correctly handles various data value types, 
-            including standard text and complex object types, and ensures their string representation 
-            is consistent for logging and serialization.
+            These tests verify that the framework correctly resolves various <see cref="T:BindOpen.Data.DataValueTypes"/>,
+            including primitive text types and complex object types, and ensures their string
+            representations remain consistent for logging and serialization.
             </remarks>
         </member>
         <member name="M:BindOpen.Data.Assemblies.BdoDataValueTypeTests.OneTimeSetUp">
             <summary>
-            Performs one-time setup for the data value type tests.
+            Performs one-time setup before any tests in this fixture are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Assemblies.BdoDataValueTypeTests.ToStringTest">
             <summary>
-            Tests the string representation of basic and complex data types.
+            Verifies the string representation generated for both primitive and complex data types.
             </summary>
             <remarks>
-            This test ensures that <see cref="F:BindOpen.Data.DataValueTypes.Text"/> and custom classes like <see cref="T:BindOpen.Tests.ClassFake"/> 
-            are correctly resolved to their expected string descriptors.
+            Ensures that <see cref="F:BindOpen.Data.DataValueTypes.Text"/> resolves to its enum identifier and that
+            custom object types such as <see cref="T:BindOpen.Tests.ClassFake"/> include their fully qualified type descriptor.
             </remarks>
         </member>
         <member name="T:BindOpen.Data.Meta.BdoConfigurationTests">
@@ -127,73 +132,100 @@
             Provides comprehensive unit tests for <see cref="T:BindOpen.Data.Meta.IBdoConfiguration"/> management.
             </summary>
             <remarks>
-            These tests focus on configuration creation, hierarchical navigation (descendants), 
-            deep cloning, and merging/updating configurations.
+            These tests verify configuration creation, hierarchical navigation (descendants),
+            deep cloning, and merging/updating behaviors across nested configurations.
             </remarks>
+        </member>
+        <member name="F:BindOpen.Data.Meta.BdoConfigurationTests._config10">
+            <summary>
+            Gets or sets the primary parent configuration used across test cases.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Data.Meta.BdoConfigurationTests._config10a">
+            <summary>
+            Gets or sets the child configuration nested under <see cref="F:BindOpen.Data.Meta.BdoConfigurationTests._config10"/>.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Data.Meta.BdoConfigurationTests._config20">
+            <summary>
+            Gets or sets the secondary parent configuration used for merge and update tests.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Data.Meta.BdoConfigurationTests._config20a">
+            <summary>
+            Gets or sets the child configuration nested under <see cref="F:BindOpen.Data.Meta.BdoConfigurationTests._config20"/>.
+            </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoConfigurationTests.OneTimeSetUp">
             <summary>
-            Initializes complex configuration trees for testing.
+            Initializes complex configuration hierarchies with randomized test data before executing tests.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoConfigurationTests.AssertEquals(BindOpen.Data.Meta.IBdoConfiguration,BindOpen.Data.Meta.IBdoConfiguration)">
             <summary>
-            Asserts that two configurations are equivalent, excluding their parent references.
+            Asserts that two <see cref="T:BindOpen.Data.Meta.IBdoConfiguration"/> instances are structurally equivalent,
+            excluding their parent references.
             </summary>
+            <param name="config1">The first configuration to compare.</param>
+            <param name="config2">The second configuration to compare.</param>
+            <exception cref="T:NUnit.Framework.AssertionException">
+            Thrown when only one of the configurations is <see langword="null"/> or when their properties do not match.
+            </exception>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoConfigurationTests.GetConfigurationItem1">
             <summary>
-            Tests basic data retrieval from a configuration.
+            Verifies basic typed data retrieval from a configuration by key.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoConfigurationTests.DescendantTest">
             <summary>
-            Tests the resolution of descendant metadata using path-based and index-based navigation.
+            Verifies descendant metadata resolution using empty, path-based, index-based, and invalid navigation paths.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoConfigurationTests.CloneTest">
             <summary>
-            Tests the deep cloning capability of configurations.
+            Verifies that deep cloning produces an independent configuration structurally equivalent to the source.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoConfigurationTests.UpdateTest">
             <summary>
-            Tests the merging and updating logic of two configurations.
+            Verifies that updating a configuration properly overwrites scalars and merges nested sets and sub-configurations.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Meta.BdoMetaObjectTests">
             <summary>
-            Contains unit tests for <see cref="T:BindOpen.Data.Meta.IBdoMetaObject"/>, focusing on object-to-meta mapping and reflection.
+            Contains unit tests for <see cref="T:BindOpen.Data.Meta.IBdoMetaObject"/>, focusing on object-to-metadata mapping and reflection.
             </summary>
             <remarks>
-            These tests ensure that POCO objects can be converted into BindOpen metadata objects 
-            and that the underlying data remains consistent throughout the transformation process.
+            These tests verify that POCO instances can be converted into BindOpen metadata objects
+            via extension methods or factory builders, and that their underlying data remains intact
+            throughout the transformation process.
             </remarks>
         </member>
         <member name="F:BindOpen.Data.Meta.BdoMetaObjectTests._metaObject">
             <summary>
-            The meta-object instance resulting from the conversion, accessible for cross-test validation.
+            Gets or sets the <see cref="T:BindOpen.Data.Meta.IBdoMetaObject"/> instance produced during test execution.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaObjectTests.OneTimeSetUp">
             <summary>
-            Initializes the source POCO object using a faker.
+            Initializes the source POCO instance with randomized test data before executing tests.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaObjectTests.Test">
             <summary>
-            Internal validation method to ensure the data inside the meta-object 
-            matches the original source object.
+            Validates that the data extracted from <see cref="F:BindOpen.Data.Meta.BdoMetaObjectTests._metaObject"/> is structurally equivalent
+            to the original <see cref="F:BindOpen.Data.Meta.BdoMetaObjectTests._obj"/> source instance.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaObjectTests.ToMetaTest">
             <summary>
-            Tests the conversion of a POCO to a meta-object using the extension method syntax.
+            Verifies that a POCO can be converted into a <see cref="T:BindOpen.Data.Meta.BdoMetaObject"/> using the <c>ToMeta</c> extension method.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaObjectTests.NewTest">
             <summary>
-            Tests the creation of a meta-object using different factory method patterns.
+            Verifies that an <see cref="T:BindOpen.Data.Meta.IBdoMetaObject"/> can be instantiated and populated using direct and fluent factory methods.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Meta.BdoMetaScalarSetTests">
@@ -201,82 +233,111 @@
             Contains unit tests for sets of scalar metadata, focusing on collection management and data updates.
             </summary>
             <remarks>
-            These tests ensure that <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> correctly handles multiple <see cref="T:BindOpen.Data.Meta.IBdoMetaScalar"/> elements,
-            supports complex update/repair scenarios, and allows access via both names and custom keys.
+            These tests verify that <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> correctly handles multiple <see cref="T:BindOpen.Data.Meta.IBdoMetaScalar"/> elements,
+            supports complex update and repair scenarios, and allows element retrieval via both names and custom keys.
             </remarks>
         </member>
         <member name="F:BindOpen.Data.Meta.BdoMetaScalarSetTests._metaSet">
             <summary>
-            The global meta set used across tests to verify state persistence.
+            Gets or sets the <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> instance produced during test execution.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaScalarSetTests.OneTimeSetUp">
             <summary>
-            Initializes randomized test data.
+            Initializes randomized scalar test data before any tests in this fixture are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaScalarSetTests.NewTest_WithNull">
             <summary>
-            Verifies that a scalar can be created even with null data.
+            Verifies that an <see cref="T:BindOpen.Data.Meta.IBdoMetaScalar"/> can be instantiated even when initialized with a <see langword="null"/> value.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaScalarSetTests.NewTest">
             <summary>
-            Tests the population of a meta set with various scalar types (Number, String, Integer, Binary).
+            Verifies the population of an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> with various scalar array types (Number, String, Integer, Binary)
+            and validates typed data retrieval by key.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaScalarSetTests.UpdateCheckRepairTest">
             <summary>
-            Tests complex update and repair scenarios between meta sets, including null handling and type switching.
+            Verifies complex update and repair scenarios between <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> instances,
+            including <see langword="null"/> handling, duplicate additions, and type-based placeholder resolution.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaScalarSetTests.ToStringTest">
             <summary>
-            Validates the string conversion of scalars within a set for different data types.
+            Verifies that <see cref="M:System.Object.ToString"/> produces accurate string representations for text and integer scalar values.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaScalarSetTests.AddMetaSetWithKeys">
             <summary>
-            Tests the ability to add elements to a set using explicit keys and retrieving them.
+            Verifies adding elements to an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> using explicit tuple keys,
+            <see langword="null"/> keys, and direct object references, as well as retrieving them by key or name.
             </summary>
+        </member>
+        <member name="T:BindOpen.Data.Meta.BdoMetaSetTests">
+            <summary>
+            Contains unit tests for <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> operations, focusing on conditional execution.
+            </summary>
+            <remarks>
+            These tests verify the framework's ability to evaluate predicates and invoke both synchronous
+            and asynchronous actions based on the presence of specific metadata within a set.
+            </remarks>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaSetTests.OneTimeSetUp">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaSetTests.Create1Test">
+            <summary>
+            Verifies the conditional invocation logic of an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/>.
+            </summary>
+            <remarks>
+            Ensures that <see cref="!:IBdoMetaSet.Invoke"/> and <see cref="!:IBdoMetaSet.InvokeAsync"/>
+            properly evaluate the predicate (checking for the existence of the <c>"path"</c> key)
+            before executing the provided callback delegates.
+            </remarks>
+            <returns>A <see cref="T:System.Threading.Tasks.Task"/> representing the asynchronous unit test operation.</returns>
         </member>
         <member name="T:BindOpen.Data.Meta.BdoMetaSetTests_Scalar">
             <summary>
-            Contains unit tests for scalar metadata nodes, focusing on data initialization and type resolution.
+            Contains unit tests for scalar metadata elements, focusing on data initialization and type resolution.
             </summary>
             <remarks>
-            These tests verify that <see cref="T:BindOpen.Data.Meta.IBdoMetaScalar"/> correctly stores and retrieves 
-            various data types (Number, Text, Integer, Binary) using randomized test data.
+            These tests verify that <see cref="T:BindOpen.Data.Meta.IBdoMetaScalar"/> correctly stores, resolves, and retrieves
+            various <see cref="T:BindOpen.Data.DataValueTypes"/> (Number, Text, Integer, Binary) using randomized test data.
             </remarks>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaSetTests_Scalar.OneTimeSetUp">
             <summary>
-            Initializes randomized test data for scalar testing.
+            Initializes randomized scalar test data before any tests in this fixture are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaSetTests_Scalar.NewTest_Number">
             <summary>
-            Tests the creation of numeric scalar elements.
+            Verifies the creation and type resolution of numeric (<see cref="F:BindOpen.Data.DataValueTypes.Number"/>) scalar elements
+            using both explicit type definitions and generic type inference.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaSetTests_Scalar.NewTest_String">
             <summary>
-            Tests the creation of string scalar elements.
+            Verifies the creation and type resolution of text (<see cref="F:BindOpen.Data.DataValueTypes.Text"/>) scalar elements.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaSetTests_Scalar.NewTest_Integer">
             <summary>
-            Tests the creation of integer scalar elements.
+            Verifies the creation and type resolution of integer (<see cref="F:BindOpen.Data.DataValueTypes.Integer"/>) scalar elements.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaSetTests_Scalar.NewTest_ArrayByte">
             <summary>
-            Tests the creation of binary (byte array) scalar elements.
+            Verifies the creation, sequence integrity, and type resolution of binary (<see cref="F:BindOpen.Data.DataValueTypes.Binary"/>) scalar elements.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaSetTests_Scalar.ToStringTest">
             <summary>
-            Verifies the string representation of scalar elements for logging and debugging.
+            Verifies that <see cref="M:System.Object.ToString"/> returns a valid non-null representation for integer and numeric scalar elements.
             </summary>
         </member>
         <member name="T:BindOpen.Data.BdoExpressionTests">
@@ -284,41 +345,47 @@
             Contains unit tests for <see cref="T:BindOpen.Data.Objects.IBdoExpression"/>, focusing on the distinction between literals and scripts.
             </summary>
             <remarks>
-            These tests verify that expressions are correctly categorized and store their textual representation
-            according to their <see cref="T:BindOpen.Data.Objects.BdoExpressionKind"/>.
+            These tests verify that expressions are properly instantiated, categorized according to their
+            <see cref="T:BindOpen.Data.Objects.BdoExpressionKind"/>, and preserve their underlying textual representation.
             </remarks>
         </member>
         <member name="F:BindOpen.Data.BdoExpressionTests._exp">
             <summary>
-            The expression instance currently being tested.
+            Gets or sets the <see cref="T:BindOpen.Data.Objects.IBdoExpression"/> instance currently under test.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoExpressionTests.OneTimeSetUp">
             <summary>
-            Initializes the test value set using the expression faker.
+            Initializes the test value set using <see cref="T:BindOpen.Tests.BdoExpressionFaker"/> before any tests are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoExpressionTests.AssertEquals(BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.Objects.IBdoExpression)">
             <summary>
-            Asserts that two expressions are equivalent.
+            Asserts that two <see cref="T:BindOpen.Data.Objects.IBdoExpression"/> instances are structurally equivalent.
             </summary>
             <param name="exp1">The first expression to compare.</param>
             <param name="exp2">The second expression to compare.</param>
+            <exception cref="T:NUnit.Framework.AssertionException">
+            Thrown when only one of the expressions is <see langword="null"/> or when their properties do not match.
+            </exception>
         </member>
         <member name="M:BindOpen.Data.BdoExpressionTests.Test(BindOpen.Data.Objects.IBdoExpression)">
             <summary>
-            Validates an expression based on its kind and expected value from the test data set.
+            Validates that the specified <see cref="T:BindOpen.Data.Objects.IBdoExpression"/> matches the expected text
+            from the test dataset according to its <see cref="T:BindOpen.Data.Objects.BdoExpressionKind"/>.
             </summary>
-            <param name="exp">The expression to validate.</param>
+            <param name="exp">The expression instance to validate.</param>
         </member>
         <member name="M:BindOpen.Data.BdoExpressionTests.Create1Test">
             <summary>
-            Tests the creation of a literal expression using the short factory method.
+            Verifies the creation of a literal expression (<see cref="F:BindOpen.Data.Objects.BdoExpressionKind.Literal"/>)
+            using the <see cref="M:BindOpen.Data.BdoData.NewExp(System.String,BindOpen.Data.Objects.BdoExpressionKind)"/> factory method.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoExpressionTests.Create2Test">
             <summary>
-            Tests the creation of a script expression using the fluent API.
+            Verifies the creation of a script expression (<see cref="F:BindOpen.Data.Objects.BdoExpressionKind.Script"/>)
+            using the fluent <c>AsScript()</c> builder syntax.
             </summary>
         </member>
         <member name="T:BindOpen.Data.BdoMergerTests">
@@ -326,40 +393,46 @@
             Contains unit tests for the <see cref="T:BindOpen.Data.BdoMerger"/> class, focusing on collection merging logic.
             </summary>
             <remarks>
-            These tests verify that the merger correctly applies differential updates (additions and removals) 
-            to existing string collections.
+            These tests verify that <see cref="T:BindOpen.Data.Objects.IBdoMerger"/> instances properly apply differential updates
+            (additions and removals) to string collections via both factory constructors and fluent builders.
             </remarks>
         </member>
         <member name="F:BindOpen.Data.BdoMergerTests._merger">
             <summary>
-            The merger instance currently being tested.
+            Gets or sets the <see cref="T:BindOpen.Data.BdoMerger"/> instance currently under test.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoMergerTests.OneTimeSetUp">
             <summary>
-            Initializes randomized string lists for testing merger operations.
+            Initializes randomized string collections before any tests in this fixture are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoMergerTests.AssertEquals(BindOpen.Data.Objects.IBdoMerger,BindOpen.Data.Objects.IBdoMerger)">
             <summary>
-            Asserts that two merger instances are equivalent, handling empty collections gracefully.
+            Asserts that two <see cref="T:BindOpen.Data.Objects.IBdoMerger"/> instances are structurally equivalent,
+            gracefully ignoring empty <see cref="P:BindOpen.Data.Objects.IBdoMerger.AddedValues"/> or <see cref="P:BindOpen.Data.Objects.IBdoMerger.RemovedValues"/> collections.
             </summary>
-            <param name="merger1">The first merger to compare.</param>
-            <param name="merger2">The second merger to compare.</param>
+            <param name="merger1">The first merger instance to compare.</param>
+            <param name="merger2">The second merger instance to compare.</param>
+            <exception cref="T:NUnit.Framework.AssertionException">
+            Thrown when only one of the mergers is <see langword="null"/> or when their active rules do not match.
+            </exception>
         </member>
         <member name="M:BindOpen.Data.BdoMergerTests.Create1Test">
             <summary>
-            Tests a merger initialized with both addition and removal lists in the constructor.
+            Verifies that a merger initialized with both addition and removal collections via <see cref="M:BindOpen.Data.BdoData.NewMerger"/>
+            accurately inserts new items and strips removed ones.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoMergerTests.Create2Test">
             <summary>
-            Tests a merger using the fluent API to specify removals only.
+            Verifies that a merger configured fluently with <c>Removing</c> filters out all specified items from the target list.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoMergerTests.Create3Test">
             <summary>
-            Tests a merger using the fluent API for both additions and removals.
+            Verifies that a merger configured fluently with both <c>Adding</c> and <c>Removing</c>
+            produces the expected combined collection state.
             </summary>
         </member>
         <member name="T:BindOpen.Data.BdoReferenceTests">
@@ -367,35 +440,38 @@
             Contains unit tests for <see cref="T:BindOpen.Data.IBdoReference"/>, verifying the encapsulation of data pointers.
             </summary>
             <remarks>
-            References in BindOpen allow for pointing to metadata or resources using either literal paths 
-            or dynamic script-based expressions.
+            References in BindOpen allow pointing to metadata elements or external resources using either
+            literal paths or dynamic script-based expressions.
             </remarks>
         </member>
         <member name="F:BindOpen.Data.BdoReferenceTests._reference">
             <summary>
-            The reference instance currently being tested.
+            Gets or sets the <see cref="T:BindOpen.Data.IBdoReference"/> instance currently under test.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoReferenceTests.OneTimeSetUp">
             <summary>
-            Initializes the test value set using the reference faker.
+            Initializes the test dataset using <see cref="T:BindOpen.Tests.BdoReferenceFaker"/> before any tests in this fixture are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoReferenceTests.AssertEquals(BindOpen.Data.IBdoReference,BindOpen.Data.IBdoReference)">
             <summary>
-            Asserts that two reference objects are equivalent.
+            Asserts that two <see cref="T:BindOpen.Data.IBdoReference"/> instances are structurally equivalent.
             </summary>
-            <param name="ref1">The first reference to compare.</param>
-            <param name="ref2">The second reference to compare.</param>
+            <param name="ref1">The first reference instance to compare.</param>
+            <param name="ref2">The second reference instance to compare.</param>
+            <exception cref="T:NUnit.Framework.AssertionException">
+            Thrown when only one of the references is <see langword="null"/> or when their properties do not match.
+            </exception>
         </member>
         <member name="M:BindOpen.Data.BdoReferenceTests.Create1Test">
             <summary>
-            Tests the creation of a reference based on a literal expression.
+            Verifies the creation of an <see cref="T:BindOpen.Data.IBdoReference"/> backed by a literal expression (<see cref="F:BindOpen.Data.Objects.BdoExpressionKind.Literal"/>).
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoReferenceTests.Create2Test">
             <summary>
-            Tests the creation of a reference based on a script expression.
+            Verifies the creation of an <see cref="T:BindOpen.Data.IBdoReference"/> backed by a script expression (<see cref="F:BindOpen.Data.Objects.BdoExpressionKind.Script"/>).
             </summary>
         </member>
         <member name="T:BindOpen.Data.BdoStringDictionaryTests">
@@ -403,49 +479,51 @@
             Contains unit tests for <see cref="T:BindOpen.Data.TBdoDictionary`1"/>, focusing on specialized string key access.
             </summary>
             <remarks>
-            These tests verify advanced dictionary features such as wildcard keys ("*"), 
-            implicit conversions, and fallback value resolution.
+            These tests verify advanced dictionary features such as wildcard keys (<c>"*"</c>),
+            implicit conversions from strings and tuple arrays, duplicate key handling, and multi-key fallback resolution.
             </remarks>
         </member>
         <member name="F:BindOpen.Data.BdoStringDictionaryTests._dico">
             <summary>
-            The string dictionary instance currently being tested.
+            Gets or sets the <see cref="T:BindOpen.Data.TBdoDictionary`1"/> string instance currently under test.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.OneTimeSetUp">
             <summary>
-            Initializes randomized string values for dictionary testing.
+            Initializes randomized string values for dictionary testing before any tests in this fixture are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.Test(BindOpen.Data.Objects.ITBdoDictionary{System.String})">
             <summary>
-            Validates the core content of the dictionary against the expected value set.
+            Validates that the core entries of the specified <see cref="T:BindOpen.Data.Objects.ITBdoDictionary`1"/> match the expected test dataset.
             </summary>
-            <param name="dico">The dictionary to validate.</param>
+            <param name="dico">The string dictionary instance to validate.</param>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.Create1Test">
             <summary>
-            Tests dictionary creation using the factory method with tuple arrays.
+            Verifies dictionary instantiation using <see cref="M:BindOpen.Data.BdoData.NewDictionary``1"/> with tuple arguments,
+            ensuring duplicate keys are handled gracefully.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.Create2Test">
             <summary>
-            Tests dictionary creation via implicit conversion from a tuple array.
+            Verifies dictionary creation via implicit conversion from an array of key-value tuples.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.Create3Test">
             <summary>
-            Tests implicit conversion from a single string to a wildcard dictionary entry.
+            Verifies implicit conversion from a single <see cref="T:System.String"/> into a dictionary containing a wildcard (<see cref="F:BindOpen.Data.Helpers.StringHelper.__Star"/>) entry.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.EqualsTest">
             <summary>
-            Verifies the custom equality logic for dictionaries.
+            Verifies reflexive equality evaluation for <see cref="T:BindOpen.Data.Objects.ITBdoDictionary`1"/> instances.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.Create5Test">
             <summary>
-            Tests advanced fallback resolution using wildcards and multiple keys.
+            Verifies multi-key fallback resolution, missing key handling (<see langword="null"/> return),
+            and wildcard (<see cref="F:BindOpen.Data.Helpers.StringHelper.__Star"/>) fallback behavior.
             </summary>
         </member>
         <member name="T:BindOpen.Data.BdoStringTokensTests">
@@ -453,20 +531,52 @@
             Contains unit tests for string tokenization and metadata extraction.
             </summary>
             <remarks>
-            These tests verify the framework's ability to parse complex strings using patterns, 
-            handle quoted text, and format strings back from metadata sets using tokens.
+            These tests verify the framework's ability to parse structured strings using token patterns,
+            handle quoted text delimiters, map extracted tokens to variables, and format strings back
+            from <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> instances.
             </remarks>
         </member>
         <member name="M:BindOpen.Data.BdoStringTokensTests.OneTimeSetUp">
             <summary>
-            Initializes randomized string values for tokenization testing.
+            Initializes randomized string values and token keys before any tests in this fixture are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringTokensTests.Test(BindOpen.Data.Meta.IBdoMetaSet)">
             <summary>
-            Validates that the extracted metadata set contains the expected token values.
+            Validates that the extracted <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> contains the expected token values.
             </summary>
-            <param name="set">The metadata set resulting from parsing.</param>
+            <param name="set">The metadata set resulting from token extraction.</param>
+        </member>
+        <member name="M:BindOpen.Data.BdoStringTokensTests.Create1Test">
+            <summary>
+            Verifies token extraction from a delimited string bounded by both a prefix and a suffix.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.BdoStringTokensTests.Create2Test">
+            <summary>
+            Verifies token extraction from a string starting directly with a token placeholder (no leading prefix).
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.BdoStringTokensTests.Create5Test">
+            <summary>
+            Verifies token extraction when token values are enclosed within double-quote delimiters.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.BdoStringTokensTests.CreateTest_NameSpaceValue">
+            <summary>
+            Verifies structured token extraction using the predefined <see cref="F:BindOpen.Data.LabelFormats.NameSpaceValue"/> format
+            with escaped double quotes inside the name token.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.BdoStringTokensTests.ExtractTokenMetasTest_Map">
+            <summary>
+            Verifies that <c>Map</c> binds extracted token metadata entries directly to local variables.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.BdoStringTokensTests.FormatFromTokensTest">
+            <summary>
+            Verifies string interpolation from a token pattern and an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> using <c>FormatFromTokens</c>.
+            </summary>
         </member>
         <member name="T:BindOpen.Data.TreeTests">
             <summary>
@@ -474,55 +584,57 @@
             </summary>
             <remarks>
             These tests verify the ability of the Kernel to navigate parent-child relationships,
-            perform recursive searches, and filter nodes across multiple levels.
+            perform recursive descendant queries, and filter nodes across multiple hierarchy levels.
             </remarks>
         </member>
         <member name="M:BindOpen.Data.TreeTests.OneTimeSetUp">
             <summary>
-            Initializes a test tree with 10 children, each containing 10 sub-children (111 nodes total including root).
+            Initializes a two-level test tree with 10 direct children, each containing 10 sub-children
+            (111 nodes total including the root), before any tests in this fixture are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Data.TreeTests.ChildrenTest">
             <summary>
-            Tests the retrieval and counting of children at different depths.
+            Verifies the retrieval and counting of direct and recursive descendant nodes across hierarchy levels.
             </summary>
         </member>
         <member name="M:BindOpen.Data.TreeTests.HasChildTest">
             <summary>
-            Tests the existence checks for nodes using predicates and recursive flags.
+            Verifies node existence checks using predicates with and without recursive traversal enabled.
             </summary>
         </member>
         <member name="M:BindOpen.Data.TreeTests.ChildTest">
             <summary>
-            Tests the retrieval of specific child nodes via predicates.
+            Verifies the retrieval of specific child nodes via predicates at both direct and nested levels.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Stores.BdoDatasourceTests">
             <summary>
-            Contains unit tests for <see cref="T:BindOpen.Data.Stores.IBdoDatasource"/>, focusing on datasource initialization and metadata updates.
+            Contains unit tests for <see cref="T:BindOpen.Data.Stores.IBdoDatasource"/>, focusing on datasource initialization and metadata synchronization.
             </summary>
             <remarks>
-            These tests verify that datasource objects correctly store connection information, 
-            extension types, and that their internal metadata details are properly synchronized.
+            These tests verify that datasource instances properly store connection settings,
+            extension data types, and automatically synchronize their internal detail metadata set.
             </remarks>
         </member>
         <member name="F:BindOpen.Data.Stores.BdoDatasourceTests._metaSet">
             <summary>
-            The meta node to consider.
+            Gets or sets the mock <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> representing connector configuration settings.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Stores.BdoDatasourceTests.OneTimeSetUp">
             <summary>
-            Initializes a mock metadata node representing connector settings.
+            Initializes a mock metadata object representing connector settings before any tests in this fixture are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Stores.BdoDatasourceTests.Create2Test">
             <summary>
-            Tests the creation of a datasource and the automatic synchronization of its detail metadata.
+            Verifies the creation of a <see cref="T:BindOpen.Data.Stores.BdoDatasource"/> via fluent builders and ensures
+            that its internal <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> detail stays synchronized when properties are assigned or updated.
             </summary>
             <remarks>
-            This test ensures that when a connection string or a datasource kind is set, 
-            the internal <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> (Detail) reflects these values.
+            Ensures that setting a connection string or <see cref="T:BindOpen.Data.DatasourceKind"/> automatically populates
+            the internal <c>Detail</c> metadata set, and that calling <c>UpdateDetail(null)</c> safely preserves existing values.
             </remarks>
         </member>
         <member name="T:BindOpen.DataTestData">

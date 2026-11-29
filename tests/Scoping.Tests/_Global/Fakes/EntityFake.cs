@@ -20,7 +20,7 @@ public class EntityFake : BdoEntity, IEntityFake
     /// <summary>
     /// The unique extension name used by the scoping engine.
     /// </summary>
-    public static string __DefinitionUniqueName = "scoping.tests$testEntity";
+    public static readonly string __DefinitionUniqueName = "scoping.tests$testEntity";
 
     // -----------------------------------------------
     // VARIABLES

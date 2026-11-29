@@ -16,10 +16,7 @@ public static class IBdoScriptDomainExtensions
         IBdoScope scope)
         where T : IBdoScriptDomain
     {
-        if (function != null)
-        {
-            function.Scope = scope;
-        }
+        function?.Scope = scope;
 
         return function;
     }
@@ -32,10 +29,7 @@ public static class IBdoScriptDomainExtensions
         IBdoMetaSet variableSet)
         where T : IBdoScriptDomain
     {
-        if (function != null)
-        {
-            function.VariableSet = variableSet;
-        }
+        function?.VariableSet = variableSet;
 
         return function;
     }
@@ -48,10 +42,7 @@ public static class IBdoScriptDomainExtensions
         IBdoLog log)
         where T : IBdoScriptDomain
     {
-        if (function != null)
-        {
-            function.Log = log;
-        }
+        function?.Log = log;
 
         return function;
     }
@@ -64,10 +55,7 @@ public static class IBdoScriptDomainExtensions
         IBdoScriptword word)
         where T : IBdoScriptDomain
     {
-        if (function != null)
-        {
-            function.Scriptword = word;
-        }
+        function?.Scriptword = word;
 
         return function;
     }

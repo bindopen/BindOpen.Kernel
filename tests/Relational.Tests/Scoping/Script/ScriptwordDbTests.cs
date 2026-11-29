@@ -4,11 +4,17 @@ using NUnit.Framework;
 
 namespace BindOpen.Scoping.Script;
 
-[TestFixture, Order(304)]
+/// <summary>
+/// Verifies that <see cref="BdoScriptword"/> instances are correctly persisted to the relational database.
+/// </summary>
+[TestFixture]
 public class ScriptwordFromDbTests
 {
     private BdoScriptwordTests _dataTests;
 
+    /// <summary>
+    /// Performs one-time setup before any tests in this fixture are executed.
+    /// </summary>
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
@@ -16,7 +22,10 @@ public class ScriptwordFromDbTests
         _dataTests.OneTimeSetUp();
     }
 
-    [Test, Order(1)]
+    /// <summary>
+    /// Inserts a scriptword and verifies the stored value matches the original.
+    /// </summary>
+    [Test]
     public void InsertTest()
     {
         var word = _dataTests._scriptwordA;
@@ -31,7 +40,10 @@ public class ScriptwordFromDbTests
             .Assert();
     }
 
-    [Test, Order(2)]
+    /// <summary>
+    /// Updates a scriptword and verifies the persisted value matches the updated original.
+    /// </summary>
+    [Test]
     public void Update2Test()
     {
         if (_dataTests._scriptwordA == null)
@@ -54,7 +66,10 @@ public class ScriptwordFromDbTests
             .Assert();
     }
 
-    [Test, Order(3)]
+    /// <summary>
+    /// Updates a scriptword a second time and verifies the persisted value.
+    /// </summary>
+    [Test]
     public void Update3Test()
     {
         if (_dataTests._scriptwordA == null)
@@ -77,7 +92,10 @@ public class ScriptwordFromDbTests
             .Assert();
     }
 
-    [Test, Order(4)]
+    /// <summary>
+    /// Deletes a scriptword and verifies it is removed from the database.
+    /// </summary>
+    [Test, DependsOnTest(nameof(InsertTest))]
     public void DeleteTest()
     {
         if (_dataTests._scriptwordA == null)

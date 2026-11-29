@@ -16,8 +16,13 @@ namespace BindOpen.Data.Meta.Reflection
         /// <summary>
         /// Creates a meta data of the specified object.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="items">The items to consider.</param>
+        /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
+        /// <param name="includeNullValues">The includeNullValues parameter.</param>
+        /// <param name="type">The type parameter.</param>
+        /// <param name="obj">The obj parameter.</param>
+        /// <param name="scope">The scope of this instance.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="items">The items to consider.</param>
         public static IBdoMetaData ToMeta(
             this object obj,
             IBdoScope scope,
@@ -34,10 +39,7 @@ namespace BindOpen.Data.Meta.Reflection
             {
                 meta = obj as IBdoMetaData;
 
-                if (meta != null)
-                {
-                    meta.Name = name;
-                }
+                meta?.Name = name;
             }
             else
             {
@@ -51,6 +53,15 @@ namespace BindOpen.Data.Meta.Reflection
             return meta;
         }
 
+        /// <summary>
+        /// Creates a meta data of the specified object.
+        /// </summary>
+        /// <param name="obj">The object to consider.</param>
+        /// <param name="type">The type of the meta data to create.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+        /// <param name="includeNullValues">Specifies whether to include null values.</param>
+        /// <returns>Returns a meta data of the specified object.</returns>
         public static IBdoMetaData ToMeta(
             this object obj,
             Type type,
@@ -62,8 +73,12 @@ namespace BindOpen.Data.Meta.Reflection
         /// <summary>
         /// Creates a meta data of the specified object.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="items">The items to consider.</param>
+        /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
+        /// <param name="scope">The scope of this instance.</param>
+        /// <param name="obj">The obj parameter.</param>
+        /// <param name="includeNullValues">The includeNullValues parameter.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="items">The items to consider.</param>
         public static IBdoMetaData ToMeta(
             this object obj,
             IBdoScope scope,
@@ -74,6 +89,14 @@ namespace BindOpen.Data.Meta.Reflection
             return obj.ToMeta(scope, null, name, onlyMetaAttributes, includeNullValues);
         }
 
+        /// <summary>
+        /// Creates a meta data of the specified object.
+        /// </summary>
+        /// <param name="obj">The object to consider.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+        /// <param name="includeNullValues">Specifies whether to include null values.</param>
+        /// <returns>Returns a meta data of the specified object.</returns>
         public static IBdoMetaData ToMeta(
             this object obj,
             string name = null,
@@ -84,8 +107,12 @@ namespace BindOpen.Data.Meta.Reflection
         /// <summary>
         /// Creates a meta data of the specified object.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="items">The items to consider.</param>
+        /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
+        /// <param name="includeNullValues">The includeNullValues parameter.</param>
+        /// <param name="obj">The obj parameter.</param>
+        /// <param name="scope">The scope of this instance.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="items">The items to consider.</param>
         public static T ToMeta<T>(
             this object obj,
             IBdoScope scope,
@@ -95,6 +122,15 @@ namespace BindOpen.Data.Meta.Reflection
             where T : IBdoMetaData
             => obj.ToMeta(scope, null, name, onlyMetaAttributes, includeNullValues).As<T>();
 
+        /// <summary>
+        /// Creates a meta data of the specified object.
+        /// </summary>
+        /// <param name="obj">The object to consider.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+        /// <param name="includeNullValues">Specifies whether to include null values.</param>
+        /// <typeparam name="T">The expected type of the meta data.</typeparam>
+        /// <returns>Returns a meta data of the specified object.</returns>
         public static T ToMeta<T>(
             this object obj,
             string name = null,
@@ -108,8 +144,10 @@ namespace BindOpen.Data.Meta.Reflection
         /// <summary>
         /// Creates a meta data of the specified object.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="items">The items to consider.</param>
+        /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
+        /// <param name="type">The type parameter.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="items">The items to consider.</param>
         public static T ToSpec<T>(
             this Type type,
             string name = null,
@@ -126,8 +164,10 @@ namespace BindOpen.Data.Meta.Reflection
         /// <summary>
         /// Creates a meta data of the specified object.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="items">The items to consider.</param>
+        /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
+        /// <param name="type">The type parameter.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="items">The items to consider.</param>
         public static IBdoSchema ToSpec(
             this Type type,
             string name = null,

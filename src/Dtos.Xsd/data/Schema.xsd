@@ -1,10 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns="https://storage.bindopen.org/xsd/bindopen/kernel" elementFormDefault="qualified" targetNamespace="https://storage.bindopen.org/xsd/bindopen/kernel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/IndexedDataItem.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/RequirementLevel.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/InheritanceLevel.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/Arrays.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/AccessibilityLevel.xsd" />
+<xs:schema xmlns="https://storage.bindopen.org/ress/xsd/bindopen/kernel" elementFormDefault="qualified" targetNamespace="https://storage.bindopen.org/ress/xsd/bindopen/kernel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:include schemaLocation="https://storage.bindopen.org/ress/xsd/bindopen/IndexedDataItem.xsd" />
+  <xs:include schemaLocation="https://storage.bindopen.org/ress/xsd/bindopen/RequirementLevel.xsd" />
+  <xs:include schemaLocation="https://storage.bindopen.org/ress/xsd/bindopen/InheritanceLevel.xsd" />
+  <xs:include schemaLocation="https://storage.bindopen.org/ress/xsd/bindopen/Arrays.xsd" />
+  <xs:include schemaLocation="https://storage.bindopen.org/ress/xsd/bindopen/AccessibilityLevel.xsd" />
 
   <xs:complexType name="DataSpecification" abstract="true">
     <xs:complexContent mixed="false">

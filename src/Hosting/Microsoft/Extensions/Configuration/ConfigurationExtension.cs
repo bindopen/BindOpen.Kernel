@@ -13,15 +13,15 @@ namespace Microsoft.Extensions.Configuration;
 public static class ConfigurationExtension
 {
     /// <summary>
-    /// 
+    /// Gets the value of the specified key, converted to the specified type.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param key="config"></param>
-    /// <param key="key"></param>
-    /// <param key="scope"></param>
-    /// <param key="varSet"></param>
-    /// <param key="log"></param>
-    /// <returns></returns>
+    /// <typeparam name="T">The type of the value.</typeparam>
+    /// <param name="config">The configuration instance.</param>
+    /// <param name="key">The key of the value to get.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="varSet">The variable set to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <returns>The value of the specified key.</returns>
     public static T GetBdoValue<T>(
         this IConfiguration config,
         string key, IBdoScope scope = null,
@@ -33,16 +33,17 @@ public static class ConfigurationExtension
     }
 
     /// <summary>
-    /// 
+    /// Gets the value of the specified key, converted to the specified type,
+    /// using a default value.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param key="config"></param>
-    /// <param key="key"></param>
-    /// <param key="defaultValue"></param>
-    /// <param key="scope"></param>
-    /// <param key="scriptVariableSet">The script variable set to consider.</param>
-    /// <param key="log"></param>
-    /// <returns></returns>
+    /// <typeparam name="T">The type of the value.</typeparam>
+    /// <param name="config">The configuration instance.</param>
+    /// <param name="key">The key of the value to get.</param>
+    /// <param name="defaultValue">The default value to use if the key is not found.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="varSet">The variable set to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <returns>The value of the specified key.</returns>
     public static T GetBdoValue<T>(
         this IConfiguration config,
         string key,
@@ -56,12 +57,12 @@ public static class ConfigurationExtension
     }
 
     /// <summary>
-    /// 
+    /// Gets the value of the specified key, converted to the specified type.
     /// </summary>
-    /// <param key="config"></param>
-    /// <param key="type"></param>
-    /// <param key="key"></param>
-    /// <returns></returns>
+    /// <param name="config">The configuration instance.</param>
+    /// <param name="type">The type to convert the value to.</param>
+    /// <param name="key">The key of the value to get.</param>
+    /// <returns>The value of the specified key.</returns>
     public static object GetBdoValue(
         this IConfiguration config,
         Type type,
@@ -72,16 +73,17 @@ public static class ConfigurationExtension
     }
 
     /// <summary>
-    /// 
+    /// Gets the value of the specified key, converted to the specified type,
+    /// using a default value.
     /// </summary>
-    /// <param key="config"></param>
-    /// <param key="type"></param>
-    /// <param key="key"></param>
-    /// <param key="defaultValue"></param>
-    /// <param key="scope"></param>
-    /// <param key="varSet">The script variable set to consider.</param>
-    /// <param key="log"></param>
-    /// <returns></returns>
+    /// <param name="config">The configuration instance.</param>
+    /// <param name="type">The type to convert the value to.</param>
+    /// <param name="key">The key of the value to get.</param>
+    /// <param name="defaultValue">The default value to use if the key is not found.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="varSet">The variable set to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <returns>The value of the specified key.</returns>
     public static object GetBdoValue(
         this IConfiguration config,
         Type type,

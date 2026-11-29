@@ -9,7 +9,7 @@ namespace BindOpen.Data.Schema;
 /// or value-based constraints.
 /// </summary>
 [Flags]
-[XmlType("SchemaRuleKind", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("SchemaRuleKind", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum BdoSchemaRuleKinds
 {
     /// <summary>

@@ -8,7 +8,12 @@ namespace BindOpen.Data.Meta
     /// <summary>
     /// This class represents a scalar meta that is an meta whose items are scalars.
     /// </summary>
-    public partial class BdoMetaScalar : BdoMetaData,
+    /// <remarks>
+    /// Initializes a new instance of the ScalarElement class.
+    /// </remarks>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="id">The ID to consider.</param>
+    public partial class BdoMetaScalar(string name = null, string id = null) : BdoMetaData(name, "scalar_", id),
         IBdoMetaScalar
     {
         // --------------------------------------------------
@@ -21,16 +26,6 @@ namespace BindOpen.Data.Meta
         /// Initializes a new instance of the ScalarElement class.
         /// </summary>
         public BdoMetaScalar() : this(null)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ScalarElement class.
-        /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="id">The ID to consider.</param>
-        public BdoMetaScalar(string name = null, string id = null)
-            : base(name, "scalar_", id)
         {
         }
 
@@ -55,6 +50,13 @@ namespace BindOpen.Data.Meta
 
         // Data ----------------------------
 
+        /// <summary>
+        /// Returns the number of items of this instance.
+        /// </summary>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the number of items of this instance.</returns>
         public int Count(
             IBdoScope scope = null,
             IBdoMetaSet varSet = null,
@@ -68,9 +70,10 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the item TItem of this instance.
         /// </summary>
-        /// <param key="log">The log to populate.</param>
-        /// <param key="scope">The scope to consider.</param>
-        /// <param key="metaSet">The variable meta set to use.</param>
+        /// <param name="varSet">The variable set used for rule evaluation.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="metaSet">The variable meta set to use.</param>
         /// <returns>Returns the items of this instance.</returns>
         public override Q GetData<Q>(
             IBdoScope scope = null,
@@ -86,6 +89,14 @@ namespace BindOpen.Data.Meta
             return list.FirstOrDefault();
         }
 
+        /// <summary>
+        /// Returns the item of this instance at the specified index.
+        /// </summary>
+        /// <param name="index">The index to consider.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the item of this instance.</returns>
         public object GetData(
             int index,
             IBdoScope scope = null,
@@ -96,6 +107,14 @@ namespace BindOpen.Data.Meta
             return obj;
         }
 
+        /// <summary>
+        /// Returns the item Q of this instance at the specified index.
+        /// </summary>
+        /// <param name="index">The index to consider.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the item of this instance.</returns>
         public Q GetData<Q>(
             int index,
             IBdoScope scope = null,

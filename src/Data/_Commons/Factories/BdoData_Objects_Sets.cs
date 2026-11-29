@@ -13,7 +13,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DataList class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="items">The items to consider.</param>
     /// <typeparam name="Q">The data item set type to consider.</typeparam>
     /// <typeparam name="T">The identified data item to consider.</typeparam>
     public static TSet NewItemSet<TSet, TItem>(params TItem[] items)
@@ -28,7 +28,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DataList class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="items">The items to consider.</param>
     /// <typeparam name="T">The class of the named data items.</typeparam>
     public static TBdoSet<TItem> NewItemSet<TItem>(params TItem[] items)
         where TItem : IReferenced
@@ -39,7 +39,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DataList class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="enumerable">The enumerable parameter.</param>
+    /// <param name="items">The items to consider.</param>
     /// <typeparam name="Q">The data item set type to consider.</typeparam>
     /// <typeparam name="T">The identified data item to consider.</typeparam>
     public static TSet ToBdoItemSet<TSet, TItem>(
@@ -54,7 +55,8 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DataList class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="enumerable">The enumerable parameter.</param>
+    /// <param name="items">The items to consider.</param>
     /// <typeparam name="T">The class of the named data items.</typeparam>
     public static TBdoSet<TItem> ToBdoItemSet<TItem>(
         this IEnumerable<TItem> enumerable)

@@ -10,10 +10,11 @@ namespace BindOpen.Data.Conditions;
 public static class ConditionDbConverter
 {
     /// <summary>
-    /// Converts a basic condition poco into a DTO one.
+    /// Converts a condition poco into a database entity one.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The database context to use.</param>
+    /// <returns>The database entity object.</returns>
     public static ConditionDb ToDb(
         this IBdoCondition poco,
         DataDbContext context)
@@ -26,6 +27,13 @@ public static class ConditionDbConverter
         return dbItem;
     }
 
+    /// <summary>
+    /// Updates a condition database entity from a poco.
+    /// </summary>
+    /// <param name="dbItem">The database entity to update.</param>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The database context to use.</param>
+    /// <returns>The updated database entity object.</returns>
     public static ConditionDb UpdateFromPoco(
         this ConditionDb dbItem,
         IBdoCondition poco,
@@ -91,9 +99,9 @@ public static class ConditionDbConverter
     }
 
     /// <summary>
-    /// Converts a basic condition DTO into a poco one.
+    /// Converts a condition database entity into a poco one.
     /// </summary>
-    /// <param key="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoCondition ToPoco(
         this ConditionDb dbItem)
@@ -129,6 +137,10 @@ public static class ConditionDbConverter
                     Name = dbItem.Name,
                     Parent = null
                 };
+            case BdoConditionKind.None:
+                break;
+            case BdoConditionKind.Any:
+                break;
         }
 
         return null;

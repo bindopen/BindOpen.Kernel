@@ -227,7 +227,7 @@ public static partial class ObjectHelper
     /// <exception cref="ArgumentException">Thrown if the expression does not refer to a property.</exception>
     public static PropertyInfo GetPropertyInfo<T>(this Expression<Func<T, object>> property)
     {
-        if (property == null) throw new ArgumentNullException(nameof(property));
+        ArgumentNullException.ThrowIfNull(property);
 
         MemberExpression memberExpression = null;
 
@@ -263,7 +263,7 @@ public static partial class ObjectHelper
         this string str,
         Encoding encoding = null)
     {
-        if (str == null) return Array.Empty<byte>();
+        if (str == null) return [];
 
         // Default to UTF8 to have consistent behaviour across platforms
         return (encoding ?? Encoding.UTF8).GetBytes(str);

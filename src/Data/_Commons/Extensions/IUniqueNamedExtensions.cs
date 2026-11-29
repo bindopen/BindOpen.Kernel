@@ -8,16 +8,14 @@ public static class IUniqueNamedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="name"></param>
+    /// <param name="obj">The obj parameter.</param>
+    /// <param name="name"></param>
     public static T WithUniqueName<T>(
         this T obj,
         string name)
         where T : IUniqueNamed
     {
-        if (obj != null)
-        {
-            obj.UniqueName = name;
-        }
+        obj?.UniqueName = name;
 
         return obj;
     }

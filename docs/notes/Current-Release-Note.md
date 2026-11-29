@@ -37,9 +37,9 @@ BindOpen __Publication.Version__ Update - __Publication.Date__
 
 | Packages                 |                                      Command                            |
 |--------------------------|:-----------------------------------------------------------------------:|
-| BindOpen.Runtime            | [v__Publication.Version__ (zip)](https://storage.bindopen.org/pgrkhpym/releases/bindopen.core/BindOpen.Runtime-__Publication.Version__.zip) |
-| BindOpen.Runtime         | [v__Publication.Version__ (zip)](https://storage.bindopen.org/pgrkhpym/releases/bindopen.runtime/BindOpen.Runtime-__Publication.Version__.zip) |
-| BindOpen.Runtime.NetCore | [v__Publication.Version__ (zip)](https://storage.bindopen.org/pgrkhpym/releases/bindopen.runtime.netocore/BindOpen.Runtime.NetCore-__Publication.Version__.zip) |
+| BindOpen.Runtime            | [v__Publication.Version__ (zip)](https://storage.bindopen.org/ress/pgrkhpym/releases/bindopen.core/BindOpen.Runtime-__Publication.Version__.zip) |
+| BindOpen.Runtime         | [v__Publication.Version__ (zip)](https://storage.bindopen.org/ress/pgrkhpym/releases/bindopen.runtime/BindOpen.Runtime-__Publication.Version__.zip) |
+| BindOpen.Runtime.NetCore | [v__Publication.Version__ (zip)](https://storage.bindopen.org/ress/pgrkhpym/releases/bindopen.runtime.netocore/BindOpen.Runtime.NetCore-__Publication.Version__.zip) |
 
 
 # Packages updated in this release

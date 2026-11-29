@@ -20,10 +20,7 @@ public static partial class IBdoDataTypedExtensions
         IBdoDataType dataType)
         where T : IBdoDataTyped
     {
-        if (dataTyped != null)
-        {
-            dataTyped.DataType = dataType;
-        }
+        dataTyped?.DataType = dataType;
 
         return dataTyped;
     }

@@ -7,15 +7,19 @@ namespace BindOpen.Data;
 /// </summary>
 public static class IBdoConditionalExtensions
 {
+    /// <summary>
+    /// Assigns the given condition to the conditional object.
+    /// </summary>
+    /// <typeparam name="T">The type of the conditional object.</typeparam>
+    /// <param name="obj">The conditional object.</param>
+    /// <param name="condition">The condition to assign.</param>
+    /// <returns>Returns the object with the condition assigned.</returns>
     public static T WithCondition<T>(
         this T obj,
         IBdoCondition condition)
         where T : IBdoConditional
     {
-        if (obj != null)
-        {
-            obj.Condition = condition;
-        }
+        obj?.Condition = condition;
 
         return obj;
     }

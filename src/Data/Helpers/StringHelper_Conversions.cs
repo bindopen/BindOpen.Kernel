@@ -10,10 +10,13 @@ namespace BindOpen.Data.Helpers;
 /// </summary>
 public static partial class StringHelper
 {
+    [GeneratedRegex("[^0-9a-zA-Z_]")]
+    private static partial Regex _Regex2 { get; }
+
     /// <summary>
     /// Gets the date string of this instance.
     /// </summary>
-    /// <param key="date">The date to consider.</param>
+    /// <param name="date">The date to consider.</param>
     /// <returns>Returns the date string of this instance.</returns>
     public static string ToString(this DateTime date)
     {
@@ -23,7 +26,7 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the date string of this instance.
     /// </summary>
-    /// <param key="date">The date to consider.</param>
+    /// <param name="date">The date to consider.</param>
     /// <returns>Returns the date string of this instance.</returns>
     public static string ToString(this DateTime? date)
     {
@@ -33,9 +36,9 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the string shorten to the specified characters.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
-    /// <param key="charNumber">The number of characters to consider.</param>
-    /// <param key="addedString">Indicates whether dots are added.</param>
+    /// <param name="st">The string to consider.</param>
+    /// <param name="charNumber">The number of characters to consider.</param>
+    /// <param name="addedString">Indicates whether dots are added.</param>
     /// <returns>Returns the specified string shorten.</returns>
     public static string ToShortString(this string st, int charNumber, string addedString = "...")
     {
@@ -55,19 +58,19 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the normalized string from the specified string.
     /// </summary>
-    /// <param key="st">The string to normalize.</param>
+    /// <param name="st">The string to normalize.</param>
     /// <returns>Returns the normalized string.</returns>
     /// <remarks>The normalized string is a string in which only the alphanumeric characters and _ are allowed.</remarks>
     public static string ToNormalizedName(this string st)
     {
         if (st == null) return null;
-        return Regex.Replace(st, "[^0-9a-zA-Z_]", "_");
+        return _Regex2.Replace(st, "_");
     }
 
     /// <summary>
     /// Gets the titled string from the specified string.
     /// </summary>
-    /// <param key="st">The string to normalize.</param>
+    /// <param name="st">The string to normalize.</param>
     /// <returns>Returns the normalized string.</returns>
     /// <remarks>The normalized string is a string in which only the alphanumeric characters and _ are allowed.</remarks>
     public static string ToTitleCasedName(string st)
@@ -79,9 +82,9 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the object from the specified string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
-    /// <param key="valueType">The value type to consider.</param>
-    /// <param key="textFormat">The text format to consider.</param>
+    /// <param name="st">The string to consider.</param>
+    /// <param name="valueType">The value type to consider.</param>
+    /// <param name="textFormat">The text format to consider.</param>
     /// <returns>Returns the object corresponding to the specified string.</returns>
     public static object ToObject(this string st, DataValueTypes valueType = DataValueTypes.Any, string textFormat = null)
     {
@@ -102,7 +105,7 @@ public static partial class StringHelper
                     return aul;
                 if (double.TryParse(st, NumberStyles.Any, CultureInfo.InvariantCulture, out var ad))
                     return ad;
-                if (DateTime.TryParseExact(st, new[] { __DateTimeFormat, __DateTimeFormatShort }, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
+                if (DateTime.TryParseExact(st, [__DateTimeFormat, __DateTimeFormatShort], CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
                     return dt;
                 if (TimeSpan.TryParseExact(st, __TimeFormat, CultureInfo.InvariantCulture, out var ts))
                     return ts;
@@ -160,8 +163,8 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the date time object from the specified string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
-    /// <param key="textFormat">The text format to consider.</param>
+    /// <param name="st">The string to consider.</param>
+    /// <param name="textFormat">The text format to consider.</param>
     /// <returns>Returns the object corresponding to the specified string.</returns>
     public static DateTime? ToDateTime(this string st, string textFormat = null)
     {
@@ -172,8 +175,8 @@ public static partial class StringHelper
     /// Gets the enumration from the specified string.
     /// </summary>
     /// <typeparam name="T">The structure to consider.</typeparam>
-    /// <param key="st">The string to consider.</param>
-    /// <param key="defaultEnum">The default enumeration to consider.</param>
+    /// <param name="st">The string to consider.</param>
+    /// <param name="defaultEnum">The default enumeration to consider.</param>
     /// <returns>Returns the object corresponding to the specified string.</returns>
     public static T ToEnum<T>(this string st, T defaultEnum = default) where T : struct, IConvertible
     {

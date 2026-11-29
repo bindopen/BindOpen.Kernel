@@ -19,7 +19,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Converts from data element array.
         /// </summary>
-        /// <param key="elems">The elems to consider.</param>
+        /// <param name="elems">The elems to consider.</param>
         public static explicit operator BdoMetaSet(IBdoMetaData[] elems)
         {
             return BdoData.NewSet(elems);
@@ -28,7 +28,8 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Converts from data element array.
         /// </summary>
-        /// <param key="elems">The elems to consider.</param>
+        /// <param name="metaSet">The metaSet parameter.</param>
+        /// <param name="elems">The elems to consider.</param>
         public static explicit operator IBdoMetaData[](BdoMetaSet metaSet)
         {
             return metaSet?.ToArray();
@@ -112,9 +113,10 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the item object of this instance.
         /// </summary>
-        /// <param key="log">The log to populate.</param>
-        /// <param key="scope">The scope to consider.</param>
-        /// <param key="varSet">The variable element set to use.</param>
+        /// <param name="index">The index parameter.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
         /// <returns>Returns the items of this instance.</returns>
         public object GetData(
             int index,
@@ -129,9 +131,10 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the item object of this instance.
         /// </summary>
-        /// <param key="log">The log to populate.</param>
-        /// <param key="scope">The scope to consider.</param>
-        /// <param key="varSet">The variable element set to use.</param>
+        /// <param name="index">The index parameter.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
         /// <returns>Returns the items of this instance.</returns>
         public Q GetData<Q>(
             int index,
@@ -156,9 +159,9 @@ namespace BindOpen.Data.Meta
         ///// <summary>
         ///// Returns the item object of this instance.
         ///// </summary>
-        ///// <param key="log">The log to populate.</param>
-        ///// <param key="scope">The scope to consider.</param>
-        ///// <param key="varSet">The variable element set to use.</param>
+        ///// <param name="log">The log to populate.</param>
+        ///// <param name="scope">The scope to consider.</param>
+        ///// <param name="varSet">The variable element set to use.</param>
         ///// <returns>Returns the items of this instance.</returns>
         //private IList<object> GetDataList(
         //    IBdoScope scope = null,

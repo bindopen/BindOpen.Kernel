@@ -25,7 +25,7 @@ public class MetaScalarSetJsonTests
 
     private dynamic _testData;
 
-    private IBdoMetaSet _metaSet = null;
+    private BdoMetaSet _metaSet = null;
 
     /// <summary>
     /// Cleans up any leftover JSON output file and generates randomized scalar array datasets

@@ -13,12 +13,12 @@ public interface IBdoDatasource : ITBdoMetaWrapper<IBdoMetaSet>, INamed, IRefere
     /// <summary>
     /// The metadata key used to store or retrieve the datasource kind.
     /// </summary>
-    public static string __ConnectionString_DatasourceKind = "datasourceKind";
+    public static readonly string __ConnectionString_DatasourceKind = "datasourceKind";
 
     /// <summary>
     /// The metadata key used to store or retrieve the raw connection string.
     /// </summary>
-    public static string __ConnectionString_Token = "connectionString";
+    public static readonly string __ConnectionString_Token = "connectionString";
 
     /// <summary>
     /// Gets or sets the kind of datasource (e.g., Database, Repository, Email Server).

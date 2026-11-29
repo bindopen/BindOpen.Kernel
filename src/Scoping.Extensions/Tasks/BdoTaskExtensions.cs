@@ -18,10 +18,10 @@ public static partial class BdoTaskExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <returns>Returns the created task.</returns>
     public static IBdoTask CreateTask(
         this IBdoScope scope,
@@ -63,10 +63,10 @@ public static partial class BdoTaskExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <typeparam name="T">The connector class to return.</typeparam>
     /// <returns>Returns the created connector.</returns>
     public static IBdoTask CreateTask(
@@ -83,10 +83,10 @@ public static partial class BdoTaskExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <typeparam name="T">The task class to return.</typeparam>
     /// <returns>Returns the created task.</returns>
     public static T CreateTask<T>(
@@ -105,10 +105,10 @@ public static partial class BdoTaskExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <typeparam name="T">The connector class to return.</typeparam>
     /// <returns>Returns the created connector.</returns>
     public static IBdoTask CreateTask(

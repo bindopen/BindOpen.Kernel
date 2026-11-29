@@ -30,8 +30,8 @@ public interface IBdoAssemblyReference : IBdoObject, IReferenced, IIdentified
     string Alias { get; set; }
 
     /// <summary>
-    /// Determines whether the reference contains sufficient information to be resolved.
+    /// Determines whether this reference is empty (contains no identifying information).
     /// </summary>
-    /// <returns>True if the reference is considered empty; otherwise, false.</returns>
+    /// <returns>True if the reference is empty; otherwise, false.</returns>
     bool IsEmpty();
 }

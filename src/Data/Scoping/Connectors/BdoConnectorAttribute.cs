@@ -7,7 +7,7 @@ namespace BindOpen.Scoping;
 /// BindOpen connectors via reflection.
 /// </summary>
 /// <remarks>
-/// Apply this attribute to classes implementing <see cref="IBdoConnector"/> to 
+/// Apply this attribute to classes implementing <see cref="BindOpen.Scoping.Connectors.IBdoConnector"/> to 
 /// allow the discovery engine to automatically index them within the kernel.
 /// </remarks>
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true)]

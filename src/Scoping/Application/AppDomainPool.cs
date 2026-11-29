@@ -20,7 +20,7 @@ public class AppDomainPool : IAppDomainPool
     /// <summary>
     /// The internal list of application domains.
     /// </summary>
-    private readonly List<AppDomain> _appDomains = new();
+    private readonly List<AppDomain> _appDomains = [];
 
     #endregion
 

@@ -6,16 +6,16 @@ using System.Linq;
 namespace BindOpen.Data.Stores;
 
 /// <summary>
-/// This class represents an data source extensions.
+/// This static class provides extension methods for <see cref="IBdoDatasourceDepot"/>.
 /// </summary>
 public static class BdoDatasourceDepotExtensions
 {
     /// <summary>
     /// Adds sources from connection strings.
     /// </summary>
-    /// <param key="depot">The datasource depot to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="keyName">The key name to consider.</param>
+    /// <param name="depot">The datasource depot to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="keyName">The key name to consider.</param>
     public static IBdoDatasourceDepot AddFromConnectionStrings<T>(
         this T depot,
         IConfiguration config,
@@ -41,20 +41,20 @@ public static class BdoDatasourceDepotExtensions
     }
 
     /// <summary>
-    /// Adds sources from connection strings.
+    /// Adds sources from settings.
     /// </summary>
-    /// <param key="depot">The datasource depot to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="keyName">The key name to consider.</param>
+    /// <param name="depot">The datasource depot to consider.</param>
+    /// <param name="settings">The settings to consider.</param>
+    /// <param name="tokens">The meta tokens to consider.</param>
     public static IBdoDatasourceDepot AddFromSettings<T>(
         this T depot,
         IBdoSettings settings,
         params object[] tokens)
         where T : IBdoDatasourceDepot
     {
-        if (tokens?.Any() != true)
+        if (!(tokens?.Length > 0))
         {
-            tokens = new object[] { "^$datasources" };
+            tokens = ["^$datasources"];
         }
 
         if (depot != null && settings != null)

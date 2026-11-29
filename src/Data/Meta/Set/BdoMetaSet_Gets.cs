@@ -12,7 +12,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="key">The key to consider.</param>
+        /// <param name="key">The key to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public IBdoMetaObject Object(
             string key = null)
@@ -21,7 +21,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="index">The index to consider.</param>
+        /// <param name="index">The index to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public IBdoMetaObject Object(
             int index)
@@ -30,7 +30,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="key">The key to consider.</param>
+        /// <param name="key">The key to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public IBdoMetaScalar Scalar(
             string key = null)
@@ -39,7 +39,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="index">The index to consider.</param>
+        /// <param name="index">The index to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public IBdoMetaScalar Scalar(
             int index)
@@ -48,7 +48,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="key">The key to consider.</param>
+        /// <param name="key">The key to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public IBdoMetaSet Composite(
             string key = null)
@@ -57,7 +57,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="index">The index to consider.</param>
+        /// <param name="index">The index to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public IBdoMetaSet Composite(
             int index)
@@ -68,10 +68,12 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// 
         /// </summary>
-        /// <param key="elementSet"></param>
-        /// <param key="scope"></param>
-        /// <param key="metaSet"></param>
-        /// <param key="log">The BindOpen log used for tracking.</param>
+        /// <param name="varSet">The variable set used for rule evaluation.</param>
+        /// <param name="key">The key parameter.</param>
+        /// <param name="elementSet"></param>
+        /// <param name="scope"></param>
+        /// <param name="metaSet"></param>
+        /// <param name="log">The BindOpen log used for tracking.</param>
         /// <returns></returns>
         public IList<object> GetDataList(
             string key,
@@ -93,11 +95,13 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="varSet">The variable set used for rule evaluation.</param>
+        /// <param name="key">The key parameter.</param>
         /// <typeparam name="Q"></typeparam>
-        /// <param key="elementSet"></param>
-        /// <param key="scope"></param>
-        /// <param key="metaSet"></param>
-        /// <param key="log">The BindOpen log used for tracking.</param>
+        /// <param name="elementSet"></param>
+        /// <param name="scope"></param>
+        /// <param name="metaSet"></param>
+        /// <param name="log">The BindOpen log used for tracking.</param>
         /// <returns></returns>
         public IList<Q> GetDataList<Q>(
             string key,
@@ -119,10 +123,12 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// 
         /// </summary>
-        /// <param key="element"></param>
-        /// <param key="scope"></param>
-        /// <param key="metaSet"></param>
-        /// <param key="log">The BindOpen log used for tracking.</param>
+        /// <param name="varSet">The variable set used for rule evaluation.</param>
+        /// <param name="key">The key parameter.</param>
+        /// <param name="element"></param>
+        /// <param name="scope"></param>
+        /// <param name="metaSet"></param>
+        /// <param name="log">The BindOpen log used for tracking.</param>
         /// <returns></returns>
         public object GetData(
             string key,
@@ -144,10 +150,12 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// 
         /// </summary>
-        /// <param key="elementSet"></param>
-        /// <param key="scope"></param>
-        /// <param key="metaSet"></param>
-        /// <param key="log">The BindOpen log used for tracking.</param>
+        /// <param name="varSet">The variable set used for rule evaluation.</param>
+        /// <param name="key">The key parameter.</param>
+        /// <param name="elementSet"></param>
+        /// <param name="scope"></param>
+        /// <param name="metaSet"></param>
+        /// <param name="log">The BindOpen log used for tracking.</param>
         /// <returns></returns>
         public Q GetData<Q>(
             string key,

@@ -27,7 +27,7 @@ public static partial class ExtensionLoadOptionsExtensions
         if (options != null)
         {
             // Ensure the list is initialized (Null-coalescing assignment)
-            options.Sources ??= new List<(DatasourceKind Kind, string Uri)>();
+            options.Sources ??= [];
             options.Sources.Add((kind, uri));
         }
         return options;
@@ -45,11 +45,8 @@ public static partial class ExtensionLoadOptionsExtensions
         params BdoExtensionKinds[] extensionKinds)
         where T : IExtensionLoadOptions
     {
-        if (options != null)
-        {
-            // Replace the existing list with a new one from the params array
-            options.ExtensionKinds = extensionKinds?.ToList() ?? new List<BdoExtensionKinds>();
-        }
+        // Replace the existing list with a new one from the params array
+        options?.ExtensionKinds = extensionKinds?.ToList() ?? [];
         return options;
     }
 }

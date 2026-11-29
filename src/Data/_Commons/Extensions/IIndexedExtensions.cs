@@ -8,16 +8,14 @@ public static class IIndexedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="index"></param>
+    /// <param name="obj">The obj parameter.</param>
+    /// <param name="index"></param>
     public static T WithIndex<T>(
         this T obj,
         int? index)
         where T : IIndexed
     {
-        if (obj != null)
-        {
-            obj.Index = index;
-        }
+        obj?.Index = index;
 
         return obj;
     }
@@ -25,7 +23,8 @@ public static class IIndexedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="index"></param>
+    /// <param name="obj">The obj parameter.</param>
+    /// <param name="index"></param>
     public static int? GetIndexValue(this IIndexed obj)
     {
         if (obj == null) return -1;

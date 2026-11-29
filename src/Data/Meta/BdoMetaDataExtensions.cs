@@ -14,6 +14,14 @@ namespace BindOpen.Data.Meta;
 /// </summary>
 public static partial class BdoMetaDataExtensions
 {
+    /// <summary>
+    /// Updates the specified meta data from the specified reference item.
+    /// </summary>
+    /// <param name="meta">The meta data to update.</param>
+    /// <param name="refItem">The reference item to update from.</param>
+    /// <param name="areas">The areas to consider.</param>
+    /// <param name="updateModes">The update modes to consider.</param>
+    /// <param name="log">The log to populate.</param>
     public static void Update<T>(
         this T meta,
         IBdoMetaData refItem,
@@ -24,8 +32,7 @@ public static partial class BdoMetaDataExtensions
     {
         if (meta != null)
         {
-            areas ??= new[] { nameof(DataAreaKind.Any) };
-            updateModes ??= new[] { UpdateModes.Incremental_AddMissingInTarget, UpdateModes.Incremental_UpdateCommon };
+            updateModes ??= [UpdateModes.Incremental_AddMissingInTarget, UpdateModes.Incremental_UpdateCommon];
 
             if (updateModes.Has(UpdateModes.Incremental_UpdateCommon))
             {
@@ -50,6 +57,11 @@ public static partial class BdoMetaDataExtensions
         return meta;
     }
 
+    /// <summary>
+    /// Returns or adds the schema of the specified meta data.
+    /// </summary>
+    /// <param name="meta">The meta data to consider.</param>
+    /// <returns>Returns the schema of the specified meta data.</returns>
     public static IBdoSchema GetOrAddSpec(this IBdoMetaData meta)
     {
         if (meta != null)
@@ -69,10 +81,7 @@ public static partial class BdoMetaDataExtensions
         string label)
         where T : IBdoMetaData
     {
-        if (meta != null)
-        {
-            meta.GetOrAddSpec().Label = label;
-        }
+        meta?.GetOrAddSpec().Label = label;
 
         return meta;
     }
@@ -85,10 +94,7 @@ public static partial class BdoMetaDataExtensions
         LabelFormats label)
         where T : IBdoMetaData
     {
-        if (meta != null)
-        {
-            meta.GetOrAddSpec().Label = label.GetScript();
-        }
+        meta?.GetOrAddSpec().Label = label.GetScript();
 
         return meta;
     }
@@ -118,8 +124,9 @@ public static partial class BdoMetaDataExtensions
     /// <summary>
     /// Creates a meta data of the specified object.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="meta">The meta data.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static IBdoMetaSet AsMetaSet(
         this IBdoMetaData meta)
         => meta as IBdoMetaSet;
@@ -127,7 +134,8 @@ public static partial class BdoMetaDataExtensions
     /// <summary>
     /// Creates a data element list from a dynamic object.
     /// </summary>
-    /// <param key="obj">The objet to consider.</param>
+    /// <param name="meta">The meta data.</param>
+    /// <param name="obj">The objet to consider.</param>
     public static IBdoMetaData[] ToArray(
         this IBdoMetaData meta)
         => meta.ToList()?.ToArray();
@@ -135,18 +143,28 @@ public static partial class BdoMetaDataExtensions
     /// <summary>
     /// Creates a data element list from a dynamic object.
     /// </summary>
-    /// <param key="obj">The objet to consider.</param>
+    /// <param name="meta">The meta data.</param>
+    /// <param name="obj">The objet to consider.</param>
     public static IList<IBdoMetaData> ToList(
         this IBdoMetaData meta)
     {
         if (meta is IBdoMetaSet metaSet)
         {
-            return metaSet.ToList();
+            return [.. metaSet];
         }
 
         return null;
     }
 
+    /// <summary>
+    /// Finds the first child schema of the specified parent whose condition is met by the specified meta data.
+    /// </summary>
+    /// <param name="meta">The meta data to consider.</param>
+    /// <param name="parent">The parent schema to search.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns the matching child schema, or the default child if no condition matches.</returns>
     public static IBdoSchema FindChildSpec(
         this IBdoMetaData meta,
         IBdoSchema parent,
@@ -177,6 +195,16 @@ public static partial class BdoMetaDataExtensions
         }
     }
 
+    /// <summary>
+    /// Finds the first child schema of the specified parent whose condition is met by the specified meta data.
+    /// </summary>
+    /// <param name="meta">The meta data to consider.</param>
+    /// <param name="parent">The parent schema to search.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <typeparam name="T">The expected type of the child schema.</typeparam>
+    /// <returns>Returns the matching child schema, or the default child if no condition matches.</returns>
     public static T FindChildSpec<T>(
         this IBdoMetaData meta,
         IBdoSchema parent,
@@ -192,6 +220,15 @@ public static partial class BdoMetaDataExtensions
         return default;
     }
 
+    /// <summary>
+    /// Creates a dictionary of the items of the specified set.
+    /// </summary>
+    /// <param name="set">The set of items to consider.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <typeparam name="TItem">The item type of the resulting dictionary.</typeparam>
+    /// <returns>Returns a dictionary of the items of the specified set.</returns>
     public static ITBdoDictionary<TItem> ToDictionary<TItem>(
         this IBdoMetaSet set,
         IBdoScope scope = null,

@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace BindOpen.Data
 {
     /// <summary>
-    /// This class represents a string dictionary item.
+    /// This class represents a string dictionary database entity.
     /// </summary>
     /// <example>Titles, Descriptions.</example>
     /// <seealso cref="KeyValuePairDb"/>
@@ -18,14 +18,14 @@ namespace BindOpen.Data
         #region Properties
 
         /// <summary>
-        /// The expression of this instance.
+        /// The unique identifier of this instance.
         /// </summary>
         [Key]
         [Column("ItemId")]
         public string Identifier { get; set; }
 
         /// <summary>
-        /// The values of this instance.
+        /// The key value pairs of this instance.
         /// </summary>
         [NotMapped]
         public List<KeyValuePairDb> Values { get; set; }

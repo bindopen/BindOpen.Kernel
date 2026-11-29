@@ -11,8 +11,8 @@ public static class SpecificationLevelExtensions
     /// <summary>
     /// Indicates whether the specified schema level list contains the specified schema level.
     /// </summary>
-    /// <param key="schemaLevels">The specified schema level list to consider.</param>
-    /// <param key="schemaLevel">The specified schema level to consider.</param>
+    /// <param name="schemaLevels">The specified schema level list to consider.</param>
+    /// <param name="schemaLevel">The specified schema level to consider.</param>
     /// <returns></returns>
     public static bool Has(
         this SpecificationLevels[] schemaLevels,
@@ -24,8 +24,8 @@ public static class SpecificationLevelExtensions
     /// <summary>
     /// Indicates whether the specified schema level list contains the specified schema level.
     /// </summary>
-    /// <param key="schemaLevels">The specified schema level list to consider.</param>
-    /// <param key="referenceSpecificationLevels">The specified reference schema levels to consider.</param>
+    /// <param name="schemaLevels">The specified schema level list to consider.</param>
+    /// <param name="referenceSpecificationLevels">The specified reference schema levels to consider.</param>
     /// <returns></returns>
     public static bool Has(
         this SpecificationLevels[] schemaLevels,
@@ -37,8 +37,8 @@ public static class SpecificationLevelExtensions
     /// <summary>
     /// Gets the specified list excluding the second specified list.
     /// </summary>
-    /// <param key="schemaLevels">The schema levels to consider.</param>
-    /// <param key="excludingSpecificationLevels">The excluding schema levels to consider.</param>
+    /// <param name="schemaLevels">The schema levels to consider.</param>
+    /// <param name="excludingSpecificationLevels">The excluding schema levels to consider.</param>
     /// <returns></returns>
     public static SpecificationLevels[] Excluding(
         this SpecificationLevels[] schemaLevels,
@@ -46,14 +46,14 @@ public static class SpecificationLevelExtensions
     {
         SpecificationLevels schemaLevel = schemaLevels.Aggregate((current, value) => current | value) & ~excludingSpecificationLevels.Aggregate((current, value) => current | value);
 
-        return Enum.GetValues(typeof(SpecificationLevels)).Cast<SpecificationLevels>().Where(p => (p & schemaLevel) == p).ToArray();
+        return [.. Enum.GetValues<SpecificationLevels>().Cast<SpecificationLevels>().Where(p => (p & schemaLevel) == p)];
     }
 
     /// <summary>
     /// Gets the specified list excluding the secong specified list.
     /// </summary>
-    /// <param key="schemaLevel">The schema level to consider.</param>
-    /// <param key="excludingSpecificationLevels">The excluding schema levels to consider.</param>
+    /// <param name="schemaLevel">The schema level to consider.</param>
+    /// <param name="excludingSpecificationLevels">The excluding schema levels to consider.</param>
     /// <returns></returns>
     public static SpecificationLevels[] Excluding(
         this SpecificationLevels schemaLevel,

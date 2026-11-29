@@ -8,7 +8,7 @@ namespace BindOpen.Data.Meta;
 /// This enum uses a bitmask (Flags) to allow for easy filtering and grouping.
 /// </summary>
 [Flags]
-[XmlType("BdoMetaDataKind", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("BdoMetaDataKind", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum BdoMetaDataKind
 {
     /// <summary>

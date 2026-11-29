@@ -7,6 +7,11 @@ namespace BindOpen.Data;
 
 public partial class DataDbContext : DbContext
 {
+    /// <summary>
+    /// Gets the scriptword matching the specified identifier, including its related items.
+    /// </summary>
+    /// <param name="identifier">The identifier to consider.</param>
+    /// <returns>The scriptword database entity object.</returns>
     public ScriptwordDb GetScriptword(string identifier)
     {
         var scriptword = Scriptwords
@@ -22,6 +27,11 @@ public partial class DataDbContext : DbContext
         return scriptword;
     }
 
+    /// <summary>
+    /// Adds or updates the scriptword from the specified poco.
+    /// </summary>
+    /// <param name="poco">The scriptword poco to consider.</param>
+    /// <returns>The scriptword database entity object.</returns>
     public ScriptwordDb Upsert(IBdoScriptword poco)
     {
         if (poco == null) return default;

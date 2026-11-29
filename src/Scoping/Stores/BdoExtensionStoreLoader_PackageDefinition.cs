@@ -27,7 +27,7 @@ internal partial class BdoExtensionStoreLoader : IBdoExtensionStoreLoader
     /// <param name="resourceFullName">The full name of the resource to consider. If null, searches for the default name.</param>
     /// <param name="log">The log to populate with diagnostic events.</param>
     /// <returns>Returns the extracted <see cref="IBdoPackageDefinition"/>.</returns>
-    private IBdoPackageDefinition ExtractPackageDefinition(
+    private static IBdoPackageDefinition ExtractPackageDefinition(
         Assembly assembly,
         string resourceFullName = null,
         IBdoLog log = null)
@@ -96,7 +96,7 @@ internal partial class BdoExtensionStoreLoader : IBdoExtensionStoreLoader
         }
 
         // Map referenced assemblies
-        definition.UsingAssemblyReferences ??= assembly.GetReferencedAssemblies().ToReferences().ToArray();
+        definition.UsingAssemblyReferences ??= [.. assembly.GetReferencedAssemblies().ToReferences()];
 
         return definition;
     }

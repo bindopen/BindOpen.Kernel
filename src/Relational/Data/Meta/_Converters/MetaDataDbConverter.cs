@@ -12,10 +12,11 @@ namespace BindOpen.Data.Meta
     public static class MetaDataDbConverter
     {
         /// <summary>
-        /// Converts a metadata poco into a DTO one.
+        /// Converts a metadata poco into a database entity.
         /// </summary>
-        /// <param key="poco">The poco to consider.</param>
-        /// <returns>The DTO object.</returns>
+        /// <param name="poco">The poco to consider.</param>
+        /// <param name="context">The database context to consider.</param>
+        /// <returns>The database entity object.</returns>
         public static MetaDataDb ToDb(
             this IBdoMetaData poco,
             DataDbContext context)
@@ -49,6 +50,12 @@ namespace BindOpen.Data.Meta
             }
         }
 
+        /// <summary>
+        /// Converts a metadata object poco into a database entity.
+        /// </summary>
+        /// <param name="poco">The poco to consider.</param>
+        /// <param name="context">The database context to consider.</param>
+        /// <returns>The database entity object.</returns>
         public static MetaDataDb ToDb(
             this IBdoMetaObject poco,
             DataDbContext context)
@@ -56,6 +63,14 @@ namespace BindOpen.Data.Meta
             return ToDb(poco as IBdoMetaData, context);
         }
 
+        /// <summary>
+        /// Creates or updates a metadata database entity from the specified poco.
+        /// </summary>
+        /// <typeparam name="T">The type of the database entity to update.</typeparam>
+        /// <param name="dbItem">The database entity to update.</param>
+        /// <param name="poco">The poco to consider.</param>
+        /// <param name="context">The database context to consider.</param>
+        /// <returns>The updated database entity object.</returns>
         public static T UpdateFromPoco<T>(
             this T dbItem,
             IBdoMetaData poco,
@@ -137,9 +152,9 @@ namespace BindOpen.Data.Meta
         }
 
         /// <summary>
-        /// Converts a meta data DTO to a poco one.
+        /// Converts a metadata database entity into a poco.
         /// </summary>
-        /// <param key="dbItem">The DTO to consider.</param>
+        /// <param name="dbItem">The database entity to consider.</param>
         /// <returns>The poco object.</returns>
         public static IBdoMetaData ToPoco(
             this MetaDataDb dbItem)
@@ -173,10 +188,7 @@ namespace BindOpen.Data.Meta
                         obj.AddItems(dbItem.MetaItems?.Select(q =>
                         {
                             var item = q.ToPoco();
-                            if (item != null)
-                            {
-                                item.Parent = obj;
-                            }
+                            item?.Parent = obj;
                             return item;
                         }).ToArray());
                         return obj;
@@ -216,10 +228,7 @@ namespace BindOpen.Data.Meta
                         node.AddItems(dbItem.MetaItems?.Select(q =>
                         {
                             var item = q.ToPoco();
-                            if (item != null)
-                            {
-                                item.Parent = node;
-                            }
+                            item?.Parent = node;
                             return item;
                         }).ToArray());
                         return node;

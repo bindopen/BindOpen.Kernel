@@ -25,6 +25,15 @@ public static partial class BdoMetaDataExtensions
         return meta?.GetSchemaRule(scope, groupId, ruleKind, varSet, log)?.Value;
     }
 
+    /// <summary>
+    /// The item requirement level of this instance.
+    /// </summary>
+    /// <param name="meta">The meta data to consider.</param>
+    /// <param name="groupId">The group identifier to consider.</param>
+    /// <param name="ruleKind">The rule kind to consider.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns the schema value of the specified meta data.</returns>
     public static object GetSchemaValue(
         this IBdoMetaData meta,
         string groupId,
@@ -52,6 +61,16 @@ public static partial class BdoMetaDataExtensions
         return default;
     }
 
+    /// <summary>
+    /// The item requirement level of this instance.
+    /// </summary>
+    /// <param name="meta">The meta data to consider.</param>
+    /// <param name="groupId">The group identifier to consider.</param>
+    /// <param name="ruleKind">The rule kind to consider.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <typeparam name="T">The expected type of the schema value.</typeparam>
+    /// <returns>Returns the schema value of the specified meta data.</returns>
     public static T GetSchemaValue<T>(
         this IBdoMetaData meta,
         string groupId,
@@ -76,6 +95,13 @@ public static partial class BdoMetaDataExtensions
         return level;
     }
 
+    /// <summary>
+    /// The requirement level of this instance.
+    /// </summary>
+    /// <param name="meta">The meta data to consider.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns the requirement level of the specified meta data.</returns>
     public static RequirementLevels GetRequirementLevel(
         this IBdoMetaData meta,
         [BdoScriptParameter] IBdoMetaSet varSet = null,
@@ -119,6 +145,13 @@ public static partial class BdoMetaDataExtensions
         return RequirementLevels.None;
     }
 
+    /// <summary>
+    /// The item requirement level of this instance.
+    /// </summary>
+    /// <param name="meta">The meta data to consider.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns the item requirement level of the specified meta data.</returns>
     public static RequirementLevels GetItemRequirementLevel(
         this IBdoMetaData meta,
         [BdoScriptParameter] IBdoMetaSet varSet = null,

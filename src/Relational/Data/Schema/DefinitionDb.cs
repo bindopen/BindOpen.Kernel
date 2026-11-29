@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace BindOpen.Data.Schema;
 
 /// <summary>
-/// This class represents a config database entity.
+/// This class represents a definition database entity.
 /// </summary>
 public class DefinitionDb : SchemaSetDb
 {
@@ -15,6 +15,9 @@ public class DefinitionDb : SchemaSetDb
 
     #region Properties
 
+    /// <summary>
+    /// ID of the parent instance.
+    /// </summary>
     public string ParentId { get; set; }
 
     /// <summary>
@@ -34,7 +37,7 @@ public class DefinitionDb : SchemaSetDb
     public StringDictionaryDb Title { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the title database entity.
     /// </summary>
     public string TitleStringDictionaryId { get; set; }
 
@@ -45,7 +48,7 @@ public class DefinitionDb : SchemaSetDb
     public StringDictionaryDb Description { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the description database entity.
     /// </summary>
     public string DescriptionStringDictionaryId { get; set; }
 
@@ -69,7 +72,7 @@ public class DefinitionDb : SchemaSetDb
     #region Constructors
 
     /// <summary>
-    /// Instantiates a new instance of the BdoBaseDefinitionDb class.
+    /// Instantiates a new instance of the DefinitionDb class.
     /// </summary>
     public DefinitionDb() : base()
     {

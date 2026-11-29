@@ -12,6 +12,12 @@ namespace BindOpen.Data.Meta.Reflection
     /// </summary>
     public static partial class BdoMetaDataExtensions
     {
+        /// <summary>
+        /// Updates the meta data tree of all the items of the specified set.
+        /// </summary>
+        /// <param name="set">The set of items to consider.</param>
+        /// <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+        /// <param name="includeNullValues">Specifies whether to include null values.</param>
         public static void UpdateTrees(
             this IBdoMetaSet set,
             bool onlyMetaAttributes = false,
@@ -26,6 +32,12 @@ namespace BindOpen.Data.Meta.Reflection
             }
         }
 
+        /// <summary>
+        /// Updates the meta data tree of the specified configuration and its children.
+        /// </summary>
+        /// <param name="config">The configuration to consider.</param>
+        /// <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+        /// <param name="includeNullValues">Specifies whether to include null values.</param>
         public static void UpdateTrees(
             this IBdoConfiguration config,
             bool onlyMetaAttributes = false,
@@ -61,17 +73,17 @@ namespace BindOpen.Data.Meta.Reflection
 
                 if (meta is IBdoMetaObject metaObject)
                 {
-                    list = new();
+                    list = [];
 
                     if (!type.IsScalar() && !type.IsList()
                         && !type.IsAssignableFrom(typeof(IBdoObjectNotMetable)))
                     {
                         foreach (var propInfo in type.GetProperties())
                         {
-                            var hasMetaAttribute = propInfo.GetCustomAttributes(typeof(BdoPropertyAttribute)).Any();
+                            var hasMetaAttribute = propInfo.GetCustomAttributes<BdoPropertyAttribute>().Any();
                             if (hasMetaAttribute || !onlyMetaAttributes)
                             {
-                                IBdoSchema schema = BdoData.NewSchema();
+                                var schema = BdoData.NewSchema();
                                 var change = schema.UpdateFrom<BdoPropertyAttribute>(propInfo);
 
                                 var propName = schema.Name ?? propInfo.Name;
@@ -102,7 +114,7 @@ namespace BindOpen.Data.Meta.Reflection
                 }
                 else if (type.IsList() && meta is IBdoMetaSet metaSet)
                 {
-                    list = new();
+                    list = [];
 
                     var objList = obj.ToObjectList();
 

@@ -10,6 +10,11 @@ namespace BindOpen.Scoping;
 /// </summary>
 public static class BdoEntityDefinitionExtensions
 {
+    /// <summary>
+    /// Updates this instance with the definition of the specified type.
+    /// </summary>
+    /// <param name="definition">The definition to update.</param>
+    /// <param name="type">The type to consider.</param>
     public static void UpdateFrom(
         this IBdoEntityDefinition definition,
         Type type)
@@ -22,7 +27,7 @@ public static class BdoEntityDefinitionExtensions
 
             // we update definition from entity attribute
 
-            foreach (var attribute in type.GetCustomAttributes(typeof(BdoEntityAttribute)))
+            foreach (var attribute in type.GetCustomAttributes<BdoEntityAttribute>())
             {
                 var entityAttribute = attribute as BdoEntityAttribute;
                 definition.UpdateFrom(entityAttribute);
@@ -33,8 +38,8 @@ public static class BdoEntityDefinitionExtensions
     /// <summary>
     /// Updates this instance with the specified attribute information.
     /// </summary>
-    /// <param key="definition">The definition to consider.</param>
-    /// <param key="attribute">The attribute to consider.</param>
+    /// <param name="definition">The definition to consider.</param>
+    /// <param name="attribute">The attribute to consider.</param>
     public static T Update<T>(
         this T definition,
         IBdoEntityDefinition refDef)

@@ -30,7 +30,7 @@ public class MetaWrapperXmlTests
     /// preserves its expected enumeration and nested entity property values.
     /// </summary>
     /// <param name="wrapper">The metadata wrapper instance to validate.</param>
-    private void Test(MetaWrapperFake wrapper)
+    private static void Test(MetaWrapperFake wrapper)
     {
         Assert.That(wrapper, Is.Not.Null, "The metadata wrapper instance cannot be null.");
 

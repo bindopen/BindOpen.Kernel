@@ -3,11 +3,17 @@ using NUnit.Framework;
 
 namespace BindOpen.Data.Assemblies;
 
-[TestFixture, Order(304)]
+/// <summary>
+/// Verifies that <see cref="IBdoClassReference"/> instances are correctly persisted to the relational database.
+/// </summary>
+[TestFixture]
 public class ClassReferenceDbTests
 {
     private BdoClassReferenceTests _dataTests;
 
+    /// <summary>
+    /// Performs one-time setup before any tests in this fixture are executed.
+    /// </summary>
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
@@ -15,7 +21,10 @@ public class ClassReferenceDbTests
         _dataTests.OneTimeSetUp();
     }
 
-    [Test, Order(1)]
+    /// <summary>
+    /// Inserts a class reference and verifies the stored value matches the original.
+    /// </summary>
+    [Test]
     public void InsertTest()
     {
         _dataTests.Create1Test();
@@ -31,7 +40,10 @@ public class ClassReferenceDbTests
         deepEq.Assert();
     }
 
-    [Test, Order(2)]
+    /// <summary>
+    /// Updates an existing class reference and verifies the persisted value.
+    /// </summary>
+    [Test]
     public void UpdateTest()
     {
         if (_dataTests._classRef1 == null)
@@ -54,7 +66,10 @@ public class ClassReferenceDbTests
         deepEq.Assert();
     }
 
-    [Test, Order(4)]
+    /// <summary>
+    /// Deletes a class reference and verifies it is removed from the database.
+    /// </summary>
+    [Test]
     public void DeleteTest()
     {
         if (_dataTests._classRef1 == null)

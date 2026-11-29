@@ -37,6 +37,13 @@ namespace BindOpen.Scoping
         /// </summary>
         IBdoScriptInterpreter Interpreter { get; }
 
+        /// <summary>
+        /// Creates a new script domain.
+        /// </summary>
+        /// <param name="metaSet">The meta set to consider.</param>
+        /// <param name="scriptword">The script word to consider, if any.</param>
+        /// <param name="log">The log object to consider, if any.</param>
+        /// <returns>Returns the created script domain.</returns>
         IBdoScriptDomain NewScriptDomain(
             IBdoMetaSet metaSet,
             IBdoScriptword scriptword = null,

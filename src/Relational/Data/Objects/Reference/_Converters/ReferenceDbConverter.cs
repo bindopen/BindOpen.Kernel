@@ -9,10 +9,11 @@ namespace BindOpen.Data;
 public static class ReferenceDbConverter
 {
     /// <summary>
-    /// Converts a reference poco into a DTO one.
+    /// Converts a reference poco into a database entity one.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The database context to use.</param>
+    /// <returns>The database entity object.</returns>
     public static ReferenceDb ToDb(
         this IBdoReference poco,
         DataDbContext context)
@@ -25,6 +26,13 @@ public static class ReferenceDbConverter
         return dbItem;
     }
 
+    /// <summary>
+    /// Updates a reference database entity from a poco.
+    /// </summary>
+    /// <param name="dbItem">The database entity to update.</param>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The database context to use.</param>
+    /// <returns>The updated database entity object.</returns>
     public static ReferenceDb UpdateFromPoco(
         this ReferenceDb dbItem,
         IBdoReference poco,
@@ -60,9 +68,9 @@ public static class ReferenceDbConverter
     }
 
     /// <summary>
-    /// Converts a reference DTO to a poco one.
+    /// Converts a reference database entity into a poco one.
     /// </summary>
-    /// <param key="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoReference ToPoco(
         this ReferenceDb dbItem)

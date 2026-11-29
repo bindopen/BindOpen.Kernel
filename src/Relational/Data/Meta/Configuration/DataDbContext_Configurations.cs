@@ -6,6 +6,11 @@ namespace BindOpen.Data;
 
 public partial class DataDbContext : DbContext
 {
+    /// <summary>
+    /// Gets the configuration entity by its identifier, including related entities.
+    /// </summary>
+    /// <param name="identifier">The identifier to look for.</param>
+    /// <returns>The configuration entity, or null if not found.</returns>
     public ConfigurationDb GetConfiguration(string identifier)
     {
         return Configurations
@@ -16,6 +21,11 @@ public partial class DataDbContext : DbContext
             .FirstOrDefault(q => q.Identifier == identifier);
     }
 
+    /// <summary>
+    /// Inserts or updates a configuration entity from a poco.
+    /// </summary>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The resulting configuration entity.</returns>
     public ConfigurationDb Upsert(IBdoConfiguration poco)
     {
         if (poco == null) return default;
@@ -35,6 +45,12 @@ public partial class DataDbContext : DbContext
         return dbItem;
     }
 
+    /// <summary>
+    /// Deletes a configuration entity from the database.
+    /// </summary>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="removeItems">True to also remove the items of the configuration.</param>
+    /// <returns>The poco, or null if none was provided.</returns>
     public IBdoConfiguration Delete(IBdoConfiguration poco, bool removeItems = true)
     {
         if (poco == null) return null;

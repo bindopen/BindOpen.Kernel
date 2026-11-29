@@ -6,10 +6,10 @@ using System.Xml.Serialization;
 namespace BindOpen.Data.Meta
 {
     /// <summary>
-    /// This class represents a scalar element that is an element whose items are scalars.
+    /// This class represents a scalar metadata item, holding a single value or a collection of values.
     /// </summary>
-    [XmlType("MetaScalar", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "scalar", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("MetaScalar", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+    [XmlRoot(ElementName = "scalar", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class MetaScalarDto : MetaDataDto
     {
         // --------------------------------------------------
@@ -19,7 +19,7 @@ namespace BindOpen.Data.Meta
         #region Properties
 
         /// <summary>
-        /// The value of this instance.
+        /// The single value of this instance.
         /// </summary>
         [NotMapped]
         [JsonPropertyName("item")]
@@ -27,7 +27,7 @@ namespace BindOpen.Data.Meta
         public string Item { get; set; }
 
         /// <summary>
-        /// The values of this instance.
+        /// The collection of values of this instance.
         /// </summary>
         [JsonPropertyName("items")]
         [XmlArray("items")]
@@ -35,7 +35,7 @@ namespace BindOpen.Data.Meta
         public List<string> Items { get; set; }
 
         /// <summary>
-        /// Indicates whether the entities property must be ignored.
+        /// Indicates whether the <see cref="Items"/> property is set.
         /// </summary>
         [JsonIgnore]
         [XmlIgnore]
@@ -50,7 +50,7 @@ namespace BindOpen.Data.Meta
         #region Constructors
 
         /// <summary>
-        /// Initializes a new instance of the MetaScalarDto class.
+        /// Initializes a new instance of the <see cref="MetaScalarDto"/> class.
         /// </summary>
         public MetaScalarDto()
         {

@@ -3,7 +3,7 @@
 
 //namespace BindOpen.Data.Meta;
 
-//[TestFixture, Order(304)]
+//[TestFixture]
 //public class MetaObjectDbTests
 //{
 //    private BdoMetaObjectTests _dataTests;
@@ -15,7 +15,7 @@
 //        _dataTests.OneTimeSetUp();
 //    }
 
-//    [Test, Order(1)]
+//    [Test]
 //    public void InsertTest()
 //    {
 //        if (_dataTests._metaObject == null)
@@ -35,7 +35,7 @@
 //            .Assert();
 //    }
 
-//    [Test, Order(2)]
+//    [Test]
 //    public void Update1Test()
 //    {
 //        if (_dataTests._metaObject == null)
@@ -60,7 +60,7 @@
 //            .Assert();
 //    }
 
-//    [Test, Order(3)]
+//    [Test]
 //    public void Update2Test()
 //    {
 //        if (_dataTests._metaObject == null)
@@ -85,7 +85,7 @@
 //            .Assert();
 //    }
 
-//    [Test, Order(4)]
+//    [Test]
 //    public void DeleteTest()
 //    {
 //        if (_dataTests._metaObject == null)

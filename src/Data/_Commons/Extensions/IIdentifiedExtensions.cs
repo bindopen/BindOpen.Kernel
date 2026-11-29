@@ -10,16 +10,14 @@ public static class IIdentifiedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="id"></param>
+    /// <param name="obj">The obj parameter.</param>
+    /// <param name="id"></param>
     public static T WithId<T>(
         this T obj,
         string id = null)
         where T : IIdentified
     {
-        if (obj != null)
-        {
-            obj.Identifier = id ?? StringHelper.NewGuid();
-        }
+        obj?.Identifier = id ?? StringHelper.NewGuid();
 
         return obj;
     }

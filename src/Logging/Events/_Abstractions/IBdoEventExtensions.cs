@@ -20,10 +20,7 @@ public static class IBdoEventExtensions
         Criticalities criticality)
         where T : IBdoEvent
     {
-        if (ev != null)
-        {
-            ev.Criticality = criticality;
-        }
+        ev?.Criticality = criticality;
 
         return ev;
     }
@@ -39,10 +36,7 @@ public static class IBdoEventExtensions
         DateTime? date)
         where T : IBdoEvent
     {
-        if (ev != null)
-        {
-            ev.Date = date;
-        }
+        ev?.Date = date;
 
         return ev;
     }
@@ -58,10 +52,7 @@ public static class IBdoEventExtensions
         BdoEventKinds kind)
         where T : IBdoEvent
     {
-        if (ev != null)
-        {
-            ev.Kind = kind;
-        }
+        ev?.Kind = kind;
 
         return ev;
     }
@@ -77,10 +68,7 @@ public static class IBdoEventExtensions
         string longDescription)
         where T : IBdoEvent
     {
-        if (ev != null)
-        {
-            ev.LongDescription = longDescription;
-        }
+        ev?.LongDescription = longDescription;
 
         return ev;
     }

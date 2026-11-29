@@ -7,7 +7,7 @@ namespace BindOpen.Scoping;
 /// classes as BindOpen tasks via reflection.
 /// </summary>
 /// <remarks>
-/// Apply this attribute to classes implementing <see cref="IBdoTask"/> to 
+/// Apply this attribute to classes implementing <see cref="BindOpen.Scoping.Tasks.IBdoTask"/> to 
 /// enable the discovery engine to index them as executable units within the kernel.
 /// </remarks>
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true)]

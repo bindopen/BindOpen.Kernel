@@ -10,7 +10,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Converts an assembly reference poco into a DTO one.
         /// </summary>
-        /// <param key="poco">The poco to consider.</param>
+        /// <param name="poco">The poco to consider.</param>
         /// <returns>The DTO object.</returns>
         public static MetaDataDto ToDto(this IBdoMetaData poco)
         {
@@ -75,7 +75,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Converts an assembly reference DTO into a poco one.
         /// </summary>
-        /// <param key="dto">The DTO to consider.</param>
+        /// <param name="dto">The DTO to consider.</param>
         /// <returns>The poco object.</returns>
         public static IBdoMetaData ToPoco(
             this MetaDataDto dto)

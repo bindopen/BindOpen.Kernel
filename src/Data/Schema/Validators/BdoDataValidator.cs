@@ -21,7 +21,9 @@ public class BdoDataValidator : ITBdoDataValidator<IBdoMetaData, IBdoSchema>
     /// Checks the schemaified meta data.
     /// </summary>
     /// <param name="meta">The meta data to check.</param>
-    /// <returns>Returns the check log./returns>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to record validation events.</param>
+    /// <returns>Returns the check log.</returns>
     public bool Check(
         IBdoMetaData meta,
         IBdoMetaSet varSet = null,
@@ -33,7 +35,9 @@ public class BdoDataValidator : ITBdoDataValidator<IBdoMetaData, IBdoSchema>
     /// </summary>
     /// <param name="meta">The meta data to check.</param>
     /// <param name="defaultSchema">The meta schema to consider.</param>
-    /// <returns>Returns the check log./returns>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to record validation events.</param>
+    /// <returns>Returns the check log.</returns>
     public virtual bool Check(
         IBdoMetaData meta,
         IBdoSchema defaultSchema,

@@ -46,7 +46,7 @@ public abstract class BdoConnector : BdoExtension, IBdoConnector
     /// <summary>
     /// Creates a new connection.
     /// </summary>
-    /// <param key="log">The log to consider.</param>
+    /// <param name="log">The log to consider.</param>
     public abstract IBdoConnection NewConnection(IBdoLog log = null);
 
     #endregion

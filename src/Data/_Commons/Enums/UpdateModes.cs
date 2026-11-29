@@ -7,7 +7,7 @@ namespace BindOpen.Data;
 /// This enumerates the possible update modes.
 /// </summary>
 [Flags]
-[XmlType("UpdateModes", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("UpdateModes", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum UpdateModes
 {
     /// <summary>
