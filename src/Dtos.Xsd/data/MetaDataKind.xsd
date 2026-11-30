@@ -16,4 +16,15 @@
       <xs:element minOccurs="0" maxOccurs="unbounded" name="add.mode" nillable="true" type="DataValueMode" />
     </xs:sequence>
   </xs:complexType>
+
+  <xs:simpleType name="MetaDataKind">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None" />
+      <xs:enumeration value="Scalar" />
+      <xs:enumeration value="Set" />
+      <xs:enumeration value="Object" />
+      <xs:enumeration value="Scriptword" />
+      <xs:enumeration value="Any" />
+    </xs:restriction>
+  </xs:simpleType>
 </xs:schema>
