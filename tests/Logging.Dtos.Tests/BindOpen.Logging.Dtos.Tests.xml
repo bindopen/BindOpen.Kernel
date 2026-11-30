@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BindOpen.Logging.Dtos.Tests</name>
+    </assembly>
+    <members>
+        <member name="T:BindOpen.Logging.Dtos.Tests.IOTests">
+            <summary>
+            Contains unit tests for creation, XML serialization/deserialization, and JSON
+            serialization/deserialization of <see cref="T:BindOpen.Logging.IBdoCompleteLog"/> instances via <see cref="T:BindOpen.Logging.LogDto"/>.
+            </summary>
+            <remarks>
+            These tests verify that large, hierarchical log structures containing details, errors,
+            exceptions, messages, warnings, and nested child logs can be converted to DTOs, persisted to
+            XML and JSON files on disk, and reloaded back into domain objects without losing entries or
+            structural integrity.
+            </remarks>
+        </member>
+        <member name="M:BindOpen.Logging.Dtos.Tests.IOTests.OneTimeSetUp">
+            <summary>
+            Cleans up any leftover XML and JSON log files and initializes test parameters
+            before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Dtos.Tests.IOTests.Test(BindOpen.Logging.IBdoCompleteLog)">
+            <summary>
+            Asserts that the specified <see cref="T:BindOpen.Logging.IBdoCompleteLog"/> instance contains the expected
+            number of errors, exceptions, messages, warnings, and child sub-logs.
+            </summary>
+            <param name="log">The log instance to validate.</param>
+        </member>
+        <member name="M:BindOpen.Logging.Dtos.Tests.IOTests.CreateTest">
+            <summary>
+            Verifies that a new <see cref="T:BindOpen.Logging.IBdoCompleteLog"/> can be populated with metadata details,
+            log entries across all severity levels, and nested child logs.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Dtos.Tests.IOTests.SaveXmlTest">
+            <summary>
+            Verifies that the populated <see cref="T:BindOpen.Logging.IBdoCompleteLog"/> converts to a <see cref="T:BindOpen.Logging.LogDto"/>
+            and saves cleanly to an XML file without recording operation errors.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Dtos.Tests.IOTests.LoadXmlTest">
+            <summary>
+            Verifies that the saved XML file loads back into a <see cref="T:BindOpen.Logging.LogDto"/>, converts to a POCO
+            via <c>ToPoco()</c>, and preserves all expected log entries and child logs.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Dtos.Tests.IOTests.SaveJsonTest">
+            <summary>
+            Verifies that the populated <see cref="T:BindOpen.Logging.IBdoCompleteLog"/> converts to a <see cref="T:BindOpen.Logging.LogDto"/>
+            and saves cleanly to a JSON file without recording operation errors.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Dtos.Tests.IOTests.LoadJsonTest">
+            <summary>
+            Verifies that the saved JSON file loads back into a <see cref="T:BindOpen.Logging.LogDto"/>, converts to a POCO
+            via <c>ToPoco()</c>, and preserves all expected log entries and child logs.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Dtos.Tests.GlobalVariables.WorkingFolder">
+            <summary>
+            The global working folder.
+            </summary>
+        </member>
+    </members>
+</doc>

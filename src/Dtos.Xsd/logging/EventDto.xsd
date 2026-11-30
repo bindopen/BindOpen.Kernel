@@ -14,7 +14,7 @@
           <xs:element minOccurs="0" maxOccurs="1" name="detail" type="BdoMetaSet" />
           <xs:element minOccurs="1" maxOccurs="1" name="criticality" type="EventCriticality" />
         </xs:sequence>
-        <xs:attribute name="kind" type="EventKind" use="required" />
+        <xs:attribute name="kind" type="EventKinds" use="required" />
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>

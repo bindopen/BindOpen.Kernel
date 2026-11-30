@@ -89,6 +89,9 @@ public class TaskFake : BdoTask
 
     #region Constructors
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TaskFake"/> class.
+    /// </summary>
     public TaskFake() : base()
     {
     }

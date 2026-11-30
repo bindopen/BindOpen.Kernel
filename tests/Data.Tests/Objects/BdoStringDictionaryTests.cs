@@ -51,7 +51,7 @@ public class BdoStringDictionaryTests
     }
 
     /// <summary>
-    /// Verifies dictionary instantiation using <see cref="BdoData.NewDictionary{T}"/> with tuple arguments,
+    /// Verifies dictionary instantiation using <see cref="BdoData.NewDictionary{T}(params System.ValueTuple{System.String, T}[])"/> with tuple arguments,
     /// ensuring duplicate keys are handled gracefully.
     /// </summary>
     [Test]

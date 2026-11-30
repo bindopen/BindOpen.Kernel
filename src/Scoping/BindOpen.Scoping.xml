@@ -136,6 +136,12 @@
             It scans assemblies from various sources (Memory, File System) to discover 
             and register extension definitions.
             </remarks>
+            <remarks>
+            Initializes a new instance of the <see cref="T:BindOpen.Scoping.BdoExtensionStoreLoader"/> class.
+            </remarks>
+            <param name="appDomain">The application domain to use for loading.</param>
+            <param name="store">The destination extension store.</param>
+            <param name="loadOptions">The options guiding the loading process.</param>
             <summary>
             This partial class handles the extraction and loading of extension dictionaries from assemblies.
             </summary>
@@ -157,8 +163,15 @@
         </member>
         <member name="M:BindOpen.Scoping.BdoExtensionStoreLoader.#ctor(System.AppDomain,BindOpen.Scoping.IBdoExtensionStore,BindOpen.Scoping.IExtensionLoadOptions)">
             <summary>
-            Initializes a new instance of the <see cref="T:BindOpen.Scoping.BdoExtensionStoreLoader"/> class.
+            This class represents a specialized loader for the BindOpen extension store.
             </summary>
+            <remarks>
+            It scans assemblies from various sources (Memory, File System) to discover 
+            and register extension definitions.
+            </remarks>
+            <remarks>
+            Initializes a new instance of the <see cref="T:BindOpen.Scoping.BdoExtensionStoreLoader"/> class.
+            </remarks>
             <param name="appDomain">The application domain to use for loading.</param>
             <param name="store">The destination extension store.</param>
             <param name="loadOptions">The options guiding the loading process.</param>

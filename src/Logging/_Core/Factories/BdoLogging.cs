@@ -19,7 +19,6 @@ public static class BdoLogging
     /// <summary>
     /// Creates a new instance of the BdoLog class.
     /// </summary>
-    /// <param name="logger">The logger to consider.</param>
     public static BdoLog NewLog()
     {
         return NewLog<BdoLog>();
@@ -29,7 +28,6 @@ public static class BdoLogging
     /// Creates a new instance of the BdoLog class.
     /// </summary>
     /// <param name="eventFilter">The function that filters events.</param>
-    /// <param name="logger">The logger to consider.</param>
     public static BdoLog NewLog(Predicate<IBdoLogEvent> eventFilter)
     {
         return NewLog<BdoLog>(eventFilter);
@@ -40,7 +38,6 @@ public static class BdoLogging
     /// </summary>
     /// <param name="task">The task to consider.</param>
     /// <param name="eventFilter">The function that filters events.</param>
-    /// <param name="logger">The logger to consider.</param>
     public static BdoLog NewLog(
         IBdoConfiguration task,
         Predicate<IBdoLogEvent> eventFilter = null)
@@ -65,7 +62,6 @@ public static class BdoLogging
     /// <summary>
     /// Creates a new instance of the BdoLog class.
     /// </summary>
-    /// <param name="logger">The logger to consider.</param>
     public static T NewLog<T>()
         where T : IBdoLog, new()
     {
@@ -76,7 +72,6 @@ public static class BdoLogging
     /// Creates a new instance of the BdoLog class.
     /// </summary>
     /// <param name="eventFilter">The function that filters events.</param>
-    /// <param name="logger">The logger to consider.</param>
     public static T NewLog<T>(Predicate<IBdoLogEvent> eventFilter)
         where T : IBdoLog, new()
     {
@@ -89,7 +84,6 @@ public static class BdoLogging
     /// </summary>
     /// <param name="task">The task to consider.</param>
     /// <param name="eventFilter">The function that filters events.</param>
-    /// <param name="logger">The logger to consider.</param>
     public static T NewLog<T>(
         IBdoConfiguration task,
         Predicate<IBdoLogEvent> eventFilter = null)
@@ -122,11 +116,7 @@ public static class BdoLogging
     /// Instantiates a new instance of the BdoEvent class.
     /// </summary>
     /// <param name="kind">The kind of this instance.</param>
-    /// <param name="title">The title of this instance.</param>
-    /// <param name="criticality">The criticality of this instance.</param>
-    /// <param name="description">The description of this instance.</param>
-    /// <param name="date">The date of this instance.</param>
-    /// <param name="id">The ID of this instance.</param>
+    /// <param name="updater">The action used to update this instance.</param>
     public static BdoEvent NewEvent(
         BdoEventKinds kind,
         Action<BdoEvent> updater = null)
@@ -140,13 +130,7 @@ public static class BdoLogging
     /// Instantiates a new instance of the LogEvent class.
     /// </summary>
     /// <param name="kind">The kind of this instance.</param>
-    /// <param name="title">The title of this instance.</param>
-    /// <param name="criticality">The criticality of this instance.</param>
-    /// <param name="description">The description of this instance.</param>
-    /// <param name="resultCode">The result code of this instance.</param>
-    /// <param name="source">The ExtensionDataContext of this instance.</param>
-    /// <param name="date">The date of this instance.</param>
-    /// <param name="id">The ID of this instance.</param>
+    /// <param name="updater">The action used to update this instance.</param>
     public static BdoLogEvent NewLogEvent(
         BdoEventKinds kind,
         Action<BdoLogEvent> updater = null)
@@ -159,13 +143,9 @@ public static class BdoLogging
     /// <summary>
     /// Instantiates a new instance of the ConditionalEvent class.
     /// </summary>
-    /// <param name="conditionScript">The condition script of this instance.</param>
+    /// <param name="condition">The condition of this instance.</param>
     /// <param name="kind">The kind of this instance.</param>
-    /// <param name="title">The title of this instance.</param>
-    /// <param name="criticality">The criticality of this instance.</param>
-    /// <param name="description">The description of this instance.</param>
-    /// <param name="date">The date of this instance.</param>
-    /// <param name="id">The ID of this instance.</param>
+    /// <param name="updater">The action used to update this instance.</param>
     public static BdoConditionalEvent NewConditionalEvent(
         IBdoCondition condition,
         BdoEventKinds kind,
@@ -181,11 +161,7 @@ public static class BdoLogging
     /// Instantiates a new instance of the BdoEvent class.
     /// </summary>
     /// <param name="kind">The kind of this instance.</param>
-    /// <param name="title">The title of this instance.</param>
-    /// <param name="criticality">The criticality of this instance.</param>
-    /// <param name="description">The description of this instance.</param>
-    /// <param name="date">The date of this instance.</param>
-    /// <param name="id">The ID of this instance.</param>
+    /// <param name="updater">The action used to update this instance.</param>
     public static T NewEvent<T>(
         BdoEventKinds kind,
         Action<T> updater)
@@ -205,7 +181,6 @@ public static class BdoLogging
     /// <summary>
     /// Creates a new instance of a ITBdoLogger instance.
     /// </summary>
-    /// <param name="logger">The logger to consider.</param>
     /// <returns>Returns the created BDO logger.</returns>
     public static T NewLogger<T>()
         where T : IBdoLogger, new()
@@ -245,7 +220,7 @@ public static class BdoLogging
     /// <summary>
     /// Creates a new instance of a ITBdoLogger instance.
     /// </summary>
-    /// <param name="logger">The logger to consider.</param>
+    /// <param name="factory">The logger factory to consider.</param>
     /// <returns>Returns the created BDO logger.</returns>
     public static TBdoLogger<BdoSnapLoggerFormater> NewLogger(ILoggerFactory factory)
     {

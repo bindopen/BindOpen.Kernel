@@ -39,7 +39,7 @@ export enum EventKinds
     Other = 32,
 
     /// <summary>
-    /// None.
+    /// Any.
     /// </summary>
-    Any = 62
+    Any = 63
 }

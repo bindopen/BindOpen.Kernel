@@ -11,6 +11,9 @@ namespace BindOpen.Scoping.Tests;
 /// </summary>
 public static class BdoScopingSchemaFaker
 {
+    /// <summary>
+    /// The file path of the XML schema specification file used for scoping tests.
+    /// </summary>
     public static readonly string XmlFilePath = DataTestData.WorkingFolder + "Spec.xml";
 
     /// <summary>

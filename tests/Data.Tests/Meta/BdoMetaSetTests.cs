@@ -26,7 +26,7 @@ public class BdoMetaSetTests
     /// Verifies the conditional invocation logic of an <see cref="IBdoMetaSet"/>.
     /// </summary>
     /// <remarks>
-    /// Ensures that <see cref="IBdoMetaSet.Invoke"/> and <see cref="IBdoMetaSet.InvokeAsync"/>
+    /// Ensures that <see cref="IBdoMetaSetExtensions.Invoke{T}"/> and <see cref="IBdoMetaSetExtensions.InvokeAsync{T}"/>
     /// properly evaluate the predicate (checking for the existence of the <c>"path"</c> key)
     /// before executing the provided callback delegates.
     /// </remarks>
