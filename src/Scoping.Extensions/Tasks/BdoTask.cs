@@ -36,10 +36,10 @@ public abstract class BdoTask : BdoExtension, IBdoTask
     /// <summary>
     /// Executes this instance.
     /// </summary>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="metaSet">The variable element set to use for execution.</param>
-    /// <param key="runtimeMode">The runtime mode to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="metaSet">The variable element set to use for execution.</param>
+    /// <param name="runtimeMode">The runtime mode to consider.</param>
     /// <returns>Returns the output value of the execution.</returns>
     public virtual Task<bool> ExecuteAsync(
         CancellationToken token,
@@ -54,10 +54,10 @@ public abstract class BdoTask : BdoExtension, IBdoTask
     /// <summary>
     /// Executes this instance.
     /// </summary>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="metaSet">The variable element set to use for execution.</param>
-    /// <param key="runtimeMode">The runtime mode to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="metaSet">The variable element set to use for execution.</param>
+    /// <param name="runtimeMode">The runtime mode to consider.</param>
     /// <returns>Returns the output value of the execution.</returns>
     public virtual bool Execute(
         CancellationToken token,

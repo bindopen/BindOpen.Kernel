@@ -8,20 +8,20 @@ namespace BindOpen.Data.Schema;
 public static class DefinitionDbConverter
 {
     /// <summary>
-    /// Converts a definition poco into a DTO one.
+    /// Converts a definition poco into a database entity.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The database entity object.</returns>
     public static DefinitionDb ToDb(
         this IBdoDefinition poco,
         DataDbContext context) => poco.ToDb<DefinitionDb>(context);
 
     /// <summary>
-    /// Converts a definition poco of the specified class into a DTO one.
+    /// Converts a definition poco of the specified class into a database entity.
     /// </summary>
-    /// <typeparam name="T">The type of configuration to consider.</typeparam>
-    /// <param key="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <typeparam name="T">The type of definition database entity to consider.</typeparam>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The database entity object.</returns>
     public static T ToDb<T>(
         this IBdoDefinition poco,
         DataDbContext context)
@@ -33,28 +33,28 @@ public static class DefinitionDbConverter
         {
             CreationDate = poco.CreationDate ?? new(),
             Description = poco.Description.ToDb(context),
-            Items = poco.Items == null ? null : poco.Items.Select(q => q.ToDb(context)).ToList(),
+            Items = poco.Items?.Select(q => q.ToDb(context)).ToList(),
             LastModificationDate = poco.LastModificationDate ?? new(),
             Title = poco.Title.ToDb(context),
-            UsedItemIds = poco.UsedItemIds == null ? null : poco.UsedItemIds.Select(q => q).ToList()
+            UsedItemIds = poco.UsedItemIds?.Select(q => q).ToList()
         };
 
         return dbItem;
     }
 
     /// <summary>
-    /// Converts a definition DTO to a poco one.
+    /// Converts a definition database entity to a poco one.
     /// </summary>
-    /// <param key="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoDefinition ToPoco(
         this DefinitionDb dbItem) => dbItem.ToPoco<BdoDefinition>();
 
     /// <summary>
-    /// Converts a definition DTO of the specified class to a poco one.
+    /// Converts a definition database entity of the specified class to a poco one.
     /// </summary>
-    /// <typeparam name="T">The type of configuration to consider.</typeparam>
-    /// <param key="dbItem">The DTO to consider.</param>
+    /// <typeparam name="T">The type of definition database entity to consider.</typeparam>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static T ToPoco<T>(
         this DefinitionDb dbItem)
@@ -66,13 +66,12 @@ public static class DefinitionDbConverter
         {
             CreationDate = dbItem.CreationDate,
             LastModificationDate = dbItem.LastModificationDate,
-            UsedItemIds = dbItem.UsedItemIds == null ? null : dbItem.UsedItemIds.Select(q => q).ToList()
+            UsedItemIds = dbItem.UsedItemIds?.Select(q => q).ToList()
         };
 
         TBdoSetExtensions.AddItems(poco
             .WithTitle(dbItem.Title.ToPoco<string>())
-            .WithDescription(dbItem.Description.ToPoco<string>())
-, dbItem.Items.Select(q => q.ToPoco()).ToArray());
+            .WithDescription(dbItem.Description.ToPoco<string>()), [.. dbItem.Items.Select(q => q.ToPoco())]);
 
         return poco;
     }

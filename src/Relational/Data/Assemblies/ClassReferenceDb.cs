@@ -48,13 +48,13 @@ public class ClassReferenceDb : IBdoDb
     public string Alias { get; set; }
 
     /// <summary>
-    /// The class reference of this instance.
+    /// The associated meta data entity of this instance.
     /// </summary>
     [ForeignKey(nameof(MetaDataId))]
     public MetaDataDb MetaData { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// The identifier of the associated meta data entity.
     /// </summary>
     public string MetaDataId { get; set; }
 

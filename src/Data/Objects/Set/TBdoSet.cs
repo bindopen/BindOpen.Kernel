@@ -23,7 +23,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Converts from string.
         /// </summary>
-        /// <param key="st">The string to consider.</param>
+        /// <param name="items">The items parameter.</param>
+        /// <param name="st">The string to consider.</param>
         public static implicit operator TBdoSet<T>(T[] items)
         {
             return BdoData.NewItemSet(items);
@@ -66,7 +67,7 @@ namespace BindOpen.Data
         /// <summary>
         /// 
         /// </summary>
-        /// <param key="name"></param>
+        /// <param name="name"></param>
         /// <returns></returns>
         public List<T> Items => _items;
 
@@ -94,8 +95,9 @@ namespace BindOpen.Data
         /// <summary>
         /// Returns the item of the specified name.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="defaultKey">The default name to consider.</param>
+        /// <param name="alternateName">The alternateName parameter.</param>
+        /// <param name="name">The name to consider.</param>
+        /// <param name="defaultKey">The default name to consider.</param>
         /// <returns>Returns the specified text.</returns>
         public T this[string name, string alternateName] => Get(name, alternateName);
 
@@ -123,13 +125,13 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds the specified item.
         /// </summary>
-        /// <param key="item">The item of the item to add.</param>
+        /// <param name="item">The item of the item to add.</param>
         /// <returns>Returns the new item that has been added.
         /// Returns null if the new item is null or else its name is null.</returns>
         /// <remarks>The new item must have a name.</remarks>
         public virtual T Insert(T item)
         {
-            _items ??= new List<T>();
+            _items ??= [];
 
             var key = item?.Key();
             Remove(key);
@@ -142,7 +144,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Removes the item with the specified name.
         /// </summary>
-        /// <param key="keys">The keys of the item to remove.</param>
+        /// <param name="keys">The keys of the item to remove.</param>
         public int Remove(params string[] keys)
         {
             if (_items != null && keys != null)
@@ -166,23 +168,25 @@ namespace BindOpen.Data
         /// <summary>
         /// Checks if this instance has an item with the specified name.
         /// </summary>
-        /// <param key="name">The name of the item to check.</param>
+        /// <param name="key">The key parameter.</param>
+        /// <param name="name">The name of the item to check.</param>
         /// <returns>Returns true if the instance has an item with the specified name.</returns>
         public bool Has(string key = null)
         {
-            if (key == null) return _items?.Any() == true;
+            if (key == null) return _items?.Count > 0;
             return _items?.Any(p => p.BdoKeyEquals(key)) == true;
         }
 
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
+        /// <param name="name">The name to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
+        /// <param name="key">The key parameter.</param>
+        /// <param name="name">The name to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public virtual T Get(string key)
         {
@@ -195,12 +199,14 @@ namespace BindOpen.Data
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
+        /// <param name="name">The name to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
+        /// <param name="alternateName">The alternateName parameter.</param>
+        /// <param name="key">The key parameter.</param>
+        /// <param name="name">The name to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public T Get(string key, string alternateName = null)
         {
@@ -215,7 +221,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="index">The name to consider.</param>
+        /// <param name="index">The name to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public virtual T Get(int index = 0)
         {
@@ -230,7 +236,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="key">The name to consider.</param>
+        /// <param name="key">The name to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public virtual Q Get<Q>(string key)
             where Q : T
@@ -241,7 +247,9 @@ namespace BindOpen.Data
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="name">The name to consider.</param>
+        /// <param name="alternateName">The alternateName parameter.</param>
+        /// <param name="key">The key parameter.</param>
+        /// <param name="name">The name to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public Q Get<Q>(string key, string alternateName = null)
             where Q : T
@@ -252,7 +260,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Returns the specified item of this instance.
         /// </summary>
-        /// <param key="index">The index to consider.</param>
+        /// <param name="index">The index to consider.</param>
         /// <returns>Returns the item of this instance.</returns>
         public virtual Q Get<Q>(int index = 0) where Q : T
         {

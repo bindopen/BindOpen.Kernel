@@ -51,12 +51,12 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
 
             // 5. Scan properties for BindOpen schema attributes
             var propertyInfos = type.GetProperties()
-                .Where(p => p.GetCustomAttributes(typeof(BdoPropertyAttribute)).Any());
+                .Where(p => p.GetCustomAttributes<BdoPropertyAttribute>().Any());
 
             foreach (var prop in propertyInfos)
             {
                 var schema = BdoData.NewSchema();
-                schema.UpdateFrom(prop, typeof(BdoPropertyAttribute));
+                schema.UpdateFrom<BdoPropertyAttribute>(prop);
                 definition.AddItems(schema);
             }
 

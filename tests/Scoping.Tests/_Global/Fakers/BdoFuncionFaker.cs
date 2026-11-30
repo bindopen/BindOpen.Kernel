@@ -10,7 +10,14 @@ namespace BindOpen.Scoping.Tests;
 /// </summary>
 public static class BdoFunctionFaker
 {
+    /// <summary>
+    /// The file path of the XML test data file used for script function tests.
+    /// </summary>
     public static readonly string XmlFilePath = DataTestData.WorkingFolder + "Function.xml";
+
+    /// <summary>
+    /// The file path of the JSON test data file used for script function tests.
+    /// </summary>
     public static readonly string JsonFilePath = DataTestData.WorkingFolder + "Function.json";
 
     /// <summary>

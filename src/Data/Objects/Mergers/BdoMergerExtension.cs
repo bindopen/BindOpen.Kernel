@@ -11,7 +11,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds the specified strings.
         /// </summary>
-        /// <param key="values">The string values to consider.</param>
+        /// <param name="filter">The filter parameter.</param>
+        /// <param name="values">The string values to consider.</param>
         /// <returns>Returns the script exp.</returns>
         public static T Adding<T>(
             this T filter,
@@ -20,7 +21,7 @@ namespace BindOpen.Data
         {
             if (filter != null)
             {
-                filter.AddedValues ??= new List<string>();
+                filter.AddedValues ??= [];
                 foreach (var value in values)
                 {
                     filter.AddedValues.Add(value);
@@ -33,7 +34,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds the specified strings.
         /// </summary>
-        /// <param key="values">The string values to consider.</param>
+        /// <param name="filter">The filter parameter.</param>
+        /// <param name="values">The string values to consider.</param>
         /// <returns>Returns the script exp.</returns>
         public static T Removing<T>(
             this T filter,
@@ -42,7 +44,7 @@ namespace BindOpen.Data
         {
             if (filter != null)
             {
-                filter.RemovedValues ??= new List<string>();
+                filter.RemovedValues ??= [];
                 foreach (var value in values)
                 {
                     filter.RemovedValues.Add(value);

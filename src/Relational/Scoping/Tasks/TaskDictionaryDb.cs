@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace BindOpen.Scoping.Tasks
 {
     /// <summary>
-    /// This class represents a database entity task dico.
+    /// This class represents a task dictionary database entity.
     /// </summary>
     public class TaskDictionaryDb : TBdoExtensionDictionaryDb<TaskDefinitionDb>
     {
@@ -15,7 +15,7 @@ namespace BindOpen.Scoping.Tasks
         #region Properties
 
         /// <summary>
-        /// Definitions of this instance.
+        /// The task definitions stored by this instance.
         /// </summary>
         [ForeignKey("ExtensionDefinitionId")]
         public List<TaskDefinitionDb> Definitions { get; set; }
@@ -29,7 +29,7 @@ namespace BindOpen.Scoping.Tasks
         #region Constructors
 
         /// <summary>
-        /// Instantiates a new instance of the BdoTaskDictionaryDb class.
+        /// Instantiates a new instance of the TaskDictionaryDb class.
         /// </summary>
         public TaskDictionaryDb()
         {

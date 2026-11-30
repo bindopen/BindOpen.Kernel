@@ -4,16 +4,16 @@ using System;
 namespace BindOpen.Data;
 
 /// <summary>
-/// This class represents an extension reference extension.
+/// Provides extension methods for adding assembly references to a collection.
 /// </summary>
 public static class BdoAssemblyReferenceExtensions
 {
     /// <summary>
     /// Creates a assembly reference from the specified extension one.
     /// </summary>
-    /// <param key="references">The reference set to consider.</param>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="version">The version to consider.</param>
+    /// <param name="references">The reference set to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="version">The version to consider.</param>
     /// <returns>Returns the itemized list of the specified library list.</returns>
     public static IBdoAssemblyReference AddAssembly(
         this IBdoAssemblyReferenceCollection references,
@@ -26,10 +26,11 @@ public static class BdoAssemblyReferenceExtensions
     }
 
     /// <summary>
-    /// Creates a assembly reference of the spcefied type.
+    /// Creates an assembly reference of the specified type and adds it to the collection.
     /// </summary>
-    /// <param key="references">The reference set to consider.</param>
-    /// <returns>Returns the itemized list of the spcefied type</returns>
+    /// <typeparam name="T">The type to consider.</typeparam>
+    /// <param name="references">The reference collection to add to.</param>
+    /// <returns>The created assembly reference.</returns>
     public static IBdoAssemblyReference AddAssembly<T>(this IBdoAssemblyReferenceCollection references)
     {
         var reference = BdoData.AssemblyFrom<T>();
@@ -40,7 +41,7 @@ public static class BdoAssemblyReferenceExtensions
     /// <summary>
     /// Creates a assembly reference that represents all the references.
     /// </summary>
-    /// <param key="references">The reference set to consider.</param>
+    /// <param name="references">The reference set to consider.</param>
     /// <returns>Returns a assembly reference that represents all the references.</returns>
     public static IBdoAssemblyReference AddAllAssemblies(this IBdoAssemblyReferenceCollection references)
     {

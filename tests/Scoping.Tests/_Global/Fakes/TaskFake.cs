@@ -22,7 +22,7 @@ public class TaskFake : BdoTask
     /// <summary>
     /// The unique extension name identified by the BindOpen Scope.
     /// </summary>
-    public static string __DefinitionUniqueName = "scoping.tests$taskFake";
+    public static readonly string __DefinitionUniqueName = "scoping.tests$taskFake";
 
     // ------------------------------------------
     // PROPERTIES
@@ -89,6 +89,9 @@ public class TaskFake : BdoTask
 
     #region Constructors
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TaskFake"/> class.
+    /// </summary>
     public TaskFake() : base()
     {
     }

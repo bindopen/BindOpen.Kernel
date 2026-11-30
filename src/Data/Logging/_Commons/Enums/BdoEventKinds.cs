@@ -8,7 +8,7 @@ namespace BindOpen.Logging;
 /// Supports bitwise combinations for complex log queries.
 /// </summary>
 [Flags()]
-[XmlType("BdoEventKinds", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("EventKinds", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum BdoEventKinds
 {
     /// <summary>

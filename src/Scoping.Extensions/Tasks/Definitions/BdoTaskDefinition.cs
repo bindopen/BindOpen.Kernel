@@ -11,7 +11,14 @@ namespace BindOpen.Scoping.Tasks;
 /// This class represents a task definition.
 /// </summary>
 /// <seealso cref="BdoConfiguration"/>
-public class BdoTaskDefinition : BdoExtensionDefinition, IBdoTaskDefinition
+/// <remarks>
+/// Instantiates a new instance of the TaskDefinition class. 
+/// </remarks>
+/// <param name="name">The name to consider.</param>
+/// <param name="extensionDefinition">The extensition definition to consider.</param>
+public class BdoTaskDefinition(
+    string name,
+    IBdoPackageDefinition extensionDefinition) : BdoExtensionDefinition(name, "task_", extensionDefinition), IBdoTaskDefinition
 {
     // ------------------------------------------
     // PROPERTIES
@@ -45,23 +52,7 @@ public class BdoTaskDefinition : BdoExtensionDefinition, IBdoTaskDefinition
     public Type RuntimeType { get; set; }
 
     #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
     #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the TaskDefinition class. 
-    /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="extensionDefinition">The extensition definition to consider.</param>
-    public BdoTaskDefinition(
-        string name,
-        IBdoPackageDefinition extensionDefinition) : base(name, "task_", extensionDefinition)
-    {
-    }
 
     #endregion
 
@@ -91,7 +82,7 @@ public class BdoTaskDefinition : BdoExtensionDefinition, IBdoTaskDefinition
     /// <summary>
     /// Repairs this instance basing on the specified definition task.
     /// </summary>
-    /// <param key="taskDefinition">The definition task to consider.</param>
+    /// <param name="taskDefinition">The definition task to consider.</param>
     public void Repair(IBdoTaskDefinition taskDefinition)
     {
         if (taskDefinition != null)
@@ -122,7 +113,7 @@ public class BdoTaskDefinition : BdoExtensionDefinition, IBdoTaskDefinition
     /// <summary>
     /// Disposes this instance. 
     /// </summary>
-    /// <param key="isDisposing">Indicates whether this instance is disposing</param>
+    /// <param name="isDisposing">Indicates whether this instance is disposing</param>
     protected override void Dispose(bool isDisposing)
     {
         if (_isDisposed)

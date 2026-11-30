@@ -7,8 +7,8 @@ namespace BindOpen.Scoping.Connectors
     /// <summary>
     /// This class represents a connector definition DTO.
     /// </summary>
-    [XmlType("ConnectorDefinition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "connector.definition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("ConnectorDefinition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+    [XmlRoot(ElementName = "connector.definition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class ConnectorDefinitionDto : ExtensionDefinitionDto
     {
         // --------------------------------------------------

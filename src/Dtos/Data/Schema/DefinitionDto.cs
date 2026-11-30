@@ -5,10 +5,10 @@ using System.Xml.Serialization;
 namespace BindOpen.Data.Schema;
 
 /// <summary>
-/// This class represents a config DTO.
+/// This class represents a definition document, extending the <see cref="SchemaSetDto"/> with metadata.
 /// </summary>
-[XmlType("Definition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot("definition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("Definition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot("definition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class DefinitionDto : SchemaSetDto
 {
     // -------------------------------------------------------
@@ -18,49 +18,49 @@ public class DefinitionDto : SchemaSetDto
     #region Properties
 
     /// <summary>
-    /// Creation date of this instance.
+    /// The creation date of this instance, as a string.
     /// </summary>
     [JsonPropertyName("creationDate")]
     [XmlElement("creationDate")]
     public string CreationDate { get; set; }
 
     /// <summary>
-    /// Last modification date of this instance.
+    /// The last modification date of this instance, as a string.
     /// </summary>
     [JsonPropertyName("lastModificationDate")]
     [XmlElement("lastModificationDate")]
     public string LastModificationDate { get; set; }
 
     /// <summary>
-    /// The description DTO of this instance.
+    /// The localized title of this instance.
     /// </summary>
     [JsonPropertyName("title")]
     [XmlElement("title")]
     public StringDictionaryDto Title { get; set; }
 
     /// <summary>
-    /// The description DTO of this instance.
+    /// The localized description of this instance.
     /// </summary>
     [JsonPropertyName("description")]
     [XmlElement("description")]
     public StringDictionaryDto Description { get; set; }
 
     /// <summary>
-    /// The children of this instance.
+    /// The child definitions of this instance.
     /// </summary>
     [JsonPropertyName("children")]
     [XmlElement("config")]
     public List<DefinitionDto> Children { get; set; }
 
     /// <summary>
-    /// 
+    /// Indicates whether the <see cref="Children"/> property is set.
     /// </summary>
     [JsonIgnore()]
     [XmlIgnore()]
     public bool ChildrenSpecficied => Children?.Count > 0;
 
     /// <summary>
-    /// The using item IDs of this instance.
+    /// The identifiers of the items used by this instance.
     /// </summary>
     [JsonPropertyName("usedItemIds")]
     [XmlArray("usedItemIds")]
@@ -68,14 +68,14 @@ public class DefinitionDto : SchemaSetDto
     public List<string> UsedItemIds { get; set; }
 
     /// <summary>
-    /// 
+    /// Indicates whether the <see cref="UsedItemIds"/> property is set.
     /// </summary>
     [JsonIgnore()]
     [XmlIgnore()]
     public bool UsedItemIdsSpecified => UsedItemIds?.Count > 0;
 
     /// <summary>
-    /// 
+    /// Indicates whether the <see cref="UsedItemIds"/> property should be serialized.
     /// </summary>
     [JsonIgnore()]
     [XmlIgnore()]
@@ -90,7 +90,7 @@ public class DefinitionDto : SchemaSetDto
     #region Constructors
 
     /// <summary>
-    /// Instantiates a new instance of the BdoBaseDefinitionDto class.
+    /// Instantiates a new instance of the <see cref="DefinitionDto"/> class.
     /// </summary>
     public DefinitionDto() : base()
     {

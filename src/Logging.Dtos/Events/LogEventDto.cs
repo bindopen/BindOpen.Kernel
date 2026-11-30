@@ -9,8 +9,8 @@ namespace BindOpen.Logging.Events;
 /// <summary>
 /// This class represents a log event.
 /// </summary>
-[XmlType("LogEvent", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "logEvent", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("LogEvent", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "logEvent", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class LogEventDto : EventDto
 {
     // ------------------------------------------

@@ -62,6 +62,10 @@
 
         #region IReferenced
 
+        /// <summary>
+        /// Returns the key of this instance.
+        /// </summary>
+        /// <returns>Returns the key of this instance.</returns>
         public string Key() => Name;
 
         #endregion

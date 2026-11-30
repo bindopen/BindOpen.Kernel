@@ -12,7 +12,7 @@ public static class SchemaRuleIOConverter
     /// <summary>
     /// Converts an assembly reference poco into a DTO one.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
+    /// <param name="poco">The poco to consider.</param>
     /// <returns>The DTO object.</returns>
     public static SchemaRuleDto ToDto(this IBdoSchemaRule poco)
     {
@@ -55,7 +55,7 @@ public static class SchemaRuleIOConverter
     /// <summary>
     /// Converts an assembly reference DTO into a poco one.
     /// </summary>
-    /// <param key="dto">The DTO to consider.</param>
+    /// <param name="dto">The DTO to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoSchemaRule ToPoco(
         this SchemaRuleDto dto)

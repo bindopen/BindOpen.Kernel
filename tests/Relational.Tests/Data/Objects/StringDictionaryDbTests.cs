@@ -3,11 +3,17 @@ using NUnit.Framework;
 
 namespace BindOpen.Data;
 
-[TestFixture, Order(301)]
+/// <summary>
+/// Verifies that string dictionaries are correctly persisted to the relational database.
+/// </summary>
+[TestFixture]
 public class StringDictionaryDbTests
 {
     private BdoStringDictionaryTests _dataTests;
 
+    /// <summary>
+    /// Performs one-time setup before any tests in this fixture are executed.
+    /// </summary>
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
@@ -15,7 +21,10 @@ public class StringDictionaryDbTests
         _dataTests.OneTimeSetUp();
     }
 
-    [Test, Order(1)]
+    /// <summary>
+    /// Inserts a string dictionary into the database.
+    /// </summary>
+    [Test]
     public void InsertTest()
     {
         if (_dataTests._dico == null)
@@ -28,7 +37,10 @@ public class StringDictionaryDbTests
         dbContext.SaveChanges();
     }
 
-    [Test, Order(2)]
+    /// <summary>
+    /// Updates a string dictionary and verifies the persisted value matches the original.
+    /// </summary>
+    [Test]
     public void UpdateTest()
     {
         if (_dataTests._dico == null)
@@ -49,7 +61,10 @@ public class StringDictionaryDbTests
         Assert.That(dico.IsDeepEqual(dicoDb) == true, "Bad item storage");
     }
 
-    [Test, Order(3)]
+    /// <summary>
+    /// Deletes a string dictionary and verifies it is removed from the database.
+    /// </summary>
+    [Test]
     public void DeleteTest()
     {
         if (_dataTests._dico == null)

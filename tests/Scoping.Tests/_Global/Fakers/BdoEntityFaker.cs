@@ -11,7 +11,14 @@ namespace BindOpen.Scoping.Tests;
 /// </summary>
 public static class BdoEntityFaker
 {
+    /// <summary>
+    /// The file path of the XML test data file used for BdoEntity tests.
+    /// </summary>
     public static readonly string XmlFilePath = DataTestData.WorkingFolder + "Entity.xml";
+
+    /// <summary>
+    /// The file path of the JSON test data file used for BdoEntity tests.
+    /// </summary>
     public static readonly string JsonFilePath = DataTestData.WorkingFolder + "Entity.json";
 
     /// <summary>

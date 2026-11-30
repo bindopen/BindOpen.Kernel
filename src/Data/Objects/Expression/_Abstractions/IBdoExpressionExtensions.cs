@@ -41,10 +41,7 @@ public static class IBdoExpressionExtensions
         this T exp)
         where T : IBdoExpression
     {
-        if (exp != null)
-        {
-            exp.ExpressionKind = BdoExpressionKind.Script;
-        }
+        exp?.ExpressionKind = BdoExpressionKind.Script;
 
         return exp;
     }
@@ -59,10 +56,7 @@ public static class IBdoExpressionExtensions
         this T exp)
         where T : IBdoExpression
     {
-        if (exp != null)
-        {
-            exp.ExpressionKind = BdoExpressionKind.Literal;
-        }
+        exp?.ExpressionKind = BdoExpressionKind.Literal;
 
         return exp;
     }
@@ -77,10 +71,7 @@ public static class IBdoExpressionExtensions
         this T exp)
         where T : IBdoExpression
     {
-        if (exp != null)
-        {
-            exp.ExpressionKind = BdoExpressionKind.Auto;
-        }
+        exp?.ExpressionKind = BdoExpressionKind.Auto;
 
         return exp;
     }

@@ -17,7 +17,7 @@ namespace BindOpen.Data
         #region Properties
 
         /// <summary>
-        /// The expression of this instance.
+        /// The unique identifier of this instance.
         /// </summary>
         [Key]
         [Column("ItemId")]
@@ -30,24 +30,24 @@ namespace BindOpen.Data
         public BdoReferenceKind Kind { get; set; } = BdoReferenceKind.Expression;
 
         /// <summary>
-        /// The expression of this instance.
+        /// The associated expression entity.
         /// </summary>
         [ForeignKey(nameof(ExpressionId))]
         public ExpressionDb Expression { get; set; }
 
         /// <summary>
-        /// The identifie of the expression of this instance.
+        /// The identifier of the associated expression entity.
         /// </summary>
         public string ExpressionId { get; set; }
 
         /// <summary>
-        /// The meta data  of this instance.
+        /// The associated meta data entity.
         /// </summary>
         [ForeignKey(nameof(MetaDataId))]
         public MetaDataDb MetaData { get; set; }
 
         /// <summary>
-        /// The class name of this instance.
+        /// The identifier of the associated meta data entity.
         /// </summary>
         public string MetaDataId { get; set; }
 

@@ -8,6 +8,11 @@ namespace BindOpen.Scoping;
 /// </summary>
 public static class BdoFunctionDefinitionExtensions
 {
+    /// <summary>
+    /// Updates this instance with the information of the specified member.
+    /// </summary>
+    /// <param name="definition">The definition to update.</param>
+    /// <param name="info">The member information to consider.</param>
     public static void UpdateFrom(
         this IBdoFunctionDefinition definition,
         MemberInfo info)
@@ -16,7 +21,7 @@ public static class BdoFunctionDefinitionExtensions
         {
             // we update definition from function attribute
 
-            foreach (var attribute in info.GetCustomAttributes(typeof(BdoFunctionAttribute)))
+            foreach (var attribute in info.GetCustomAttributes<BdoFunctionAttribute>())
             {
                 var functionAttribute = attribute as BdoFunctionAttribute;
                 definition.UpdateFrom(functionAttribute);
@@ -29,8 +34,8 @@ public static class BdoFunctionDefinitionExtensions
     /// <summary>
     /// Updates this instance with the specified attribute information.
     /// </summary>
-    /// <param key="definition">The definition to consider.</param>
-    /// <param key="attribute">The attribute to consider.</param>
+    /// <param name="definition">The definition to consider.</param>
+    /// <param name="attribute">The attribute to consider.</param>
     public static void Update(
         this IBdoFunctionDefinition definition,
         IBdoFunctionDefinition refDef)

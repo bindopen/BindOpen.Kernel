@@ -11,8 +11,8 @@ public static class BdoExtensionDefinitionExtensions
     /// <summary>
     /// Updates this instance with the specified attribute information.
     /// </summary>
-    /// <param key="definition">The definition to consider.</param>
-    /// <param key="attribute">The attribute to consider.</param>
+    /// <param name="definition">The definition to consider.</param>
+    /// <param name="attribute">The attribute to consider.</param>
     public static void UpdateFrom(
         this IBdoExtensionDefinition def,
         MetaExtensionAttribute att)
@@ -21,8 +21,8 @@ public static class BdoExtensionDefinitionExtensions
         {
             if (!string.IsNullOrEmpty(att.Name))
             {
-                def.Name = att.Name?.IndexOf("$") > 0 ?
-                    att.Name[(att.Name.IndexOf("$") + 1)..] : att.Name;
+                def.Name = att.Name?.IndexOf('$') > 0 ?
+                    att.Name[(att.Name.IndexOf('$') + 1)..] : att.Name;
             }
 
             if (!string.IsNullOrEmpty(att.Title))

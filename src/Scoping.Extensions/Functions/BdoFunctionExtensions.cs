@@ -19,6 +19,15 @@ public static class BdoFunctionExtensions
 {
     // Call function
 
+    /// <summary>
+    /// Calls the function with the specified name using the provided parameters.
+    /// </summary>
+    /// <param name="scope">The scope in which the function is invoked.</param>
+    /// <param name="functionName">The name of the function to call.</param>
+    /// <param name="paramSet">The parameters to pass to the function.</param>
+    /// <param name="varSet">The variables to pass to the function.</param>
+    /// <param name="log">The log to report events to.</param>
+    /// <returns>Returns the result returned by the function.</returns>
     public static object CallFunction(
         this IBdoScope scope,
         string functionName,
@@ -45,6 +54,15 @@ public static class BdoFunctionExtensions
         return result;
     }
 
+    /// <summary>
+    /// Calls the function with the specified name and returns a strongly-typed result.
+    /// </summary>
+    /// <typeparam name="T">The type of the expected result.</typeparam>
+    /// <param name="scope">The scope in which the function is invoked.</param>
+    /// <param name="functionName">The name of the function to call.</param>
+    /// <param name="paramSet">The parameters to pass to the function.</param>
+    /// <param name="metaSet">The variables to pass to the function.</param>
+    /// <returns>Returns the strongly-typed result of the function.</returns>
     public static T CallFunction<T>(
         this IBdoScope scope,
         string functionName,
@@ -55,6 +73,14 @@ public static class BdoFunctionExtensions
         return result.As<T>();
     }
 
+    /// <summary>
+    /// Calls the function represented by the specified script word.
+    /// </summary>
+    /// <param name="scope">The scope in which the function is invoked.</param>
+    /// <param name="word">The script word that represents the function.</param>
+    /// <param name="varSet">The variables to pass to the function.</param>
+    /// <param name="log">The log to report events to.</param>
+    /// <returns>Returns the result returned by the function.</returns>
     public static object CallFunction(
         this IBdoScope scope,
         IBdoScriptword word,
@@ -94,6 +120,15 @@ public static class BdoFunctionExtensions
         return result;
     }
 
+    /// <summary>
+    /// Calls the function represented by the specified script word and returns a strongly-typed result.
+    /// </summary>
+    /// <typeparam name="T">The type of the expected result.</typeparam>
+    /// <param name="scope">The scope in which the function is invoked.</param>
+    /// <param name="word">The script word that represents the function.</param>
+    /// <param name="varSet">The variables to pass to the function.</param>
+    /// <param name="log">The log to report events to.</param>
+    /// <returns>Returns the strongly-typed result of the function.</returns>
     public static T CallFunction<T>(
         this IBdoScope scope,
         IBdoScriptword word,
@@ -160,7 +195,7 @@ public static class BdoFunctionExtensions
 
                     var method = definition.RuntimeFunction.Method;
                     var lastParam = method.GetParameters().LastOrDefault();
-                    if (lastParam?.GetCustomAttributes(typeof(ParamArrayAttribute), false).Any() == true)
+                    if (lastParam?.GetCustomAttributes(typeof(ParamArrayAttribute), false).Length != 0 == true)
                     {
                         var parameters = method.GetParameters();
 
@@ -199,7 +234,7 @@ public static class BdoFunctionExtensions
         this IBdoScope scope,
         string functionName,
         IBdoMetaSet paramSet,
-        IBdoDataType parentDataType = default,
+        IBdoDataType parentDataType = null,
         IBdoLog log = null)
     {
         if (scope?.ExtensionStore != null)
@@ -234,8 +269,8 @@ public static class BdoFunctionExtensions
     /// <summary>
     /// Returns the word definitions with the specified name.
     /// </summary>
-    /// <param key="name">The name of the script words to return.</param>
-    /// <param key="parentDefinition">The parent definition.</param>
+    /// <param name="name">The name of the script words to return.</param>
+    /// <param name="parentDefinition">The parent definition.</param>
     /// <returns>The script words with the specified name.</returns>
     public static IEnumerable<IBdoFunctionDefinition> GetFunctionDefinitionsWithName(
         this IBdoScope scope,
@@ -252,6 +287,6 @@ public static class BdoFunctionExtensions
                 return definitions.Where(p => p?.Name.IndexOf(name, StringComparison.OrdinalIgnoreCase) > 0);
         }
 
-        return Enumerable.Empty<IBdoFunctionDefinition>();
+        return [];
     }
 }

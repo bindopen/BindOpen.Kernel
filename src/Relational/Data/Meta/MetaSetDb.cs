@@ -23,12 +23,12 @@ namespace BindOpen.Data.Meta
         public string Identifier { get; set; }
 
         /// <summary>
-        /// Name of this instance.
+        /// The name of this instance.
         /// </summary>
         public string Name { get; set; }
 
         /// <summary>
-        /// The elements of this instance.
+        /// The data elements of this instance.
         /// </summary>
         public List<MetaDataDb> MetaItems { get; set; }
 

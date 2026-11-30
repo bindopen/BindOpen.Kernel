@@ -25,6 +25,9 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// </summary>
     protected object _data;
 
+    /// <summary>
+    /// The name prefix of this instance.
+    /// </summary>
     protected readonly string _namePreffix;
 
     #endregion
@@ -58,9 +61,9 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Initializes a new data element.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="namePreffix">The name preffix to consider.</param>
-    /// <param key="id">The ID to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="namePreffix">The name preffix to consider.</param>
+    /// <param name="id">The ID to consider.</param>
     protected BdoMetaData(
         string name = null,
         string namePreffix = null,
@@ -84,14 +87,14 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Converts from string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
+    /// <param name="st">The string to consider.</param>
     public static explicit operator BdoMetaData(string st)
         => BdoData.NewScalar(DataValueTypes.Any, st);
 
     /// <summary>
     /// Converts to string.
     /// </summary>
-    /// <param key="meta">The meta to consider.</param>
+    /// <param name="meta">The meta to consider.</param>
     public static explicit operator string(BdoMetaData meta)
     {
         return meta?.ToString();
@@ -100,7 +103,8 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="items"></param>
+    /// <param name="item">The item parameter.</param>
+    /// <param name="items"></param>
     public static implicit operator BdoMetaData((string Name, object Value) item)
     {
         var meta = BdoData.NewMeta(item.Name, item.Value);
@@ -111,7 +115,8 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="items"></param>
+    /// <param name="item">The item parameter.</param>
+    /// <param name="items"></param>
     public static implicit operator BdoMetaData((string Name, DataValueTypes ValueType, object Value) item)
     {
         var meta = BdoData.NewMeta(item.Name, item.ValueType, item.Value);
@@ -168,9 +173,9 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Returns the item object of this instance.
     /// </summary>
-    /// <param key="log">The log to populate.</param>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <returns>Returns the items of this instance.</returns>
     protected virtual object DataObject(
         IBdoScope scope,
@@ -213,6 +218,10 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         _data = null;
     }
 
+    /// <summary>
+    /// Sets the data of this instance.
+    /// </summary>
+    /// <param name="obj">The item to set as the data of this instance.</param>
     public virtual void SetData(object obj)
     {
         if (obj is IBdoReference reference)
@@ -228,9 +237,9 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Returns the item object of this instance.
     /// </summary>
-    /// <param key="log">The log to populate.</param>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <returns>Returns the items of this instance.</returns>
     public object GetData(
         IBdoScope scope,
@@ -241,9 +250,9 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Returns the item object of this instance.
     /// </summary>
-    /// <param key="log">The log to populate.</param>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <returns>Returns the items of this instance.</returns>
     public object GetData(
         IBdoMetaSet varSet = null,
@@ -253,9 +262,9 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Returns the item object of this instance.
     /// </summary>
-    /// <param key="log">The log to populate.</param>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <returns>Returns the items of this instance.</returns>
     public virtual T GetData<T>(
         IBdoScope scope,
@@ -263,6 +272,12 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         IBdoLog log = null)
         => DataObject(scope, varSet, log).As<T>();
 
+    /// <summary>
+    /// Returns the item TItem of this instance.
+    /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns the items of this instance.</returns>
     public virtual T GetData<T>(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
@@ -271,9 +286,10 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Returns the item TItem of this instance.
     /// </summary>
-    /// <param key="log">The log to populate.</param>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="metaSet">The variable meta set to use.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="metaSet">The variable meta set to use.</param>
     /// <returns>Returns the items of this instance.</returns>
     public virtual IList<object> GetDataList(
         IBdoScope scope,
@@ -286,6 +302,12 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         return list;
     }
 
+    /// <summary>
+    /// Returns the items of this instance as an object list.
+    /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns the items of this instance.</returns>
     public IList<object> GetDataList(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
@@ -294,9 +316,10 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Returns the item TItem of this instance.
     /// </summary>
-    /// <param key="log">The log to populate.</param>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="metaSet">The variable meta set to use.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="metaSet">The variable meta set to use.</param>
     /// <returns>Returns the items of this instance.</returns>
     public virtual IList<Q> GetDataList<Q>(
         IBdoScope scope,
@@ -313,6 +336,12 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         }).ToList();
     }
 
+    /// <summary>
+    /// Returns the item TItem of this instance.
+    /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns the items of this instance.</returns>
     public IList<Q> GetDataList<Q>(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
@@ -341,6 +370,14 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         return null;
     }
 
+    /// <summary>
+    /// The item requirement level of this instance.
+    /// </summary>
+    /// <param name="groupId">The group identifier to consider.</param>
+    /// <param name="ruleKind">The rule kind to consider.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns the schema rule of this instance.</returns>
     public IBdoSchemaRule GetSchemaRule(
         string groupId,
         BdoSchemaRuleKinds ruleKind = BdoSchemaRuleKinds.Requirement,
@@ -468,6 +505,12 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         return true;
     }
 
+    /// <summary>
+    /// Returns the condition value of this instance.
+    /// </summary>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>Returns true if the condition of this instance is met, otherwise false.</returns>
     public bool GetConditionValue(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
@@ -486,7 +529,7 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Disposes this instance. 
     /// </summary>
-    /// <param key="isDisposing">Indicates whether this instance is disposing</param>
+    /// <param name="isDisposing">Indicates whether this instance is disposing</param>
     protected override void Dispose(bool isDisposing)
     {
         if (_isDisposed)

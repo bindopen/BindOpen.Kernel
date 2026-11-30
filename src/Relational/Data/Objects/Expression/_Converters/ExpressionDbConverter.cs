@@ -10,10 +10,11 @@ namespace BindOpen.Data;
 public static class ExpressionDbConverter
 {
     /// <summary>
-    /// Converts an expression poco into a DTO one.
+    /// Converts an expression poco into a database entity one.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The database context to use.</param>
+    /// <returns>The database entity object.</returns>
     public static ExpressionDb ToDb(
         this IBdoExpression poco,
         DataDbContext context)
@@ -26,6 +27,13 @@ public static class ExpressionDbConverter
         return dbItem;
     }
 
+    /// <summary>
+    /// Updates an expression database entity from a poco.
+    /// </summary>
+    /// <param name="dbItem">The database entity to update.</param>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The database context to use.</param>
+    /// <returns>The updated database entity object.</returns>
     public static ExpressionDb UpdateFromPoco(
         this ExpressionDb dbItem,
         IBdoExpression poco,
@@ -58,9 +66,9 @@ public static class ExpressionDbConverter
     }
 
     /// <summary>
-    /// Converts an expression DTO to a poco one.
+    /// Converts an expression database entity into a poco one.
     /// </summary>
-    /// <param key="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoExpression ToPoco(
         this ExpressionDb dbItem)

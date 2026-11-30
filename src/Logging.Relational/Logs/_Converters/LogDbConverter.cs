@@ -7,14 +7,14 @@ using System.Linq;
 namespace BindOpen.Logging;
 
 /// <summary>
-/// This class represents a Db converter of assembly references.
+/// This class represents a Db converter of logs.
 /// </summary>
 public static class LogDbConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a database entity one.
+    /// Converts a log poco into a database entity.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
+    /// <param name="poco">The poco to consider.</param>
     /// <returns>The database entity object.</returns>
     public static LogDb ToDb(
         this IBdoCompleteLog poco,
@@ -28,6 +28,14 @@ public static class LogDbConverter
         return dbItem;
     }
 
+    /// <summary>
+    /// Updates a log database entity from the given log poco.
+    /// </summary>
+    /// <typeparam name="T">The type of the database entity.</typeparam>
+    /// <param name="dbItem">The database entity to update.</param>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The logging data context to consider.</param>
+    /// <returns>The updated database entity.</returns>
     public static LogDb UpdateFromPoco<T>(
         this T dbItem,
         IBdoCompleteLog poco,
@@ -73,9 +81,9 @@ public static class LogDbConverter
     }
 
     /// <summary>
-    /// Converts an assembly reference database entity into a poco one.
+    /// Converts a log database entity into a log poco.
     /// </summary>
-    /// <param key="dbItem">The database entity to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoCompleteLog ToPoco(
         this LogDb dbItem)
@@ -88,7 +96,7 @@ public static class LogDbConverter
             .WithDescription(dbItem.Description)
             .WithDetail(dbItem.Detail.ToPoco())
             .WithExecution(dbItem.ProcessExecution.ToPoco())
-            .WithEvents(dbItem.Events.Select(q => q.ToPoco()).ToArray())
+            .WithEvents([.. dbItem.Events.Select(q => q.ToPoco())])
             .WithId(dbItem.Identifier)
             .WithName(dbItem.Name)
             .WithResultCode(dbItem.ResultCode)

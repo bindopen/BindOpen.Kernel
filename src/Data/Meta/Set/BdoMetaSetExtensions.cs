@@ -112,7 +112,9 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds a new value to this instance.
         /// </summary>
-        /// <param key="pairs">The value to add.</param>
+        /// <param name="obj">The obj parameter.</param>
+        /// <param name="list">The list parameter.</param>
+        /// <param name="pairs">The value to add.</param>
         public static T InsertData<T>(
             this T list,
             object obj)
@@ -127,7 +129,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Sets the specified single item of this instance.
         /// </summary>
-        /// <param key="items">The items to apply to this instance.</param>
+        /// <param name="set">The set parameter.</param>
+        /// <param name="items">The items to apply to this instance.</param>
         /// <remarks>Items of this instance must be allowed and must not be forbidden. Otherwise, the values will be the default ones..</remarks>
         public static T Add<T>(
             this T set,
@@ -148,7 +151,10 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds the specified item.
         /// </summary>
-        /// <param key="items">The items of the item to add.</param>
+        /// <param name="value">The value.</param>
+        /// <param name="key">The key parameter.</param>
+        /// <param name="set">The set parameter.</param>
+        /// <param name="items">The items of the item to add.</param>
         /// <returns>Returns the new item that has been added.
         /// Returns null if the new item is null or else its name is null.</returns>
         /// <remarks>The new item must have a name.</remarks>
@@ -166,7 +172,8 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds a new value to this instance.
         /// </summary>
-        /// <param key="pairs">The value to add.</param>
+        /// <param name="list">The list parameter.</param>
+        /// <param name="pairs">The value to add.</param>
         public static T Add<T>(
             this T list,
             params KeyValuePair<string, object>[] pairs)
@@ -180,7 +187,9 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds a new value to this instance with the specified key and text.
         /// </summary>
-        /// <param key="text">The text to consider.</param>
+        /// <param name="pairs">The pairs parameter.</param>
+        /// <param name="list">The list parameter.</param>
+        /// <param name="text">The text to consider.</param>
         /// <returns>Returns the added data key value.</returns>
         public static T Add<T>(
             this T list,
@@ -201,7 +210,9 @@ namespace BindOpen.Data
         /// <summary>
         /// Adds a new value to this instance with the specified key and text.
         /// </summary>
-        /// <param key="text">The text to consider.</param>
+        /// <param name="pairs">The pairs parameter.</param>
+        /// <param name="list">The list parameter.</param>
+        /// <param name="text">The text to consider.</param>
         /// <returns>Returns the added data key value.</returns>
         public static T Add<T>(
             this T list,
@@ -219,6 +230,13 @@ namespace BindOpen.Data
             return list;
         }
 
+        /// <summary>
+        /// Adds a new set with the specified name and children to this instance.
+        /// </summary>
+        /// <param name="set">The set to add to.</param>
+        /// <param name="name">The name of the new set.</param>
+        /// <param name="children">The children to add to the new set.</param>
+        /// <returns>Returns the set that has been modified.</returns>
         public static T AddSet<T>(this T set, string name, params object[] children)
             where T : class, IBdoMetaSet
         {
@@ -233,7 +251,9 @@ namespace BindOpen.Data
         /// <summary>
         /// Gets the quoted string.
         /// </summary>
-        /// <param key="st">The string to normalize.</param>
+        /// <param name="quote">The quote parameter.</param>
+        /// <param name="pattern">The pattern parameter.</param>
+        /// <param name="st">The string to normalize.</param>
         /// <returns>Returns the quoted string.</returns>
         public static IBdoMetaSet ExtractTokenMetas(this string st, string pattern, char quote = '\'')
         {
@@ -293,7 +313,9 @@ namespace BindOpen.Data
         /// <summary>
         /// Gets the quoted string.
         /// </summary>
-        /// <param key="st">The string to normalize.</param>
+        /// <param name="quote">The quote parameter.</param>
+        /// <param name="pattern">The pattern parameter.</param>
+        /// <param name="st">The string to normalize.</param>
         /// <returns>Returns the quoted string.</returns>
         public static IEnumerable<string> ExtractTokens(this string pattern, char quote = '\'')
         {
@@ -334,10 +356,13 @@ namespace BindOpen.Data
         /// <summary>
         /// Formats the specified string replacing the specified index by the specified string.
         /// </summary>
-        /// <param key="st">The string to consider.</param>
-        /// <param key="index">The index to consider.</param>
-        /// <param key="replaceString">The replacement string to consider.</param>
-        /// <param key="wholeReplaceString">The whole replacement string to consider.</param>
+        /// <param name="quote">The quote parameter.</param>
+        /// <param name="metaSet">The metaSet parameter.</param>
+        /// <param name="pattern">The pattern parameter.</param>
+        /// <param name="st">The string to consider.</param>
+        /// <param name="index">The index to consider.</param>
+        /// <param name="replaceString">The replacement string to consider.</param>
+        /// <param name="wholeReplaceString">The whole replacement string to consider.</param>
         /// <example>The string should be formated this way: {0} {1} or { .. {0} .. } { .. {1} .. } and so on.</example>
         /// <returns>The formated string.</returns>
         public static string FormatFromTokens(this string pattern, IBdoMetaSet metaSet, char quote = '\'')
@@ -345,10 +370,10 @@ namespace BindOpen.Data
             if (string.IsNullOrEmpty(pattern)) return pattern;
 
             var st = pattern;
-            if (metaSet?.Any() == true)
+            if (metaSet?.Count > 0)
             {
                 int i = 0;
-                string tokenName = null;
+                string tokenName;
 
                 while (i > -1)
                 {

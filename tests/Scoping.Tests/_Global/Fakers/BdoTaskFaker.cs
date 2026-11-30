@@ -11,7 +11,14 @@ namespace BindOpen.Scoping.Tests;
 /// </summary>
 public static class BdoTaskFaker
 {
+    /// <summary>
+    /// The file path of the XML test data file used for BdoTask tests.
+    /// </summary>
     public static readonly string XmlFilePath = DataTestData.WorkingFolder + "Task.xml";
+
+    /// <summary>
+    /// The file path of the JSON test data file used for BdoTask tests.
+    /// </summary>
     public static readonly string JsonFilePath = DataTestData.WorkingFolder + "Task.json";
 
     /// <summary>

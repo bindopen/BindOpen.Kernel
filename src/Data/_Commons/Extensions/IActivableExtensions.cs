@@ -8,17 +8,16 @@ public static class IActivableExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="date"></param>
+    /// <param name="obj">The obj parameter.</param>
+    /// <param name="active">The active parameter.</param>
+    /// <param name="date"></param>
     /// <returns></returns>
     public static T AsActive<T>(
         this T obj,
         bool active = true)
         where T : IActivable
     {
-        if (obj != null)
-        {
-            obj.IsActive = active;
-        }
+        obj?.IsActive = active;
 
         return obj;
     }

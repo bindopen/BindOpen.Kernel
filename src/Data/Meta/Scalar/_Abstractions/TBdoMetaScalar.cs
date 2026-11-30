@@ -8,7 +8,12 @@ namespace BindOpen.Data.Meta
     /// <summary>
     /// This class represents a scalar meta that is an meta whose items are scalars.
     /// </summary>
-    public class TBdoMetaScalar<TItem> : BdoMetaScalar,
+    /// <remarks>
+    /// Initializes a new instance of the TBdoMetaScalar class.
+    /// </remarks>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="id">The ID to consider.</param>
+    public class TBdoMetaScalar<TItem>(string name = null, string id = null) : BdoMetaScalar(name, id),
         ITBdoMetaScalar<TItem>
     {
         // --------------------------------------------------
@@ -21,16 +26,6 @@ namespace BindOpen.Data.Meta
         /// Initializes a new instance of the TBdoMetaScalar class.
         /// </summary>
         public TBdoMetaScalar() : this(null)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the TBdoMetaScalar class.
-        /// </summary>
-        /// <param key="name">The name to consider.</param>
-        /// <param key="id">The ID to consider.</param>
-        public TBdoMetaScalar(string name = null, string id = null)
-            : base(name, id)
         {
         }
 
@@ -55,11 +50,22 @@ namespace BindOpen.Data.Meta
 
         // Data ----------------------------
 
+        /// <summary>
+        /// Sets the data of this instance.
+        /// </summary>
+        /// <param name="obj">The data to set.</param>
         public void SetData(TItem obj)
         {
             base.SetData(obj);
         }
 
+        /// <summary>
+        /// Returns the item TItem of this instance.
+        /// </summary>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the item of this instance.</returns>
         public new TItem GetData(
             IBdoScope scope,
             IBdoMetaSet varSet,
@@ -68,6 +74,14 @@ namespace BindOpen.Data.Meta
             return base.GetData<TItem>(scope, varSet, log);
         }
 
+        /// <summary>
+        /// Returns the item TItem at the specified index of this instance.
+        /// </summary>
+        /// <param name="index">The index to consider.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the item of this instance.</returns>
         public new TItem GetData(
             int index,
             IBdoScope scope,

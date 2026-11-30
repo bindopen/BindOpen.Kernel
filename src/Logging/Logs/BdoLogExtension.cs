@@ -29,10 +29,7 @@ public static class BdoLogExtension
         IBdoLog parent)
         where T : IBdoLog
     {
-        if (log != null)
-        {
-            log.Parent = parent;
-        }
+        log?.Parent = parent;
 
         return log;
     }
@@ -45,10 +42,7 @@ public static class BdoLogExtension
         params IBdoLog[] children)
         where T : IBdoLog
     {
-        if (log != null)
-        {
-            log._Children = BdoData.NewItemSet(children);
-        }
+        log?._Children = BdoData.NewItemSet(children);
 
         return log;
     }

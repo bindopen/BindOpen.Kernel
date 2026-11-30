@@ -8,6 +8,11 @@ namespace BindOpen.Data.Meta
     /// </summary>
     public static partial class TBdoDictionaryExtensions
     {
+        /// <summary>
+        /// Converts this instance to a meta set.
+        /// </summary>
+        /// <param name="dictionary">The dictionary to convert.</param>
+        /// <returns>Returns the meta set.</returns>
         public static TMetaSet ToMetaSet<TMetaSet, TItem>(
             this ITBdoDictionary<TItem> dictionary)
             where TMetaSet : class, IBdoMetaSet, new()
@@ -24,10 +29,21 @@ namespace BindOpen.Data.Meta
             return set;
         }
 
+        /// <summary>
+        /// Converts this instance to a meta set.
+        /// </summary>
+        /// <param name="dictionary">The dictionary to convert.</param>
+        /// <returns>Returns the meta set.</returns>
         public static IBdoMetaSet ToMetaSet<TItem>(
             this ITBdoDictionary<TItem> dictionary)
             => ToMetaSet<BdoMetaSet, TItem>(dictionary);
 
+        /// <summary>
+        /// Converts this instance to an HTML string.
+        /// </summary>
+        /// <param name="dictionary">The dictionary to convert.</param>
+        /// <param name="className">The CSS class name to apply.</param>
+        /// <returns>Returns the HTML string.</returns>
         public static string ToHtml<TItem>(
             this ITBdoDictionary<TItem> dictionary,
             string className = null)

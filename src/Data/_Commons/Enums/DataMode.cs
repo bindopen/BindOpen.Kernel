@@ -7,7 +7,7 @@ namespace BindOpen.Data;
 /// This enumerates the possible data modes.
 /// </summary>
 [Flags]
-[XmlType("DataMode", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("DataMode", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum DataMode
 {
     /// <summary>

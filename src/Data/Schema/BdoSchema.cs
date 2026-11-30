@@ -75,7 +75,7 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     {
         _children?.Remove(filter);
 
-        if (isRecursive && _children?.Any() == true)
+        if (isRecursive && _children?.Count > 0)
         {
             foreach (var child in _children)
             {
@@ -367,7 +367,7 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     /// <summary>
     /// Disposes this instance. 
     /// </summary>
-    /// <param key="isDisposing">Indicates whether this instance is disposing</param>
+    /// <param name="isDisposing">Indicates whether this instance is disposing</param>
     protected override void Dispose(bool isDisposing)
     {
         if (_isDisposed)

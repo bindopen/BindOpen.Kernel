@@ -11,6 +11,9 @@ namespace BindOpen.Scoping.Tests;
 /// </summary>
 public static class BdoMetaScalarFaker
 {
+    /// <summary>
+    /// The file path of the XML test data file used for MetaScalar tests.
+    /// </summary>
     public static readonly string XmlFilePath = DataTestData.WorkingFolder + "MetaScalarList.xml";
 
     /// <summary>

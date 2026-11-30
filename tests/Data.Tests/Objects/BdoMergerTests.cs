@@ -62,11 +62,11 @@ public class BdoMergerTests
             options =>
             {
                 // Exclude empty collections from the comparison to avoid false negatives
-                if (merger1?.AddedValues?.Any() != true && merger2?.AddedValues?.Any() != true)
+                if (!(merger1?.AddedValues?.Count > 0) && !(merger2?.AddedValues?.Count > 0))
                 {
                     options = options.Excluding(x => x.AddedValues);
                 }
-                if (merger1?.RemovedValues?.Any() != true && merger2?.RemovedValues?.Any() != true)
+                if ((merger1?.RemovedValues?.Count > 0) && (merger2?.RemovedValues?.Count > 0))
                 {
                     options = options.Excluding(x => x.RemovedValues);
                 }
@@ -76,7 +76,7 @@ public class BdoMergerTests
     }
 
     /// <summary>
-    /// Verifies that a merger initialized with both addition and removal collections via <see cref="BdoData.NewMerger"/>
+    /// Verifies that a merger initialized with both addition and removal collections via <see cref="BdoData.NewMerger(System.Collections.Generic.IEnumerable{System.String}, System.Collections.Generic.IEnumerable{System.String})"/>
     /// accurately inserts new items and strips removed ones.
     /// </summary>
     [Test]

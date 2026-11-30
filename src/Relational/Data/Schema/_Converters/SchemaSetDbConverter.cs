@@ -9,10 +9,10 @@ namespace BindOpen.Data.Schema;
 public static class SchemaSetDbConverter
 {
     /// <summary>
-    /// Converts a schema set poco into a DTO one.
+    /// Converts a schema set poco into a database entity.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The database entity object.</returns>
     public static SchemaSetDb ToDb(
         this IBdoSchemaSet poco,
         DataDbContext context)
@@ -30,9 +30,9 @@ public static class SchemaSetDbConverter
     }
 
     /// <summary>
-    /// Converts a schema set DTO to a poco one.
+    /// Converts a schema set database entity to a poco one.
     /// </summary>
-    /// <param key="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoSchemaSet ToPoco(
         this SchemaSetDb dbItem)

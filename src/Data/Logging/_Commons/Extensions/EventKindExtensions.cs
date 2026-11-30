@@ -14,7 +14,7 @@ public static class EventLevelExtensions
     /// <summary>
     /// Gets the maximum kind of events of the specified event levels.
     /// </summary>
-    /// <param key="eventLevels">The event levels to consider.</param>
+    /// <param name="eventLevels">The event levels to consider.</param>
     /// <returns>True if this instance has the specified events. False otherwise.</returns>
     public static BdoEventKinds Max(this IEnumerable<BdoEventKinds> eventLevels)
     {
@@ -33,7 +33,8 @@ public static class EventLevelExtensions
     /// <summary>
     /// Gets the maximum kind of events of the specified event levels.
     /// </summary>
-    /// <param key="eventLevels">The event levels to consider.</param>
+    /// <param name="kind">The kind parameter.</param>
+    /// <param name="eventLevels">The event levels to consider.</param>
     /// <returns>True if this instance has the specified events. False otherwise.</returns>
     public static bool Has(this IEnumerable<BdoEventKinds> eventLevels, BdoEventKinds kind)
     {
@@ -44,8 +45,8 @@ public static class EventLevelExtensions
     /// <summary>
     /// Gets the maximum between the two specified event levels.
     /// </summary>
-    /// <param key="eventLevel1">The first event level to consider.</param>
-    /// <param key="eventLevel2">The second event level to consider.</param>
+    /// <param name="eventLevel1">The first event level to consider.</param>
+    /// <param name="eventLevel2">The second event level to consider.</param>
     /// <returns>True if the first event level is greater than the second one.</returns>
     public static BdoEventKinds Max(this BdoEventKinds eventLevel1, BdoEventKinds eventLevel2)
     {
@@ -55,8 +56,8 @@ public static class EventLevelExtensions
     /// <summary>
     /// Indicates whether the first event level is greater than the second one.
     /// </summary>
-    /// <param key="eventLevel1">The first event level to consider.</param>
-    /// <param key="eventLevel2">The second event level to consider.</param>
+    /// <param name="eventLevel1">The first event level to consider.</param>
+    /// <param name="eventLevel2">The second event level to consider.</param>
     /// <returns>True if the first event level is greater than the second one.</returns>
     public static bool IsGreaterThan(this BdoEventKinds eventLevel1, BdoEventKinds eventLevel2)
     {

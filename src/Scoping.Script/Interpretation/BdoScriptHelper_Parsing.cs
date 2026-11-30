@@ -22,7 +22,7 @@ public static partial class BdoScriptHelper
     public static readonly string Symbol_Fun = "$";
 
     /// <summary>Standard syntax characters used to delimit script components.</summary>
-    public static readonly string[] SyntaxItems = { "-", ">", "(", ")", "," };
+    public static readonly string[] SyntaxItems = ["-", ">", "(", ")", ","];
 
     #endregion
 
@@ -46,7 +46,7 @@ public static partial class BdoScriptHelper
         text = text.Replace("''", "'");
 
         // Remove surrounding single quotes if present
-        if (text.Length > 1 && text.StartsWith("'") && text.EndsWith("'"))
+        if (!(text.Length <= 1 || !text.StartsWith('\'') || !text.EndsWith('\'')))
         {
             text = text[1..^1];
         }
@@ -103,7 +103,7 @@ public static partial class BdoScriptHelper
     /// </summary>
     public static List<ScriptItem> FindScriptItems(this string script)
     {
-        List<ScriptItem> scriptItems = new();
+        List<ScriptItem> scriptItems = [];
         int index = 0;
         int lastNoneIndex = index;
 
@@ -179,7 +179,7 @@ public static partial class BdoScriptHelper
         }
         // 2. Check if it's a Variable (starts with Symbol_Fun '$' and ends with an opening parenthesis for name capture)
         // Note: In BOSL, variables are often identified as $(varName) or $varName
-        else if ((name.Length >= 2) && (name.StartsWith(Symbol_Fun) && name.EndsWith("(")))
+        else if ((name.Length >= 2) && (name.StartsWith(Symbol_Fun) && name.EndsWith('(')))
         {
             // Validate that the inner content contains only alphanumeric characters or underscores
             bool isValid = true;
@@ -194,14 +194,14 @@ public static partial class BdoScriptHelper
                 scriptItem.WithName(name[0..^1]); // Remove the trailing '('
 
                 // Distinguish between standard variables and literal-prefixed functions
-                if (scriptItem.Name.ToUpper().StartsWith("$LITERAL_"))
+                if (scriptItem.Name.StartsWith("$LITERAL_", StringComparison.CurrentCultureIgnoreCase))
                     scriptItem.Kind = ScriptTokenKinds.Literal;
                 else
                     scriptItem.Kind = ScriptTokenKinds.Variable;
             }
         }
         // 3. Check if it's a Function (starts with '#' and ends with '(')
-        else if ((name.Length >= 2) && (name.StartsWith("#") && name.EndsWith("(")))
+        else if ((name.Length >= 2) && name.StartsWith('#') && name.EndsWith('('))
         {
             bool isValid = true;
             foreach (char ch in name[1..^1])

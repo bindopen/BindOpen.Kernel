@@ -9,6 +9,13 @@ namespace BindOpen.Data.Meta
     /// </summary>
     public partial class BdoConfiguration : BdoMetaSet, IBdoConfiguration
     {
+        /// <summary>
+        /// Updates this instance from the specified item.
+        /// </summary>
+        /// <param name="item">The item to update from.</param>
+        /// <param name="areas">The areas to consider.</param>
+        /// <param name="updateModes">The update modes to consider.</param>
+        /// <param name="log">The log to populate.</param>
         public override void Update(
             object item,
             string[] areas = null,
@@ -21,7 +28,7 @@ namespace BindOpen.Data.Meta
 
                 // we update the children
 
-                if (config._Children?.Any() == true)
+                if (config._Children?.Count > 0)
                 {
                     _children ??= BdoData.NewItemSet<IBdoConfiguration>();
 

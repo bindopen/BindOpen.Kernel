@@ -70,7 +70,7 @@ public static class MetaObjectConverter
     {
         if (dto == null) return null;
 
-        BdoMetaObject poco = new();
+        BdoMetaObject poco = [];
         poco.UpdateFromDto(dto);
 
         return poco;

@@ -10,9 +10,15 @@ namespace BindOpen.Data;
 /// <example>Titles, Descriptions.</example>
 public static partial class BdoData
 {
+    /// <summary>
+    /// Creates a new data object of the specified type.
+    /// </summary>
+    /// <typeparam name="T">The type of the object to create.</typeparam>
+    /// <param name="updater">The updater action to apply to the new object, if any.</param>
+    /// <returns>Returns the created object.</returns>
     public static T New<T>(Action<T> updater = null) where T : IBdoObject, new()
     {
-        T obj = new T();
+        T obj = new();
 
         updater?.Invoke(obj);
 
@@ -22,7 +28,7 @@ public static partial class BdoData
     /// <summary>
     /// Get the key values from the specified string.
     /// </summary>
-    /// <param key="st">The string to consider.</param>
+    /// <param name="st">The string to consider.</param>
     /// <returns>Returns the added string items.</returns>
     public static IEnumerable<KeyValuePair<string, string>> ToKeyValues(this string st)
     {
@@ -31,7 +37,7 @@ public static partial class BdoData
         {
             if (subSt.Contains('='))
             {
-                int i = subSt.IndexOf("=");
+                int i = subSt.IndexOf('=');
                 pairs.Add(
                     new KeyValuePair<string, string>(subSt[..i].Trim(), subSt[(i + 1)..].Trim()));
             }
@@ -44,9 +50,9 @@ public static partial class BdoData
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="name"></param>
-    /// <param key="namePreffix"></param>
-    /// <param key="asClone"></param>
+    /// <param name="name"></param>
+    /// <param name="namePreffix"></param>
+    /// <param name="asClone"></param>
     /// <returns></returns>
     public static string NewName(
         string name,

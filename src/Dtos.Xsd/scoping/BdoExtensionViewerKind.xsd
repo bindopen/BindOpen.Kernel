@@ -1,17 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns="https://storage.bindopen.org/xsd/bindopen/kernel" elementFormDefault="qualified" targetNamespace="https://storage.bindopen.org/xsd/bindopen/kernel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<xs:schema xmlns="https://storage.bindopen.org/ress/xsd/bindopen/kernel" elementFormDefault="qualified" targetNamespace="https://storage.bindopen.org/ress/xsd/bindopen/kernel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
-  <xs:simpleType name="BdoExtensionViewerKind">
+  <xs:simpleType name="ExtensionViewerKind">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Any" />
       <xs:enumeration value="None" />
       <xs:enumeration value="Connector" />
       <xs:enumeration value="Function" />
-      <xs:enumeration value="BdoScriptword" />
+      <xs:enumeration value="Scriptword" />
       <xs:enumeration value="Task" />
       <xs:enumeration value="DataQuery" />
       <xs:enumeration value="DataClass" />
-      <xs:enumeration value="BdoConfiguration" />
+      <xs:enumeration value="FormatConfiguration" />
     </xs:restriction>
   </xs:simpleType>
 

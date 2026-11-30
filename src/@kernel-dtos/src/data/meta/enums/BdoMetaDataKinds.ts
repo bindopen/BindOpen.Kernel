@@ -19,9 +19,9 @@ export enum BdoMetaDataKinds
     Scalar = "Scalar",
 
     /// <summary>
-    /// Node.
+    /// Set.
     /// </summary>
-    Node = "Node",
+    Set = "Set",
 
     /// <summary>
     /// Object.

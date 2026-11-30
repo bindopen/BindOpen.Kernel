@@ -13,10 +13,7 @@ public static class IBdoLoggerTrackedExtensions
         params IBdoLogger[] loggers)
         where T : IBdoLoggerTracked
     {
-        if (tracked != null)
-        {
-            tracked.Loggers = [.. loggers];
-        }
+        tracked?.Loggers = [.. loggers];
 
         return tracked;
     }

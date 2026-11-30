@@ -34,8 +34,8 @@ public static partial class StringHelper
     /// <summary>
     /// Adds the specified string items from the specified string items.
     /// </summary>
-    /// <param key="items">The string items to consider.</param>
-    /// <param key="addingItems">The string items to add.</param>
+    /// <param name="items">The string items to consider.</param>
+    /// <param name="addingItems">The string items to add.</param>
     /// <returns>Returns the added string items.</returns>
     public static T Adding<T>(
         this T items,

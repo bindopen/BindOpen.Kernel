@@ -64,8 +64,9 @@ public static partial class ObjectHelper
     /// <summary>
     /// Gets the object at the specified index from the specified index.
     /// </summary>
-    /// <param key="objects">The objects to consider.</param>
-    /// <param key="index">The index to consider.</param>
+    /// <param name="converter">The converter parameter.</param>
+    /// <param name="objects">The objects to consider.</param>
+    /// <param name="index">The index to consider.</param>
     /// <returns>Returns the normalized string.</returns>
     public static T First<T>(
         this IList<object> objects,
@@ -84,10 +85,11 @@ public static partial class ObjectHelper
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="type"></param>
+    /// <param name="obj">The obj parameter.</param>
+    /// <param name="type"></param>
     /// <returns></returns>
     public static object[] ToObjectArray(this object obj)
-        => obj.ToObjectList()?.ToArray() ?? Array.Empty<object>();
+        => obj.ToObjectList()?.ToArray() ?? [];
 
     /// <summary>
     /// Converts an object to a list of objects. If the object is not a list, returns a list containing it.
@@ -105,7 +107,7 @@ public static partial class ObjectHelper
         {
             try
             {
-                return enumerable.Cast<object>().ToList();
+                return [.. enumerable.Cast<object>()];
             }
             catch
             {
@@ -117,7 +119,7 @@ public static partial class ObjectHelper
             }
         }
 
-        return new List<object> { obj };
+        return [obj];
     }
 
     /// <summary>

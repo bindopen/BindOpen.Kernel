@@ -11,8 +11,8 @@ namespace BindOpen.Scoping.Functions
     /// <summary>
     /// This class represents a function definition DTO.
     /// </summary>
-    [XmlType("FunctionDefinition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "scriptWord.definition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+    [XmlType("FunctionDefinition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+    [XmlRoot(ElementName = "scriptWord.definition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
     public class FunctionDefinitionDto : ExtensionDefinitionDto
     {
         // ------------------------------------------

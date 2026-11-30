@@ -17,31 +17,20 @@ namespace BindOpen.Scoping;
 /// It scans assemblies from various sources (Memory, File System) to discover 
 /// and register extension definitions.
 /// </remarks>
-internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLoader
+/// <remarks>
+/// Initializes a new instance of the <see cref="BdoExtensionStoreLoader"/> class.
+/// </remarks>
+/// <param name="appDomain">The application domain to use for loading.</param>
+/// <param name="store">The destination extension store.</param>
+/// <param name="loadOptions">The options guiding the loading process.</param>
+internal partial class BdoExtensionStoreLoader(
+    AppDomain appDomain,
+    IBdoExtensionStore store,
+    IExtensionLoadOptions loadOptions) : BdoObject, IBdoExtensionStoreLoader
 {
-    private readonly AppDomain _appDomain;
-    private readonly IBdoExtensionStore _store;
-    private readonly IExtensionLoadOptions _loadOptions;
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="BdoExtensionStoreLoader"/> class.
-    /// </summary>
-    /// <param name="appDomain">The application domain to use for loading.</param>
-    /// <param name="store">The destination extension store.</param>
-    /// <param name="loadOptions">The options guiding the loading process.</param>
-    public BdoExtensionStoreLoader(
-        AppDomain appDomain,
-        IBdoExtensionStore store,
-        IExtensionLoadOptions loadOptions)
-    {
-        _appDomain = appDomain ?? AppDomain.CurrentDomain;
-        _store = store;
-        _loadOptions = loadOptions ?? new ExtensionLoadOptions();
-    }
+    private readonly AppDomain _appDomain = appDomain ?? AppDomain.CurrentDomain;
+    private readonly IBdoExtensionStore _store = store;
+    private readonly IExtensionLoadOptions _loadOptions = loadOptions ?? new ExtensionLoadOptions();
 
     // ------------------------------------------
     // PUBLIC METHODS
@@ -60,8 +49,8 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
         bool loaded = true;
 
         // Ensure we have at least a default source
-        _loadOptions.Sources ??= new List<(DatasourceKind Kind, string Uri)>();
-        if (!_loadOptions.Sources.Any())
+        _loadOptions.Sources ??= [];
+        if (!(_loadOptions.Sources.Count > 0))
         {
             _loadOptions.AddSource(DatasourceKind.Memory);
         }
@@ -69,7 +58,7 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
         // Resolve assembly references based on the current AppDomain
         _loadOptions.References = _appDomain.GetAssemblyReferences(_loadOptions.References?.ToArray())?.ToList();
 
-        if (_loadOptions.References?.Any() != true)
+        if (!(_loadOptions.References?.Count>0))
         {
             childLog?.AddEvent(BdoEventKinds.Message, "No extension references found to load.");
         }
@@ -165,13 +154,10 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
 
             // Extract package metadata and discover definitions
             var packageDefinition = ExtractPackageDefinition(assembly, null, log);
-            if (packageDefinition != null)
-            {
-                packageDefinition.Alias = reference.Alias;
-            }
+            packageDefinition?.Alias = reference.Alias;
 
             // Recursive loading of dependencies ("Using" references)
-            if (packageDefinition?.UsingAssemblyReferences?.Any() == true)
+            if (packageDefinition?.UsingAssemblyReferences?.Count > 0)
             {
                 foreach (var usingRef in packageDefinition.UsingAssemblyReferences)
                 {
@@ -180,9 +166,9 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
             }
 
             // Load dictionaries for each extension kind
-            var kindsToLoad = _loadOptions.ExtensionKinds?.Any() == true
+            var kindsToLoad = _loadOptions.ExtensionKinds?.Count > 0
                 ? _loadOptions.ExtensionKinds
-                : new[] { BdoExtensionKinds.Connector, BdoExtensionKinds.Entity, BdoExtensionKinds.Function, BdoExtensionKinds.Task };
+                : [BdoExtensionKinds.Connector, BdoExtensionKinds.Entity, BdoExtensionKinds.Function, BdoExtensionKinds.Task];
 
             foreach (var kind in kindsToLoad)
             {

@@ -9,24 +9,24 @@ using System.Collections.Generic;
 namespace BindOpen.Hosting;
 
 /// <summary>
-/// This class represents a options options.
+/// This static class provides extension methods for <see cref="IBdoHostOptions"/>.
 /// </summary>
 public static class BdoHostOptionsExtensions
 {
     // Paths -------------------------------------------
 
     /// <summary>
-    /// Set the root folder.
+    /// Adds a root folder path assignment.
     /// </summary>
-    /// <param key="predicate">The condition that must be satisfied.</param>
-    /// <param key="rootFolderPath">The root folder path.</param>
-    /// <returns>Returns the options option.</returns>
+    /// <param name="predicate">The condition that must be satisfied.</param>
+    /// <param name="rootFolderPath">The root folder path.</param>
+    /// <returns>Returns the options instance.</returns>
     public static T AddRootFolder<T>(this T options, Predicate<IBdoHostOptions> predicate, string rootFolderPath)
         where T : IBdoHostOptions
     {
         if (options != null)
         {
-            options.RootFolderPathAssignments ??= new List<(Predicate<IBdoHostOptions> Predicate, string RootFolderPath)>();
+            options.RootFolderPathAssignments ??= [];
             options.RootFolderPathAssignments.Add((predicate, rootFolderPath));
         }
 
@@ -36,14 +36,14 @@ public static class BdoHostOptionsExtensions
     /// <summary>
     /// Sets the specified root folder path.
     /// </summary>
-    /// <param key="path">The path to consider.</param>
-    /// <returns>Returns this instance.</returns>
+    /// <param name="path">The path to consider.</param>
+    /// <returns>Returns the options instance.</returns>
     public static T SetRootFolder<T>(this T options, string path)
         where T : IBdoHostOptions
     {
         if (options != null)
         {
-            options.RootFolderPathAssignments ??= new List<(Predicate<IBdoHostOptions> Predicate, string RootFolderPath)>();
+            options.RootFolderPathAssignments ??= [];
             options.RootFolderPathAssignments.Add((_ => true, path?.EndingWith(@"\").ToPath()));
         }
 
@@ -54,11 +54,11 @@ public static class BdoHostOptionsExtensions
     // Settings -------------------------------------------
 
     /// <summary>
-    /// Set the specified options options file path.
+    /// Adds the specified configuration file path.
     /// </summary>
-    /// <param key="path">The options file path.</param>
-    /// <param key="isRequired">Indicates whether the options options file is required.</param>
-    /// <returns>Returns the options option.</returns>
+    /// <param name="path">The configuration file path.</param>
+    /// <param name="isRequired">Indicates whether the configuration file is required.</param>
+    /// <returns>Returns the options instance.</returns>
     public static T AddConfigurationFile<T>(
         this T options,
         string path = null,
@@ -78,17 +78,14 @@ public static class BdoHostOptionsExtensions
     // Logs -------------------------------------------
 
     /// <summary>
-    /// Adds the specified logger.
+    /// Sets the logger initialization function.
     /// </summary>
-    /// <param key="initLogger">The logger initialization to consider.</param>
-    /// <returns>Returns the options option.</returns>
+    /// <param name="initLogger">The logger initialization to consider.</param>
+    /// <returns>Returns the options instance.</returns>
     public static T SetLogger<T>(this T options, Func<IBdoHost, IBdoLogger> initLogger)
         where T : IBdoHostOptions
     {
-        if (options != null)
-        {
-            options.LoggerInit = initLogger;
-        }
+        options?.LoggerInit = initLogger;
 
         return options;
     }
@@ -98,7 +95,7 @@ public static class BdoHostOptionsExtensions
     /// <summary>  
     /// The action that is executed when the start of this instance succedes.
     /// </summary>
-    /// <param key="action">The action to execute.</param>
+    /// <param name="action">The action to execute.</param>
     public static T ExecuteOnInitSuccess<T>(this T options, Action<IBdoHost> action)
         where T : IBdoHostOptions
     {
@@ -114,13 +111,13 @@ public static class BdoHostOptionsExtensions
     /// <summary>
     /// The action that is executed when the start of this instance fails.
     /// </summary>
-    /// <param key="action">The action to execute.</param>
+    /// <param name="action">The action to execute.</param>
     public static T ExecuteOnInitFailure<T>(this T options, Action<IBdoHost> action)
         where T : IBdoHostOptions
     {
         if (options != null)
         {
-            options.EventActions ??= new();
+            options.EventActions ??= [];
             options.EventActions.Add((HostBdoEventKinds.OnInitFailure, action));
         }
 
@@ -130,13 +127,13 @@ public static class BdoHostOptionsExtensions
     /// <summary>
     /// The action that is executed when this instance is successfully completed.
     /// </summary>
-    /// <param key="action">The action to execute.</param>
+    /// <param name="action">The action to execute.</param>
     public static T ExecuteOnExecutionSuccess<T>(this T options, Action<IBdoHost> action)
         where T : IBdoHostOptions
     {
         if (options != null)
         {
-            options.EventActions ??= new();
+            options.EventActions ??= [];
             options.EventActions.Add((HostBdoEventKinds.OnExecutionSucess, action));
         }
 
@@ -146,13 +143,13 @@ public static class BdoHostOptionsExtensions
     /// <summary>
     /// The action that is executed when this instance execution fails.
     /// </summary>
-    /// <param key="action">The action to execute.</param>
+    /// <param name="action">The action to execute.</param>
     public static T ExecuteOnExecutionFailure<T>(this T options, Action<IBdoHost> action)
         where T : IBdoHostOptions
     {
         if (options != null)
         {
-            options.EventActions ??= new();
+            options.EventActions ??= [];
             options.EventActions.Add((HostBdoEventKinds.OnExecutionFailure, action));
         }
 
@@ -160,29 +157,27 @@ public static class BdoHostOptionsExtensions
     }
 
     /// <summary>
-    /// Throws an exception when start fails.
+    /// Throws an exception when initialization fails.
     /// </summary>
+    /// <param name="throwException">Indicates whether the exception should be thrown.</param>
+    /// <returns>Returns the options instance.</returns>
     public static T ThrowExceptionOnInitFailure<T>(this T options, bool throwException = false)
         where T : IBdoHostOptions
     {
-        if (options != null)
-        {
-            options.ExecuteOnInitFailure(_ => throw new BdoHostLoadException("BindOpen options failed while loading"));
-        }
+        options?.ExecuteOnInitFailure(_ => throw new BdoHostLoadException("BindOpen options failed while loading"));
 
         return options;
     }
 
     /// <summary>
-    /// Throws an exception when start fails.
+    /// Throws an exception when execution fails.
     /// </summary>
+    /// <param name="throwException">Indicates whether the exception should be thrown.</param>
+    /// <returns>Returns the options instance.</returns>
     public static T ThrowExceptionOnExecutionFailure<T>(this T options, bool throwException = false)
         where T : IBdoHostOptions
     {
-        if (options != null)
-        {
-            options.ExecuteOnExecutionFailure(_ => throw new BdoHostLoadException("BindOpen options failed while loading"));
-        }
+        options?.ExecuteOnExecutionFailure(_ => throw new BdoHostLoadException("BindOpen options failed while loading"));
 
         return options;
     }
@@ -192,7 +187,7 @@ public static class BdoHostOptionsExtensions
     /// <summary>
     /// Adds the data store executing the specified action.
     /// </summary>
-    /// <param key="action">The action to execute on the created data store.</param>
+    /// <param name="action">The action to execute on the created data store.</param>
     public static T AddDepotStore<T>(this T options, Action<IBdoDepotStore> action = null)
         where T : IBdoHostOptions
     {

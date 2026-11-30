@@ -49,7 +49,10 @@ public static partial class IBdoSchemaSetExtensions
     /// <summary>
     /// Adds the specified item.
     /// </summary>
-    /// <param key="items">The items of the item to add.</param>
+    /// <param name="valueType">The valueType parameter.</param>
+    /// <param name="key">The key parameter.</param>
+    /// <param name="set">The set parameter.</param>
+    /// <param name="items">The items of the item to add.</param>
     /// <returns>Returns the new item that has been added.
     /// Returns null if the new item is null or else its name is null.</returns>
     /// <remarks>The new item must have a name.</remarks>
@@ -67,7 +70,8 @@ public static partial class IBdoSchemaSetExtensions
     /// <summary>
     /// Adds a new value to this instance.
     /// </summary>
-    /// <param key="pairs">The value to add.</param>
+    /// <param name="set">The set parameter.</param>
+    /// <param name="pairs">The value to add.</param>
     public static T With<T>(
         this T set,
         params KeyValuePair<string, DataValueTypes>[] pairs)
@@ -81,7 +85,9 @@ public static partial class IBdoSchemaSetExtensions
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param key="text">The text to consider.</param>
+    /// <param name="pairs">The pairs parameter.</param>
+    /// <param name="set">The set parameter.</param>
+    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T With<T>(
         this T set,
@@ -107,10 +113,7 @@ public static partial class IBdoSchemaSetExtensions
         params DataMode[] modes)
         where T : IBdoSchema
     {
-        if (schema != null)
-        {
-            schema.AvailableDataModes = modes;
-        }
+        schema?.AvailableDataModes = modes;
         return schema;
     }
 
@@ -122,10 +125,7 @@ public static partial class IBdoSchemaSetExtensions
         params string[] aliases)
         where T : IBdoSchema
     {
-        if (schema != null)
-        {
-            schema.Aliases = aliases;
-        }
+        schema?.Aliases = aliases;
         return schema;
     }
 
@@ -159,10 +159,7 @@ public static partial class IBdoSchemaSetExtensions
         uint? number = null)
         where T : IBdoSchema
     {
-        if (schema != null)
-        {
-            schema.MaxDataItemNumber = number;
-        }
+        schema?.MaxDataItemNumber = number;
         return schema;
     }
 
@@ -174,10 +171,7 @@ public static partial class IBdoSchemaSetExtensions
         uint number)
         where T : IBdoSchema
     {
-        if (schema != null)
-        {
-            schema.MinDataItemNumber = number;
-        }
+        schema?.MinDataItemNumber = number;
         return schema;
     }
 
@@ -189,10 +183,7 @@ public static partial class IBdoSchemaSetExtensions
         AccessibilityLevels level)
         where T : IBdoSchema
     {
-        if (schema != null)
-        {
-            schema.AccessibilityLevel = level;
-        }
+        schema?.AccessibilityLevel = level;
         return schema;
     }
 
@@ -204,10 +195,7 @@ public static partial class IBdoSchemaSetExtensions
         InheritanceLevels level)
         where T : IBdoSchema
     {
-        if (schema != null)
-        {
-            schema.InheritanceLevel = level;
-        }
+        schema?.InheritanceLevel = level;
         return schema;
     }
 
@@ -219,10 +207,7 @@ public static partial class IBdoSchemaSetExtensions
         string label)
         where T : IBdoSchema
     {
-        if (schema != null)
-        {
-            schema.Label = label;
-        }
+        schema?.Label = label;
         return schema;
     }
 
@@ -234,10 +219,7 @@ public static partial class IBdoSchemaSetExtensions
         LabelFormats label)
         where T : IBdoSchema
     {
-        if (schema != null)
-        {
-            schema.Label = label.GetScript();
-        }
+        schema?.Label = label.GetScript();
         return schema;
     }
 

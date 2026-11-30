@@ -16,7 +16,7 @@ public partial class BdoDefinition : BdoSchemaSet, IBdoDefinition
 
     #region Varibales
 
-    string _preffix = "def_";
+    private readonly string _preffix = "def_";
 
     #endregion
 
@@ -142,7 +142,7 @@ public partial class BdoDefinition : BdoSchemaSet, IBdoDefinition
     {
         _children?.Remove(filter);
 
-        if (isRecursive && _children?.Any() == true)
+        if (isRecursive && _children?.Count > 0)
         {
             foreach (var child in _children)
             {

@@ -16,7 +16,7 @@ public class BdoAssemblyReferenceCollection : List<IBdoAssemblyReference>, IBdoA
     /// <summary>
     /// Instantiates a new instance of the BdoAssemblyReferenceCollection class.
     /// </summary>
-    /// <param key="references">The references to consider.</param>
+    /// <param name="references">The references to consider.</param>
     public BdoAssemblyReferenceCollection(IEnumerable<IBdoAssemblyReference> references = null)
     {
         if (references != null)

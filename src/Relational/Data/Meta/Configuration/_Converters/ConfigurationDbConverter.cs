@@ -8,11 +8,11 @@ namespace BindOpen.Data.Meta;
 public static class ConfigurationDbConverter
 {
     /// <summary>
-    /// Converts a configuration poco of the specified class into a DTO one.
+    /// Converts a configuration poco into a database entity one.
     /// </summary>
-    /// <typeparam name="T">The type of configuration to consider.</typeparam>
-    /// <param key="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The database context to use.</param>
+    /// <returns>The database entity object.</returns>
     public static ConfigurationDb ToDb(
         this IBdoConfiguration poco,
         DataDbContext context)
@@ -25,6 +25,13 @@ public static class ConfigurationDbConverter
         return db;
     }
 
+    /// <summary>
+    /// Updates a configuration database entity from a poco.
+    /// </summary>
+    /// <param name="dbItem">The database entity to update.</param>
+    /// <param name="poco">The poco to consider.</param>
+    /// <param name="context">The database context to use.</param>
+    /// <returns>The updated database entity object.</returns>
     public static ConfigurationDb UpdateFromPoco(
         this ConfigurationDb dbItem,
         IBdoConfiguration poco,
@@ -59,10 +66,9 @@ public static class ConfigurationDbConverter
     }
 
     /// <summary>
-    /// Converts a configuration DTO of the specified class to a poco one.
+    /// Converts a configuration database entity into a poco one.
     /// </summary>
-    /// <typeparam name="T">The type of configuration DTO to consider.</typeparam>
-    /// <param key="db">The DTO to consider.</param>
+    /// <param name="db">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoConfiguration ToPoco(this ConfigurationDb db)
     {
@@ -72,7 +78,7 @@ public static class ConfigurationDbConverter
 
         poco.CreationDate = db.CreationDate;
         poco.LastModificationDate = db.CreationDate;
-        poco.UsedItemIds = db.UsedItemIds == null ? null : db.UsedItemIds.Select(q => q).ToList();
+        poco.UsedItemIds = db.UsedItemIds?.Select(q => q).ToList();
 
         poco
             .WithTitle(db.Title.ToPoco<string>())

@@ -3,12 +3,18 @@ using NUnit.Framework;
 
 namespace BindOpen.Data;
 
-[TestFixture, Order(302)]
+/// <summary>
+/// Verifies that <see cref="IBdoReference"/> instances are correctly persisted to the relational database.
+/// </summary>
+[TestFixture]
 public class ReferenceDbTests
 {
     private BdoReferenceTests _dataTests;
     private BdoScopingReferenceTests _scopingTests;
 
+    /// <summary>
+    /// Performs one-time setup before any tests in this fixture are executed.
+    /// </summary>
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
@@ -19,7 +25,10 @@ public class ReferenceDbTests
         _scopingTests.OneTimeSetUp();
     }
 
-    [Test, Order(1)]
+    /// <summary>
+    /// Inserts a reference and verifies the stored value matches the original.
+    /// </summary>
+    [Test]
     public void InsertTest()
     {
         if (_dataTests._reference == null)
@@ -37,7 +46,10 @@ public class ReferenceDbTests
         Assert.That(reference.IsDeepEqual(referenceDb) == true, "Bad item storage");
     }
 
-    [Test, Order(2)]
+    /// <summary>
+    /// Updates a reference and verifies the persisted value matches the updated original.
+    /// </summary>
+    [Test]
     public void Update2Test()
     {
         if (_dataTests._reference == null)
@@ -59,7 +71,10 @@ public class ReferenceDbTests
         Assert.That(reference.IsDeepEqual(referenceDb) == true, "Bad item storage");
     }
 
-    [Test, Order(3)]
+    /// <summary>
+    /// Updates a reference a second time and verifies the persisted value.
+    /// </summary>
+    [Test]
     public void Update3Test()
     {
         if (_dataTests._reference == null)
@@ -82,7 +97,10 @@ public class ReferenceDbTests
         Assert.That(reference.IsDeepEqual(referenceDb) == true, "Bad item storage");
     }
 
-    [Test, Order(4)]
+    /// <summary>
+    /// Deletes a reference and verifies it is removed from the database.
+    /// </summary>
+    [Test]
     public void DeleteTest()
     {
         if (_dataTests._reference == null)

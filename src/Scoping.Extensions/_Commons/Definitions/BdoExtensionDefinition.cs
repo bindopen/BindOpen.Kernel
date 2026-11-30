@@ -5,29 +5,24 @@ namespace BindOpen.Scoping;
 /// <summary>
 /// This class represents the definition of BindOpen extension item.
 /// </summary>
-public abstract class BdoExtensionDefinition : BdoDefinition,
+/// <remarks>
+/// Instantiates a new instance of the BdoExtensionDefinition class.
+/// </remarks>
+/// <param name="name">The name to consider.</param>
+/// <param name="preffix">The preffix to consider.</param>
+/// <param name="extensionDefinition">The extensition definition to consider.</param>
+public abstract class BdoExtensionDefinition(
+    string name,
+    string preffix,
+    IBdoPackageDefinition extensionDefinition) : BdoDefinition(name, preffix),
     IBdoExtensionDefinition
 {
     // --------------------------------------------------
     // CONSTRUCTORS
     // --------------------------------------------------
 
-    #region Constructors
 
-    /// <summary>
-    /// Instantiates a new instance of the BdoExtensionDefinition class.
-    /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="preffix">The preffix to consider.</param>
-    /// <param key="extensionDefinition">The extensition definition to consider.</param>
-    protected BdoExtensionDefinition(
-        string name,
-        string preffix,
-        IBdoPackageDefinition extensionDefinition)
-        : base(name, preffix)
-    {
-        PackageDefinition = extensionDefinition;
-    }
+    #region Constructors
 
     #endregion
 
@@ -40,7 +35,7 @@ public abstract class BdoExtensionDefinition : BdoDefinition,
     /// <summary>
     /// The library of this instance.
     /// </summary>        
-    public IBdoPackageDefinition PackageDefinition { get; set; }
+    public IBdoPackageDefinition PackageDefinition { get; set; } = extensionDefinition;
 
     /// <summary>
     /// The unique ID of this instance.

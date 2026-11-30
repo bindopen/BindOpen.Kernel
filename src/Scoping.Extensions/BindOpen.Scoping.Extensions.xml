@@ -43,7 +43,7 @@
             <summary>
             Disposes this instance. 
             </summary>
-            <param key="isDisposing">Indicates whether this instance is disposing</param>
+            <param name="isDisposing">Indicates whether this instance is disposing</param>
         </member>
         <member name="T:BindOpen.Scoping.Connectors.BdoConnector">
             <summary>
@@ -69,24 +69,32 @@
             <summary>
             Creates a new connection.
             </summary>
-            <param key="log">The log to consider.</param>
+            <param name="log">The log to consider.</param>
         </member>
         <member name="T:BindOpen.Scoping.Connectors.BdoConnectorDefinition">
             <summary>
             This class represents a DTO connector definition.
             </summary>
+            <remarks>
+            Instantiates a new instance of the ConnectorDefinition class.
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="extensionDefinition">The extensition definition to consider.</param>
+        </member>
+        <member name="M:BindOpen.Scoping.Connectors.BdoConnectorDefinition.#ctor(System.String,BindOpen.Scoping.IBdoPackageDefinition)">
+            <summary>
+            This class represents a DTO connector definition.
+            </summary>
+            <remarks>
+            Instantiates a new instance of the ConnectorDefinition class.
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="extensionDefinition">The extensition definition to consider.</param>
         </member>
         <member name="P:BindOpen.Scoping.Connectors.BdoConnectorDefinition.DatasourceKind">
             <summary>
             Data source kind of this instance.
             </summary>
-        </member>
-        <member name="M:BindOpen.Scoping.Connectors.BdoConnectorDefinition.#ctor(System.String,BindOpen.Scoping.IBdoPackageDefinition)">
-            <summary>
-            Instantiates a new instance of the ConnectorDefinition class.
-            </summary>
-            <param key="name">The name to consider.</param>
-            <param key="extensionDefinition">The extensition definition to consider.</param>
         </member>
         <member name="M:BindOpen.Scoping.Connectors.BdoConnectorDefinition.Key">
             <summary>
@@ -113,20 +121,20 @@
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <returns>Returns the created connector.</returns>
         </member>
         <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <typeparam name="T">The connector class to return.</typeparam>
             <returns>Returns the created connector.</returns>
         </member>
@@ -134,10 +142,10 @@
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <typeparam name="T">The connector class to return.</typeparam>
             <returns>Returns the created connector.</returns>
         </member>
@@ -145,10 +153,10 @@
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <typeparam name="T">The connector class to return.</typeparam>
             <returns>Returns the created connector.</returns>
         </member>
@@ -156,10 +164,10 @@
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <typeparam name="T">The connector class to return.</typeparam>
             <returns>Returns the created connector.</returns>
         </member>
@@ -167,8 +175,8 @@
             <summary>
             Creates a new connected service.
             </summary>
-            <param key="scope"></param>
-            <param key="connector"></param>
+            <param name="scope"></param>
+            <param name="connector"></param>
             <typeparam name="T"></typeparam>
             <returns>Returns the log of the operation.</returns>
         </member>
@@ -176,23 +184,23 @@
             <summary>
             Creates a connector using the specified data module and connector unique name.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The connector config to consider.</param>
-            <param key="log">The log of execution to consider.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The connector config to consider.</param>
+            <param name="log">The log of execution to consider.</param>
             <returns>Returns True if the connector has been opened. False otherwise.</returns>
         </member>
         <member name="M:BindOpen.Scoping.BdoConnectorExtensions.WithConnectionString``1(``0,System.String)">
             <summary>
             Creates a new literal exp into auto mode.
             </summary>
-            <param key="text">The script text to consider.</param>
+            <param name="text">The script text to consider.</param>
             <returns>Returns the script exp.</returns>
         </member>
         <member name="M:BindOpen.Scoping.BdoConnectorExtensions.GetConnectionString``1(``0)">
             <summary>
             Creates a new literal exp into auto mode.
             </summary>
-            <param key="text">The script text to consider.</param>
+            <param name="text">The script text to consider.</param>
             <returns>Returns the script exp.</returns>
         </member>
         <member name="T:BindOpen.Scoping.BdoConnectorDefinitionExtensions">
@@ -200,12 +208,19 @@
             This class represents a connection service.
             </summary>
         </member>
+        <member name="M:BindOpen.Scoping.BdoConnectorDefinitionExtensions.UpdateFrom(BindOpen.Scoping.Connectors.IBdoConnectorDefinition,System.Type)">
+            <summary>
+            Updates this instance with the definition of the specified type.
+            </summary>
+            <param name="definition">The definition to update.</param>
+            <param name="type">The type to consider.</param>
+        </member>
         <member name="M:BindOpen.Scoping.BdoConnectorDefinitionExtensions.Update(BindOpen.Scoping.Connectors.IBdoConnectorDefinition,BindOpen.Scoping.Connectors.IBdoConnectorDefinition)">
             <summary>
             Updates this instance with the specified attribute information.
             </summary>
-            <param key="definition">The definition to consider.</param>
-            <param key="attribute">The attribute to consider.</param>
+            <param name="definition">The definition to consider.</param>
+            <param name="attribute">The attribute to consider.</param>
         </member>
         <member name="T:BindOpen.Scoping.Entities.BdoEntity">
             <summary>
@@ -221,6 +236,21 @@
             <summary>
             This class represents the entity definition.
             </summary>
+            <remarks>
+            Instantiates a new instance of the EntityDefinition class.
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="extensionDefinition">The extensition definition to consider.</param>
+        </member>
+        <member name="M:BindOpen.Scoping.Entities.BdoEntityDefinition.#ctor(System.String,BindOpen.Scoping.IBdoPackageDefinition,System.String)">
+            <summary>
+            This class represents the entity definition.
+            </summary>
+            <remarks>
+            Instantiates a new instance of the EntityDefinition class.
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="extensionDefinition">The extensition definition to consider.</param>
         </member>
         <member name="P:BindOpen.Scoping.Entities.BdoEntityDefinition.ClassReference">
             <summary>
@@ -236,13 +266,6 @@
             <summary>
             
             </summary>
-        </member>
-        <member name="M:BindOpen.Scoping.Entities.BdoEntityDefinition.#ctor(System.String,BindOpen.Scoping.IBdoPackageDefinition,System.String)">
-            <summary>
-            Instantiates a new instance of the EntityDefinition class.
-            </summary>
-            <param key="name">The name to consider.</param>
-            <param key="extensionDefinition">The extensition definition to consider.</param>
         </member>
         <member name="M:BindOpen.Scoping.Entities.BdoEntityDefinition.Key">
             <summary>
@@ -269,20 +292,20 @@
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <returns>Returns the created entity.</returns>
         </member>
         <member name="M:BindOpen.Scoping.BdoEntityExtensions.CreateEntity(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <typeparam name="T">The connector class to return.</typeparam>
             <returns>Returns the created connector.</returns>
         </member>
@@ -290,10 +313,10 @@
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <typeparam name="T">The entity class to return.</typeparam>
             <returns>Returns the created entity.</returns>
         </member>
@@ -301,10 +324,10 @@
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <typeparam name="T">The connector class to return.</typeparam>
             <returns>Returns the created connector.</returns>
         </member>
@@ -313,29 +336,99 @@
             This class represents an application 
             </summary>
         </member>
+        <member name="M:BindOpen.Scoping.BdoEntityDefinitionExtensions.UpdateFrom(BindOpen.Scoping.Entities.IBdoEntityDefinition,System.Type)">
+            <summary>
+            Updates this instance with the definition of the specified type.
+            </summary>
+            <param name="definition">The definition to update.</param>
+            <param name="type">The type to consider.</param>
+        </member>
         <member name="M:BindOpen.Scoping.BdoEntityDefinitionExtensions.Update``1(``0,BindOpen.Scoping.Entities.IBdoEntityDefinition)">
             <summary>
             Updates this instance with the specified attribute information.
             </summary>
-            <param key="definition">The definition to consider.</param>
-            <param key="attribute">The attribute to consider.</param>
+            <param name="definition">The definition to consider.</param>
+            <param name="attribute">The attribute to consider.</param>
         </member>
         <member name="T:BindOpen.Scoping.BdoFunctionExtensions">
             <summary>
             This class represents an application 
             </summary>
         </member>
+        <member name="M:BindOpen.Scoping.BdoFunctionExtensions.CallFunction(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Calls the function with the specified name using the provided parameters.
+            </summary>
+            <param name="scope">The scope in which the function is invoked.</param>
+            <param name="functionName">The name of the function to call.</param>
+            <param name="paramSet">The parameters to pass to the function.</param>
+            <param name="varSet">The variables to pass to the function.</param>
+            <param name="log">The log to report events to.</param>
+            <returns>Returns the result returned by the function.</returns>
+        </member>
+        <member name="M:BindOpen.Scoping.BdoFunctionExtensions.CallFunction``1(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet)">
+            <summary>
+            Calls the function with the specified name and returns a strongly-typed result.
+            </summary>
+            <typeparam name="T">The type of the expected result.</typeparam>
+            <param name="scope">The scope in which the function is invoked.</param>
+            <param name="functionName">The name of the function to call.</param>
+            <param name="paramSet">The parameters to pass to the function.</param>
+            <param name="metaSet">The variables to pass to the function.</param>
+            <returns>Returns the strongly-typed result of the function.</returns>
+        </member>
+        <member name="M:BindOpen.Scoping.BdoFunctionExtensions.CallFunction(BindOpen.Scoping.IBdoScope,BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Calls the function represented by the specified script word.
+            </summary>
+            <param name="scope">The scope in which the function is invoked.</param>
+            <param name="word">The script word that represents the function.</param>
+            <param name="varSet">The variables to pass to the function.</param>
+            <param name="log">The log to report events to.</param>
+            <returns>Returns the result returned by the function.</returns>
+        </member>
+        <member name="M:BindOpen.Scoping.BdoFunctionExtensions.CallFunction``1(BindOpen.Scoping.IBdoScope,BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Calls the function represented by the specified script word and returns a strongly-typed result.
+            </summary>
+            <typeparam name="T">The type of the expected result.</typeparam>
+            <param name="scope">The scope in which the function is invoked.</param>
+            <param name="word">The script word that represents the function.</param>
+            <param name="varSet">The variables to pass to the function.</param>
+            <param name="log">The log to report events to.</param>
+            <returns>Returns the strongly-typed result of the function.</returns>
+        </member>
         <member name="M:BindOpen.Scoping.BdoFunctionExtensions.GetFunctionDefinitionsWithName(BindOpen.Scoping.IBdoScope,System.String,System.Boolean)">
             <summary>
             Returns the word definitions with the specified name.
             </summary>
-            <param key="name">The name of the script words to return.</param>
-            <param key="parentDefinition">The parent definition.</param>
+            <param name="name">The name of the script words to return.</param>
+            <param name="parentDefinition">The parent definition.</param>
             <returns>The script words with the specified name.</returns>
         </member>
         <member name="T:BindOpen.Scoping.Functions.BdoFunctionDefinition">
             <summary>
             This class represents a function definition.
+            </summary>
+            <remarks>
+            Instantiates a new instance of the FunctionDefinition class. 
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="extensionDefinition">The extensition definition to consider.</param>
+        </member>
+        <member name="M:BindOpen.Scoping.Functions.BdoFunctionDefinition.#ctor(System.String,BindOpen.Scoping.IBdoPackageDefinition,System.String)">
+            <summary>
+            This class represents a function definition.
+            </summary>
+            <remarks>
+            Instantiates a new instance of the FunctionDefinition class. 
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="extensionDefinition">The extensition definition to consider.</param>
+        </member>
+        <member name="P:BindOpen.Scoping.Functions.BdoFunctionDefinition.AdditionalSchemas">
+            <summary>
+            Gets or sets the additional schemas associated with this function definition.
             </summary>
         </member>
         <member name="P:BindOpen.Scoping.Functions.BdoFunctionDefinition.ParentDataType">
@@ -368,13 +461,6 @@
             
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Functions.BdoFunctionDefinition.#ctor(System.String,BindOpen.Scoping.IBdoPackageDefinition,System.String)">
-            <summary>
-            Instantiates a new instance of the FunctionDefinition class. 
-            </summary>
-            <param key="name">The name to consider.</param>
-            <param key="extensionDefinition">The extensition definition to consider.</param>
-        </member>
         <member name="T:BindOpen.Scoping.Functions.BdoFunctionDictionary">
             <summary>
             This class represents a DTO function dico.
@@ -390,12 +476,19 @@
             This class represents an application 
             </summary>
         </member>
+        <member name="M:BindOpen.Scoping.BdoFunctionDefinitionExtensions.UpdateFrom(BindOpen.Scoping.Functions.IBdoFunctionDefinition,System.Reflection.MemberInfo)">
+            <summary>
+            Updates this instance with the information of the specified member.
+            </summary>
+            <param name="definition">The definition to update.</param>
+            <param name="info">The member information to consider.</param>
+        </member>
         <member name="M:BindOpen.Scoping.BdoFunctionDefinitionExtensions.Update(BindOpen.Scoping.Functions.IBdoFunctionDefinition,BindOpen.Scoping.Functions.IBdoFunctionDefinition)">
             <summary>
             Updates this instance with the specified attribute information.
             </summary>
-            <param key="definition">The definition to consider.</param>
-            <param key="attribute">The attribute to consider.</param>
+            <param name="definition">The definition to consider.</param>
+            <param name="attribute">The attribute to consider.</param>
         </member>
         <member name="T:BindOpen.Scoping.Tasks.BdoTask">
             <summary>
@@ -411,20 +504,20 @@
             <summary>
             Executes this instance.
             </summary>
-            <param key="log">The log to consider.</param>
-            <param key="scope">The scope to consider.</param>
-            <param key="metaSet">The variable element set to use for execution.</param>
-            <param key="runtimeMode">The runtime mode to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="metaSet">The variable element set to use for execution.</param>
+            <param name="runtimeMode">The runtime mode to consider.</param>
             <returns>Returns the output value of the execution.</returns>
         </member>
         <member name="M:BindOpen.Scoping.Tasks.BdoTask.Execute(System.Threading.CancellationToken,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.RuntimeModes,BindOpen.Logging.IBdoLog)">
             <summary>
             Executes this instance.
             </summary>
-            <param key="log">The log to consider.</param>
-            <param key="scope">The scope to consider.</param>
-            <param key="metaSet">The variable element set to use for execution.</param>
-            <param key="runtimeMode">The runtime mode to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="metaSet">The variable element set to use for execution.</param>
+            <param name="runtimeMode">The runtime mode to consider.</param>
             <returns>Returns the output value of the execution.</returns>
         </member>
         <member name="T:BindOpen.Scoping.Tasks.BdoTaskDefinition">
@@ -432,6 +525,22 @@
             This class represents a task definition.
             </summary>
             <seealso cref="T:BindOpen.Data.Meta.BdoConfiguration"/>
+            <remarks>
+            Instantiates a new instance of the TaskDefinition class. 
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="extensionDefinition">The extensition definition to consider.</param>
+        </member>
+        <member name="M:BindOpen.Scoping.Tasks.BdoTaskDefinition.#ctor(System.String,BindOpen.Scoping.IBdoPackageDefinition)">
+            <summary>
+            This class represents a task definition.
+            </summary>
+            <seealso cref="T:BindOpen.Data.Meta.BdoConfiguration"/>
+            <remarks>
+            Instantiates a new instance of the TaskDefinition class. 
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="extensionDefinition">The extensition definition to consider.</param>
         </member>
         <member name="P:BindOpen.Scoping.Tasks.BdoTaskDefinition.ClassReference">
             <summary>
@@ -458,13 +567,6 @@
             The runtime type of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Tasks.BdoTaskDefinition.#ctor(System.String,BindOpen.Scoping.IBdoPackageDefinition)">
-            <summary>
-            Instantiates a new instance of the TaskDefinition class. 
-            </summary>
-            <param key="name">The name to consider.</param>
-            <param key="extensionDefinition">The extensition definition to consider.</param>
-        </member>
         <member name="M:BindOpen.Scoping.Tasks.BdoTaskDefinition.Key">
             <summary>
             Returns the key of this instance.
@@ -475,25 +577,32 @@
             <summary>
             Repairs this instance basing on the specified definition task.
             </summary>
-            <param key="taskDefinition">The definition task to consider.</param>
+            <param name="taskDefinition">The definition task to consider.</param>
         </member>
         <member name="M:BindOpen.Scoping.Tasks.BdoTaskDefinition.Dispose(System.Boolean)">
             <summary>
             Disposes this instance. 
             </summary>
-            <param key="isDisposing">Indicates whether this instance is disposing</param>
+            <param name="isDisposing">Indicates whether this instance is disposing</param>
         </member>
         <member name="T:BindOpen.Scoping.Tasks.BdoTaskDefinitionExtensions">
             <summary>
             This class represents an application 
             </summary>
         </member>
+        <member name="M:BindOpen.Scoping.Tasks.BdoTaskDefinitionExtensions.UpdateFrom(BindOpen.Scoping.Tasks.IBdoTaskDefinition,System.Type)">
+            <summary>
+            Updates this instance with the definition of the specified type.
+            </summary>
+            <param name="definition">The definition to update.</param>
+            <param name="type">The type to consider.</param>
+        </member>
         <member name="M:BindOpen.Scoping.Tasks.BdoTaskDefinitionExtensions.Update(BindOpen.Scoping.Tasks.IBdoTaskDefinition,BindOpen.Scoping.Tasks.IBdoTaskDefinition)">
             <summary>
             Updates this instance with the specified attribute information.
             </summary>
-            <param key="definition">The definition to consider.</param>
-            <param key="attribute">The attribute to consider.</param>
+            <param name="definition">The definition to consider.</param>
+            <param name="attribute">The attribute to consider.</param>
         </member>
         <member name="T:BindOpen.Scoping.Tasks.BdoTaskDictionary">
             <summary>
@@ -514,20 +623,20 @@
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <returns>Returns the created task.</returns>
         </member>
         <member name="M:BindOpen.Scoping.BdoTaskExtensions.CreateTask(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <typeparam name="T">The connector class to return.</typeparam>
             <returns>Returns the created connector.</returns>
         </member>
@@ -535,10 +644,10 @@
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <typeparam name="T">The task class to return.</typeparam>
             <returns>Returns the created task.</returns>
         </member>
@@ -546,10 +655,10 @@
             <summary>
             Creates the instance of the specified definition.
             </summary>
-            <param key="scope">The scope to consider.</param>
-            <param key="config">The config to consider.</param>
-            <param key="log">The log to consider.</param>
-            <param key="varSet">The variable element set to use.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="log">The log to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
             <typeparam name="T">The connector class to return.</typeparam>
             <returns>Returns the created connector.</returns>
         </member>
@@ -582,14 +691,23 @@
             <summary>
             This class represents the definition of BindOpen extension item.
             </summary>
+            <remarks>
+            Instantiates a new instance of the BdoExtensionDefinition class.
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="preffix">The preffix to consider.</param>
+            <param name="extensionDefinition">The extensition definition to consider.</param>
         </member>
         <member name="M:BindOpen.Scoping.BdoExtensionDefinition.#ctor(System.String,System.String,BindOpen.Scoping.IBdoPackageDefinition)">
             <summary>
-            Instantiates a new instance of the BdoExtensionDefinition class.
+            This class represents the definition of BindOpen extension item.
             </summary>
-            <param key="name">The name to consider.</param>
-            <param key="preffix">The preffix to consider.</param>
-            <param key="extensionDefinition">The extensition definition to consider.</param>
+            <remarks>
+            Instantiates a new instance of the BdoExtensionDefinition class.
+            </remarks>
+            <param name="name">The name to consider.</param>
+            <param name="preffix">The preffix to consider.</param>
+            <param name="extensionDefinition">The extensition definition to consider.</param>
         </member>
         <member name="P:BindOpen.Scoping.BdoExtensionDefinition.PackageDefinition">
             <summary>
@@ -635,8 +753,8 @@
             <summary>
             Updates this instance with the specified attribute information.
             </summary>
-            <param key="definition">The definition to consider.</param>
-            <param key="attribute">The attribute to consider.</param>
+            <param name="definition">The definition to consider.</param>
+            <param name="attribute">The attribute to consider.</param>
         </member>
         <member name="T:BindOpen.Scoping.BdoExtensionGroup">
             <summary>
@@ -657,7 +775,7 @@
             <summary>
             Returns the group with the specified name.
             </summary>
-            <param key="name">The name of the sub group to return.</param>
+            <param name="name">The name of the sub group to return.</param>
             <returns>Returns the sub group with the specified name.</returns>
         </member>
         <member name="P:BindOpen.Scoping.BdoExtensionGroup.CreationDate">
@@ -755,7 +873,7 @@
             <summary>
             Disposes this instance. 
             </summary>
-            <param key="isDisposing">Indicates whether this instance is disposing</param>
+            <param name="isDisposing">Indicates whether this instance is disposing</param>
         </member>
         <member name="M:BindOpen.Scoping.BdoPackageDefinition.Key">
             <summary>
@@ -843,139 +961,309 @@
             This class represents a data element set.
             </summary>
         </member>
+        <member name="M:BindOpen.Scoping.ExtensionLoadOptionsExtensions.AddAssemblies``1(``0,BindOpen.Data.Assemblies.IBdoAssemblyReference[])">
+            <summary>
+            Adds one or more assembly references to this instance.
+            </summary>
+            <typeparam name="T">The type of the extension load options.</typeparam>
+            <param name="obj">The extension load options to update.</param>
+            <param name="references">The assembly references to add.</param>
+            <returns>Returns the updated extension load options.</returns>
+        </member>
+        <member name="M:BindOpen.Scoping.ExtensionLoadOptionsExtensions.AddAssemblyFrom``1(BindOpen.Scoping.IExtensionLoadOptions,System.String)">
+            <summary>
+            Adds a reference to the assembly that contains the specified type.
+            </summary>
+            <typeparam name="Q">The type used to resolve the target assembly.</typeparam>
+            <param name="options">The extension load options to update.</param>
+            <param name="referenceAlias">The alias to assign to the new reference.</param>
+            <returns>Returns the updated extension load options.</returns>
+        </member>
+        <member name="M:BindOpen.Scoping.ExtensionLoadOptionsExtensions.AddAllAssemblies``1(``0)">
+            <summary>
+            Adds a reference to all the currently loaded assemblies.
+            </summary>
+            <typeparam name="T">The type of the extension load options.</typeparam>
+            <param name="obj">The extension load options to update.</param>
+            <returns>Returns the updated extension load options.</returns>
+        </member>
+        <member name="M:BindOpen.Scoping.ExtensionLoadOptionsExtensions.AddClassFrom``1(BindOpen.Scoping.IExtensionLoadOptions,System.String)">
+            <summary>
+            Adds a reference to the type of the specified class.
+            </summary>
+            <typeparam name="Q">The type of the class to reference.</typeparam>
+            <param name="options">The extension load options to update.</param>
+            <param name="referenceAlias">The alias to assign to the new reference.</param>
+            <returns>Returns the updated extension load options.</returns>
+        </member>
         <member name="T:BindOpen.Scoping.BdoExtensions">
             <summary>
             This static class provides methods to handle configs.
             </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.BdoExtensions.ToMeta(BindOpen.Scoping.IBdoExtension,BindOpen.Scoping.IBdoScope,System.String,System.Boolean)">
+            <summary>
+            Converts the specified extension to a metadata object.
+            </summary>
+            <param name="extension">The extension to consider.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="name">The name to assign.</param>
+            <param name="onlyMetaAttributes">If <c>true</c>, only metadata attributes are copied; otherwise all properties are included.</param>
+            <returns>Returns the metadata object built from the extension.</returns>
         </member>
         <member name="T:BindOpen.Scoping.IBdoScopedExtensions">
             <summary>
             This static class provides methods to create extension items.
             </summary>
         </member>
+        <member name="M:BindOpen.Scoping.IBdoScopedExtensions.CreateScoped``1(BindOpen.Scoping.IBdoScope)">
+            <summary>
+            Creates a new scoped instance in the specified scope.
+            </summary>
+            <typeparam name="T">The type of the scoped instance to create.</typeparam>
+            <param name="scope">The scope in which the instance is created.</param>
+            <returns>Returns the newly created scoped instance.</returns>
+        </member>
         <member name="T:BindOpen.Data.Meta.BdoTaskExtensions_Configuration">
             <summary>
             This class represents an application 
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.Properties(BindOpen.Data.Meta.IBdoMetaSet)">
+            <summary>
+            Gets the properties from the specified set.
+            </summary>
+            <param name="set">The set to consider.</param>
+            <returns>Returns the properties from the set.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.Inputs(BindOpen.Data.Meta.IBdoMetaSet)">
+            <summary>
+            Gets the inputs from the specified set.
+            </summary>
+            <param name="set">The set to consider.</param>
+            <returns>Returns the inputs from the set.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.Outputs(BindOpen.Data.Meta.IBdoMetaSet)">
+            <summary>
+            Gets the outputs from the specified set.
+            </summary>
+            <param name="set">The set to consider.</param>
+            <returns>Returns the outputs from the set.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.IsProperty(BindOpen.Data.Meta.IBdoMetaData)">
+            <summary>
+            Determines whether the specified metadata is a property.
+            </summary>
+            <param name="meta">The metadata to consider.</param>
+            <returns>Returns <c>true</c> if the metadata is a property; otherwise <c>false</c>.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.IsInput(BindOpen.Data.Meta.IBdoMetaData)">
+            <summary>
+            Determines whether the specified metadata is an input.
+            </summary>
+            <param name="meta">The metadata to consider.</param>
+            <returns>Returns <c>true</c> if the metadata is an input; otherwise <c>false</c>.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.IsOutput(BindOpen.Data.Meta.IBdoMetaData)">
+            <summary>
+            Determines whether the specified metadata is an output.
+            </summary>
+            <param name="meta">The metadata to consider.</param>
+            <returns>Returns <c>true</c> if the metadata is an output; otherwise <c>false</c>.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AsProperty(BindOpen.Data.Meta.IBdoMetaData)">
+            <summary>
+            Sets the specified metadata as a property.
+            </summary>
+            <param name="meta">The metadata to consider.</param>
+            <returns>Returns the metadata set as a property.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AsInput(BindOpen.Data.Meta.IBdoMetaData)">
+            <summary>
+            Sets the specified metadata as an input.
+            </summary>
+            <param name="meta">The metadata to consider.</param>
+            <returns>Returns the metadata set as an input.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AsOutput(BindOpen.Data.Meta.IBdoMetaData)">
+            <summary>
+            Sets the specified metadata as an output.
+            </summary>
+            <param name="meta">The metadata to consider.</param>
+            <returns>Returns the metadata set as an output.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.WithProperties``1(``0,BindOpen.Data.Meta.IBdoMetaData[])">
+            <summary>
+            Replaces the properties of the specified object with the specified properties.
+            </summary>
+            <typeparam name="T">The type of the object to consider.</typeparam>
+            <param name="obj">The object to consider.</param>
+            <param name="props">The properties to set.</param>
+            <returns>Returns the object with the properties replaced.</returns>
+        </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.WithProperties``1(``0,System.Collections.Generic.KeyValuePair{System.String,System.Object}[])">
             <summary>
             Adds a new value to this instance.
             </summary>
-            <param key="pairs">The value to add.</param>
+            <param name="pairs">The value to add.</param>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.WithProperties``1(``0,System.ValueTuple{System.String,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.WithProperties``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AddProperties``1(``0,BindOpen.Data.Meta.IBdoMetaData[])">
+            <summary>
+            Adds the specified properties to the specified object.
+            </summary>
+            <typeparam name="T">The type of the object to consider.</typeparam>
+            <param name="obj">The object to consider.</param>
+            <param name="props">The properties to add.</param>
+            <returns>Returns the object with the properties added.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AddProperties``1(``0,System.Collections.Generic.KeyValuePair{System.String,System.Object}[])">
             <summary>
             Adds a new value to this instance.
             </summary>
-            <param key="pairs">The value to add.</param>
+            <param name="pairs">The value to add.</param>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AddProperties``1(``0,System.ValueTuple{System.String,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AddProperties``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.WithInputs``1(``0,BindOpen.Data.Meta.IBdoMetaData[])">
+            <summary>
+            Replaces the inputs of the specified object with the specified inputs.
+            </summary>
+            <typeparam name="T">The type of the object to consider.</typeparam>
+            <param name="obj">The object to consider.</param>
+            <param name="inputs">The inputs to set.</param>
+            <returns>Returns the object with the inputs replaced.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.WithInputs``1(``0,System.Collections.Generic.KeyValuePair{System.String,System.Object}[])">
             <summary>
             Adds a new value to this instance.
             </summary>
-            <param key="pairs">The value to add.</param>
+            <param name="pairs">The value to add.</param>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.WithInputs``1(``0,System.ValueTuple{System.String,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.WithInputs``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AddInputs``1(``0,BindOpen.Data.Meta.IBdoMetaData[])">
+            <summary>
+            Adds the specified inputs to the specified object.
+            </summary>
+            <typeparam name="T">The type of the object to consider.</typeparam>
+            <param name="obj">The object to consider.</param>
+            <param name="inputs">The inputs to add.</param>
+            <returns>Returns the object with the inputs added.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AddInputs``1(``0,System.Collections.Generic.KeyValuePair{System.String,System.Object}[])">
             <summary>
             Adds a new value to this instance.
             </summary>
-            <param key="pairs">The value to add.</param>
+            <param name="pairs">The value to add.</param>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AddInputs``1(``0,System.ValueTuple{System.String,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AddInputs``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.WithOutputs``1(``0,BindOpen.Data.Meta.IBdoMetaData[])">
+            <summary>
+            Replaces the outputs of the specified object with the specified outputs.
+            </summary>
+            <typeparam name="T">The type of the object to consider.</typeparam>
+            <param name="obj">The object to consider.</param>
+            <param name="outputs">The outputs to set.</param>
+            <returns>Returns the object with the outputs replaced.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.WithOutputs``1(``0,System.Collections.Generic.KeyValuePair{System.String,System.Object}[])">
             <summary>
             Adds a new value to this instance.
             </summary>
-            <param key="pairs">The value to add.</param>
+            <param name="pairs">The value to add.</param>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.WithOutputs``1(``0,System.ValueTuple{System.String,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.WithOutputs``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AddOutputs``1(``0,BindOpen.Data.Meta.IBdoMetaData[])">
+            <summary>
+            Adds the specified outputs to the specified object.
+            </summary>
+            <typeparam name="T">The type of the object to consider.</typeparam>
+            <param name="obj">The object to consider.</param>
+            <param name="outputs">The outputs to add.</param>
+            <returns>Returns the object with the outputs added.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AddOutputs``1(``0,System.Collections.Generic.KeyValuePair{System.String,System.Object}[])">
             <summary>
             Adds a new value to this instance.
             </summary>
-            <param key="pairs">The value to add.</param>
+            <param name="pairs">The value to add.</param>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AddOutputs``1(``0,System.ValueTuple{System.String,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoTaskExtensions_Configuration.AddOutputs``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="T:BindOpen.Data.Schema.BdoTaskExtensions_Definition">
@@ -983,124 +1271,241 @@
             This class represents an application 
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.Properties(BindOpen.Data.Objects.ITBdoSet{BindOpen.Data.Schema.IBdoSchema})">
+            <summary>
+            Gets the properties from the specified set.
+            </summary>
+            <param name="set">The set to consider.</param>
+            <returns>Returns the properties from the set.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.Inputs(BindOpen.Data.Objects.ITBdoSet{BindOpen.Data.Schema.IBdoSchema})">
+            <summary>
+            Gets the inputs from the specified set.
+            </summary>
+            <param name="set">The set to consider.</param>
+            <returns>Returns the inputs from the set.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.Outputs(BindOpen.Data.Objects.ITBdoSet{BindOpen.Data.Schema.IBdoSchema})">
+            <summary>
+            Gets the outputs from the specified set.
+            </summary>
+            <param name="set">The set to consider.</param>
+            <returns>Returns the outputs from the set.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.IsProperty(BindOpen.Data.Schema.IBdoSchema)">
+            <summary>
+            Determines whether the specified schema is a property.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <returns>Returns <c>true</c> if the schema is a property; otherwise <c>false</c>.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.IsInput(BindOpen.Data.Schema.IBdoSchema)">
+            <summary>
+            Determines whether the specified schema is an input.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <returns>Returns <c>true</c> if the schema is an input; otherwise <c>false</c>.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.IsOutput(BindOpen.Data.Schema.IBdoSchema)">
+            <summary>
+            Determines whether the specified schema is an output.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <returns>Returns <c>true</c> if the schema is an output; otherwise <c>false</c>.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AsProperty(BindOpen.Data.Schema.IBdoSchema)">
+            <summary>
+            Sets the specified schema as a property.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <returns>Returns the schema set as a property.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AsInput(BindOpen.Data.Schema.IBdoSchema)">
+            <summary>
+            Sets the specified schema as an input.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <returns>Returns the schema set as an input.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AsOutput(BindOpen.Data.Schema.IBdoSchema)">
+            <summary>
+            Sets the specified schema as an output.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <returns>Returns the schema set as an output.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.WithProperties``1(``0,BindOpen.Data.Schema.IBdoSchema[])">
+            <summary>
+            Replaces the properties of the specified set with the specified properties.
+            </summary>
+            <typeparam name="T">The type of the set to consider.</typeparam>
+            <param name="set">The set to consider.</param>
+            <param name="props">The properties to set.</param>
+            <returns>Returns the set with the properties replaced.</returns>
+        </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.WithProperties``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.WithProperties``1(``0,System.Collections.Generic.KeyValuePair{System.String,BindOpen.Data.DataValueTypes}[])">
             <summary>
             Adds a new value to this instance.
             </summary>
-            <param key="pairs">The value to add.</param>
+            <param name="pairs">The value to add.</param>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.WithProperties``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AddProperties``1(``0,BindOpen.Data.Schema.IBdoSchema[])">
+            <summary>
+            Adds the specified properties to the specified set.
+            </summary>
+            <typeparam name="T">The type of the set to consider.</typeparam>
+            <param name="set">The set to consider.</param>
+            <param name="props">The properties to add.</param>
+            <returns>Returns the set with the properties added.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AddProperties``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AddProperties``1(``0,System.Collections.Generic.KeyValuePair{System.String,BindOpen.Data.DataValueTypes}[])">
             <summary>
             Adds a new value to this instance.
             </summary>
-            <param key="pairs">The value to add.</param>
+            <param name="pairs">The value to add.</param>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AddProperties``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.WithInputs``1(``0,BindOpen.Data.Schema.IBdoSchema[])">
+            <summary>
+            Replaces the inputs of the specified set with the specified inputs.
+            </summary>
+            <typeparam name="T">The type of the set to consider.</typeparam>
+            <param name="set">The set to consider.</param>
+            <param name="inputs">The inputs to set.</param>
+            <returns>Returns the set with the inputs replaced.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.WithInputs``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.WithInputs``1(``0,System.Collections.Generic.KeyValuePair{System.String,BindOpen.Data.DataValueTypes}[])">
             <summary>
             Adds a new value to this instance.
             </summary>
-            <param key="pairs">The value to add.</param>
+            <param name="pairs">The value to add.</param>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.WithInputs``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AddInputs``1(``0,BindOpen.Data.Schema.IBdoSchema[])">
+            <summary>
+            Adds the specified inputs to the specified set.
+            </summary>
+            <typeparam name="T">The type of the set to consider.</typeparam>
+            <param name="set">The set to consider.</param>
+            <param name="inputs">The inputs to add.</param>
+            <returns>Returns the set with the inputs added.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AddInputs``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AddInputs``1(``0,System.Collections.Generic.KeyValuePair{System.String,BindOpen.Data.DataValueTypes}[])">
             <summary>
             Adds a new value to this instance.
             </summary>
-            <param key="pairs">The value to add.</param>
+            <param name="pairs">The value to add.</param>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AddInputs``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.WithOutputs``1(``0,BindOpen.Data.Schema.IBdoSchema[])">
+            <summary>
+            Replaces the outputs of the specified set with the specified outputs.
+            </summary>
+            <typeparam name="T">The type of the set to consider.</typeparam>
+            <param name="set">The set to consider.</param>
+            <param name="outputs">The outputs to set.</param>
+            <returns>Returns the set with the outputs replaced.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.WithOutputs``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.WithOutputs``1(``0,System.Collections.Generic.KeyValuePair{System.String,BindOpen.Data.DataValueTypes}[])">
             <summary>
             Adds a new value to this instance.
             </summary>
-            <param key="pairs">The value to add.</param>
+            <param name="pairs">The value to add.</param>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.WithOutputs``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AddOutputs``1(``0,BindOpen.Data.Schema.IBdoSchema[])">
+            <summary>
+            Adds the specified outputs to the specified set.
+            </summary>
+            <typeparam name="T">The type of the set to consider.</typeparam>
+            <param name="set">The set to consider.</param>
+            <param name="outputs">The outputs to add.</param>
+            <returns>Returns the set with the outputs added.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AddOutputs``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AddOutputs``1(``0,System.Collections.Generic.KeyValuePair{System.String,BindOpen.Data.DataValueTypes}[])">
             <summary>
             Adds a new value to this instance.
             </summary>
-            <param key="pairs">The value to add.</param>
+            <param name="pairs">The value to add.</param>
         </member>
         <member name="M:BindOpen.Data.Schema.BdoTaskExtensions_Definition.AddOutputs``1(``0,System.ValueTuple{System.String,BindOpen.Data.DataValueTypes,System.Object}[])">
             <summary>
             Adds a new value to this instance with the specified key and text.
             </summary>
-            <param key="text">The text to consider.</param>
+            <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
         </member>
     </members>

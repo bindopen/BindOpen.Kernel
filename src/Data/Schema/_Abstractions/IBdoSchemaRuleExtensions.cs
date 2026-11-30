@@ -18,10 +18,7 @@ public static partial class IBdoSchemaRuleExtensions
         string resultCode)
         where T : IBdoSchemaRule
     {
-        if (obj != null)
-        {
-            obj.ResultCode = resultCode;
-        }
+        obj?.ResultCode = resultCode;
 
         return obj;
     }
@@ -38,10 +35,7 @@ public static partial class IBdoSchemaRuleExtensions
         object value)
         where T : IBdoSchemaRule
     {
-        if (obj != null)
-        {
-            obj.Value = value;
-        }
+        obj?.Value = value;
 
         return obj;
     }
@@ -58,10 +52,7 @@ public static partial class IBdoSchemaRuleExtensions
         BdoSchemaRuleKinds kind)
         where T : IBdoSchemaRule
     {
-        if (obj != null)
-        {
-            obj.Kind = kind;
-        }
+        obj?.Kind = kind;
 
         return obj;
     }

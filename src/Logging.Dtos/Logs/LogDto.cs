@@ -10,8 +10,8 @@ namespace BindOpen.Logging;
 /// <summary>
 /// This class represents a logger of tasks.
 /// </summary>
-[XmlType("Log", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "log", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("Log", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "log", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class LogDto : IBdoDto
 {
     // ------------------------------------------

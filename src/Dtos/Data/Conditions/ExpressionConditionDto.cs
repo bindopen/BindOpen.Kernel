@@ -5,9 +5,10 @@ namespace BindOpen.Data.Conditions;
 
 /// <summary>
 /// This class represents an expression condition DTO.
+/// An expression condition is evaluated from a single <see cref="ExpressionDto"/>.
 /// </summary>
-[XmlType("ExpressionCondition", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "condition.expression", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("ExpressionCondition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "condition.expression", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class ExpressionConditionDto : ConditionDto
 {
     // ------------------------------------------
@@ -17,7 +18,7 @@ public class ExpressionConditionDto : ConditionDto
     #region Properties
 
     /// <summary>
-    /// The expression of this instance.
+    /// The expression to evaluate for this instance.
     /// </summary>
     [JsonPropertyName("expression")]
     [XmlElement("expression")]
@@ -32,7 +33,7 @@ public class ExpressionConditionDto : ConditionDto
     #region Constructors
 
     /// <summary>
-    /// Instantiates a new instance of the ExpressionConditionDto class.
+    /// Instantiates a new instance of the <see cref="ExpressionConditionDto"/> class.
     /// </summary>
     public ExpressionConditionDto()
     {

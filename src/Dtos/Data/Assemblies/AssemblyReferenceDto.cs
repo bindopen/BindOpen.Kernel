@@ -6,8 +6,8 @@ namespace BindOpen.Data.Assemblies;
 /// <summary>
 /// This class represents an assembly reference DTO.
 /// </summary>
-[XmlType("AssemblyReference", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "assembly", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("AssemblyReference", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "assembly", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class AssemblyReferenceDto : IBdoDto
 {
     // --------------------------------------------------

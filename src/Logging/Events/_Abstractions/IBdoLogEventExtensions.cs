@@ -17,10 +17,7 @@ public static class IBdoLogEventExtensions
         IBdoLog log)
         where T : IBdoLogEvent
     {
-        if (ev != null)
-        {
-            ev.Log = log as IBdoCompleteLog;
-        }
+        ev?.Log = log as IBdoCompleteLog;
 
         return ev;
     }
@@ -36,10 +33,7 @@ public static class IBdoLogEventExtensions
         IBdoCompleteLog parent)
         where T : IBdoLogEvent
     {
-        if (ev != null)
-        {
-            ev.Parent = parent;
-        }
+        ev?.Parent = parent;
 
         return ev;
     }
@@ -56,10 +50,7 @@ public static class IBdoLogEventExtensions
         string resultCode)
         where T : IBdoLogEvent
     {
-        if (ev != null)
-        {
-            ev.ResultCode = resultCode;
-        }
+        ev?.ResultCode = resultCode;
 
         return ev;
     }
@@ -76,10 +67,7 @@ public static class IBdoLogEventExtensions
         string source)
         where T : IBdoLogEvent
     {
-        if (ev != null)
-        {
-            ev.Source = source;
-        }
+        ev?.Source = source;
 
         return ev;
     }
@@ -96,10 +84,7 @@ public static class IBdoLogEventExtensions
         params IBdoLogEventStackTrace[] stackTraces)
         where T : IBdoLogEvent
     {
-        if (ev != null)
-        {
-            ev.StackTraces = stackTraces;
-        }
+        ev?.StackTraces = stackTraces;
 
         return ev;
     }

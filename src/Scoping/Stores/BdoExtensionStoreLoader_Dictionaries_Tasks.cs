@@ -55,27 +55,27 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
             foreach (var prop in properties)
             {
                 // Handle generic properties
-                if (prop.GetCustomAttributes(typeof(BdoPropertyAttribute)).Any())
+                if (prop.GetCustomAttributes<BdoPropertyAttribute>().Any())
                 {
                     var schema = BdoData.NewSchema();
-                    schema.UpdateFrom(prop, typeof(BdoPropertyAttribute));
+                    schema.UpdateFrom<BdoPropertyAttribute>(prop);
                     definition.AddItems(schema);
                 }
 
                 // Handle input specific properties
-                if (prop.GetCustomAttributes(typeof(BdoInputAttribute)).Any())
+                if (prop.GetCustomAttributes<BdoInputAttribute>().Any())
                 {
                     var schema = BdoData.NewSchema();
-                    schema.UpdateFrom(prop, typeof(BdoInputAttribute));
+                    schema.UpdateFrom<BdoInputAttribute>(prop);
                     definition.AddItems(schema);
                 }
 
                 // Handle output specific properties
-                if (prop.GetCustomAttributes(typeof(BdoOutputAttribute)).Any())
+                if (prop.GetCustomAttributes<BdoOutputAttribute>().Any())
                 {
                     definition.Outputs ??= BdoData.NewSchemaSet();
                     var schema = BdoData.NewSchema();
-                    schema.UpdateFrom(prop, typeof(BdoOutputAttribute));
+                    schema.UpdateFrom<BdoOutputAttribute>(prop);
                     definition.Outputs.AddItems(schema);
                 }
             }

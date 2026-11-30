@@ -16,8 +16,9 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data element of the specified kind.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="valueType">The value type to consider.</param>
+    /// <param name="defaultData">The defaultData parameter.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="valueType">The value type to consider.</param>
     public static BdoSchema NewSchema(
         string name = null,
         DataValueTypes valueType = DataValueTypes.Any,
@@ -27,8 +28,8 @@ public static partial class BdoData
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="name"></param>
-    /// <param key="type"></param>
+    /// <param name="name"></param>
+    /// <param name="type"></param>
     /// <returns></returns>
     public static BdoSchema NewSchema(string name, Type type)
         => NewSchema<BdoSchema>(name, type);
@@ -36,8 +37,8 @@ public static partial class BdoData
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="name"></param>
-    /// <param key="type"></param>
+    /// <param name="name"></param>
+    /// <param name="type"></param>
     /// <returns></returns>
     public static BdoSchema NewSchema(Type type)
         => NewSchema<BdoSchema>(null, type);
@@ -47,8 +48,9 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data element of the specified kind.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="valueType">The value type to consider.</param>
+    /// <param name="defaultData">The defaultData parameter.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="valueType">The value type to consider.</param>
     public static T NewSchema<T>(
         string name = null,
         DataValueTypes valueType = DataValueTypes.Any,
@@ -63,6 +65,13 @@ public static partial class BdoData
         return schema;
     }
 
+    /// <summary>
+    /// Creates a schema of the specified type.
+    /// </summary>
+    /// <typeparam name="T">The type of the schema to create.</typeparam>
+    /// <param name="name">The name of the schema, if any.</param>
+    /// <param name="type">The type of the data item expected by the schema.</param>
+    /// <returns>Returns the created schema.</returns>
     public static T NewSchema<T>(
         string name,
         Type type)
@@ -80,8 +89,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data element of the specified kind.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="type">The value type to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="type">The value type to consider.</param>
     public static T NewSchema<T>(
         Type type)
         where T : IBdoSchema, new()
@@ -92,7 +101,8 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
-    /// <param key="specs">The parameters to consider.</param>
+    /// <param name="name">The name.</param>
+    /// <param name="specs">The parameters to consider.</param>
     /// <returns>Return this instance.</returns>
     public static BdoSchema NewSchema(
         string name,
@@ -108,7 +118,7 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
-    /// <param key="specs">The parameters to consider.</param>
+    /// <param name="specs">The parameters to consider.</param>
     /// <returns>Return this instance.</returns>
     public static BdoSchema NewSchema(
         params IBdoSchema[] specs)
@@ -117,7 +127,8 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
-    /// <param key="pairs">The pairs to consider.</param>
+    /// <param name="name">The name.</param>
+    /// <param name="pairs">The pairs to consider.</param>
     /// <returns>Return this instance.</returns>
     public static BdoSchema NewSchema(
         string name,
@@ -133,7 +144,7 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
-    /// <param key="pairs">The pairs to consider.</param>
+    /// <param name="pairs">The pairs to consider.</param>
     /// <returns>Return this instance.</returns>
     public static BdoSchema NewSchema(
         params (string Name, DataValueTypes ValueType)[] pairs)
@@ -145,7 +156,8 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
-    /// <param key="specs">The parameters to consider.</param>
+    /// <param name="name">The name.</param>
+    /// <param name="specs">The parameters to consider.</param>
     /// <returns>Return this instance.</returns>
     public static T NewSchema<T>(
         string name,
@@ -162,7 +174,7 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
-    /// <param key="specs">The parameters to consider.</param>
+    /// <param name="specs">The parameters to consider.</param>
     /// <returns>Return this instance.</returns>
     public static T NewSchema<T>(
         params IBdoSchema[] specs)
@@ -172,7 +184,8 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
-    /// <param key="pairs">The pairs to consider.</param>
+    /// <param name="name">The name.</param>
+    /// <param name="pairs">The pairs to consider.</param>
     /// <returns>Return this instance.</returns>
     public static T NewSchema<T>(
         string name,
@@ -189,7 +202,7 @@ public static partial class BdoData
     /// <summary>
     /// Defines the parameters of this instance.
     /// </summary>
-    /// <param key="pairs">The pairs to consider.</param>
+    /// <param name="pairs">The pairs to consider.</param>
     /// <returns>Return this instance.</returns>
     public static T NewSchema<T>(
         params (string Name, DataValueTypes ValueType)[] pairs)
@@ -201,8 +214,9 @@ public static partial class BdoData
     /// <summary>
     /// Creates a data element of the specified kind.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="type">The value type to consider.</param>
+    /// <param name="schema">The schema to consider.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="type">The value type to consider.</param>
     public static T AsType<T>(
         this T schema,
         Type type)
@@ -223,8 +237,9 @@ public static partial class BdoData
     /// <summary>
     /// Creates a meta data of the specified object.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static Q NewSchemaFrom<T, Q>(
         string name = null,
         bool onlyMetaAttributes = true)
@@ -234,8 +249,9 @@ public static partial class BdoData
     /// <summary>
     /// Creates a meta data of the specified object.
     /// </summary>
-    /// <param key="name">The name to consider.</param>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
+    /// <param name="name">The name to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static IBdoSchema NewSchemaFrom<T>(
         string name = null,
         bool onlyMetaAttributes = true)

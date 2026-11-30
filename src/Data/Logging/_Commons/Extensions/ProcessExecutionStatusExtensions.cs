@@ -37,22 +37,22 @@ public static class ProcessExecutionStatusExtensions
     {
         return state switch
         {
-            ProcessExecutionState.Ended => new List<ProcessExecutionStatus>()
-                {
+            ProcessExecutionState.Ended =>
+                [
                     ProcessExecutionStatus.Completed,
                     ProcessExecutionStatus.NothingDone,
                     ProcessExecutionStatus.Stopped,
                     ProcessExecutionStatus.Stopped_Error,
                     ProcessExecutionStatus.Stopped_Exception,
                     ProcessExecutionStatus.Stopped_User
-                },
-            ProcessExecutionState.Pending => new List<ProcessExecutionStatus>()
-                {
+                ],
+            ProcessExecutionState.Pending =>
+                [
                     ProcessExecutionStatus.Processing,
                     ProcessExecutionStatus.Queueing,
                     ProcessExecutionStatus.Waiting
-                },
-            _ => new List<ProcessExecutionStatus>(),
+                ],
+            _ => [],
         };
     }
 

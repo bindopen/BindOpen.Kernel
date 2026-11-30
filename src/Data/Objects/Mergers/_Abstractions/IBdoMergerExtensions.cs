@@ -39,7 +39,7 @@ public static class IBdoMergerExtensions
             }
         }
 
-        return all ?? new List<string>();
+        return all ?? [];
     }
 
     /// <summary>

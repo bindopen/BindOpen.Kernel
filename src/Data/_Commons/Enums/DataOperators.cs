@@ -7,7 +7,7 @@ namespace BindOpen.Data;
 /// This enumerates the possible data operators.
 /// </summary>
 [Flags]
-[XmlType("DataOperators", Namespace = "https://storage.bindopen.org/xsd/bindopen/kernel")]
+[XmlType("DataOperators", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum DataOperators
 {
     /// <summary>

@@ -34,7 +34,7 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
 
         int count = 0;
 
-        if (connectorTypes.Any())
+        if (connectorTypes?.Count > 0)
         {
             // 2. Extract the connector dictionary resource from the assembly (XML metadata)
             var dictionary = ExtractDictionaryFromAssembly<IBdoConnectorDefinition>(assembly, log);
@@ -53,12 +53,12 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
 
                 // 5. Build schema from property attributes (discovery of configuration parameters)
                 var propertyInfos = type.GetProperties()
-                    .Where(p => p.GetCustomAttributes(typeof(BdoPropertyAttribute)).Any());
+                    .Where(p => p.GetCustomAttributes<BdoPropertyAttribute>().Any());
 
                 foreach (var prop in propertyInfos)
                 {
                     var schema = BdoData.NewSchema();
-                    schema.UpdateFrom(prop, typeof(BdoPropertyAttribute));
+                    schema.UpdateFrom<BdoPropertyAttribute>(prop);
                     definition.AddItems(schema);
                 }
 

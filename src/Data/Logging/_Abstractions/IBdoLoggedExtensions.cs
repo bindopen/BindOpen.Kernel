@@ -17,10 +17,7 @@ public static class IBdoLoggedExtensions
         IBdoLog log)
         where T : IBdoLogged
     {
-        if (logged != null)
-        {
-            logged.Log = log;
-        }
+        logged?.Log = log;
 
         return logged;
     }

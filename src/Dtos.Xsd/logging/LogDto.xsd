@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<xs:schema xmlns="https://storage.bindopen.org/xsd/bindopen/kernel" elementFormDefault="qualified" targetNamespace="https://storage.bindopen.org/xsd/bindopen/kernel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<xs:schema xmlns="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel" elementFormDefault="qualified" targetNamespace="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/DescribedDataItem.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/ProcessExecution.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/Configuration.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/BdoMetaSet.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/Event.xsd" />
-  <xs:include schemaLocation="https://storage.bindopen.org/xsd/bindopen/LogEvent.xsd" />
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/DescribedDataItem.xsd" />
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/ProcessExecution.xsd" />
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/Configuration.xsd" />
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/BdoMetaSet.xsd" />
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/Event.xsd" />
+  <xs:include schemaLocation="https://bindopen.blob.core.windows.net/ress/xsd/bindopen/LogEvent.xsd" />
 
   <xs:complexType name="BdoLog">
     <xs:complexContent mixed="false">

@@ -8,7 +8,7 @@ namespace BindOpen.Hosting.Settings;
 public static class BdoDefaultHostPaths
 {
     /// <summary>
-    /// The default host settings file name
+    /// The default host settings file name.
     /// </summary>
     public static readonly string __DefaultHostConfigFileName = "bindopen.xml";
 

@@ -1,0 +1,814 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BindOpen.Hosting</name>
+    </assembly>
+    <members>
+        <member name="T:BindOpen.Data.Stores.BdoDatasourceDepotExtensions">
+            <summary>
+            This static class provides extension methods for <see cref="T:BindOpen.Data.Stores.IBdoDatasourceDepot"/>.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Stores.BdoDatasourceDepotExtensions.AddFromConnectionStrings``1(``0,Microsoft.Extensions.Configuration.IConfiguration,System.String)">
+            <summary>
+            Adds sources from connection strings.
+            </summary>
+            <param name="depot">The datasource depot to consider.</param>
+            <param name="config">The config to consider.</param>
+            <param name="keyName">The key name to consider.</param>
+        </member>
+        <member name="M:BindOpen.Data.Stores.BdoDatasourceDepotExtensions.AddFromSettings``1(``0,BindOpen.Hosting.Settings.IBdoSettings,System.Object[])">
+            <summary>
+            Adds sources from settings.
+            </summary>
+            <param name="depot">The datasource depot to consider.</param>
+            <param name="settings">The settings to consider.</param>
+            <param name="tokens">The meta tokens to consider.</param>
+        </member>
+        <member name="T:BindOpen.Hosting.BdoHost">
+            <summary>
+            This class represents a BindOpen host, which orchestrates the loading
+            of settings, extensions and data stores at start-up.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHost.#ctor">
+            <summary>
+            Instantiates a new instance of the <see cref="T:BindOpen.Hosting.BdoHost"/> class.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.BdoHost.Options">
+            <summary>
+            The options of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.BdoHost.Logger">
+            <summary>
+            Gets or sets the main logger used by the host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.BdoHost.Loggers">
+            <summary>
+            Gets or sets the collection of loggers used by the host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.BdoHost.State">
+            <summary>
+            Gets the current execution state of the host.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHost.Start">
+            <summary>
+            Starts the application.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHost.Stop">
+            <summary>
+            Indicates the application ends.
+            </summary>
+        </member>
+        <member name="E:BindOpen.Hosting.BdoHost.OnInitSucceeds">
+            <summary>
+            Occurs when the host initialization succeeds.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHost.InitSucceeds">
+            <summary>
+            Indicates that this instance has successfully started.
+            </summary>
+        </member>
+        <member name="E:BindOpen.Hosting.BdoHost.OnInitFails">
+            <summary>
+            Occurs when the host initialization fails.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHost.InitFails">
+            <summary>
+            Indicates that this instance has not successfully started.
+            </summary>
+        </member>
+        <member name="E:BindOpen.Hosting.BdoHost.OnExecutionSucceeds">
+            <summary>
+            Occurs when the host execution succeeds.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHost.ExecutionSucceeds">
+            <summary>
+            Indicates that this instance completes.
+            </summary>
+        </member>
+        <member name="E:BindOpen.Hosting.BdoHost.OnExecutionFails">
+            <summary>
+            Occurs when the host execution fails.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHost.ExecutionFails">
+            <summary>
+            Indicates that this instance fails.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHost.Initialize">
+            <summary>
+            Initializes the host by updating its options,
+            loading settings, extensions and the data store.
+            </summary>
+            <returns>True if the host was initialized successfully; otherwise, false.</returns>
+        </member>
+        <member name="T:BindOpen.Hosting.BdoHostExtensions">
+            <summary>
+            This static class provides extension methods for <see cref="T:BindOpen.Hosting.IBdoHost"/>.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostExtensions.Configure``1(``0,System.Action{BindOpen.Hosting.Settings.IBdoHostOptions})">
+            <summary>
+            Configures the application host.
+            </summary>
+            <param name="setupOptions">The setup action to consider.</param>
+            <returns>Returns the application host.</returns>
+        </member>
+        <member name="T:BindOpen.Hosting.IBdoHost">
+            <summary>
+            This interface defines a BindOpen host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.IBdoHost.State">
+            <summary>
+            Gets the current execution state of the host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.IBdoHost.Options">
+            <summary>
+            Gets or sets the options of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.IBdoHost.Start">
+            <summary>
+            Starts the application.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.IBdoHost.Stop">
+            <summary>
+            Indicates the application ends.
+            </summary>
+        </member>
+        <member name="E:BindOpen.Hosting.IBdoHost.OnInitSucceeds">
+            <summary>
+            Occurs when the host initialization succeeds.
+            </summary>
+        </member>
+        <member name="E:BindOpen.Hosting.IBdoHost.OnInitFails">
+            <summary>
+            Occurs when the host initialization fails.
+            </summary>
+        </member>
+        <member name="E:BindOpen.Hosting.IBdoHost.OnExecutionSucceeds">
+            <summary>
+            Occurs when the host execution succeeds.
+            </summary>
+        </member>
+        <member name="E:BindOpen.Hosting.IBdoHost.OnExecutionFails">
+            <summary>
+            Occurs when the host execution fails.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.IBdoHostExtensions">
+            <summary>
+            This static class provides extension methods for <see cref="T:BindOpen.Hosting.IBdoHost"/>.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.IBdoHostExtensions.WithSettings``1(``0,BindOpen.Hosting.Settings.IBdoHostOptions)">
+            <summary>
+            Sets the specified options.
+            </summary>
+            <param name="host">The host to consider.</param>
+            <param name="options">The options to consider.</param>
+            <returns>Returns this instance.</returns>
+        </member>
+        <member name="M:BindOpen.Hosting.IBdoHostExtensions.RunAction``1(``0,System.Action{BindOpen.Hosting.IBdoHost})">
+            <summary>
+            Runs the specified action.
+            </summary>
+            <param name="action">The action to consider.</param>
+            <returns>Returns this instance.</returns>
+        </member>
+        <member name="M:BindOpen.Hosting.IBdoHostExtensions.GetKnownPath``1(``0,BindOpen.Hosting.Settings.BdoHostPathKind)">
+            <summary>
+            Returns the path of the application temporary folder.
+            </summary>
+            <param name="pathKind">The kind of paths.</param>
+            <returns>The path of the application temporary folder.</returns>
+        </member>
+        <member name="T:BindOpen.Hosting.Settings.BdoHostKernelSettings">
+            <summary>
+            This class represents the kernel settings of a BindOpen host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostKernelSettings.ApplicationInstanceName">
+            <summary>
+            Gets or sets the name of the application instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostKernelSettings.LibraryFolderPath">
+            <summary>
+            Gets or sets the path of the library folder.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostKernelSettings.LoggingFolderPath">
+            <summary>
+            Gets or sets the path of the logging folder.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostKernelSettings.LoggingFileName">
+            <summary>
+            Gets or sets the name of the log file.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostKernelSettings.LoggingExpirationDayNumber">
+            <summary>
+            Gets or sets the number of days after which log files expire.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Settings.BdoHostKernelSettings.#ctor">
+            <summary>
+            Instantiates a new instance of the <see cref="T:BindOpen.Hosting.Settings.BdoHostKernelSettings"/> class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.Settings.BdoHostSettings">
+            <summary>
+            This class represents the settings of a BindOpen host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostSettings.Kernel">
+            <summary>
+            Gets or sets the kernel settings of the host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostSettings.KernelSettings">
+            <summary>
+            Gets or sets the kernel settings of the host.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Settings.BdoHostSettings.#ctor">
+            <summary>
+            Instantiates a new instance of the <see cref="T:BindOpen.Hosting.Settings.BdoHostSettings"/> class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.Settings.BdoHostOptions">
+            <summary>
+            This class represents the options of a BindOpen host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.RootFolderPath">
+            <summary>
+            Gets the root folder path of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.RootFolderPathAssignments">
+            <summary>
+            The root folder path.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.LibraryFolderPath">
+            <summary>
+            Gets or sets the library folder path of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.ExtensionLoadOptions">
+            <summary>
+            The extension loading options.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.DepotStore">
+            <summary>
+            The data store of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.Settings">
+            <summary>
+            The settings.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.ConfigurationFilePath">
+            <summary>
+            Gets or sets the path of the configuration file.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.ConfigurationFiles">
+            <summary>
+            The settings file path of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Settings.BdoHostOptions.SetSettings(System.Action{BindOpen.Hosting.Settings.IBdoSettings})">
+            <summary>
+            Sets the options settings applying action on it.
+            </summary>
+            <param name="action">The action to apply on the settings.</param>
+        </member>
+        <member name="M:BindOpen.Hosting.Settings.BdoHostOptions.SetSettings``1(System.Action{``0})">
+            <summary>
+            Sets the options settings applying action on it.
+            </summary>
+            <typeparam name="T">The type of the settings.</typeparam>
+            <param name="action">The action to apply on the settings.</param>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.LoggerInit">
+            <summary>
+            The logger initialization function of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.EventActions">
+            <summary>
+            Gets or sets the actions that are executed when the host events occur.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Settings.BdoHostOptions.#ctor">
+            <summary>
+            Instantiates a new instance of the BdoHostOptions class.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Settings.BdoHostOptions.Update">
+            <summary>
+            Updates this instance by resolving the root folder path,
+            configuration file paths and the library folder path.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Settings.BdoHostOptions.Dispose(System.Boolean)">
+            <summary>
+            Disposes this instance. 
+            </summary>
+            <param name="isDisposing">Indicates whether this instance is disposing</param>
+        </member>
+        <member name="T:BindOpen.Hosting.Settings.IBdoHostOptions">
+            <summary>
+            This interface defines the options of a BindOpen host.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Settings.IBdoHostOptions.Update">
+            <summary>
+            Updates the options by resolving the root folder path,
+            configuration file paths and the library folder path.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostOptions.RootFolderPath">
+            <summary>
+            Gets the root folder path of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostOptions.RootFolderPathAssignments">
+            <summary>
+            The root folder path.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostOptions.LibraryFolderPath">
+            <summary>
+            Gets or sets the library folder path of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostOptions.ExtensionLoadOptions">
+            <summary>
+            The extension load options.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostOptions.DepotStore">
+            <summary>
+            The depot sets of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostOptions.Settings">
+            <summary>
+            The settings.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostOptions.ConfigurationFiles">
+            <summary>
+            The settings file path of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Settings.IBdoHostOptions.SetSettings(System.Action{BindOpen.Hosting.Settings.IBdoSettings})">
+            <summary>
+            Sets the options settings applying action on it.
+            </summary>
+            <param name="action">The action to apply on the settings.</param>
+        </member>
+        <member name="M:BindOpen.Hosting.Settings.IBdoHostOptions.SetSettings``1(System.Action{``0})">
+            <summary>
+            Sets the options settings applying action on it.
+            </summary>
+            <typeparam name="T">The type of the settings.</typeparam>
+            <param name="action">The action to apply on the settings.</param>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostOptions.LoggerInit">
+            <summary>
+            The logger of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostOptions.EventActions">
+            <summary>
+            Gets or sets the actions that are executed when the host events occur.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.Settings.BdoDefaultHostPaths">
+            <summary>
+            This static class contains the default option values.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Hosting.Settings.BdoDefaultHostPaths.__DefaultHostConfigFileName">
+            <summary>
+            The default host settings file name.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Hosting.Settings.BdoDefaultHostPaths.__DefaultLibraryFolderPath">
+            <summary>
+            The default library folder path.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.Settings.BdoHostPathKind">
+            <summary>
+            This enumeration lists all the possible kinds of host path.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Hosting.Settings.BdoHostPathKind.RootFolder">
+            <summary>
+            The root folder.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Hosting.Settings.BdoHostPathKind.LibraryFolder">
+            <summary>
+            The library folder.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.Settings.IBdoHostKernelSettings">
+            <summary>
+            This interface defines the kernel settings of a BindOpen host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.ApplicationInstanceName">
+            <summary>
+            Gets or sets the name of the application instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.LibraryFolderPath">
+            <summary>
+            Gets or sets the path of the library folder.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.LoggingExpirationDayNumber">
+            <summary>
+            Gets or sets the number of days after which log files expire.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.LoggingFileName">
+            <summary>
+            Gets or sets the name of the log file.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.LoggingFolderPath">
+            <summary>
+            Gets or sets the path of the logging folder.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.Settings.IBdoSettings">
+            <summary>
+            This interface defines the settings of a BindOpen host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoSettings.Kernel">
+            <summary>
+            Gets or sets the kernel settings of the host.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.BdoHostOptionsExtensions">
+            <summary>
+            This static class provides extension methods for <see cref="T:BindOpen.Hosting.Settings.IBdoHostOptions"/>.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostOptionsExtensions.AddRootFolder``1(``0,System.Predicate{BindOpen.Hosting.Settings.IBdoHostOptions},System.String)">
+            <summary>
+            Adds a root folder path assignment.
+            </summary>
+            <param name="predicate">The condition that must be satisfied.</param>
+            <param name="rootFolderPath">The root folder path.</param>
+            <returns>Returns the options instance.</returns>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostOptionsExtensions.SetRootFolder``1(``0,System.String)">
+            <summary>
+            Sets the specified root folder path.
+            </summary>
+            <param name="path">The path to consider.</param>
+            <returns>Returns the options instance.</returns>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostOptionsExtensions.AddConfigurationFile``1(``0,System.String,System.Boolean,BindOpen.Hosting.ConfigurationFileExtenions)">
+            <summary>
+            Adds the specified configuration file path.
+            </summary>
+            <param name="path">The configuration file path.</param>
+            <param name="isRequired">Indicates whether the configuration file is required.</param>
+            <returns>Returns the options instance.</returns>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostOptionsExtensions.SetLogger``1(``0,System.Func{BindOpen.Hosting.IBdoHost,BindOpen.Logging.Loggers.IBdoLogger})">
+            <summary>
+            Sets the logger initialization function.
+            </summary>
+            <param name="initLogger">The logger initialization to consider.</param>
+            <returns>Returns the options instance.</returns>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostOptionsExtensions.ExecuteOnInitSuccess``1(``0,System.Action{BindOpen.Hosting.IBdoHost})">
+            <summary>  
+            The action that is executed when the start of this instance succedes.
+            </summary>
+            <param name="action">The action to execute.</param>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostOptionsExtensions.ExecuteOnInitFailure``1(``0,System.Action{BindOpen.Hosting.IBdoHost})">
+            <summary>
+            The action that is executed when the start of this instance fails.
+            </summary>
+            <param name="action">The action to execute.</param>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostOptionsExtensions.ExecuteOnExecutionSuccess``1(``0,System.Action{BindOpen.Hosting.IBdoHost})">
+            <summary>
+            The action that is executed when this instance is successfully completed.
+            </summary>
+            <param name="action">The action to execute.</param>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostOptionsExtensions.ExecuteOnExecutionFailure``1(``0,System.Action{BindOpen.Hosting.IBdoHost})">
+            <summary>
+            The action that is executed when this instance execution fails.
+            </summary>
+            <param name="action">The action to execute.</param>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostOptionsExtensions.ThrowExceptionOnInitFailure``1(``0,System.Boolean)">
+            <summary>
+            Throws an exception when initialization fails.
+            </summary>
+            <param name="throwException">Indicates whether the exception should be thrown.</param>
+            <returns>Returns the options instance.</returns>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostOptionsExtensions.ThrowExceptionOnExecutionFailure``1(``0,System.Boolean)">
+            <summary>
+            Throws an exception when execution fails.
+            </summary>
+            <param name="throwException">Indicates whether the exception should be thrown.</param>
+            <returns>Returns the options instance.</returns>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostOptionsExtensions.AddDepotStore``1(``0,System.Action{BindOpen.Data.Stores.IBdoDepotStore})">
+            <summary>
+            Adds the data store executing the specified action.
+            </summary>
+            <param name="action">The action to execute on the created data store.</param>
+        </member>
+        <member name="T:BindOpen.Hosting.IBdoHostOptionsExtensions">
+            <summary>
+            This static class provides extension methods for <see cref="T:BindOpen.Hosting.Settings.IBdoHostOptions"/>.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.IBdoHostOptionsExtensions.WithLibraryFolder``1(``0,System.String)">
+            <summary>
+            Sets the library folder path.
+            </summary>
+            <param name="path">The library folder path.</param>
+            <returns>Returns the options instance.</returns>
+        </member>
+        <member name="M:BindOpen.Hosting.IBdoHostOptionsExtensions.GetSettings``1(BindOpen.Hosting.Settings.IBdoHostOptions)">
+            <summary>
+            Gets the settings of the specified type.
+            </summary>
+            <typeparam name="T">The type of the settings.</typeparam>
+            <returns>Returns the settings.</returns>
+        </member>
+        <member name="T:BindOpen.Hosting.ConfigurationFileExtenions">
+            <summary>
+            This enumeration lists all the possible kinds of configuration file extension.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.HostBdoEventKinds">
+            <summary>
+            This enumeration defines the kinds of host events.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Hosting.HostBdoEventKinds.None">
+            <summary>
+            No event.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Hosting.HostBdoEventKinds.OnInitSuccess">
+            <summary>
+            The event raised when the host is initialized successfully.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Hosting.HostBdoEventKinds.OnInitFailure">
+            <summary>
+            The event raised when the host initialization fails.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Hosting.HostBdoEventKinds.OnExecutionSucess">
+            <summary>
+            The event raised when the host execution succeeds.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Hosting.HostBdoEventKinds.OnExecutionFailure">
+            <summary>
+            The event raised when the host execution fails.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Hosting.HostBdoEventKinds.Any">
+            <summary>
+            Any host event.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.BdoHostLoadException">
+            <summary>
+            This class represents the exception thrown when a BindOpen host fails to load.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostLoadException.#ctor">
+            <summary>
+            Initializes a new instance of the BdoHostLoadException class.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostLoadException.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the BdoHostLoadException class.
+            </summary>
+            <param name="message">The message to consider.</param>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHostLoadException.#ctor(System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the BdoHostLoadException class.
+            </summary>
+            <param name="message">The message to consider.</param>
+            <param name="innerException">The inner exception to consider.</param>
+        </member>
+        <member name="T:BindOpen.Hosting.BdoHosting">
+            <summary>
+            This static class is a factory for BindOpen hosts.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHosting.NewHost(System.Action{BindOpen.Hosting.Settings.IBdoHostOptions})">
+            <summary>
+            Adds a BindOpen host.
+            </summary>
+            <param name="setupAction">The setup action to consider.</param>
+            <returns>Returns the new host.</returns>
+        </member>
+        <member name="T:BindOpen.Hosting.IBdoHosted">
+            <summary>
+            This interface defines a hosted item.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.IBdoHosted.Host">
+            <summary>
+            The host of the instance.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Extensions.DependencyInjection.BindOpenServiceCollectionExtensions">
+            <summary>
+            This static class extends .Net core dependency injection namespace.
+            </summary>
+            <summary>
+            This static class extends .Net core dependency injection namespace.
+            </summary>
+            <summary>
+            This static class extends .Net core dependency injection namespace.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.BindOpenServiceCollectionExtensions.AddBindOpen(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{BindOpen.Hosting.Settings.IBdoHostOptions})">
+            <summary>
+            Adds a BindOpen default service.
+            </summary>
+            <param name="services">The set of services to populate.</param>
+            <param name="setupAction">The setup action to consider.</param>
+            <returns>Returns the updated service set.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.BindOpenServiceCollectionExtensions.AddSingletonBdoScope``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{BindOpen.Hosting.IBdoHost,``0})">
+            <summary>
+            Adds a BindOpen scoped service as singleton.
+            </summary>
+            <typeparam name="TImplementation">The service implementation to consider.</typeparam>
+            <param name="services">The set of services to populate.</param>
+            <param name="setupAction">The setup action to consider.</param>
+            <returns>Returns the updated service set.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.BindOpenServiceCollectionExtensions.AddScopedBdoScope``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{BindOpen.Hosting.IBdoHost,``0})">
+            <summary>
+            Adds a BindOpen scoped service as scoped.
+            </summary>
+            <typeparam name="TImplementation">The service implementation to consider.</typeparam>
+            <param name="services">The set of services to populate.</param>
+            <param name="setupAction">The setup action to consider.</param>
+            <returns>Returns the updated service set.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.BindOpenServiceCollectionExtensions.AddTransientBdoScope``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{BindOpen.Hosting.IBdoHost,``0})">
+            <summary>
+            Adds a BindOpen scoped service as transient.
+            </summary>
+            <typeparam name="TImplementation">The service implementation to consider.</typeparam>
+            <param name="services">The set of services to populate.</param>
+            <param name="setupAction">The setup action to consider.</param>
+            <returns>Returns the updated service set.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.BindOpenServiceCollectionExtensions.AddBdoScope``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.DependencyInjection.ServiceLifetime,System.Func{BindOpen.Hosting.IBdoHost,``0})">
+            <summary>
+            Adds a BindOpen scoped service.
+            </summary>
+            <typeparam name="TImplementation">The service implementation to consider.</typeparam>
+            <param name="services">The set of services to populate.</param>
+            <param name="setupAction">The setup action to consider.</param>
+            <param name="serviceLifetime">The service life time to consider.</param>
+            <returns>Returns the updated service set.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.BindOpenServiceCollectionExtensions.AddSingletonBdoService``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{BindOpen.Hosting.IBdoHost,``1})">
+            <summary>
+            Adds a BindOpen hosted service as singleton.
+            </summary>
+            <typeparam name="TService">The interface of BindOpen hosted service to consider.</typeparam>
+            <typeparam name="TImplementation">The service implementation to consider.</typeparam>
+            <param name="services">The set of services to populate.</param>
+            <param name="setupAction">The setup action to consider.</param>
+            <returns>Returns the updated service set.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.BindOpenServiceCollectionExtensions.AddScopedBdoService``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{BindOpen.Hosting.IBdoHost,``1})">
+            <summary>
+            Adds a BindOpen scoped service as scoped.
+            </summary>
+            <typeparam name="TService">The interface of BindOpen hosted service to consider.</typeparam>
+            <typeparam name="TImplementation">The service implementation to consider.</typeparam>
+            <param name="services">The set of services to populate.</param>
+            <param name="setupAction">The setup action to consider.</param>
+            <returns>Returns the updated service set.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.BindOpenServiceCollectionExtensions.AddTransientBdoService``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{BindOpen.Hosting.IBdoHost,``1})">
+            <summary>
+            Adds a BindOpen scoped service as transient.
+            </summary>
+            <typeparam name="TService">The interface of BindOpen hosted service to consider.</typeparam>
+            <typeparam name="TImplementation">The service implementation to consider.</typeparam>
+            <param name="services">The set of services to populate.</param>
+            <param name="setupAction">The setup action to consider.</param>
+            <returns>Returns the updated service set.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.BindOpenServiceCollectionExtensions.AddBdoService``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.DependencyInjection.ServiceLifetime,System.Func{BindOpen.Hosting.IBdoHost,``1})">
+            <summary>
+            Adds a BindOpen hosted service.
+            </summary>
+            <typeparam name="TService">The interface of BindOpen hosted service to consider.</typeparam>
+            <typeparam name="TImplementation">The service implementation to consider.</typeparam>
+            <param name="services">The set of services to populate.</param>
+            <param name="setupAction">The setup action to consider.</param>
+            <param name="serviceLifetime">The service life time to consider.</param>
+            <returns>Returns the updated service set.</returns>
+        </member>
+        <member name="T:Microsoft.Extensions.Configuration.ConfigurationExtension">
+            <summary>
+            This static class extends .Net core config.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Extensions.Configuration.ConfigurationExtension.GetBdoValue``1(Microsoft.Extensions.Configuration.IConfiguration,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Gets the value of the specified key, converted to the specified type.
+            </summary>
+            <typeparam name="T">The type of the value.</typeparam>
+            <param name="config">The configuration instance.</param>
+            <param name="key">The key of the value to get.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="varSet">The variable set to consider.</param>
+            <param name="log">The log to consider.</param>
+            <returns>The value of the specified key.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.Configuration.ConfigurationExtension.GetBdoValue``1(Microsoft.Extensions.Configuration.IConfiguration,System.String,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Gets the value of the specified key, converted to the specified type,
+            using a default value.
+            </summary>
+            <typeparam name="T">The type of the value.</typeparam>
+            <param name="config">The configuration instance.</param>
+            <param name="key">The key of the value to get.</param>
+            <param name="defaultValue">The default value to use if the key is not found.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="varSet">The variable set to consider.</param>
+            <param name="log">The log to consider.</param>
+            <returns>The value of the specified key.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.Configuration.ConfigurationExtension.GetBdoValue(Microsoft.Extensions.Configuration.IConfiguration,System.Type,System.String)">
+            <summary>
+            Gets the value of the specified key, converted to the specified type.
+            </summary>
+            <param name="config">The configuration instance.</param>
+            <param name="type">The type to convert the value to.</param>
+            <param name="key">The key of the value to get.</param>
+            <returns>The value of the specified key.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.Configuration.ConfigurationExtension.GetBdoValue(Microsoft.Extensions.Configuration.IConfiguration,System.Type,System.String,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Gets the value of the specified key, converted to the specified type,
+            using a default value.
+            </summary>
+            <param name="config">The configuration instance.</param>
+            <param name="type">The type to convert the value to.</param>
+            <param name="key">The key of the value to get.</param>
+            <param name="defaultValue">The default value to use if the key is not found.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="varSet">The variable set to consider.</param>
+            <param name="log">The log to consider.</param>
+            <returns>The value of the specified key.</returns>
+        </member>
+    </members>
+</doc>

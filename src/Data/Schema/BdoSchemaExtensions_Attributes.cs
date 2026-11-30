@@ -19,7 +19,7 @@ public static partial class BdoSchemaExtensions
 
         if (schema != null && att != null)
         {
-            if (att.Aliases?.Any() == true)
+            if (att.Aliases?.Length > 0)
             {
                 change = true;
                 schema.Aliases = att.Aliases?.ToList();
@@ -159,7 +159,7 @@ public static partial class BdoSchemaExtensions
 
                 schema.SetFlagValue(
                     BdoSchemaProperties.IsScriptParameter,
-                    info.GetCustomAttributes(typeof(BdoScriptParameterAttribute)).Any());
+                    info.GetCustomAttributes<BdoScriptParameterAttribute>().Any());
             }
 
             schema.Name ??= info.Name;

@@ -34,11 +34,8 @@ public static class IBdoSchematizedExtensions
         params IBdoSchemaRule[] rules)
         where T : IBdoSchematized
     {
-        if (obj != null)
-        {
-            obj.Schema = BdoData.NewSchema()
+        obj?.Schema = BdoData.NewSchema()
                 .WithRules(rules);
-        }
 
         return obj;
     }
@@ -46,7 +43,9 @@ public static class IBdoSchematizedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param key="level"></param>
+    /// <param name="obj">The obj parameter.</param>
+    /// <param name="rules">The rules parameter.</param>
+    /// <param name="level"></param>
     public static T WithSchemaRuleRequirements<T>(
         this T obj,
         params (string Reference, object Value, IBdoCondition Condition)[] rules)
@@ -101,10 +100,7 @@ public static class IBdoSchematizedExtensions
         IBdoSchema schema)
         where T : IBdoSchematized
     {
-        if (obj != null)
-        {
-            obj.Schema = schema;
-        }
+        obj?.Schema = schema;
 
         return obj;
     }

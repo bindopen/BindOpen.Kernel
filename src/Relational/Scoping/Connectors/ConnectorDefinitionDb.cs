@@ -19,7 +19,7 @@ namespace BindOpen.Scoping.Connectors
         public DatasourceKind DatasourceKind { get; set; } = DatasourceKind.None;
 
         /// <summary>
-        /// The item class of this instance.
+        /// The fully qualified name of the item class represented by this instance.
         /// </summary>
         public string ItemClass { get; set; }
 

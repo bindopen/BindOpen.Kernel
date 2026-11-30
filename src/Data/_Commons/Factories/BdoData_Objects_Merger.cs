@@ -12,7 +12,7 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DataList class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="items">The items to consider.</param>
     public static BdoMerger NewMerger()
     {
         return new BdoMerger();
@@ -21,7 +21,9 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DataList class.
     /// </summary>
-    /// <param key="items">The items to consider.</param>
+    /// <param name="addedValues">The addedValues parameter.</param>
+    /// <param name="removedValues">The removedValues parameter.</param>
+    /// <param name="items">The items to consider.</param>
     public static BdoMerger NewMerger(
         IEnumerable<string> addedValues = null,
         IEnumerable<string> removedValues = null)

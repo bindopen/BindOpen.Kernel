@@ -37,9 +37,9 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the item object of this instance.
         /// </summary>
-        /// <param key="log">The log to populate.</param>
-        /// <param key="scope">The scope to consider.</param>
-        /// <param key="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
         /// <returns>Returns the items of this instance.</returns>
         protected virtual object DataObject(
             IBdoScope scope,
@@ -107,6 +107,14 @@ namespace BindOpen.Data.Meta
             return null;
         }
 
+        /// <summary>
+        /// Returns the schema rule of the specified group.
+        /// </summary>
+        /// <param name="groupId">The identifier of the group to consider.</param>
+        /// <param name="ruleKind">The kind of the rule to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the schema rule of the specified group.</returns>
         public IBdoSchemaRule GetSchemaRule(
             string groupId,
             BdoSchemaRuleKinds ruleKind = BdoSchemaRuleKinds.Requirement,
@@ -117,7 +125,7 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Adds the specified item.
         /// </summary>
-        /// <param key="item">The item of the item to add.</param>
+        /// <param name="item">The item of the item to add.</param>
         /// <returns>Returns the new item that has been added.
         /// Returns null if the new item is null or else its name is null.</returns>
         /// <remarks>The new item must have a name.</remarks>
@@ -128,6 +136,13 @@ namespace BindOpen.Data.Meta
             return item;
         }
 
+        /// <summary>
+        /// Updates this instance with the specified reference item.
+        /// </summary>
+        /// <param name="refItem">The reference item to update with.</param>
+        /// <param name="areas">The areas to consider.</param>
+        /// <param name="updateModes">The update modes to consider.</param>
+        /// <param name="log">The log to populate.</param>
         public virtual void Update(
             IBdoMetaData refItem,
             string[] areas = null,
@@ -160,7 +175,10 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// 
         /// </summary>
-        public BdoMetaDataKind MetaDataKind => BdoMetaDataKind.Set;
+        public BdoMetaDataKind MetaDataKind
+        {
+            get => BdoMetaDataKind.Set;
+        }
 
         /// <summary>
         /// 
@@ -193,6 +211,10 @@ namespace BindOpen.Data.Meta
 
         // Data
 
+        /// <summary>
+        /// Sets the data of this instance.
+        /// </summary>
+        /// <param name="obj">The data to set.</param>
         public virtual void SetData(object obj)
         {
             if (obj is IBdoReference reference)
@@ -204,9 +226,9 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the item object of this instance.
         /// </summary>
-        /// <param key="log">The log to populate.</param>
-        /// <param key="scope">The scope to consider.</param>
-        /// <param key="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
         /// <returns>Returns the items of this instance.</returns>
         public object GetData(
             IBdoScope scope,
@@ -217,6 +239,12 @@ namespace BindOpen.Data.Meta
             return list;
         }
 
+        /// <summary>
+        /// Returns the item object of this instance.
+        /// </summary>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the items of this instance.</returns>
         public object GetData(
             IBdoMetaSet varSet = null,
             IBdoLog log = null)
@@ -225,9 +253,9 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the item object of this instance.
         /// </summary>
-        /// <param key="log">The log to populate.</param>
-        /// <param key="scope">The scope to consider.</param>
-        /// <param key="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
         /// <returns>Returns the items of this instance.</returns>
         public Q GetData<Q>(
             IBdoScope scope,
@@ -243,6 +271,12 @@ namespace BindOpen.Data.Meta
             return list.As<Q>();
         }
 
+        /// <summary>
+        /// Returns the item object of this instance.
+        /// </summary>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the items of this instance.</returns>
         public Q GetData<Q>(
             IBdoMetaSet varSet = null,
             IBdoLog log = null)
@@ -251,9 +285,9 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the item object of this instance.
         /// </summary>
-        /// <param key="log">The log to populate.</param>
-        /// <param key="scope">The scope to consider.</param>
-        /// <param key="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
         /// <returns>Returns the items of this instance.</returns>
         public IList<object> GetDataList(
             IBdoScope scope,
@@ -265,6 +299,12 @@ namespace BindOpen.Data.Meta
                 .ToList();
         }
 
+        /// <summary>
+        /// Returns the list of item objects of this instance.
+        /// </summary>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the items of this instance.</returns>
         public IList<object> GetDataList(
             IBdoMetaSet varSet = null,
             IBdoLog log = null)
@@ -273,9 +313,9 @@ namespace BindOpen.Data.Meta
         /// <summary>
         /// Returns the item object of this instance.
         /// </summary>
-        /// <param key="log">The log to populate.</param>
-        /// <param key="scope">The scope to consider.</param>
-        /// <param key="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <param name="scope">The scope to consider.</param>
+        /// <param name="varSet">The variable element set to use.</param>
         /// <returns>Returns the items of this instance.</returns>
         public IList<Q> GetDataList<Q>(
             IBdoScope scope,
@@ -292,6 +332,12 @@ namespace BindOpen.Data.Meta
             }).ToList();
         }
 
+        /// <summary>
+        /// Returns the list of item objects of this instance.
+        /// </summary>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the items of this instance.</returns>
         public IList<Q> GetDataList<Q>(
             IBdoMetaSet varSet = null,
             IBdoLog log = null)
@@ -338,10 +384,16 @@ namespace BindOpen.Data.Meta
             return true;
         }
 
+        /// <summary>
+        /// Returns the condition value of this instance.
+        /// </summary>
+        /// <param name="varSet">The variable element set to use.</param>
+        /// <param name="log">The log to populate.</param>
+        /// <returns>Returns the condition value of this instance.</returns>
         public bool GetConditionValue(
             IBdoMetaSet varSet = null,
             IBdoLog log = null)
-            => GetConditionValue(Scope, varSet = null, log = null);
+            => GetConditionValue(Scope, varSet, log);
 
         #endregion
 
@@ -363,6 +415,13 @@ namespace BindOpen.Data.Meta
 
         #endregion
 
+        /// <summary>
+        /// Updates this instance with the specified item.
+        /// </summary>
+        /// <param name="item">The item to update with.</param>
+        /// <param name="areas">The areas to consider.</param>
+        /// <param name="updateModes">The update modes to consider.</param>
+        /// <param name="log">The log to populate.</param>
         public override void Update(
             object item,
             string[] areas = null,

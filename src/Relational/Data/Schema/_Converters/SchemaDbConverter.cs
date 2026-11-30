@@ -15,10 +15,10 @@ namespace BindOpen.Data.Schema;
 public static class SchemaDbConverter
 {
     /// <summary>
-    /// Converts a schema poco into a DTO one.
+    /// Converts a schema poco into a database entity.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The database entity object.</returns>
     public static SchemaDb ToDb(
         this IBdoSchema poco,
         DataDbContext context)
@@ -33,8 +33,8 @@ public static class SchemaDbConverter
             Detail = poco.Detail.ToDb(context),
             Title = poco.Title.ToDb(context),
 
-            Aliases = poco?.Aliases == null ? null : new List<string>(poco.Aliases),
-            AvailableDataModes = poco?.AvailableDataModes == null ? null : new List<DataMode>(poco.AvailableDataModes),
+            Aliases = poco?.Aliases == null ? null : [.. poco.Aliases],
+            AvailableDataModes = poco?.AvailableDataModes == null ? null : [.. poco.AvailableDataModes],
 
             Children = poco?._Children?.Select(q => q.ToDb(context)).ToList(),
 
@@ -55,9 +55,9 @@ public static class SchemaDbConverter
     }
 
     /// <summary>
-    /// Converts a schema DTO to a poco one.
+    /// Converts a schema database entity to a poco one.
     /// </summary>
-    /// <param key="dbItem">The DTO to consider.</param>
+    /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoSchema ToPoco(
         this SchemaDb dbItem)
@@ -82,7 +82,7 @@ public static class SchemaDbConverter
             Reference = dbItem.Reference.ToPoco()
         };
 
-        poco.WithRules(dbItem?.Rules == null ? null : dbItem.Rules.Select(q => q.ToPoco()).ToArray());
+        poco.WithRules(dbItem?.Rules == null ? null : [.. dbItem.Rules.Select(q => q.ToPoco())]);
 
         poco
             .WithTitle(dbItem.Title.ToPoco<string>())

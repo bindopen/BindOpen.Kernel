@@ -18,10 +18,10 @@ public static partial class BdoEntityExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <returns>Returns the created entity.</returns>
     public static IBdoEntity CreateEntity(
         this IBdoScope scope,
@@ -61,10 +61,10 @@ public static partial class BdoEntityExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <typeparam name="T">The connector class to return.</typeparam>
     /// <returns>Returns the created connector.</returns>
     public static IBdoEntity CreateEntity(
@@ -81,10 +81,10 @@ public static partial class BdoEntityExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <typeparam name="T">The entity class to return.</typeparam>
     /// <returns>Returns the created entity.</returns>
     public static T CreateEntity<T>(
@@ -103,10 +103,10 @@ public static partial class BdoEntityExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <typeparam name="T">The connector class to return.</typeparam>
     /// <returns>Returns the created connector.</returns>
     public static IBdoEntity CreateEntity(

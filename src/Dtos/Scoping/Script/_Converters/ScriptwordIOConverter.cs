@@ -16,7 +16,7 @@ public static class ScriptwordIOConverter
     /// <summary>
     /// Converts an assembly reference poco into a DTO one.
     /// </summary>
-    /// <param key="poco">The poco to consider.</param>
+    /// <param name="poco">The poco to consider.</param>
     /// <returns>The DTO object.</returns>
     public static ScriptwordDto ToDto(this IBdoScriptword poco)
     {
@@ -60,14 +60,14 @@ public static class ScriptwordIOConverter
     /// <summary>
     /// Converts an assembly reference DTO into a poco one.
     /// </summary>
-    /// <param key="dto">The DTO to consider.</param>
+    /// <param name="dto">The DTO to consider.</param>
     /// <returns>The poco object.</returns>
     public static IBdoScriptword ToPoco(
         this ScriptwordDto dto)
     {
         if (dto == null) return null;
 
-        BdoScriptword poco = new();
+        BdoScriptword poco = [];
         poco.UpdateFromDto(dto);
 
         return poco;

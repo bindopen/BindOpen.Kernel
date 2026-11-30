@@ -42,7 +42,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Clones this instance.
         /// </summary>
-        /// <param key="areas">The areas to consider.</param>
+        /// <param name="areas">The areas to consider.</param>
         /// <returns>Returns a cloned instance.</returns>
         public virtual object Clone()
         {
@@ -52,7 +52,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Clones this instance.
         /// </summary>
-        /// <param key="areas">The areas to consider.</param>
+        /// <param name="areas">The areas to consider.</param>
         /// <returns>Returns a cloned instance.</returns>
         public T Clone<T>()
         {
@@ -81,7 +81,7 @@ namespace BindOpen.Data
         /// <summary>
         /// Disposes specifying whether this instance is disposing.
         /// </summary>
-        /// <param key="isDisposing">Indicates whether this instance is disposing</param>
+        /// <param name="isDisposing">Indicates whether this instance is disposing</param>
         protected virtual void Dispose(bool isDisposing)
         {
             if (_isDisposed)

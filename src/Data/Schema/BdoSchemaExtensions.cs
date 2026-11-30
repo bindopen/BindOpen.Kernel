@@ -34,7 +34,6 @@ public static partial class BdoSchemaExtensions
 
         if (meta != null)
         {
-            var metaComposite = meta as IBdoMetaSet;
             schema = BdoData.NewSchema<T>();
 
             if (schema != null)
@@ -44,7 +43,7 @@ public static partial class BdoSchemaExtensions
                 schema.Name ??= meta.Name;
                 schema.DataType = meta.DataType;
 
-                if (metaComposite != null)
+                if (meta is IBdoMetaSet metaComposite)
                 {
                     foreach (var subMeta in metaComposite)
                     {

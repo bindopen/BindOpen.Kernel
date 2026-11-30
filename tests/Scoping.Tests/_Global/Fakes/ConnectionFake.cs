@@ -106,7 +106,7 @@ public class ConnectionFake : BdoConnection, ITBdoConnection<EntityFake>
     /// <returns>A collection of result items indicating the status of each push.</returns>
     public IEnumerable<IResultItem> Push(IBdoLog log = null, params EntityFake[] entities)
     {
-        if (entities?.Any() == true)
+        if (entities?.Length > 0)
         {
             foreach (var entity in entities)
             {

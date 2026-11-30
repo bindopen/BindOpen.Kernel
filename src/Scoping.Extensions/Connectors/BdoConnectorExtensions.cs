@@ -19,10 +19,10 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <returns>Returns the created connector.</returns>
     public static IBdoConnector CreateConnector(
         this IBdoScope scope,
@@ -62,10 +62,10 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <typeparam name="T">The connector class to return.</typeparam>
     /// <returns>Returns the created connector.</returns>
     public static IBdoConnector CreateConnector(
@@ -82,10 +82,10 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <typeparam name="T">The connector class to return.</typeparam>
     /// <returns>Returns the created connector.</returns>
     public static T CreateConnector<T>(
@@ -104,10 +104,10 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <typeparam name="T">The connector class to return.</typeparam>
     /// <returns>Returns the created connector.</returns>
     public static IBdoConnector CreateConnector(
@@ -127,10 +127,10 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates the instance of the specified definition.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The config to consider.</param>
-    /// <param key="log">The log to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The config to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
     /// <typeparam name="T">The connector class to return.</typeparam>
     /// <returns>Returns the created connector.</returns>
     public static IBdoConnector CreateConnector(
@@ -148,8 +148,8 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates a new connected service.
     /// </summary>
-    /// <param key="scope"></param>
-    /// <param key="connector"></param>
+    /// <param name="scope"></param>
+    /// <param name="connector"></param>
     /// <typeparam name="T"></typeparam>
     /// <returns>Returns the log of the operation.</returns>
     public static T CreateConnected<T>(
@@ -167,9 +167,9 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates a connector using the specified data module and connector unique name.
     /// </summary>
-    /// <param key="scope">The scope to consider.</param>
-    /// <param key="config">The connector config to consider.</param>
-    /// <param key="log">The log of execution to consider.</param>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="config">The connector config to consider.</param>
+    /// <param name="log">The log of execution to consider.</param>
     /// <returns>Returns True if the connector has been opened. False otherwise.</returns>
     public static T Open<T>(
         this IBdoScope scope,
@@ -200,7 +200,7 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates a new literal exp into auto mode.
     /// </summary>
-    /// <param key="text">The script text to consider.</param>
+    /// <param name="text">The script text to consider.</param>
     /// <returns>Returns the script exp.</returns>
     public static T WithConnectionString<T>(
         this T metaSet,
@@ -214,7 +214,7 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates a new literal exp into auto mode.
     /// </summary>
-    /// <param key="text">The script text to consider.</param>
+    /// <param name="text">The script text to consider.</param>
     /// <returns>Returns the script exp.</returns>
     public static string GetConnectionString<T>(
         this T metaSet)

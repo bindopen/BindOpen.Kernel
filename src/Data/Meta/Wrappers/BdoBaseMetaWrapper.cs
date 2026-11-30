@@ -5,6 +5,9 @@
     /// </summary>
     public abstract class BdoBaseMetaWrapper : TBdoMetaWrapper<BdoMetaSet>
     {
+        /// <summary>
+        /// Initializes a new instance of the BdoBaseMetaWrapper class.
+        /// </summary>
         public BdoBaseMetaWrapper() : base()
         {
         }

@@ -8,15 +8,19 @@ namespace BindOpen.Data;
 /// </summary>
 public static class IBdoDescribedExtensions
 {
+    /// <summary>
+    /// Assigns the given description dictionary to the described object.
+    /// </summary>
+    /// <typeparam name="T">The type of the described object.</typeparam>
+    /// <param name="obj">The described object.</param>
+    /// <param name="dictionary">The description dictionary to assign.</param>
+    /// <returns>Returns the object with the description assigned.</returns>
     public static T WithDescription<T>(
         this T obj,
         ITBdoDictionary<string> dictionary)
         where T : IBdoDescribed
     {
-        if (obj != null)
-        {
-            obj.Description = dictionary;
-        }
+        obj?.Description = dictionary;
 
         return obj;
     }
@@ -25,9 +29,9 @@ public static class IBdoDescribedExtensions
     /// 
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    /// <param key="obj"></param>
-    /// <param key="key"></param>
-    /// <param key="defaultKey"></param>
+    /// <param name="obj"></param>
+    /// <param name="key"></param>
+    /// <param name="defaultKey"></param>
     /// <returns></returns>
     public static string GetDescriptionText<T>(
         this T obj,

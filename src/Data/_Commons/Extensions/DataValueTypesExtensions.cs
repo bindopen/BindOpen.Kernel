@@ -17,7 +17,7 @@ public static class DataValueTypesExtensions
     /// <summary>
     /// Indicates whether the specified value type is a scalar.
     /// </summary>
-    /// <param key="valueType">The value type to consider.</param>
+    /// <param name="valueType">The value type to consider.</param>
     /// <returns>True if the specified value type is a scalar.</returns>
     public static bool IsScalar(this DataValueTypes valueType)
     {
@@ -31,7 +31,7 @@ public static class DataValueTypesExtensions
     /// <summary>
     /// Indicates whether the specified value type is a BindOpen extension.
     /// </summary>
-    /// <param key="valueType">The value type to consider.</param>
+    /// <param name="valueType">The value type to consider.</param>
     /// <returns>True if the specified value type is a BindOpen extension.</returns>
     public static bool IsBdoExtension(this DataValueTypes valueType)
     {
@@ -45,7 +45,7 @@ public static class DataValueTypesExtensions
     /// <summary>
     /// Indicates whether the specified object is a scalar.
     /// </summary>
-    /// <param key="obj">The object to consider.</param>
+    /// <param name="obj">The object to consider.</param>
     /// <returns>True if the specified object is a scalar.</returns>
     public static bool IsScalar(this object obj)
     {
@@ -55,7 +55,8 @@ public static class DataValueTypesExtensions
     /// <summary>
     /// Indicates whether the specified type is a scalar.
     /// </summary>
-    /// <param key="obj">The type to consider.</param>
+    /// <param name="type">The type parameter.</param>
+    /// <param name="obj">The type to consider.</param>
     /// <returns>True if the specified type is a scalar.</returns>
     public static bool IsScalar(this Type type)
     {
@@ -66,8 +67,8 @@ public static class DataValueTypesExtensions
     /// <summary>
     /// Returns the value type of the specified object.
     /// </summary>
-    /// <param key="valueType">The value type to consider.</param>
-    /// <param key="refValueType">The value type to consider.</param>
+    /// <param name="valueType">The value type to consider.</param>
+    /// <param name="refValueType">The value type to consider.</param>
     /// <returns>The result object.</returns>
     public static bool IsCompatibleWith(this DataValueTypes valueType, DataValueTypes refValueType)
     {
@@ -88,6 +89,7 @@ public static class DataValueTypesExtensions
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="extensionKind">The extensionKind parameter.</param>
     /// <param name="valueType"></param>
     /// <returns></returns>
     public static DataValueTypes GetValueType(
@@ -107,7 +109,7 @@ public static class DataValueTypesExtensions
     /// <summary>
     /// Returns the value type of the specified object.
     /// </summary>
-    /// <param key="type">The type to consider.</param>
+    /// <param name="type">The type to consider.</param>
     /// <returns>The result object.</returns>
     public static DataValueTypes GetValueType(this Type type)
     {
@@ -157,8 +159,8 @@ public static class DataValueTypesExtensions
     /// <summary>
     /// Returns the value type of the specified object.
     /// </summary>
-    /// <param key="obj">The object to consider.</param>
-    /// <param key="guessRowCount">The number of items used to guess the object's value type if it is a list.</param>
+    /// <param name="obj">The object to consider.</param>
+    /// <param name="guessRowCount">The number of items used to guess the object's value type if it is a list.</param>
     /// <returns>The result object.</returns>
     public static DataValueTypes GetValueType(
         this object obj,

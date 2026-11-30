@@ -15,9 +15,9 @@ public static partial class BdoScriptInterpreterExtension
     /// Evaluates the specified script word using the defined script words of this instance
     /// of the specified libraries.
     /// </summary>
-    /// <param key="scriptword">The script word to consider.</param>
-    /// <param key="varSet">The variable element set to use.</param>
-    /// <param key="log">The log to consider.</param>
+    /// <param name="scriptword">The script word to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
+    /// <param name="log">The log to consider.</param>
     /// <returns>The log of the interpretation task.</returns>
     public static T Evaluate<T>(
         this IBdoScriptInterpreter interpreter,

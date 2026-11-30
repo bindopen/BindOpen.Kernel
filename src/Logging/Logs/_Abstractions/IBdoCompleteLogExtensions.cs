@@ -35,7 +35,7 @@ public static partial class IBdoCompleteLogExtensions
     {
         if (log is IBdoCompleteLog dynamicLog)
         {
-            var children = (dynamicLog._Events?.Where(p => p.Log != null && filter?.Invoke(p.Log) != false).Select(p => p.Log).Cast<IBdoLog>() ?? Enumerable.Empty<IBdoLog>()).ToList();
+            var children = (dynamicLog._Events?.Where(p => p.Log != null && filter?.Invoke(p.Log) != false).Select(p => p.Log).Cast<IBdoLog>() ?? []).ToList();
 
             if (isRecursive)
             {
@@ -153,7 +153,7 @@ public static partial class IBdoCompleteLogExtensions
     {
         if (log is IBdoCompleteLog dynamicLog)
         {
-            var events = dynamicLog._Events?.Where(q => filter == null || filter?.Invoke(q) == true).ToList() ?? new List<IBdoLogEvent>();
+            var events = dynamicLog._Events?.Where(q => filter == null || filter?.Invoke(q) == true).ToList() ?? [];
 
             if (dynamicLog._Children != null && isRecursive)
             {
@@ -166,7 +166,7 @@ public static partial class IBdoCompleteLogExtensions
             return events;
         }
 
-        return Enumerable.Empty<IBdoLogEvent>();
+        return [];
     }
 
     public static IEnumerable<IBdoLogEvent> Events<T>(

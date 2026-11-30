@@ -16,17 +16,14 @@ public static class DataTestData
     /// <remarks>
     /// This property uses lazy initialization. It automatically resolves the application root 
     /// folder and appends a 'temp' directory, ensuring the path is properly formatted 
-    /// using the <see cref="StringHelper.ToPath"/> extension.
+    /// using the <see cref="FileHelper.ToPath()"/> extension.
     /// </remarks>
     public static string WorkingFolder
     {
         get
         {
-            if (_workingFolder == null)
-            {
-                // Combines the application root with the temp folder and normalizes the path
-                _workingFolder = (FileHelper.GetAppRootFolderPath() + @"temp\").ToPath();
-            }
+            // Combines the application root with the temp folder and normalizes the path
+            _workingFolder ??= (FileHelper.GetAppRootFolderPath() + @"temp\").ToPath();
 
             return _workingFolder;
         }
