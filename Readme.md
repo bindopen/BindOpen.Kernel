@@ -262,4 +262,3 @@ Support the development of BindOpen! Donations are optional and greatly apprecia
 ## License
 
 This project is licensed under the terms of the MIT License. See the [LICENSE](https://github.com/bindopen/BindOpen.Kernel/blob/master/LICENSE) file for details.
-
