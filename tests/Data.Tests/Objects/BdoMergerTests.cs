@@ -76,7 +76,7 @@ public class BdoMergerTests
     }
 
     /// <summary>
-    /// Verifies that a merger initialized with both addition and removal collections via <see cref="BdoData.NewMerger"/>
+    /// Verifies that a merger initialized with both addition and removal collections via <see cref="BdoData.NewMerger(System.Collections.Generic.IEnumerable{System.String}, System.Collections.Generic.IEnumerable{System.String})"/>
     /// accurately inserts new items and strips removed ones.
     /// </summary>
     [Test]

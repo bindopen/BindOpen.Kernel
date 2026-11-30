@@ -1256,14 +1256,12 @@
             <summary>
             Creates a new instance of the BdoLog class.
             </summary>
-            <param name="logger">The logger to consider.</param>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewLog(System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Creates a new instance of the BdoLog class.
             </summary>
             <param name="eventFilter">The function that filters events.</param>
-            <param name="logger">The logger to consider.</param>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewLog(BindOpen.Data.Meta.IBdoConfiguration,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
@@ -1271,7 +1269,6 @@
             </summary>
             <param name="task">The task to consider.</param>
             <param name="eventFilter">The function that filters events.</param>
-            <param name="logger">The logger to consider.</param>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewLog(BindOpen.Logging.IBdoCompleteLog,BindOpen.Data.Meta.IBdoConfiguration,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
@@ -1285,14 +1282,12 @@
             <summary>
             Creates a new instance of the BdoLog class.
             </summary>
-            <param name="logger">The logger to consider.</param>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewLog``1(System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Creates a new instance of the BdoLog class.
             </summary>
             <param name="eventFilter">The function that filters events.</param>
-            <param name="logger">The logger to consider.</param>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewLog``1(BindOpen.Data.Meta.IBdoConfiguration,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
@@ -1300,7 +1295,6 @@
             </summary>
             <param name="task">The task to consider.</param>
             <param name="eventFilter">The function that filters events.</param>
-            <param name="logger">The logger to consider.</param>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewLog``1(BindOpen.Logging.IBdoCompleteLog,BindOpen.Data.Meta.IBdoConfiguration,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
@@ -1315,53 +1309,34 @@
             Instantiates a new instance of the BdoEvent class.
             </summary>
             <param name="kind">The kind of this instance.</param>
-            <param name="title">The title of this instance.</param>
-            <param name="criticality">The criticality of this instance.</param>
-            <param name="description">The description of this instance.</param>
-            <param name="date">The date of this instance.</param>
-            <param name="id">The ID of this instance.</param>
+            <param name="updater">The action used to update this instance.</param>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewLogEvent(BindOpen.Logging.BdoEventKinds,System.Action{BindOpen.Logging.Events.BdoLogEvent})">
             <summary>
             Instantiates a new instance of the LogEvent class.
             </summary>
             <param name="kind">The kind of this instance.</param>
-            <param name="title">The title of this instance.</param>
-            <param name="criticality">The criticality of this instance.</param>
-            <param name="description">The description of this instance.</param>
-            <param name="resultCode">The result code of this instance.</param>
-            <param name="source">The ExtensionDataContext of this instance.</param>
-            <param name="date">The date of this instance.</param>
-            <param name="id">The ID of this instance.</param>
+            <param name="updater">The action used to update this instance.</param>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewConditionalEvent(BindOpen.Data.Conditions.IBdoCondition,BindOpen.Logging.BdoEventKinds,System.Action{BindOpen.Logging.Events.BdoConditionalEvent})">
             <summary>
             Instantiates a new instance of the ConditionalEvent class.
             </summary>
-            <param name="conditionScript">The condition script of this instance.</param>
+            <param name="condition">The condition of this instance.</param>
             <param name="kind">The kind of this instance.</param>
-            <param name="title">The title of this instance.</param>
-            <param name="criticality">The criticality of this instance.</param>
-            <param name="description">The description of this instance.</param>
-            <param name="date">The date of this instance.</param>
-            <param name="id">The ID of this instance.</param>
+            <param name="updater">The action used to update this instance.</param>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewEvent``1(BindOpen.Logging.BdoEventKinds,System.Action{``0})">
             <summary>
             Instantiates a new instance of the BdoEvent class.
             </summary>
             <param name="kind">The kind of this instance.</param>
-            <param name="title">The title of this instance.</param>
-            <param name="criticality">The criticality of this instance.</param>
-            <param name="description">The description of this instance.</param>
-            <param name="date">The date of this instance.</param>
-            <param name="id">The ID of this instance.</param>
+            <param name="updater">The action used to update this instance.</param>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewLogger``1">
             <summary>
             Creates a new instance of a ITBdoLogger instance.
             </summary>
-            <param name="logger">The logger to consider.</param>
             <returns>Returns the created BDO logger.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewLogger``1(Microsoft.Extensions.Logging.ILogger)">
@@ -1382,7 +1357,7 @@
             <summary>
             Creates a new instance of a ITBdoLogger instance.
             </summary>
-            <param name="logger">The logger to consider.</param>
+            <param name="factory">The logger factory to consider.</param>
             <returns>Returns the created BDO logger.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewExecution">

@@ -246,6 +246,38 @@
             <param name="right">The right class reference.</param>
             <returns>True if the references are not equal; otherwise, false.</returns>
         </member>
+        <member name="M:BindOpen.Data.Assemblies.BdoClassReference.op_GreaterThanOrEqual(BindOpen.Data.Assemblies.BdoClassReference,BindOpen.Data.Assemblies.IBdoClassReference)">
+            <summary>
+            Determines whether a class reference is greater than or equal to another class reference.
+            </summary>
+            <param name="left">The left class reference.</param>
+            <param name="right">The right class reference.</param>
+            <returns>True if the left reference is greater than or equal to the right one; otherwise, false.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.BdoClassReference.op_LessThanOrEqual(BindOpen.Data.Assemblies.BdoClassReference,BindOpen.Data.Assemblies.IBdoClassReference)">
+            <summary>
+            Determines whether a class reference is less than or equal to another class reference.
+            </summary>
+            <param name="left">The left class reference.</param>
+            <param name="right">The right class reference.</param>
+            <returns>True if the left reference is less than or equal to the right one; otherwise, false.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.BdoClassReference.op_Equality(BindOpen.Data.Assemblies.BdoClassReference,System.Type)">
+            <summary>
+            Determines whether a class reference is equal to a type.
+            </summary>
+            <param name="left">The left class reference.</param>
+            <param name="right">The right type.</param>
+            <returns>True if the references are equal; otherwise, false.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.BdoClassReference.op_Inequality(BindOpen.Data.Assemblies.BdoClassReference,System.Type)">
+            <summary>
+            Determines whether a class reference is not equal to a type.
+            </summary>
+            <param name="left">The left class reference.</param>
+            <param name="right">The right type.</param>
+            <returns>True if the references are not equal; otherwise, false.</returns>
+        </member>
         <member name="M:BindOpen.Data.Assemblies.BdoClassReference.ToString">
             <summary>
             Returns the string representation of this class reference.
@@ -889,6 +921,12 @@
             
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Conditions.BdoCondition.Key">
+            <summary>
+            Returns the key of this instance.
+            </summary>
+            <returns>Returns the key of this instance.</returns>
+        </member>
         <member name="T:BindOpen.Data.Conditions.BdoCompositeCondition">
             <summary>
             This class represents an advanced condition.
@@ -916,6 +954,31 @@
             Clones this instance.
             </summary>
             <param name="areas">The areas to consider.</param>
+        </member>
+        <member name="F:BindOpen.Data.Conditions.BdoCompositeCondition._children">
+            <summary>
+            The children of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.BdoCompositeCondition._Children">
+            <summary>
+            The children of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoCompositeCondition.InsertChild``1(System.Action{``0})">
+            <summary>
+            Inserts a child condition into this composite condition.
+            </summary>
+            <typeparam name="Q">The type of the child condition to insert.</typeparam>
+            <param name="updater">The updater action to apply to the new child, if any.</param>
+            <returns>Returns the inserted child condition.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoCompositeCondition.RemoveChildren(System.Predicate{BindOpen.Data.Conditions.IBdoCondition},System.Boolean)">
+            <summary>
+            Removes the children of this composite condition.
+            </summary>
+            <param name="filter">The filter to apply on the children, if any.</param>
+            <param name="isRecursive">Whether to remove the children recursively.</param>
         </member>
         <member name="T:BindOpen.Data.Conditions.IBdoCompositeCondition">
             <summary>
@@ -1038,6 +1101,15 @@
             <summary>
             This static class provides methods to handle conditions.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.BdoConditionxtensions.WithChildren``1(``0,BindOpen.Data.Conditions.IBdoCondition[])">
+            <summary>
+            Sets the children of a composite condition.
+            </summary>
+            <typeparam name="T">The type of the composite condition.</typeparam>
+            <param name="obj">The composite condition to consider.</param>
+            <param name="conditions">The children of the composite condition.</param>
+            <returns>Returns the updated composite condition.</returns>
         </member>
         <member name="T:BindOpen.Data.IBdoCompositeConditionExtensions">
             <summary>
@@ -1901,6 +1973,11 @@
             The item of this instance.
             </summary>
         </member>
+        <member name="F:BindOpen.Data.Meta.BdoMetaData._namePreffix">
+            <summary>
+            The name prefix of this instance.
+            </summary>
+        </member>
         <member name="P:BindOpen.Data.Meta.BdoMetaData.Scope">
             <summary>
             The scope of the service.
@@ -1984,6 +2061,12 @@
             Clears the item of this instance.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.SetData(System.Object)">
+            <summary>
+            Sets the data of this instance.
+            </summary>
+            <param name="obj">The item to set as the data of this instance.</param>
+        </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaData.GetData(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
             Returns the item object of this instance.
@@ -2011,6 +2094,14 @@
             <param name="varSet">The variable element set to use.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetData``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the item TItem of this instance.
+            </summary>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the items of this instance.</returns>
+        </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaData.GetDataList(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
             Returns the item TItem of this instance.
@@ -2019,6 +2110,14 @@
             <param name="log">The log to populate.</param>
             <param name="scope">The scope to consider.</param>
             <param name="metaSet">The variable meta set to use.</param>
+            <returns>Returns the items of this instance.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetDataList(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the items of this instance as an object list.
+            </summary>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaData.GetDataList``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
@@ -2031,10 +2130,28 @@
             <param name="metaSet">The variable meta set to use.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetDataList``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the item TItem of this instance.
+            </summary>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the items of this instance.</returns>
+        </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaData.GetSchemaRule(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetSchemaRule(System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            The item requirement level of this instance.
+            </summary>
+            <param name="groupId">The group identifier to consider.</param>
+            <param name="ruleKind">The rule kind to consider.</param>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the schema rule of this instance.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaData.ToString">
             <summary>
@@ -2073,21 +2190,55 @@
             The item requirement level of this instance.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetConditionValue(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the condition value of this instance.
+            </summary>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns true if the condition of this instance is met, otherwise false.</returns>
+        </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaData.Dispose(System.Boolean)">
             <summary>
             Disposes this instance. 
             </summary>
             <param name="isDisposing">Indicates whether this instance is disposing</param>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.Update(System.Object,System.String[],BindOpen.Data.UpdateModes[],BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates this instance from the specified item.
+            </summary>
+            <param name="item">The item to update from.</param>
+            <param name="areas">The areas to consider.</param>
+            <param name="updateModes">The update modes to consider.</param>
+            <param name="log">The log to populate.</param>
+        </member>
         <member name="T:BindOpen.Data.Meta.BdoMetaDataExtensions">
             <summary>
             This class represents a meta data.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.Update``1(``0,BindOpen.Data.Meta.IBdoMetaData,System.String[],BindOpen.Data.UpdateModes[],BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates the specified meta data from the specified reference item.
+            </summary>
+            <param name="meta">The meta data to update.</param>
+            <param name="refItem">The reference item to update from.</param>
+            <param name="areas">The areas to consider.</param>
+            <param name="updateModes">The update modes to consider.</param>
+            <param name="log">The log to populate.</param>
+        </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.WithGroupId``1(``0,System.String)">
             <summary>
             
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.GetOrAddSpec(BindOpen.Data.Meta.IBdoMetaData)">
+            <summary>
+            Returns or adds the schema of the specified meta data.
+            </summary>
+            <param name="meta">The meta data to consider.</param>
+            <returns>Returns the schema of the specified meta data.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.WithLabel``1(``0,System.String)">
             <summary>
@@ -2125,6 +2276,40 @@
             </summary>
             <param name="meta">The meta data.</param>
             <param name="obj">The objet to consider.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.FindChildSpec(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Schema.IBdoSchema,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Finds the first child schema of the specified parent whose condition is met by the specified meta data.
+            </summary>
+            <param name="meta">The meta data to consider.</param>
+            <param name="parent">The parent schema to search.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the matching child schema, or the default child if no condition matches.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.FindChildSpec``1(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Schema.IBdoSchema,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Finds the first child schema of the specified parent whose condition is met by the specified meta data.
+            </summary>
+            <param name="meta">The meta data to consider.</param>
+            <param name="parent">The parent schema to search.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
+            <typeparam name="T">The expected type of the child schema.</typeparam>
+            <returns>Returns the matching child schema, or the default child if no condition matches.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.ToDictionary``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Creates a dictionary of the items of the specified set.
+            </summary>
+            <param name="set">The set of items to consider.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
+            <typeparam name="TItem">The item type of the resulting dictionary.</typeparam>
+            <returns>Returns a dictionary of the items of the specified set.</returns>
         </member>
         <member name="T:BindOpen.Data.Meta.BdoConfiguration">
             <summary>
@@ -2174,10 +2359,67 @@
             
             </summary>
         </member>
+        <member name="P:BindOpen.Data.Meta.BdoConfiguration.Parent">
+            <summary>
+            The parent of this instance.
+            </summary>
+        </member>
+        <member name="F:BindOpen.Data.Meta.BdoConfiguration._children">
+            <summary>
+            The children of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.BdoConfiguration._Children">
+            <summary>
+            The children of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoConfiguration.InsertChild``1(System.Action{``0})">
+            <summary>
+            Inserts a new child of the specified type into this instance.
+            </summary>
+            <param name="updater">The updater used to configure the new child.</param>
+            <typeparam name="Q">The type of the new child.</typeparam>
+            <returns>Returns the inserted child.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoConfiguration.RemoveChildren(System.Predicate{BindOpen.Data.Meta.IBdoConfiguration},System.Boolean)">
+            <summary>
+            Removes the children of this instance matching the specified filter.
+            </summary>
+            <param name="filter">The filter used to select the children to remove.</param>
+            <param name="isRecursive">Specifies whether to remove the children recursively.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoConfiguration.Update(System.Object,System.String[],BindOpen.Data.UpdateModes[],BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates this instance from the specified item.
+            </summary>
+            <param name="item">The item to update from.</param>
+            <param name="areas">The areas to consider.</param>
+            <param name="updateModes">The update modes to consider.</param>
+            <param name="log">The log to populate.</param>
+        </member>
         <member name="T:BindOpen.Data.Meta.BdoConfigurationExtensions">
             <summary>
             
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoConfigurationExtensions.WithChildren``1(``0,BindOpen.Data.Meta.IBdoConfiguration[])">
+            <summary>
+            Sets the children of the specified parent configuration.
+            </summary>
+            <param name="parent">The parent configuration to configure.</param>
+            <param name="children">The children to set.</param>
+            <typeparam name="T">The type of the parent configuration.</typeparam>
+            <returns>Returns the specified parent configuration.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoConfigurationExtensions.AddChildren``1(``0,BindOpen.Data.Meta.IBdoConfiguration[])">
+            <summary>
+            Adds the specified children to the specified parent configuration.
+            </summary>
+            <param name="parent">The parent configuration to configure.</param>
+            <param name="children">The children to add.</param>
+            <typeparam name="T">The type of the parent configuration.</typeparam>
+            <returns>Returns the specified parent configuration.</returns>
         </member>
         <member name="T:BindOpen.Data.Meta.IBdoConfiguration">
             <summary>
@@ -2369,11 +2611,44 @@
             Returns the number of items.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaObject.Insert(BindOpen.Data.Meta.IBdoMetaData)">
+            <summary>
+            Inserts the specified item into this instance.
+            </summary>
+            <param name="item">The item to insert.</param>
+            <returns>Returns the inserted item.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaObject.Clear">
+            <summary>
+            Removes all the items of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaObject.Add(BindOpen.Data.Meta.IBdoMetaData[])">
+            <summary>
+            Adds the specified items to this instance.
+            </summary>
+            <param name="items">The items to add.</param>
+            <returns>Returns this instance.</returns>
+        </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaObject.Remove(System.String[])">
             <summary>
             Removes the item with the specified name.
             </summary>
             <param name="keys">The keys of the item to remove.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaObject.Remove(System.Predicate{BindOpen.Data.Meta.IBdoMetaData})">
+            <summary>
+            Removes the items of this instance matching the specified filter.
+            </summary>
+            <param name="filter">The filter used to select the items to remove.</param>
+            <returns>Returns the number of items removed.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaObject.Has(System.String)">
+            <summary>
+            Specifies whether this instance contains the item with the specified key.
+            </summary>
+            <param name="key">The key to consider.</param>
+            <returns>Returns true if the item is found, otherwise false.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaObject.Get(System.String)">
             <summary>
@@ -2564,6 +2839,15 @@
             <param name="log">The BindOpen log used for tracking.</param>
             <returns></returns>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaObject.Update(BindOpen.Data.Objects.ITBdoSet{BindOpen.Data.Meta.IBdoMetaData},System.String[],BindOpen.Data.UpdateModes[],BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates this instance from the specified reference set.
+            </summary>
+            <param name="refSet">The reference set to update from.</param>
+            <param name="areas">The areas to consider.</param>
+            <param name="updateModes">The update modes to consider.</param>
+            <param name="log">The log to populate.</param>
+        </member>
         <member name="T:BindOpen.Data.Meta.IBdoMetaObject">
             <summary>
             Defines a BindOpen metadata object.
@@ -2627,6 +2911,21 @@
             Initializes a new instance of the CollectionElement class.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Meta.TBdoMetaObject`1.SetData(`0)">
+            <summary>
+            Sets the data of this instance.
+            </summary>
+            <param name="obj">The item to set as the data of this instance.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.TBdoMetaObject`1.GetData(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the item of this instance.
+            </summary>
+            <param name="scope">The scope to consider.</param>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the item of this instance.</returns>
+        </member>
         <member name="T:BindOpen.Data.Meta.Reflection.BdoMetaDataExtensions">
             <summary>
             This class represents a meta data.
@@ -2653,6 +2952,17 @@
             <param name="name">The name to consider.</param>
             <param name="items">The items to consider.</param>
         </member>
+        <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaDataExtensions.ToMeta(System.Object,System.Type,System.String,System.Boolean,System.Boolean)">
+            <summary>
+            Creates a meta data of the specified object.
+            </summary>
+            <param name="obj">The object to consider.</param>
+            <param name="type">The type of the meta data to create.</param>
+            <param name="name">The name to consider.</param>
+            <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+            <param name="includeNullValues">Specifies whether to include null values.</param>
+            <returns>Returns a meta data of the specified object.</returns>
+        </member>
         <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaDataExtensions.ToMeta(System.Object,BindOpen.Scoping.IBdoScope,System.String,System.Boolean,System.Boolean)">
             <summary>
             Creates a meta data of the specified object.
@@ -2664,6 +2974,16 @@
             <param name="name">The name to consider.</param>
             <param name="items">The items to consider.</param>
         </member>
+        <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaDataExtensions.ToMeta(System.Object,System.String,System.Boolean,System.Boolean)">
+            <summary>
+            Creates a meta data of the specified object.
+            </summary>
+            <param name="obj">The object to consider.</param>
+            <param name="name">The name to consider.</param>
+            <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+            <param name="includeNullValues">Specifies whether to include null values.</param>
+            <returns>Returns a meta data of the specified object.</returns>
+        </member>
         <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaDataExtensions.ToMeta``1(System.Object,BindOpen.Scoping.IBdoScope,System.String,System.Boolean,System.Boolean)">
             <summary>
             Creates a meta data of the specified object.
@@ -2674,6 +2994,17 @@
             <param name="scope">The scope of this instance.</param>
             <param name="name">The name to consider.</param>
             <param name="items">The items to consider.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaDataExtensions.ToMeta``1(System.Object,System.String,System.Boolean,System.Boolean)">
+            <summary>
+            Creates a meta data of the specified object.
+            </summary>
+            <param name="obj">The object to consider.</param>
+            <param name="name">The name to consider.</param>
+            <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+            <param name="includeNullValues">Specifies whether to include null values.</param>
+            <typeparam name="T">The expected type of the meta data.</typeparam>
+            <returns>Returns a meta data of the specified object.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaDataExtensions.ToSpec``1(System.Type,System.String,System.Boolean)">
             <summary>
@@ -2692,6 +3023,22 @@
             <param name="type">The type parameter.</param>
             <param name="name">The name to consider.</param>
             <param name="items">The items to consider.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaDataExtensions.UpdateTrees(BindOpen.Data.Meta.IBdoMetaSet,System.Boolean,System.Boolean)">
+            <summary>
+            Updates the meta data tree of all the items of the specified set.
+            </summary>
+            <param name="set">The set of items to consider.</param>
+            <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+            <param name="includeNullValues">Specifies whether to include null values.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaDataExtensions.UpdateTrees(BindOpen.Data.Meta.IBdoConfiguration,System.Boolean,System.Boolean)">
+            <summary>
+            Updates the meta data tree of the specified configuration and its children.
+            </summary>
+            <param name="config">The configuration to consider.</param>
+            <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+            <param name="includeNullValues">Specifies whether to include null values.</param>
         </member>
         <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaDataExtensions.UpdateTree``1(``0,System.Boolean,System.Boolean)">
             <summary>
@@ -2771,6 +3118,15 @@
             </summary>
             <returns></returns>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.Count(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the number of items of this instance.
+            </summary>
+            <param name="scope">The scope to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the number of items of this instance.</returns>
+        </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaScalar.GetData``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
             Returns the item TItem of this instance.
@@ -2780,6 +3136,26 @@
             <param name="scope">The scope to consider.</param>
             <param name="metaSet">The variable meta set to use.</param>
             <returns>Returns the items of this instance.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.GetData(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the item of this instance at the specified index.
+            </summary>
+            <param name="index">The index to consider.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the item of this instance.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.GetData``1(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the item Q of this instance at the specified index.
+            </summary>
+            <param name="index">The index to consider.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the item of this instance.</returns>
         </member>
         <member name="T:BindOpen.Data.Meta.IBdoMetaScalar">
             <summary>
@@ -2881,6 +3257,31 @@
             Returns a text node representing this instance.
             </summary>
             <returns></returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.TBdoMetaScalar`1.SetData(`0)">
+            <summary>
+            Sets the data of this instance.
+            </summary>
+            <param name="obj">The data to set.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.TBdoMetaScalar`1.GetData(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the item TItem of this instance.
+            </summary>
+            <param name="scope">The scope to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the item of this instance.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.TBdoMetaScalar`1.GetData(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the item TItem at the specified index of this instance.
+            </summary>
+            <param name="index">The index to consider.</param>
+            <param name="scope">The scope to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the item of this instance.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.TBdoMetaScalar`1.Clone">
             <summary>
@@ -3079,6 +3480,16 @@
             The item requirement level of this instance.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetSchemaRule(System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the schema rule of the specified group.
+            </summary>
+            <param name="groupId">The identifier of the group to consider.</param>
+            <param name="ruleKind">The kind of the rule to consider.</param>
+            <param name="varSet">The variable element set to use.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the schema rule of the specified group.</returns>
+        </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaSet.Insert(BindOpen.Data.Meta.IBdoMetaData)">
             <summary>
             Adds the specified item.
@@ -3087,6 +3498,15 @@
             <returns>Returns the new item that has been added.
             Returns null if the new item is null or else its name is null.</returns>
             <remarks>The new item must have a name.</remarks>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.Update(BindOpen.Data.Meta.IBdoMetaData,System.String[],BindOpen.Data.UpdateModes[],BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates this instance with the specified reference item.
+            </summary>
+            <param name="refItem">The reference item to update with.</param>
+            <param name="areas">The areas to consider.</param>
+            <param name="updateModes">The update modes to consider.</param>
+            <param name="log">The log to populate.</param>
         </member>
         <member name="P:BindOpen.Data.Meta.BdoMetaSet.DataMode">
             <summary>
@@ -3133,6 +3553,12 @@
             Specification of this instance.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.SetData(System.Object)">
+            <summary>
+            Sets the data of this instance.
+            </summary>
+            <param name="obj">The data to set.</param>
+        </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
             Returns the item object of this instance.
@@ -3140,6 +3566,14 @@
             <param name="log">The log to populate.</param>
             <param name="scope">The scope to consider.</param>
             <param name="varSet">The variable element set to use.</param>
+            <returns>Returns the items of this instance.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the item object of this instance.
+            </summary>
+            <param name="varSet">The variable element set to use.</param>
+            <param name="log">The log to populate.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
@@ -3151,6 +3585,14 @@
             <param name="varSet">The variable element set to use.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the item object of this instance.
+            </summary>
+            <param name="varSet">The variable element set to use.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the items of this instance.</returns>
+        </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
             Returns the item object of this instance.
@@ -3158,6 +3600,14 @@
             <param name="log">The log to populate.</param>
             <param name="scope">The scope to consider.</param>
             <param name="varSet">The variable element set to use.</param>
+            <returns>Returns the items of this instance.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the list of item objects of this instance.
+            </summary>
+            <param name="varSet">The variable element set to use.</param>
+            <param name="log">The log to populate.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
@@ -3169,6 +3619,14 @@
             <param name="varSet">The variable element set to use.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the list of item objects of this instance.
+            </summary>
+            <param name="varSet">The variable element set to use.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the items of this instance.</returns>
+        </member>
         <member name="P:BindOpen.Data.Meta.BdoMetaSet.Condition">
             <summary>
             The condition.
@@ -3178,6 +3636,23 @@
             <summary>
             The item requirement level of this instance.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetConditionValue(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Returns the condition value of this instance.
+            </summary>
+            <param name="varSet">The variable element set to use.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the condition value of this instance.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.Update(System.Object,System.String[],BindOpen.Data.UpdateModes[],BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates this instance with the specified item.
+            </summary>
+            <param name="item">The item to update with.</param>
+            <param name="areas">The areas to consider.</param>
+            <param name="updateModes">The update modes to consider.</param>
+            <param name="log">The log to populate.</param>
         </member>
         <member name="T:BindOpen.Data.Meta.IBdoMetaSet">
             <summary>
@@ -3301,9 +3776,19 @@
             This class represents a data element.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Meta.BdoBaseMetaWrapper.#ctor">
+            <summary>
+            Initializes a new instance of the BdoBaseMetaWrapper class.
+            </summary>
+        </member>
         <member name="T:BindOpen.Data.Meta.BdoConfigurationMetaWrapper">
             <summary>
             This class represents a data element.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoConfigurationMetaWrapper.#ctor">
+            <summary>
+            Initializes a new instance of the BdoConfigurationMetaWrapper class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Meta.IBdoMetaWrapper">
@@ -3390,6 +3875,12 @@
             This property shadows the base IBdoDetailed.Detail to provide the specific 
             TDetail type.
             </remarks>
+        </member>
+        <member name="T:BindOpen.Data.Meta.TBdoMetaWrapper`1">
+            <summary>
+            This class represents a meta wrapper around a detail meta set.
+            </summary>
+            <typeparam name="TDetail">The type of the detail meta set.</typeparam>
         </member>
         <member name="M:BindOpen.Data.Meta.TBdoMetaWrapper`1.#ctor">
             <summary>
@@ -3534,6 +4025,28 @@
             This class represents a meta data.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Meta.TBdoDictionaryExtensions.ToMetaSet``2(BindOpen.Data.Objects.ITBdoDictionary{``1})">
+            <summary>
+            Converts this instance to a meta set.
+            </summary>
+            <param name="dictionary">The dictionary to convert.</param>
+            <returns>Returns the meta set.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.TBdoDictionaryExtensions.ToMetaSet``1(BindOpen.Data.Objects.ITBdoDictionary{``0})">
+            <summary>
+            Converts this instance to a meta set.
+            </summary>
+            <param name="dictionary">The dictionary to convert.</param>
+            <returns>Returns the meta set.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.TBdoDictionaryExtensions.ToHtml``1(BindOpen.Data.Objects.ITBdoDictionary{``0},System.String)">
+            <summary>
+            Converts this instance to an HTML string.
+            </summary>
+            <param name="dictionary">The dictionary to convert.</param>
+            <param name="className">The CSS class name to apply.</param>
+            <returns>Returns the HTML string.</returns>
+        </member>
         <member name="T:BindOpen.Data.BdoMetaDataExtensions">
             <summary>
             This class represents a data element set.
@@ -3544,20 +4057,61 @@
             The item requirement level of this instance.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.BdoMetaDataExtensions.GetSchemaValue(BindOpen.Data.Meta.IBdoMetaData,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            The item requirement level of this instance.
+            </summary>
+            <param name="meta">The meta data to consider.</param>
+            <param name="groupId">The group identifier to consider.</param>
+            <param name="ruleKind">The rule kind to consider.</param>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the schema value of the specified meta data.</returns>
+        </member>
         <member name="M:BindOpen.Data.BdoMetaDataExtensions.GetSchemaValue``1(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.BdoMetaDataExtensions.GetSchemaValue``1(BindOpen.Data.Meta.IBdoMetaData,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            The item requirement level of this instance.
+            </summary>
+            <param name="meta">The meta data to consider.</param>
+            <param name="groupId">The group identifier to consider.</param>
+            <param name="ruleKind">The rule kind to consider.</param>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
+            <typeparam name="T">The expected type of the schema value.</typeparam>
+            <returns>Returns the schema value of the specified meta data.</returns>
         </member>
         <member name="M:BindOpen.Data.BdoMetaDataExtensions.GetRequirementLevel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
             The requirement level of this instance.
             </summary>
         </member>
+        <member name="M:BindOpen.Data.BdoMetaDataExtensions.GetRequirementLevel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            The requirement level of this instance.
+            </summary>
+            <param name="meta">The meta data to consider.</param>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the requirement level of the specified meta data.</returns>
+        </member>
         <member name="M:BindOpen.Data.BdoMetaDataExtensions.GetItemRequirementLevel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.BdoMetaDataExtensions.GetItemRequirementLevel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <summary>
+            The item requirement level of this instance.
+            </summary>
+            <param name="meta">The meta data to consider.</param>
+            <param name="varSet">The variable set used for rule evaluation.</param>
+            <param name="log">The log to populate.</param>
+            <returns>Returns the item requirement level of the specified meta data.</returns>
         </member>
         <member name="T:BindOpen.Data.BdoMetaSetExtensions">
             <summary>
@@ -3616,6 +4170,15 @@
             <param name="list">The list parameter.</param>
             <param name="text">The text to consider.</param>
             <returns>Returns the added data key value.</returns>
+        </member>
+        <member name="M:BindOpen.Data.BdoMetaSetExtensions.AddSet``1(``0,System.String,System.Object[])">
+            <summary>
+            Adds a new set with the specified name and children to this instance.
+            </summary>
+            <param name="set">The set to add to.</param>
+            <param name="name">The name of the new set.</param>
+            <param name="children">The children to add to the new set.</param>
+            <returns>Returns the set that has been modified.</returns>
         </member>
         <member name="M:BindOpen.Data.BdoMetaSetExtensions.ExtractTokenMetas(System.String,System.String,System.Char)">
             <summary>
@@ -5516,52 +6079,137 @@
         </member>
         <member name="T:BindOpen.Data.Schema.IBdoSchemaExtensions">
             <summary>
-            This class represents a data element set.
+            Provides extension methods to manage the rules and items of a data schema.
             </summary>
+        </member>
+        <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.GetOrNewRuleSet(BindOpen.Data.Schema.IBdoSchema)">
+            <summary>
+            Gets the rule set of the schema, or creates a new one if it does not exist.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <returns>The rule set of the schema.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.WithRules``1(``0,BindOpen.Data.Schema.IBdoSchemaRule[])">
+            <summary>
+            Adds the specified rules to the schema rule set, or removes all the rules when the rules are null.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <param name="rules">The rules to add, or null to remove all the rules.</param>
+            <returns>The schema.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.GetOrNewItemSet(BindOpen.Data.Schema.IBdoSchema)">
+            <summary>
+            Gets the item set of the schema, or creates a new one if it does not exist.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <returns>The item set of the schema.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.AddItems``1(``0,BindOpen.Data.Schema.IBdoSchema[])">
+            <summary>
+            Adds the specified items to the schema item set, or removes all the items when the items are null.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <param name="items">The items to add, or null to remove all the items.</param>
+            <returns>The schema.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.WithRequirement``1(``0,System.ValueTuple{BindOpen.Data.RequirementLevels,BindOpen.Data.Conditions.IBdoCondition}[])">
             <summary>
-            
+            Replaces the requirement rules of the schema with the specified requirement levels and conditions.
             </summary>
             <param name="schema">The schema to consider.</param>
-            <param name="rules">The rules parameter.</param>
-            <param name="level"></param>
+            <param name="rules">The requirement levels and conditions to apply.</param>
+            <returns>The schema.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.AddRequirement``1(``0,BindOpen.Data.RequirementLevels,BindOpen.Data.Conditions.IBdoCondition)">
+            <summary>
+            Adds a requirement rule with the specified level to the schema rule set.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <param name="level">The requirement level to apply (Optional, Required, Forbidden).</param>
+            <param name="condition">The condition that activates the requirement. Null for an unconditional requirement.</param>
+            <returns>The schema.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.AsOptional``1(``0,BindOpen.Data.Conditions.IBdoCondition)">
             <summary>
-            
+            Marks the schema as optional, with an optional activating condition.
             </summary>
-            <returns></returns>
+            <param name="schema">The schema to consider.</param>
+            <param name="condition">The condition that activates the requirement. Null for an unconditional requirement.</param>
+            <returns>The schema.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.AsRequired``1(``0,BindOpen.Data.Conditions.IBdoCondition)">
             <summary>
-            
+            Marks the schema as required, with an optional activating condition.
             </summary>
-            <returns></returns>
+            <param name="schema">The schema to consider.</param>
+            <param name="condition">The condition that activates the requirement. Null for an unconditional requirement.</param>
+            <returns>The schema.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.AsForbidden``1(``0,BindOpen.Data.Conditions.IBdoCondition)">
             <summary>
-            
+            Marks the schema as forbidden, with an optional activating condition.
             </summary>
-            <returns></returns>
+            <param name="schema">The schema to consider.</param>
+            <param name="condition">The condition that activates the requirement. Null for an unconditional requirement.</param>
+            <returns>The schema.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.WithItemRequirement``1(``0,System.ValueTuple{BindOpen.Data.RequirementLevels,BindOpen.Data.Conditions.IBdoCondition}[])">
+            <summary>
+            Replaces the item requirement rules of the schema with the specified requirement levels and conditions.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <param name="rules">The requirement levels and conditions to apply to the items.</param>
+            <returns>The schema.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.AddItemRequirement``1(``0,BindOpen.Data.RequirementLevels,BindOpen.Data.Conditions.IBdoCondition)">
+            <summary>
+            Adds an item requirement rule with the specified level to the schema rule set.
+            </summary>
+            <param name="schema">The schema to consider.</param>
+            <param name="level">The requirement level to apply to the items (Optional, Required, Forbidden).</param>
+            <param name="condition">The condition that activates the requirement. Null for an unconditional requirement.</param>
+            <returns>The schema.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.AsItemOptional``1(``0,BindOpen.Data.Conditions.IBdoCondition)">
             <summary>
-            
+            Marks the items of the schema as optional, with an optional activating condition.
             </summary>
-            <returns></returns>
+            <param name="schema">The schema to consider.</param>
+            <param name="condition">The condition that activates the requirement. Null for an unconditional requirement.</param>
+            <returns>The schema.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.AsItemRequired``1(``0,BindOpen.Data.Conditions.IBdoCondition)">
             <summary>
-            
+            Marks the items of the schema as required, with an optional activating condition.
             </summary>
-            <returns></returns>
+            <param name="schema">The schema to consider.</param>
+            <param name="condition">The condition that activates the requirement. Null for an unconditional requirement.</param>
+            <returns>The schema.</returns>
         </member>
         <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.AsItemForbidden``1(``0,BindOpen.Data.Conditions.IBdoCondition)">
             <summary>
-            
+            Marks the items of the schema as forbidden, with an optional activating condition.
             </summary>
-            <returns></returns>
+            <param name="schema">The schema to consider.</param>
+            <param name="condition">The condition that activates the requirement. Null for an unconditional requirement.</param>
+            <returns>The schema.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.MustBeInList``1(BindOpen.Data.Schema.IBdoSchema)">
+            <summary>
+            Adds a constraint rule requiring the value to be an allowed enumerated value of the specified type.
+            </summary>
+            <typeparam name="T">The convertible type whose values are allowed.</typeparam>
+            <param name="schema">The schema to consider.</param>
+            <returns>The schema.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.IBdoSchemaExtensions.MustBeInList``2(``0)">
+            <summary>
+            Adds a constraint rule requiring the value to be an allowed enumerated value of the specified type.
+            </summary>
+            <typeparam name="TSchema">The schema type to consider.</typeparam>
+            <typeparam name="T">The convertible type whose values are allowed.</typeparam>
+            <param name="schema">The schema to consider.</param>
+            <returns>The schema.</returns>
         </member>
         <member name="T:BindOpen.Data.Schema.IBdoSchemaRule">
             <summary>
@@ -5677,6 +6325,16 @@
             
             </summary>
         </member>
+        <member name="M:BindOpen.Data.Services.BdoDataService.ExecuteScoped(System.Transactions.TransactionScope,System.Action{System.Transactions.TransactionScope,BindOpen.Data.IResultItem},BindOpen.Data.ResourceStatus,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Executes the specified action within a transaction scope.
+            </summary>
+            <param name="scope">The transaction scope to use, or null to create a new one.</param>
+            <param name="action">The action to execute within the scope.</param>
+            <param name="successStatus">The status to set on the result item when the action succeeds.</param>
+            <param name="log">The log object to consider, if any.</param>
+            <returns>Returns the result item of the execution.</returns>
+        </member>
         <member name="T:BindOpen.Data.Services.IBdoDataService">
             <summary>
             Defines a BindOpen data service.
@@ -5712,6 +6370,31 @@
         <member name="T:BindOpen.Data.Stores.BdoDatasource">
             <summary>
             This class represents a data source.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Stores.BdoDatasource.Name">
+            <summary>
+            The name of this data source.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Stores.BdoDatasource.DataType">
+            <summary>
+            The data type of the items managed by this data source.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Stores.BdoDatasource.DatasourceKind">
+            <summary>
+            The kind of this data source.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Stores.BdoDatasource.ConnectionString">
+            <summary>
+            The connection string of this data source.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Stores.BdoDatasource.Detail">
+            <summary>
+            The detail of this data source.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Stores.BdoDatasource.#ctor">
@@ -7838,6 +8521,15 @@
             <param name="text">The text to consider.</param>
             <returns>Returns the created exp.</returns>
         </member>
+        <member name="M:BindOpen.Data.BdoData.NewConstraint(System.String,BindOpen.Data.IBdoReference,BindOpen.Data.Conditions.IBdoCondition)">
+            <summary>
+            Creates a constraint rule.
+            </summary>
+            <param name="groupId">The group id of the constraint.</param>
+            <param name="reference">The reference of the constraint, if any.</param>
+            <param name="condition">The condition of the constraint, if any.</param>
+            <returns>Returns the created constraint rule.</returns>
+        </member>
         <member name="M:BindOpen.Data.BdoData.NewSchema(System.String,BindOpen.Data.DataValueTypes,System.Object)">
             <summary>
             Creates a data element of the specified kind.
@@ -7869,6 +8561,15 @@
             <param name="defaultData">The defaultData parameter.</param>
             <param name="name">The name to consider.</param>
             <param name="valueType">The value type to consider.</param>
+        </member>
+        <member name="M:BindOpen.Data.BdoData.NewSchema``1(System.String,System.Type)">
+            <summary>
+            Creates a schema of the specified type.
+            </summary>
+            <typeparam name="T">The type of the schema to create.</typeparam>
+            <param name="name">The name of the schema, if any.</param>
+            <param name="type">The type of the data item expected by the schema.</param>
+            <returns>Returns the created schema.</returns>
         </member>
         <member name="M:BindOpen.Data.BdoData.NewSchema``1(System.Type)">
             <summary>
@@ -8074,6 +8775,14 @@
             <param name="metas">The parameters to consider.</param>
             <returns>Return this instance.</returns>
         </member>
+        <member name="M:BindOpen.Data.BdoData.New``1(System.Action{``0})">
+            <summary>
+            Creates a new data object of the specified type.
+            </summary>
+            <typeparam name="T">The type of the object to create.</typeparam>
+            <param name="updater">The updater action to apply to the new object, if any.</param>
+            <returns>Returns the created object.</returns>
+        </member>
         <member name="M:BindOpen.Data.BdoData.ToKeyValues(System.String)">
             <summary>
             Get the key values from the specified string.
@@ -8098,6 +8807,29 @@
             <param name="kind">The kind of exp to consider.</param>
             <param name="text">The text to consider.</param>
             <returns>Returns the created exp.</returns>
+        </member>
+        <member name="M:BindOpen.Data.BdoData.NewCondition(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.DataOperators,BindOpen.Data.Meta.IBdoMetaData)">
+            <summary>
+            Creates a basic condition between two data items.
+            </summary>
+            <param name="arg1">The first argument of the condition.</param>
+            <param name="ope">The operator of the condition.</param>
+            <param name="arg2">The second argument of the condition, if any.</param>
+            <returns>Returns the created condition.</returns>
+        </member>
+        <member name="M:BindOpen.Data.BdoData.NewCondition(BindOpen.Data.Objects.IBdoExpression)">
+            <summary>
+            Creates a condition from an expression.
+            </summary>
+            <param name="exp">The expression to consider.</param>
+            <returns>Returns the created condition.</returns>
+        </member>
+        <member name="M:BindOpen.Data.BdoData.NewCondition(System.String)">
+            <summary>
+            Creates a condition from a script.
+            </summary>
+            <param name="script">The script to consider.</param>
+            <returns>Returns the created condition.</returns>
         </member>
         <member name="M:BindOpen.Data.BdoData.NewDictionary``1">
             <summary>
@@ -8369,6 +9101,13 @@
             Creates a class reference of the spcefied type.
             </summary>
             <returns>Returns the itemized list of the spcefied type</returns>
+        </member>
+        <member name="M:BindOpen.Data.BdoData.NewDataType(System.Type)">
+            <summary>
+            Creates a data type of the specified type.
+            </summary>
+            <param name="type">The type of the data.</param>
+            <returns>Returns the created data type.</returns>
         </member>
         <member name="M:BindOpen.Data.BdoData.NewDataType``1">
             <summary>
@@ -10950,6 +11689,15 @@
             <summary>
             The data context.
             </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.IBdoScope.NewScriptDomain(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Creates a new script domain.
+            </summary>
+            <param name="metaSet">The meta set to consider.</param>
+            <param name="scriptword">The script word to consider, if any.</param>
+            <param name="log">The log object to consider, if any.</param>
+            <returns>Returns the created script domain.</returns>
         </member>
         <member name="M:BindOpen.Scoping.IBdoScope.Clear">
             <summary>

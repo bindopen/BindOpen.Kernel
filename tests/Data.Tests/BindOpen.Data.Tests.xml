@@ -294,7 +294,7 @@
             Verifies the conditional invocation logic of an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/>.
             </summary>
             <remarks>
-            Ensures that <see cref="!:IBdoMetaSet.Invoke"/> and <see cref="!:IBdoMetaSet.InvokeAsync"/>
+            Ensures that <see cref="M:BindOpen.Data.IBdoMetaSetExtensions.Invoke``1(``0,System.Predicate{``0},System.Action)"/> and <see cref="M:BindOpen.Data.IBdoMetaSetExtensions.InvokeAsync``1(``0,System.Predicate{``0},System.Func{System.Threading.Tasks.Task})"/>
             properly evaluate the predicate (checking for the existence of the <c>"path"</c> key)
             before executing the provided callback delegates.
             </remarks>
@@ -420,7 +420,7 @@
         </member>
         <member name="M:BindOpen.Data.BdoMergerTests.Create1Test">
             <summary>
-            Verifies that a merger initialized with both addition and removal collections via <see cref="M:BindOpen.Data.BdoData.NewMerger"/>
+            Verifies that a merger initialized with both addition and removal collections via <see cref="M:BindOpen.Data.BdoData.NewMerger(System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.String})"/>
             accurately inserts new items and strips removed ones.
             </summary>
         </member>
@@ -501,7 +501,7 @@
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.Create1Test">
             <summary>
-            Verifies dictionary instantiation using <see cref="M:BindOpen.Data.BdoData.NewDictionary``1"/> with tuple arguments,
+            Verifies dictionary instantiation using <see cref="!:BdoData.NewDictionary&lt;T&gt;(params System.ValueTuple&lt;System.String, T&gt;[])"/> with tuple arguments,
             ensuring duplicate keys are handled gracefully.
             </summary>
         </member>
@@ -650,7 +650,7 @@
             <remarks>
             This property uses lazy initialization. It automatically resolves the application root 
             folder and appends a 'temp' directory, ensuring the path is properly formatted 
-            using the <see cref="!:StringHelper.ToPath"/> extension.
+            using the <see cref="!:FileHelper.ToPath()"/> extension.
             </remarks>
         </member>
         <member name="T:BindOpen.DataTestSetup">

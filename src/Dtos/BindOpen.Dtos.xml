@@ -68,11 +68,11 @@
         </member>
         <member name="M:BindOpen.Data.Assemblies.AssemblyReferenceIOConverter.UpdateFromPoco(BindOpen.Data.Assemblies.AssemblyReferenceDto,BindOpen.Data.Assemblies.IBdoAssemblyReference)">
             <summary>
-            
+            Updates the specified assembly reference DTO from the specified poco.
             </summary>
-            <param name="dto"></param>
-            <param name="poco"></param>
-            <returns></returns>
+            <param name="dto">The DTO to update.</param>
+            <param name="poco">The poco to consider.</param>
+            <returns>Returns the specified DTO.</returns>
         </member>
         <member name="M:BindOpen.Data.Assemblies.AssemblyReferenceIOConverter.ToPoco(BindOpen.Data.Assemblies.AssemblyReferenceDto)">
             <summary>
@@ -83,95 +83,100 @@
         </member>
         <member name="M:BindOpen.Data.Assemblies.AssemblyReferenceIOConverter.UpdateFromDto(BindOpen.Data.Assemblies.IBdoAssemblyReference,BindOpen.Data.Assemblies.AssemblyReferenceDto)">
             <summary>
-            
+            Updates the specified assembly reference poco from the specified DTO.
             </summary>
-            <param name="poco"></param>
-            <param name="dto"></param>
-            <returns></returns>
+            <param name="poco">The poco to update.</param>
+            <param name="dto">The DTO to consider.</param>
+            <returns>Returns the specified poco.</returns>
         </member>
         <member name="T:BindOpen.Data.Assemblies.ClassReferenceIOConverter">
             <summary>
-            This class represents a IO converter of assembly references.
+            This class represents a IO converter of class references.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Assemblies.ClassReferenceIOConverter.ToDto(BindOpen.Data.Assemblies.IBdoClassReference)">
             <summary>
-            Converts an assembly reference poco into a DTO one.
+            Converts a class reference poco into a DTO one.
             </summary>
             <param name="poco">The poco to consider.</param>
             <returns>The DTO object.</returns>
         </member>
         <member name="M:BindOpen.Data.Assemblies.ClassReferenceIOConverter.UpdateFromPoco(BindOpen.Data.Assemblies.ClassReferenceDto,BindOpen.Data.Assemblies.IBdoClassReference)">
             <summary>
-            
+            Updates the specified class reference DTO from the specified poco.
             </summary>
-            <param name="dto"></param>
-            <param name="poco"></param>
-            <returns></returns>
+            <param name="dto">The DTO to update.</param>
+            <param name="poco">The poco to consider.</param>
+            <returns>Returns the specified DTO.</returns>
         </member>
         <member name="M:BindOpen.Data.Assemblies.ClassReferenceIOConverter.ToPoco(BindOpen.Data.Assemblies.ClassReferenceDto)">
             <summary>
-            Converts an assembly reference DTO into a poco one.
+            Converts a class reference DTO into a poco one.
             </summary>
             <param name="dto">The DTO to consider.</param>
             <returns>The poco object.</returns>
         </member>
         <member name="M:BindOpen.Data.Assemblies.ClassReferenceIOConverter.UpdateFromDto(BindOpen.Data.Assemblies.IBdoClassReference,BindOpen.Data.Assemblies.ClassReferenceDto)">
             <summary>
-            
+            Updates the specified class reference poco from the specified DTO.
             </summary>
-            <param name="poco"></param>
-            <param name="dto"></param>
-            <returns></returns>
+            <param name="poco">The poco to update.</param>
+            <param name="dto">The DTO to consider.</param>
+            <returns>Returns the specified poco.</returns>
         </member>
         <member name="T:BindOpen.Data.Conditions.BasicConditionDto">
             <summary>
             This class represents a basic condition DTO.
+            A basic condition compares two metadata arguments with a <see cref="T:BindOpen.Data.DataOperators"/> operator.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Conditions.BasicConditionDto.ArgumentMetaData1">
             <summary>
-            The arugment 1 of this instance.
+            The first argument of this instance, compared using <see cref="P:BindOpen.Data.Conditions.BasicConditionDto.Operator"/>.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Conditions.BasicConditionDto.Operator">
             <summary>
-            The operator of this instance.
+            The operator of this instance, used to compare <see cref="P:BindOpen.Data.Conditions.BasicConditionDto.ArgumentMetaData1"/> and <see cref="P:BindOpen.Data.Conditions.BasicConditionDto.ArgumentMetaData2"/>.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Conditions.BasicConditionDto.ArgumentMetaData2">
             <summary>
-            The arugment 2 of this instance.
+            The second argument of this instance, compared using <see cref="P:BindOpen.Data.Conditions.BasicConditionDto.Operator"/>.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Conditions.BasicConditionDto.#ctor">
             <summary>
-            Instantiates a new instance of the BasicConditionDto class.
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Conditions.BasicConditionDto"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Conditions.CompositeConditionDto">
             <summary>
-            This class represents an compisite condition DTO.
+            This class represents a composite condition DTO.
+            A composite condition combines several nested <see cref="T:BindOpen.Data.Conditions.ConditionDto"/> instances.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Conditions.CompositeConditionDto.CompositionKind">
             <summary>
-            The composite kind of this instance.
+            The composition kind of this instance, defining how the child conditions are combined:
+            all (<see cref="F:BindOpen.Data.BdoCompositeConditionKind.And"/>) or at least one (<see cref="F:BindOpen.Data.BdoCompositeConditionKind.Or"/>).
             </summary>
         </member>
         <member name="P:BindOpen.Data.Conditions.CompositeConditionDto.Children">
             <summary>
-            THe children of this instance.
+            The child conditions of this instance, combined according to <see cref="P:BindOpen.Data.Conditions.CompositeConditionDto.CompositionKind"/>.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Conditions.CompositeConditionDto.#ctor">
             <summary>
-            Instantiates a new instance of the CompositeConditionDto class.
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Conditions.CompositeConditionDto"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Conditions.ConditionDto">
             <summary>
             This class represents a condition DTO.
+            This is the base class of the condition hierarchy:
+            <see cref="T:BindOpen.Data.Conditions.BasicConditionDto"/>, <see cref="T:BindOpen.Data.Conditions.CompositeConditionDto"/> and <see cref="T:BindOpen.Data.Conditions.ExpressionConditionDto"/>.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Conditions.ConditionDto.Identifier">
@@ -181,32 +186,33 @@
         </member>
         <member name="P:BindOpen.Data.Conditions.ConditionDto.Name">
             <summary>
-            The name of this instance.
+            The name of this instance, unique within the scope of its parent.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Conditions.ConditionDto.ParentId">
             <summary>
-            The parent identifier of this instance.
+            The identifier of the parent condition, if this condition is nested, otherwise null.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Conditions.ConditionDto.#ctor">
             <summary>
-            Instantiates a new instance of the ConditionDto class.
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Conditions.ConditionDto"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Conditions.ExpressionConditionDto">
             <summary>
             This class represents an expression condition DTO.
+            An expression condition is evaluated from a single <see cref="T:BindOpen.Data.ExpressionDto"/>.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Conditions.ExpressionConditionDto.ExpressionItem">
             <summary>
-            The expression of this instance.
+            The expression to evaluate for this instance.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Conditions.ExpressionConditionDto.#ctor">
             <summary>
-            Instantiates a new instance of the ExpressionConditionDto class.
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Conditions.ExpressionConditionDto"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Conditions.BasicConditionIOConverter">
@@ -398,17 +404,18 @@
         </member>
         <member name="T:BindOpen.Data.Meta.MetaDataDto">
             <summary>
-            This class represents a data element.
+            This abstract class represents a metadata item.
+            Derived types include <see cref="T:BindOpen.Data.Meta.MetaSetDto"/>, <see cref="T:BindOpen.Data.Meta.MetaObjectDto"/>, <see cref="T:BindOpen.Data.Meta.MetaScalarDto"/> and <see cref="T:BindOpen.Scoping.Script.ScriptwordDto"/>.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Meta.MetaDataDto.Identifier">
             <summary>
-            ID of this instance.
+            The unique identifier of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Meta.MetaDataDto.Name">
             <summary>
-            Name of this instance.
+            The name of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Meta.MetaDataDto.Index">
@@ -418,27 +425,27 @@
         </member>
         <member name="P:BindOpen.Data.Meta.MetaDataDto.IndexSpecified">
             <summary>
-            
+            Indicates whether the <see cref="P:BindOpen.Data.Meta.MetaDataDto.Index"/> property is set.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Meta.MetaDataDto.Reference">
             <summary>
-            The expression of this instance.
+            The reference to the data item this instance points to.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Meta.MetaDataDto.Schema">
             <summary>
-            The elements of this instance.
+            The schema applied to this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Meta.MetaDataDto.ValueType">
             <summary>
-            The value type of this instance.
+            The value type of this instance, as defined by <see cref="T:BindOpen.Data.DataValueTypes"/>.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Meta.MetaDataDto.DefinitionUniqueName">
             <summary>
-            Creation date of this instance.
+            The unique name of the definition this instance belongs to.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Meta.MetaDataDto.ClassReference">
@@ -448,42 +455,42 @@
         </member>
         <member name="M:BindOpen.Data.Meta.MetaDataDto.#ctor">
             <summary>
-            Initializes a new DTO data element.
+            Initializes a new instance of the <see cref="T:BindOpen.Data.Meta.MetaDataDto"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Meta.MetaObjectDto">
             <summary>
-            This class represents a catalog element that is an element whose elements are carriers.
+            This class represents a metadata object, whose items are nested metadata sets and objects.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.MetaObjectDto.#ctor">
             <summary>
-            Initializes a new instance of the MetaObjectDto class.
+            Initializes a new instance of the <see cref="T:BindOpen.Data.Meta.MetaObjectDto"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Meta.MetaScalarDto">
             <summary>
-            This class represents a scalar element that is an element whose items are scalars.
+            This class represents a scalar metadata item, holding a single value or a collection of values.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Meta.MetaScalarDto.Item">
             <summary>
-            The value of this instance.
+            The single value of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Meta.MetaScalarDto.Items">
             <summary>
-            The values of this instance.
+            The collection of values of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Meta.MetaScalarDto.ItemsSpecified">
             <summary>
-            Indicates whether the entities property must be ignored.
+            Indicates whether the <see cref="P:BindOpen.Data.Meta.MetaScalarDto.Items"/> property is set.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.MetaScalarDto.#ctor">
             <summary>
-            Initializes a new instance of the MetaScalarDto class.
+            Initializes a new instance of the <see cref="T:BindOpen.Data.Meta.MetaScalarDto"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Meta.MetaSetDto">
@@ -493,17 +500,17 @@
         </member>
         <member name="P:BindOpen.Data.Meta.MetaSetDto.MetaItems">
             <summary>
-            The elements of this instance.
+            The meta items contained in this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Meta.MetaSetDto.MetaItemsSpecified">
             <summary>
-            Indicates whether the entities property must be ignored.
+            Indicates whether the <see cref="P:BindOpen.Data.Meta.MetaSetDto.MetaItems"/> property is set.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.MetaSetDto.#ctor">
             <summary>
-            Instantiates a new instance of the MetaSetDto class.
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Meta.MetaSetDto"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Meta.ConfigurationIOConverter">
@@ -695,11 +702,9 @@
             </summary>
             <param name="filePath">The file path to consider.</param>
             <param name="scope">The scope to consider.</param>
-            <param name="metaSet">The set of script variables to consider.</param>
             <param name="log">The log to consider.</param>
             <param name="xmlSchemaSet">The XML schema set to consider for checking.</param>
             <param name="mustFileExist">Indicates whether the file must exist.</param>
-            <param name="isRuntimeUpdated">Indicates whether the runtime is updated.</param>
             <returns>The Xml operation project defined in the Xml file.</returns>
         </member>
         <member name="T:BindOpen.Data.KeyValuePairDto">
@@ -992,57 +997,57 @@
         </member>
         <member name="T:BindOpen.Data.Schema.DefinitionDto">
             <summary>
-            This class represents a config DTO.
+            This class represents a definition document, extending the <see cref="T:BindOpen.Data.Schema.SchemaSetDto"/> with metadata.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.DefinitionDto.CreationDate">
             <summary>
-            Creation date of this instance.
+            The creation date of this instance, as a string.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.DefinitionDto.LastModificationDate">
             <summary>
-            Last modification date of this instance.
+            The last modification date of this instance, as a string.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.DefinitionDto.Title">
             <summary>
-            The description DTO of this instance.
+            The localized title of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.DefinitionDto.Description">
             <summary>
-            The description DTO of this instance.
+            The localized description of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.DefinitionDto.Children">
             <summary>
-            The children of this instance.
+            The child definitions of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.DefinitionDto.ChildrenSpecficied">
             <summary>
-            
+            Indicates whether the <see cref="P:BindOpen.Data.Schema.DefinitionDto.Children"/> property is set.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.DefinitionDto.UsedItemIds">
             <summary>
-            The using item IDs of this instance.
+            The identifiers of the items used by this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.DefinitionDto.UsedItemIdsSpecified">
             <summary>
-            
+            Indicates whether the <see cref="P:BindOpen.Data.Schema.DefinitionDto.UsedItemIds"/> property is set.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.DefinitionDto.ShouldUsedItemIds">
             <summary>
-            
+            Indicates whether the <see cref="P:BindOpen.Data.Schema.DefinitionDto.UsedItemIds"/> property should be serialized.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Schema.DefinitionDto.#ctor">
             <summary>
-            Instantiates a new instance of the BdoBaseDefinitionDto class.
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Schema.DefinitionDto"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Schema.SchemaDto">
@@ -1067,57 +1072,57 @@
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.IndexSpecified">
             <summary>
-            Indicates whether the Index property must be ignored.
+            Indicates whether the <see cref="P:BindOpen.Data.Schema.SchemaDto.Index"/> property is set.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.Rules">
             <summary>
-            The rules of this instance.
+            The rules applied to this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.RulesSpecified">
             <summary>
-            Indicates whether the Rules property must be ignored.
+            Indicates whether the <see cref="P:BindOpen.Data.Schema.SchemaDto.Rules"/> property is set.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.Children">
             <summary>
-            THe children of this instance.
+            The child schemas of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.ChildrenSpecficied">
             <summary>
-            
+            Indicates whether the <see cref="P:BindOpen.Data.Schema.SchemaDto.Children"/> property is set.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.Items">
             <summary>
-            THe items of this instance.
+            The item schemas carried by this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.Condition">
             <summary>
-            Default items of this instance.
+            The condition that must be satisfied for this instance to be applied.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.Reference">
             <summary>
-            The expression of this instance.
+            The reference of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.Title">
             <summary>
-            The description DTO of this instance.
+            The localized title of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.Description">
             <summary>
-            The description DTO of this instance.
+            The localized description of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.Detail">
             <summary>
-            ID of the group of this instance.
+            The detailed metadata of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.ValueType">
@@ -1127,7 +1132,7 @@
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.DefinitionUniqueName">
             <summary>
-            Creation date of this instance.
+            The unique name of the definition this instance belongs to.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.ClassReference">
@@ -1137,12 +1142,12 @@
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.GroupId">
             <summary>
-            ID of the group of this instance.
+            The identifier of the group this instance belongs to.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.DefaultItems">
             <summary>
-            Default items of this instance.
+            The default values of the items of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.Aliases">
@@ -1162,7 +1167,7 @@
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.MinDataItemNumberSpecified">
             <summary>
-            
+            Indicates whether the <see cref="P:BindOpen.Data.Schema.SchemaDto.MinDataItemNumber"/> property is set.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.MaxDataItemNumber">
@@ -1172,7 +1177,7 @@
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.MaxDataItemNumberSpecified">
             <summary>
-            
+            Indicates whether the <see cref="P:BindOpen.Data.Schema.SchemaDto.MaxDataItemNumber"/> property is set.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.IsAllocatable">
@@ -1182,17 +1187,22 @@
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.IsAllocatableSpecified">
             <summary>
-            
+            Indicates whether the <see cref="P:BindOpen.Data.Schema.SchemaDto.IsAllocatable"/> property is set.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Schema.SchemaDto.IsStatic">
+            <summary>
+            Indicates whether this instance is static.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.IsStaticSpecified">
             <summary>
-            
+            Indicates whether the <see cref="P:BindOpen.Data.Schema.SchemaDto.IsStatic"/> property is set.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.Label">
             <summary>
-            Indicates whether the instance can be allocated.
+            The display label of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaDto.AccessibilityLevel">
@@ -1212,7 +1222,8 @@
         </member>
         <member name="T:BindOpen.Data.Schema.SchemaRuleDto">
             <summary>
-            This class represents a data key value.
+            This class represents a schema rule.
+            A schema rule defines a check applied to a data element, with a resulting code, event level and messages.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaRuleDto.Identifier">
@@ -1222,7 +1233,7 @@
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaRuleDto.Kind">
             <summary>
-            The kind of this instance.
+            The kind of this instance, as defined by <see cref="T:BindOpen.Data.Schema.BdoSchemaRuleKinds"/>.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaRuleDto.GroupId">
@@ -1232,7 +1243,7 @@
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaRuleDto.Value">
             <summary>
-            Values of this instance.
+            The value to be checked by this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaRuleDto.Reference">
@@ -1242,42 +1253,57 @@
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaRuleDto.Condition">
             <summary>
-            Default items of this instance.
+            The condition that must be satisfied for this instance to be applied.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaRuleDto.ResultCode">
             <summary>
-            The result code of this instance.
+            The result code produced by this instance when it is evaluated.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Schema.SchemaRuleDto.ResultEventLevel">
+            <summary>
+            The event level of the result of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Schema.SchemaRuleDto.ResultTitle">
+            <summary>
+            The localized title of the result of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Schema.SchemaRuleDto.ResultDescription">
+            <summary>
+            The localized description of the result of this instance.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Schema.SchemaRuleDto.#ctor">
             <summary>
-            Instantiates a new instance of SchemaRuleDto class.
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Schema.SchemaRuleDto"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Schema.SchemaSetDto">
             <summary>
-            This class represents a meta set DTO.
+            This class represents a set of data element schemas.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaSetDto.Identifier">
             <summary>
-            ID of this instance.
+            The unique identifier of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaSetDto.Name">
             <summary>
-            Name of this instance.
+            The name of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Schema.SchemaSetDto.Items">
             <summary>
-            The elements of this instance.
+            The data element schemas contained in this instance.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Schema.SchemaSetDto.#ctor">
             <summary>
-            Instantiates a new instance of the SpecSetDto class.
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Schema.SchemaSetDto"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Schema.DefinitionIOConverter">
