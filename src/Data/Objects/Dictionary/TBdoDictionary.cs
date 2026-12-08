@@ -13,12 +13,6 @@ namespace BindOpen.Data;
 /// <example>Titles, Descriptions.</example>
 public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<TItem>
 {
-    // --------------------------------------------------
-    // Converters
-    // --------------------------------------------------
-
-    #region Converters
-
     /// <summary>
     /// 
     /// </summary>
@@ -47,14 +41,6 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
         return dico;
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class. 
     /// </summary>
@@ -62,39 +48,15 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     {
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IReferenced Implementation
-    // ------------------------------------------
-
-    #region IReferenced Implementation
-
     /// <summary>
     /// 
     /// </summary>
     public string Key() => Identifier;
 
-    #endregion
-
-    // ------------------------------------------
-    // IIdentified Implementation
-    // ------------------------------------------
-
-    #region IIdentified Implementation
-
     /// <summary>
     /// 
     /// </summary>
     public string Identifier { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoDictionary Implementation
-    // --------------------------------------------------
-
-    #region IBdoDictionary
 
     /// <summary>
     /// Text of the specified key.
@@ -218,14 +180,6 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
         return default;
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // CLONING
-    // --------------------------------------------------
-
-    #region Cloning
-
     /// <summary>
     /// Clones this instance.
     /// </summary>
@@ -244,14 +198,6 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     {
         return Clone().As<T>();
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IDisposable Implementation
-    // --------------------------------------------------
-
-    #region IDisposable Implementation
 
     /// <summary>
     /// Disposes this instance.
@@ -277,6 +223,4 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
 
         _isDisposed = true;
     }
-
-    #endregion
 }

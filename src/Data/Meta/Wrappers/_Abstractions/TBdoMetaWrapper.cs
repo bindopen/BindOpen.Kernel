@@ -10,12 +10,6 @@ namespace BindOpen.Data.Meta;
 public abstract class TBdoMetaWrapper<TDetail> : BdoObject, ITBdoMetaWrapper<TDetail>
     where TDetail : IBdoMetaSet, new()
 {
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new data element.
     /// </summary>
@@ -33,14 +27,6 @@ public abstract class TBdoMetaWrapper<TDetail> : BdoObject, ITBdoMetaWrapper<TDe
 
         Detail = new TDetail();
     }
-
-    #endregion
-
-    // -------------------------------------------------------
-    // IBdoMetaWrapper Implementation
-    // -------------------------------------------------------
-
-    #region IBdoMetaWrapper
 
     /// <summary>
     /// The application scope of this instance.
@@ -111,14 +97,6 @@ public abstract class TBdoMetaWrapper<TDetail> : BdoObject, ITBdoMetaWrapper<TDe
         this.UpdateFromMeta(Detail, onlyMetaAttributes);
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IDISPOSABLE METHODS
-    // ------------------------------------------
-
-    #region IDisposable_Methods
-
     private bool _isDisposed = false;
 
     /// <summary>
@@ -136,6 +114,4 @@ public abstract class TBdoMetaWrapper<TDetail> : BdoObject, ITBdoMetaWrapper<TDe
 
         base.Dispose(isDisposing);
     }
-
-    #endregion    
 }

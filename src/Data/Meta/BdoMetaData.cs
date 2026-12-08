@@ -14,12 +14,6 @@ namespace BindOpen.Data.Meta;
 /// </summary>
 public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
 {
-    // --------------------------------------------------
-    // VARIABLES
-    // --------------------------------------------------
-
-    #region Variables
-
     /// <summary>
     /// The item of this instance.
     /// </summary>
@@ -30,26 +24,10 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// </summary>
     protected readonly string _namePreffix;
 
-    #endregion
-
-    // --------------------------------------------------
-    // PROPERTIES
-    // --------------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// The scope of the service.
     /// </summary>
     public IBdoScope Scope { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
 
     /// <summary>
     /// Initializes a new data element.
@@ -73,14 +51,6 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         this.WithName(name);
         Identifier = id;
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // CONVERTERS
-    // --------------------------------------------------
-
-    #region Converters
 
     // String
 
@@ -124,26 +94,10 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         return meta as BdoMetaData;
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IIdentified Implementation
-    // ------------------------------------------
-
-    #region IIdentified
-
     /// <summary>
     /// 
     /// </summary>
     public string Identifier { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoMetaData Implementation
-    // --------------------------------------------------
-
-    #region IBdoMetaData
 
     // Items --------------------------------------------
 
@@ -396,14 +350,6 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         return string.Empty;
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // CLONING
-    // --------------------------------------------------
-
-    #region Cloning
-
     /// <summary>
     /// Clones this instance.
     /// </summary>
@@ -424,53 +370,21 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         return obj;
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IIndexed Implementation
-    // ------------------------------------------
-
-    #region IIndexed
-
     /// <summary>
     /// The index of this instance.
     /// </summary>
     public int? Index { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IReferenced Implementation
-    // ------------------------------------------
-
-    #region IReferenced
 
     /// <summary>
     /// 
     /// </summary>
     public virtual string Key() => string.IsNullOrEmpty(Name) ? Reference?.MetaData?.Name : Name;
 
-    #endregion
-
-    // ------------------------------------------
-    // INamed Implementation
-    // ------------------------------------------
-
-    #region INamed
-
     /// <summary>
     /// 
     /// </summary>
     [BdoProperty("name")]
     public string Name { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IConditional Implementation
-    // ------------------------------------------
-
-    #region IConditional
 
     /// <summary>
     /// The condition.
@@ -516,14 +430,6 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         IBdoLog log = null)
         => GetConditionValue(Scope, varSet, log);
 
-    #endregion
-
-    // ------------------------------------------
-    // IDISPOSABLE METHODS
-    // ------------------------------------------
-
-    #region IDisposable_Methods
-
     private bool _isDisposed = false;
 
     /// <summary>
@@ -541,6 +447,4 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
 
         base.Dispose(isDisposing);
     }
-
-    #endregion
 }

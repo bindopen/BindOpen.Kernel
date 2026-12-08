@@ -10,12 +10,6 @@ namespace BindOpen.Data.Meta;
 [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = true)]
 public class BdoParameterAttribute : BdoPropertyAttribute
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the BdoParameterAttribute class.
     /// </summary>
@@ -48,6 +42,4 @@ public class BdoParameterAttribute : BdoPropertyAttribute
         : base(dataRequirement, dataRequirementExp)
     {
     }
-
-    #endregion
 }

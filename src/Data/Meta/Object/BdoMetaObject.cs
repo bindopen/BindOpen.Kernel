@@ -14,12 +14,6 @@ namespace BindOpen.Data.Meta;
 /// </summary>
 public partial class BdoMetaObject : BdoMetaData, IBdoMetaObject
 {
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the BdoMetaObject class.
     /// </summary>
@@ -41,14 +35,6 @@ public partial class BdoMetaObject : BdoMetaData, IBdoMetaObject
     {
         this.WithDataType(DataValueTypes.Object);
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoMetaObject Implementation
-    // --------------------------------------------------
-
-    #region IBdoMetaObject
 
     /// <summary>
     /// Synchronizes the underlying CLR object data with the metadata object's child items.
@@ -87,14 +73,6 @@ public partial class BdoMetaObject : BdoMetaData, IBdoMetaObject
     /// </summary>
     protected IBdoMetaSet _propertySet;
 
-    #endregion
-
-    // --------------------------------------------------
-    // ITEMS
-    // --------------------------------------------------
-
-    #region Items
-
     // Items ----------------------------
 
     /// <summary>
@@ -106,14 +84,6 @@ public partial class BdoMetaObject : BdoMetaData, IBdoMetaObject
         return "";
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // CLONING
-    // --------------------------------------------------
-
-    #region Cloning
-
     /// <summary>
     /// Clones this instance.
     /// </summary>
@@ -123,14 +93,6 @@ public partial class BdoMetaObject : BdoMetaData, IBdoMetaObject
         var el = base.Clone() as BdoMetaObject;
         return el;
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IDataList Implementation
-    // --------------------------------------------------
-
-    #region IDataList Implementation
 
     /// <summary>
     /// Returns the number of items.
@@ -367,14 +329,6 @@ public partial class BdoMetaObject : BdoMetaData, IBdoMetaObject
             return default;
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IEnumerator Implementation
-    // ------------------------------------------
-
-    #region IEnumerator
-
     /// <summary>
     /// Indicates the enumerator of this instance.
     /// </summary>
@@ -388,6 +342,4 @@ public partial class BdoMetaObject : BdoMetaData, IBdoMetaObject
     /// <returns>Returns the enumerator of this instance.</returns>
     IEnumerator IEnumerable.GetEnumerator()
         => _propertySet?.GetEnumerator() ?? Enumerable.Empty<IBdoMetaData>().GetEnumerator();
-
-    #endregion
 }

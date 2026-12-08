@@ -7,24 +7,10 @@ namespace BindOpen.Data.Conditions;
 /// </summary>
 public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// Kind of this instance.
     /// </summary>
     public BdoCompositeConditionKind CompositionKind { get; set; } = BdoCompositeConditionKind.And;
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
 
     /// <summary>
     /// Instantiates a new instance of the CompositeCondition class.
@@ -45,14 +31,6 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
         _children = new TBdoSet<IBdoCondition>(conditions);
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // ACCESSORS
-    // ------------------------------------------
-
-    #region
-
     /// <summary>
     /// Clones this instance.
     /// </summary>
@@ -64,14 +42,6 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
 
         return condition;
     }
-
-    #endregion
-
-    // ------------------------------------------
-    // ITParent Implementation
-    // ------------------------------------------
-
-    #region ITParent
 
     /// <summary>
     /// The children of this instance.
@@ -106,6 +76,4 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
     {
         _children?.Remove(filter);
     }
-
-    #endregion
 }

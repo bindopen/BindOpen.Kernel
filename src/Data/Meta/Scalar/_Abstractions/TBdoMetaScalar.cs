@@ -15,26 +15,12 @@ namespace BindOpen.Data.Meta;
 public class TBdoMetaScalar<TItem>(string name = null, string id = null) : BdoMetaScalar(name, id),
     ITBdoMetaScalar<TItem>
 {
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the TBdoMetaScalar class.
     /// </summary>
     public TBdoMetaScalar() : this(null)
     {
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoMetaScalar Implementation
-    // --------------------------------------------------
-
-    #region IBdoMetaScalar
 
     // Items ----------------------------
 
@@ -90,14 +76,6 @@ public class TBdoMetaScalar<TItem>(string name = null, string id = null) : BdoMe
         return base.GetData<TItem>(index, scope, varSet, log);
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // CLONING
-    // --------------------------------------------------
-
-    #region Cloning
-
     /// <summary>
     /// Clones this instance.
     /// </summary>
@@ -107,6 +85,4 @@ public class TBdoMetaScalar<TItem>(string name = null, string id = null) : BdoMe
         var scalarElement = base.Clone().As<BdoMetaScalar>();
         return scalarElement;
     }
-
-    #endregion
 }

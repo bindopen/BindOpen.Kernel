@@ -7,12 +7,6 @@ namespace BindOpen.Data;
 /// </summary>
 public class BdoExpression : BdoObject, IBdoExpression
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// The value of this instance.
     /// </summary>
@@ -23,30 +17,12 @@ public class BdoExpression : BdoObject, IBdoExpression
     /// </summary>
     public BdoExpressionKind ExpressionKind { get; set; } = BdoExpressionKind.Auto;
 
-    #endregion
-
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of DataExpression class.
     /// </summary>
     public BdoExpression()
     {
     }
-
-    #endregion
-
-
-    // -----------------------------------------------
-    // Converters
-    // -----------------------------------------------
-
-    #region Converters
 
     /// <summary>
     /// Converts from string.
@@ -58,39 +34,15 @@ public class BdoExpression : BdoObject, IBdoExpression
         return exp?.ToString();
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IReferenced Implementation
-    // ------------------------------------------
-
-    #region IReferenced Implementation
-
     /// <summary>
     /// 
     /// </summary>
     public string Key() => Identifier;
 
-    #endregion
-
-    // ------------------------------------------
-    // IIdentified Implementation
-    // ------------------------------------------
-
-    #region IIdentified Implementation
-
     /// <summary>
     /// 
     /// </summary>
     public string Identifier { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // ACCCESSORS
-    // ------------------------------------------
-
-    #region Accessors
 
     /// <summary>
     /// 
@@ -100,14 +52,6 @@ public class BdoExpression : BdoObject, IBdoExpression
     {
         return Text;
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // CLONING
-    // --------------------------------------------------
-
-    #region Cloning
 
     /// <summary>
     /// Clones this instance.
@@ -119,6 +63,4 @@ public class BdoExpression : BdoObject, IBdoExpression
 
         return obj;
     }
-
-    #endregion
 }

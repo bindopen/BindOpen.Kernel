@@ -7,26 +7,12 @@
 public partial class TBdoGroupsOf<T> : TBdoSet<T>, ITBdoGroupsOf<T>
     where T : IReferenced, IGrouped
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the TBdoGroupsOf class.
     /// </summary>
     public TBdoGroupsOf() : base()
     {
     }
-
-    #endregion
-
-    // ------------------------------------------
-    // IGroup Implementation
-    // ------------------------------------------
-
-    #region IGroup
 
     public void RemoveOfGroup(string groupId, bool isRecursive = false)
     {
@@ -43,6 +29,4 @@ public partial class TBdoGroupsOf<T> : TBdoSet<T>, ITBdoGroupsOf<T>
             }
         }
     }
-
-    #endregion
 }

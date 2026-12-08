@@ -9,24 +9,10 @@ namespace BindOpen.Data.Stores;
 /// </summary>
 public class BdoDepotStore : BdoObject, IBdoDepotStore
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// The set of depots of this instance.
     /// </summary>
     public Dictionary<Type, IBdoDepot> Depots { get; } = [];
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
 
     /// <summary>
     /// Instantiates a new instance of the BdoDataStore class.
@@ -34,14 +20,6 @@ public class BdoDepotStore : BdoObject, IBdoDepotStore
     public BdoDepotStore()
     {
     }
-
-    #endregion
-
-    // ------------------------------------------
-    // MUTATORS
-    // ------------------------------------------
-
-    #region Mutators
 
     /// <summary>
     /// Adds the specified depot executing the specified action.
@@ -105,6 +83,4 @@ public class BdoDepotStore : BdoObject, IBdoDepotStore
 
         return loaded;
     }
-
-    #endregion
 }

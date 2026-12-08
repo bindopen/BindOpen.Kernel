@@ -7,12 +7,6 @@ namespace BindOpen.Data.Stores;
 /// </summary>
 public class BdoDatasource : TBdoMetaWrapper<BdoMetaSet>, IBdoDatasource
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// The name of this data source.
     /// </summary>
@@ -47,22 +41,12 @@ public class BdoDatasource : TBdoMetaWrapper<BdoMetaSet>, IBdoDatasource
         }
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the BdoDatasource class.
     /// </summary>
     public BdoDatasource() : base()
     {
     }
-
-    #endregion
 
     /// <summary>
     /// Returns the key of this instance.
@@ -72,5 +56,4 @@ public class BdoDatasource : TBdoMetaWrapper<BdoMetaSet>, IBdoDatasource
     {
         return Name;
     }
-
 }

@@ -10,18 +10,10 @@ namespace BindOpen.Data.Meta;
 [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = true)]
 public class BdoScriptParameterAttribute : BdoParameterAttribute
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the BdoScriptParameterAttribute class.
     /// </summary>
     public BdoScriptParameterAttribute() : base()
     {
     }
-
-    #endregion
 }

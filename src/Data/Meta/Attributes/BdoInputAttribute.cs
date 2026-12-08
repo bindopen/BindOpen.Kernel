@@ -11,12 +11,6 @@ namespace BindOpen.Data.Meta;
 [AttributeUsage(AttributeTargets.Property, AllowMultiple = true)]
 public class BdoInputAttribute : BdoPropertyAttribute
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the BdoInputAttribute class.
     /// </summary>
@@ -34,6 +28,4 @@ public class BdoInputAttribute : BdoPropertyAttribute
         // these properties from outputs or configuration settings.
         GroupId = IBdoTaskExtensions.__Token_Input;
     }
-
-    #endregion
 }

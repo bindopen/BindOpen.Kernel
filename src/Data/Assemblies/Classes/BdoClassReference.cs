@@ -10,12 +10,6 @@ namespace BindOpen.Data.Assemblies;
 /// </summary>
 public class BdoClassReference : BdoAssemblyReference, IBdoClassReference
 {
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the BdoClassReference class.
     /// </summary>
@@ -37,14 +31,6 @@ public class BdoClassReference : BdoAssemblyReference, IBdoClassReference
     {
         ClassName = className;
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoAssemblyReference Implementation
-    // --------------------------------------------------
-
-    #region IBdoAssemblyReference
 
     /// <summary>
     /// The class name of this instance.
@@ -208,6 +194,4 @@ public class BdoClassReference : BdoAssemblyReference, IBdoClassReference
         || AssemblyName != null
         || AssemblyVersion != null
         || ClassName != null;
-
-    #endregion
 }

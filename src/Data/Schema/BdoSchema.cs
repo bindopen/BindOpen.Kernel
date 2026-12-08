@@ -16,12 +16,6 @@ namespace BindOpen.Data.Schema;
 /// </summary>
 public partial class BdoSchema : BdoObject, IBdoSchema
 {
-    // --------------------------------------------------
-    // CONSTANTS
-    // --------------------------------------------------
-
-    #region Constants
-
     /// <summary>
     /// Names of the attribute areas of the TBdoSchema class.
     /// </summary>
@@ -34,28 +28,12 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         nameof(DataAreaKind.Items)
     ];
 
-    #endregion
-
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the BdoSchema class.
     /// </summary>
     public BdoSchema() : base()
     {
     }
-
-    #endregion
-
-    // ------------------------------------------
-    // ITParent Implementation
-    // ------------------------------------------
-
-    #region ITParent
 
     protected ITBdoSet<IBdoSchema> _children = null;
 
@@ -84,14 +62,6 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         }
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoSchema Implementation
-    // --------------------------------------------------
-
-    #region IBdoSchema
-
     /// <summary>
     /// 
     /// </summary>
@@ -117,114 +87,42 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     /// </summary>
     public AccessibilityLevels AccessibilityLevel { get; set; } = AccessibilityLevels.Public;
 
-    #endregion
-
-    // ------------------------------------------
-    // ITParent Implementation
-    // ------------------------------------------
-
-    #region ITParent
-
     public IBdoSchema Parent { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IIndexed Implementation
-    // ------------------------------------------
-
-    #region IIndexed
 
     /// <summary>
     /// The index of this instance.
     /// </summary>
     public int? Index { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // IIdentified Implementation
-    // ------------------------------------------
-
-    #region IIdentified
-
     /// <summary>
     /// 
     /// </summary>
     public string Identifier { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IReferenced Implementation
-    // ------------------------------------------
-
-    #region IReferenced
 
     /// <summary>
     /// 
     /// </summary>
     public string Key() => Name;
 
-    #endregion
-
-    // ------------------------------------------
-    // INamed Implementation
-    // ------------------------------------------
-
-    #region INamed
-
     /// <summary>
     /// 
     /// </summary>
     public string Name { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IGloballyTitled Implementation
-    // ------------------------------------------
-
-    #region IGloballyTitled
 
     /// <summary>
     /// 
     /// </summary>
     public ITBdoDictionary<string> Title { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // IGloballyDescribed Implementation
-    // ------------------------------------------
-
-    #region IGloballyDescribed
-
     /// <summary>
     /// 
     /// </summary>
     public ITBdoDictionary<string> Description { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // IGloballyDescribed Implementation
-    // ------------------------------------------
-
-    #region IGloballyDescribed
-
     /// <summary>
     /// 
     /// </summary>
     public IBdoMetaSet Detail { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoSchema Implementation
-    // --------------------------------------------------
-
-    #region IBdoSchema
 
     public IBdoSchemaSet ItemSet { get; set; }
 
@@ -292,14 +190,6 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         return rule?.Value;
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IConditional Implementation
-    // ------------------------------------------
-
-    #region IConditional
-
     /// <summary>
     /// The condition.
     /// </summary>
@@ -317,14 +207,6 @@ public partial class BdoSchema : BdoObject, IBdoSchema
 
         return b;
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IClonable
-    // --------------------------------------------------
-
-    #region IClonable
 
     /// <summary>
     /// Clones this instance.
@@ -354,14 +236,6 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         return obj;
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IDISPOSABLE METHODS
-    // ------------------------------------------
-
-    #region IDisposable_Methods
-
     private bool _isDisposed = false;
 
     /// <summary>
@@ -382,6 +256,4 @@ public partial class BdoSchema : BdoObject, IBdoSchema
 
         base.Dispose(isDisposing);
     }
-
-    #endregion
 }

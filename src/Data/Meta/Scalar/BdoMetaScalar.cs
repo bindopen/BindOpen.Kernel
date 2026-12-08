@@ -15,26 +15,12 @@ namespace BindOpen.Data.Meta;
 public partial class BdoMetaScalar(string name = null, string id = null) : BdoMetaData(name, "scalar_", id),
     IBdoMetaScalar
 {
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the ScalarElement class.
     /// </summary>
     public BdoMetaScalar() : this(null)
     {
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoMetaScalar Implementation
-    // --------------------------------------------------
-
-    #region IBdoMetaScalar
 
     // Items ----------------------------
 
@@ -64,7 +50,6 @@ public partial class BdoMetaScalar(string name = null, string id = null) : BdoMe
         var list = GetDataList(scope, varSet, log);
         return list.Count;
     }
-
 
     /// <summary>
     /// Returns the item TItem of this instance.
@@ -124,6 +109,4 @@ public partial class BdoMetaScalar(string name = null, string id = null) : BdoMe
         var obj = list.GetAt(index);
         return obj;
     }
-
-    #endregion
 }

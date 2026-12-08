@@ -2,12 +2,6 @@
 
 namespace BindOpen.Scoping.Functions;
 
-// --------------------------------------------------
-// DELEGATES
-// --------------------------------------------------
-
-#region Delegates
-
 /// <summary>
 /// Represents a BindOpen function delegate that executes within a specific script domain.
 /// </summary>
@@ -19,5 +13,3 @@ namespace BindOpen.Scoping.Functions;
 /// state or resolve dynamic parameters during runtime.
 /// </remarks>
 public delegate object BdoFunctionDomainedDelegate(IBdoScriptDomain domain);
-
-#endregion

@@ -1,11 +1,5 @@
 ﻿namespace BindOpen.Scoping.Functions;
 
-// --------------------------------------------------
-// DELEGATES
-// --------------------------------------------------
-
-#region Delegates
-
 /// <summary>
 /// Represents the standard delegate for executing a BindOpen function.
 /// </summary>
@@ -15,5 +9,3 @@
 /// registered within the function dictionary.
 /// </remarks>
 public delegate object BdoFunctionDelegate();
-
-#endregion

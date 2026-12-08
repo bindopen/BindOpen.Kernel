@@ -9,12 +9,6 @@ namespace BindOpen.Data.Meta;
 [AttributeUsage(AttributeTargets.Property, AllowMultiple = true)]
 public class BdoPropertyAttribute : Attribute, INamed, IGrouped, ITitled, IDescribed
 {
-    // --------------------------------------------------
-    // PROPERTIES
-    // --------------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// The name of this property. Used for mapping against metadata keys.
     /// </summary>
@@ -86,14 +80,6 @@ public class BdoPropertyAttribute : Attribute, INamed, IGrouped, ITitled, IDescr
     /// </summary>
     public string Reference { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the BdoPropertyAttribute class.
     /// </summary>
@@ -158,6 +144,4 @@ public class BdoPropertyAttribute : Attribute, INamed, IGrouped, ITitled, IDescr
     {
         SpecLevels = levels;
     }
-
-    #endregion
 }

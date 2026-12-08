@@ -9,12 +9,6 @@ namespace BindOpen.Data;
 /// <remarks>The data item has only an ID, a creation and a last-modification dates.</remarks>
 public abstract class BdoObject : IBdoObject, IClonable
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the DataItem class.
     /// </summary>
@@ -29,14 +23,6 @@ public abstract class BdoObject : IBdoObject, IClonable
     {
         Dispose(false);
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IClonable Implementation
-    // --------------------------------------------------
-
-    #region IClonable
 
     /// <summary>
     /// Clones this instance.
@@ -57,14 +43,6 @@ public abstract class BdoObject : IBdoObject, IClonable
     {
         return Clone().As<T>();
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IDisposable Implementation
-    // --------------------------------------------------
-
-    #region IDisposable Implementation
 
     /// <summary>
     /// Disposes this instance.
@@ -90,6 +68,4 @@ public abstract class BdoObject : IBdoObject, IClonable
 
         _isDisposed = true;
     }
-
-    #endregion
 }

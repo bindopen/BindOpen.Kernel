@@ -7,12 +7,6 @@ namespace BindOpen.Data;
 /// </summary>
 public class ResultItem : IResultItem
 {
-    // -------------------------------------------------------
-    // PROPERTIES
-    // -------------------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// The key of this instance.
     /// </summary>
@@ -27,20 +21,10 @@ public class ResultItem : IResultItem
     [XmlElement("status")]
     public ResourceStatus Status { get; set; }
 
-    #endregion
-
-    // -------------------------------------------------------------
-    // CONSTRUCTORS
-    // -------------------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the BdoResultItem class.
     /// </summary>
     public ResultItem()
     {
     }
-
-    #endregion
 }

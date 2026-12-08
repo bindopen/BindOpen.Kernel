@@ -7,12 +7,6 @@ namespace BindOpen.Data.Assemblies;
 /// </summary>
 public class BdoAssemblyReferenceCollection : List<IBdoAssemblyReference>, IBdoAssemblyReferenceCollection
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the BdoAssemblyReferenceCollection class.
     /// </summary>
@@ -27,6 +21,4 @@ public class BdoAssemblyReferenceCollection : List<IBdoAssemblyReference>, IBdoA
             }
         }
     }
-
-    #endregion
 }

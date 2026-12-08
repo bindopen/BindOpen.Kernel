@@ -6,12 +6,6 @@ namespace BindOpen.Data.Conditions;
 /// </summary>
 public class BdoBasicCondition : BdoCondition, IBdoBasicCondition
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// The arugment 1 of this instance.
     /// </summary>
@@ -26,14 +20,6 @@ public class BdoBasicCondition : BdoCondition, IBdoBasicCondition
     /// The arugment 2 of this instance.
     /// </summary>
     public IBdoMetaData Argument2 { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
 
     /// <summary>
     /// Instantiates a new instance of the BasicCondition class.
@@ -57,6 +43,4 @@ public class BdoBasicCondition : BdoCondition, IBdoBasicCondition
         Argument2 = arg2;
         Operator = ope;
     }
-
-    #endregion
 }

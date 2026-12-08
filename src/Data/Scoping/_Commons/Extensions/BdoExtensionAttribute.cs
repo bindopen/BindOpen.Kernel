@@ -13,12 +13,6 @@ namespace BindOpen.Scoping;
 [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
 public abstract class MetaExtensionAttribute : Attribute, INamed, ITitled, IDescribed
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// Gets or sets the unique name of the extension.
     /// </summary>
@@ -45,14 +39,6 @@ public abstract class MetaExtensionAttribute : Attribute, INamed, ITitled, IDesc
     /// </summary>
     public string LastModificationDate { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the MetaExtensionAttribute class.
     /// </summary>
@@ -68,6 +54,4 @@ public abstract class MetaExtensionAttribute : Attribute, INamed, ITitled, IDesc
     {
         Name = name;
     }
-
-    #endregion
 }

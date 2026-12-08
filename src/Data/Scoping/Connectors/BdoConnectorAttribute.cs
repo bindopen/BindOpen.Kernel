@@ -13,12 +13,6 @@ namespace BindOpen.Scoping;
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true)]
 public class BdoConnectorAttribute : MetaExtensionAttribute
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the <see cref="BdoConnectorAttribute"/> class.
     /// </summary>
@@ -33,6 +27,4 @@ public class BdoConnectorAttribute : MetaExtensionAttribute
     public BdoConnectorAttribute(string name) : base(name)
     {
     }
-
-    #endregion
 }

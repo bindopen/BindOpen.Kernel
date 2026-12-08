@@ -6,12 +6,6 @@ namespace BindOpen.Data.Conditions;
 /// </summary>
 public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the ExpressionCondition class.
     /// </summary>
@@ -28,14 +22,6 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
     {
         Expression = exp;
     }
-
-    #endregion
-
-    // -----------------------------------------------
-    // Converters
-    // -----------------------------------------------
-
-    #region Converters
 
     /// <summary>
     /// Converts from string.
@@ -77,14 +63,6 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
         return BdoData.NewCondition(exp);
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IDataItem Implementation
-    // ------------------------------------------
-
-    #region IDataItem
-
     /// <summary>
     /// Clones this instance.
     /// </summary>
@@ -98,18 +76,8 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
         return condition;
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IExpressionCondition Implementation
-    // ------------------------------------------
-
-    #region IExpressionCondition
-
     /// <summary>
     /// Expression script representing the condition.
     /// </summary>
     public IBdoExpression Expression { get; set; }
-
-    #endregion
 }

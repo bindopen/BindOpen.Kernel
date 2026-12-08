@@ -9,12 +9,6 @@ namespace BindOpen.Data;
 /// </summary>
 public class BdoMerger : BdoObject, IBdoMerger
 {
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the StringSet class.
     /// </summary>
@@ -22,39 +16,15 @@ public class BdoMerger : BdoObject, IBdoMerger
     {
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IReferenced Implementation
-    // ------------------------------------------
-
-    #region IReferenced Implementation
-
     /// <summary>
     /// 
     /// </summary>
     public string Key() => Identifier;
 
-    #endregion
-
-    // ------------------------------------------
-    // IIdentified Implementation
-    // ------------------------------------------
-
-    #region IIdentified Implementation
-
     /// <summary>
     /// 
     /// </summary>
     public string Identifier { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoMerger Implementation
-    // --------------------------------------------------
-
-    #region IBdoMerger
 
     /// <summary>
     /// The added values of this instance.
@@ -110,14 +80,6 @@ public class BdoMerger : BdoObject, IBdoMerger
         RemovedValues = RemovedValues?.Where(p => !allValues.Any(q => p.BdoKeyEquals(q)))?.Distinct().ToList();
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // CLONING
-    // --------------------------------------------------
-
-    #region Cloning
-
     /// <summary>
     /// Clones this instance.
     /// </summary>
@@ -132,6 +94,4 @@ public class BdoMerger : BdoObject, IBdoMerger
 
         return obj;
     }
-
-    #endregion
 }

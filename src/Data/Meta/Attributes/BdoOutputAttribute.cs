@@ -11,12 +11,6 @@ namespace BindOpen.Data.Meta;
 [AttributeUsage(AttributeTargets.Property, AllowMultiple = true)]
 public class BdoOutputAttribute : BdoPropertyAttribute
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the BdoOutputAttribute class.
     /// </summary>
@@ -34,6 +28,4 @@ public class BdoOutputAttribute : BdoPropertyAttribute
         // the execution engine identifies this as data to be exported.
         GroupId = IBdoTaskExtensions.__Token_Output;
     }
-
-    #endregion
 }

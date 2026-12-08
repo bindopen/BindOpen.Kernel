@@ -10,26 +10,12 @@ namespace BindOpen.Data.Meta;
 /// </summary>
 public partial class BdoConfiguration : BdoMetaSet, IBdoConfiguration
 {
-    // -------------------------------------------------------------
-    // CONSTRUCTORS
-    // -------------------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the BdoBaseConfiguration class.
     /// </summary>
     public BdoConfiguration() : base()
     {
     }
-
-    #endregion
-
-    // -------------------------------------------------------
-    // IBdoConfiguration Implementation
-    // -------------------------------------------------------
-
-    #region IBdoConfiguration
 
     /// <summary>
     /// The using file paths of this instance.
@@ -77,26 +63,10 @@ public partial class BdoConfiguration : BdoMetaSet, IBdoConfiguration
         return base.Descendant<TChild>(tokens);
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IIndexed Implementation
-    // ------------------------------------------
-
-    #region IIndexed
-
     /// <summary>
     /// The index of this instance.
     /// </summary>
     public new int? Index { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IStorable Implementation
-    // ------------------------------------------
-
-    #region IStorable
 
     /// <summary>
     /// Creation date of this instance.
@@ -108,39 +78,15 @@ public partial class BdoConfiguration : BdoMetaSet, IBdoConfiguration
     /// </summary>
     public DateTime? LastModificationDate { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // IGloballyTitled Implementation
-    // ------------------------------------------
-
-    #region IGloballyTitled
-
     /// <summary>
     /// 
     /// </summary>
     public ITBdoDictionary<string> Title { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // IGloballyDescribed Implementation
-    // ------------------------------------------
-
-    #region IGloballyDescribed
-
     /// <summary>
     /// 
     /// </summary>
     public ITBdoDictionary<string> Description { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // ITTreeNode Implementation
-    // ------------------------------------------
-
-    #region ITParent
 
     /// <summary>
     /// The parent of this instance.
@@ -182,6 +128,4 @@ public partial class BdoConfiguration : BdoMetaSet, IBdoConfiguration
     {
         _children?.Remove(filter);
     }
-
-    #endregion
 }

@@ -8,12 +8,6 @@ namespace BindOpen.Data.Schema;
 /// </summary>
 public partial class BdoSchemaSet : TBdoSet<IBdoSchema>, IBdoSchemaSet
 {
-    // ------------------------------------------
-    // CONVERTERS
-    // ------------------------------------------
-
-    #region Converters
-
     /// <summary>
     /// Converts from data element array.
     /// </summary>
@@ -33,14 +27,6 @@ public partial class BdoSchemaSet : TBdoSet<IBdoSchema>, IBdoSchemaSet
         return metaSet?.ToArray();
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the BdoSchemaSet class.
     /// </summary>
@@ -48,27 +34,11 @@ public partial class BdoSchemaSet : TBdoSet<IBdoSchema>, IBdoSchemaSet
     {
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // INamed Implementation
-    // ------------------------------------------
-
-    #region INamed
-
     /// <summary>
     /// 
     /// </summary>
     [BdoProperty("name")]
     public string Name { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoSchemaSet Implementation
-    // --------------------------------------------------
-
-    #region IBdoSchemaSet
 
     /// <summary>
     /// Returns a text node representing this instance.
@@ -78,14 +48,6 @@ public partial class BdoSchemaSet : TBdoSet<IBdoSchema>, IBdoSchemaSet
     {
         return string.Empty;
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // CLONING
-    // --------------------------------------------------
-
-    #region Cloning
 
     /// <summary>
     /// Clones this instance.
@@ -97,6 +59,4 @@ public partial class BdoSchemaSet : TBdoSet<IBdoSchema>, IBdoSchemaSet
 
         return el;
     }
-
-    #endregion
 }

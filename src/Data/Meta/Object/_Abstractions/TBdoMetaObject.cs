@@ -19,26 +19,12 @@ public partial class TBdoMetaObject<TItem>(
     BdoMetaObject(name, namePreffix, id),
     ITBdoMetaObject<TItem>
 {
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the CollectionElement class.
     /// </summary>
     public TBdoMetaObject() : this(null)
     {
     }
-
-    #endregion
-
-    // ------------------------------------------
-    // TBdoMetaObject Implementation
-    // ------------------------------------------
-
-    #region TBdoMetaObject
 
     /// <summary>
     /// Sets the data of this instance.
@@ -63,6 +49,4 @@ public partial class TBdoMetaObject<TItem>(
     {
         return base.GetData<TItem>(scope, varSet, log);
     }
-
-    #endregion
 }

@@ -9,12 +9,6 @@ namespace BindOpen.Data.Meta;
 /// </summary>
 public partial class BdoMetaSet : TBdoSet<IBdoMetaData>, IBdoMetaSet
 {
-    // ------------------------------------------
-    // CONVERTERS
-    // ------------------------------------------
-
-    #region Converters
-
     /// <summary>
     /// Converts from data element array.
     /// </summary>
@@ -34,26 +28,10 @@ public partial class BdoMetaSet : TBdoSet<IBdoMetaData>, IBdoMetaSet
         return metaSet?.ToArray();
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // PROPERTIES
-    // --------------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// The scope of the service.
     /// </summary>
     public IBdoScope Scope { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
 
     /// <summary>
     /// Initializes a new instance of the BdoMetaSet class.
@@ -61,8 +39,6 @@ public partial class BdoMetaSet : TBdoSet<IBdoMetaData>, IBdoMetaSet
     public BdoMetaSet() : base()
     {
     }
-
-    #endregion
 
     /// <summary>
     /// Returns the element with the specified name.
@@ -76,38 +52,16 @@ public partial class BdoMetaSet : TBdoSet<IBdoMetaData>, IBdoMetaSet
         }
     }
 
-    // ------------------------------------------
-    // IReferenced Implementation
-    // ------------------------------------------
-
-    #region IReferenced
-
     /// <summary>
     /// 
     /// </summary>
     public override string Key() => Name;
-
-    #endregion
-
-    // ------------------------------------------
-    // INamed Implementation
-    // ------------------------------------------
-
-    #region INamed
 
     /// <summary>
     /// 
     /// </summary>
     [BdoProperty("name")]
     public string Name { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoMetaSet Implementation
-    // --------------------------------------------------
-
-    #region IBdoMetaSet
 
     /// <summary>
     /// Returns the item object of this instance.
@@ -183,14 +137,6 @@ public partial class BdoMetaSet : TBdoSet<IBdoMetaData>, IBdoMetaSet
         return string.Empty;
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // CLONING
-    // --------------------------------------------------
-
-    #region Cloning
-
     /// <summary>
     /// Clones this instance.
     /// </summary>
@@ -200,6 +146,4 @@ public partial class BdoMetaSet : TBdoSet<IBdoMetaData>, IBdoMetaSet
         var el = base.Clone().As<BdoMetaSet>();
         return el;
     }
-
-    #endregion
 }

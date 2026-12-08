@@ -9,12 +9,6 @@ namespace BindOpen.Data;
 /// </summary>
 public class BdoReference : BdoObject, IBdoReference
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     public BdoReferenceKind Kind { get; set; } = BdoReferenceKind.Expression;
 
     /// <summary>
@@ -24,29 +18,12 @@ public class BdoReference : BdoObject, IBdoReference
 
     public IBdoMetaData MetaData { get; set; }
 
-    #endregion
-
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of BdoReference class.
     /// </summary>
     public BdoReference()
     {
     }
-
-    #endregion
-
-    // -----------------------------------------------
-    // Converters
-    // -----------------------------------------------
-
-    #region Converters
 
     /// <summary>
     /// Converts from string.
@@ -68,14 +45,6 @@ public class BdoReference : BdoObject, IBdoReference
         return BdoData.NewRef(exp);
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IReferenced Implementation
-    // ------------------------------------------
-
-    #region IReferenced
-
     /// <summary>
     /// 
     /// </summary>
@@ -86,26 +55,10 @@ public class BdoReference : BdoObject, IBdoReference
         _ => null
     };
 
-    #endregion
-
-    // ------------------------------------------
-    // IIdentified Implementation
-    // ------------------------------------------
-
-    #region IIdentified Implementation
-
     /// <summary>
     /// 
     /// </summary>
     public string Identifier { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // ACCCESSORS
-    // ------------------------------------------
-
-    #region Accessors
 
     /// <summary>
     /// 
@@ -122,14 +75,6 @@ public class BdoReference : BdoObject, IBdoReference
         };
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // CLONING
-    // --------------------------------------------------
-
-    #region Cloning
-
     /// <summary>
     /// Clones this instance.
     /// </summary>
@@ -143,7 +88,4 @@ public class BdoReference : BdoObject, IBdoReference
 
         return obj;
     }
-
-    #endregion
-
 }

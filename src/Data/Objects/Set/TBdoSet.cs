@@ -13,12 +13,6 @@ namespace BindOpen.Data;
 public partial class TBdoSet<T> : BdoObject, ITBdoSet<T>
     where T : IReferenced
 {
-    // ------------------------------------------
-    // ITDataList Implementation
-    // ------------------------------------------
-
-    #region ITDataList
-
     /// <summary>
     /// Converts from string.
     /// </summary>
@@ -28,14 +22,6 @@ public partial class TBdoSet<T> : BdoObject, ITBdoSet<T>
     {
         return BdoData.NewItemSet(items);
     }
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
 
     /// <summary>
     /// Instantiates a new instance of the DataList class.
@@ -52,14 +38,6 @@ public partial class TBdoSet<T> : BdoObject, ITBdoSet<T>
     {
         _items = items?.ToList();
     }
-
-    #endregion
-
-    // ------------------------------------------
-    // ITDataList Implementation
-    // ------------------------------------------
-
-    #region ITDataList
 
     private List<T> _items;
 
@@ -319,14 +297,6 @@ public partial class TBdoSet<T> : BdoObject, ITBdoSet<T>
             return default;
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IEnumerator Implementation
-    // ------------------------------------------
-
-    #region IEnumerator
-
     /// <summary>
     /// Indicates the enumerator of this instance.
     /// </summary>
@@ -341,39 +311,15 @@ public partial class TBdoSet<T> : BdoObject, ITBdoSet<T>
     IEnumerator IEnumerable.GetEnumerator()
         => Items?.GetEnumerator() ?? Enumerable.Empty<T>().GetEnumerator();
 
-    #endregion
-
-    // ------------------------------------------
-    // IIdentified Implementation
-    // ------------------------------------------
-
-    #region IIdentified
-
     /// <summary>
     /// 
     /// </summary>
     public string Identifier { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // IReferenced Implementation
-    // ------------------------------------------
-
-    #region IReferenced
-
     /// <summary>
     /// 
     /// </summary>
     public virtual string Key() => Identifier;
-
-    #endregion
-
-    // --------------------------------------------------
-    // CLONING
-    // --------------------------------------------------
-
-    #region Cloning
 
     /// <summary>
     /// Clones this instance.
@@ -401,6 +347,4 @@ public partial class TBdoSet<T> : BdoObject, ITBdoSet<T>
 
         return obj;
     }
-
-    #endregion
 }

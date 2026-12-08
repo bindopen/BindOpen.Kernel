@@ -10,17 +10,10 @@ namespace BindOpen.Data.Assemblies;
 /// </summary>
 public class BdoDataType : BdoClassReference, IBdoDataType
 {
-    // --------------------------------------------------
-    // Properties
-    // --------------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// The value type of this instance.
     /// </summary>
     public DataValueTypes ValueType { get; set; } = DataValueTypes.Any;
-
 
     /// <summary>
     /// The unique name of the definition that further qualifies this data type.
@@ -40,20 +33,11 @@ public class BdoDataType : BdoClassReference, IBdoDataType
             + (AssemblyVersion == null ? null : ", Version=" + AssemblyVersion)
         );
 
-    #endregion
-
-    // --------------------------------------------------
-    // Constructors
-    // --------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the <see cref="BdoDataType"/> class.
     /// </summary>
     public BdoDataType()
     {
-
     }
 
     /// <summary>
@@ -67,8 +51,6 @@ public class BdoDataType : BdoClassReference, IBdoDataType
         AssemblyVersion = reference?.AssemblyVersion;
         ClassName = reference?.ClassName;
     }
-
-    #endregion
 
     /// <summary>
     /// Indicates whether this data type has been specified.
@@ -105,7 +87,6 @@ public class BdoDataType : BdoClassReference, IBdoDataType
         return null;
     }
 
-
     /// <summary>
     /// Returns the string representation of this data type.
     /// </summary>
@@ -118,12 +99,6 @@ public class BdoDataType : BdoClassReference, IBdoDataType
             .ConcatenateIf(!string.IsNullOrEmpty(baseKey), ", " + baseKey)
             .ConcatenateIf(!string.IsNullOrEmpty(DefinitionUniqueName), ", Definition=" + DefinitionUniqueName);
     }
-
-    // --------------------------------------------------
-    // Converts
-    // --------------------------------------------------
-
-    #region Converts
 
     /// <summary>
     /// Converts a data type to its fundamental value type.
@@ -144,14 +119,6 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     {
         return new BdoDataType() { ValueType = valueType };
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // Operators
-    // --------------------------------------------------
-
-    #region Operators
 
     /// <summary>
     /// Determines whether two data types are equal.
@@ -364,6 +331,4 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     {
         return (ValueType + "_" + ToString())?.GetHashCode() ?? 0;
     }
-
-    #endregion
 }

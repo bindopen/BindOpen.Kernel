@@ -13,12 +13,6 @@ namespace BindOpen.Scoping;
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true)]
 public class BdoTaskAttribute : MetaExtensionAttribute
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the <see cref="BdoTaskAttribute"/> class.
     /// </summary>
@@ -33,6 +27,4 @@ public class BdoTaskAttribute : MetaExtensionAttribute
     public BdoTaskAttribute(string name) : base(name)
     {
     }
-
-    #endregion
 }

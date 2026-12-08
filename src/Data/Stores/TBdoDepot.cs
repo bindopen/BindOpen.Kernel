@@ -11,12 +11,6 @@ namespace BindOpen.Data.Stores;
 public abstract class TBdoDepot<T> : TBdoSet<T>, ITBdoDepot<T>
     where T : IReferenced
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the TBdoDepot class.
     /// </summary>
@@ -24,26 +18,10 @@ public abstract class TBdoDepot<T> : TBdoSet<T>, ITBdoDepot<T>
     {
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IBdoScoped Implementation
-    // ------------------------------------------
-
-    #region IBdoScoped
-
     /// <summary>
     /// The scope of this instance.
     /// </summary>
     public IBdoScope Scope { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // ITBdoDepot Implementation
-    // ------------------------------------------
-
-    #region ITBdoDepot
 
     /// <summary>
     /// The initialization function of this instance.
@@ -89,6 +67,4 @@ public abstract class TBdoDepot<T> : TBdoSet<T>, ITBdoDepot<T>
     {
         return LazyLoadFunction?.Invoke(this, log) > -1;
     }
-
-    #endregion
 }

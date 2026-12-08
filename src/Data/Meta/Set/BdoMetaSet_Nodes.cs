@@ -14,24 +14,10 @@ namespace BindOpen.Data.Meta;
 /// </summary>
 public partial class BdoMetaSet : IBdoMetaSet
 {
-    // ------------------------------------------
-    // IIndexed Implementation
-    // ------------------------------------------
-
-    #region IIndexed
-
     /// <summary>
     /// 
     /// </summary>
     public int? Index { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoMetaSet Implementation
-    // --------------------------------------------------
-
-    #region IBdoMetaSet
 
     /// <summary>
     /// Returns the item object of this instance.
@@ -74,14 +60,6 @@ public partial class BdoMetaSet : IBdoMetaSet
 
         return default;
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoMetaSet Implementation
-    // --------------------------------------------------
-
-    #region IBdoMetaSet
 
     /// <summary>
     /// The item requirement level of this instance.
@@ -342,14 +320,6 @@ public partial class BdoMetaSet : IBdoMetaSet
         IBdoLog log = null)
         => GetDataList<Q>(Scope, varSet, log);
 
-    #endregion
-
-    // ------------------------------------------
-    // IConditional Implementation
-    // ------------------------------------------
-
-    #region IConditional
-
     /// <summary>
     /// The condition.
     /// </summary>
@@ -394,14 +364,6 @@ public partial class BdoMetaSet : IBdoMetaSet
         IBdoLog log = null)
         => GetConditionValue(Scope, varSet, log);
 
-    #endregion
-
-    // --------------------------------------------------
-    // CLONING
-    // --------------------------------------------------
-
-    #region Cloning
-
     ///// <summary>
     ///// Clones this instance.
     ///// </summary>
@@ -411,8 +373,6 @@ public partial class BdoMetaSet : IBdoMetaSet
     //    var el = base.Clone().As<BdoMetaSet>();
     //    return el;
     //}
-
-    #endregion
 
     /// <summary>
     /// Updates this instance with the specified item.

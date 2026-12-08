@@ -10,21 +10,7 @@ namespace BindOpen.Data.Schema;
 /// </summary>
 public partial class BdoDefinition : BdoSchemaSet, IBdoDefinition
 {
-    // --------------------------------------------------
-    // VARIABLES
-    // --------------------------------------------------
-
-    #region Varibales
-
     private readonly string _preffix = "def_";
-
-    #endregion
-
-    // -------------------------------------------------------------
-    // CONSTRUCTORS
-    // -------------------------------------------------------------
-
-    #region Constructors
 
     /// <summary>
     /// Instantiates a new instance of the BdoDefinition class.
@@ -44,26 +30,10 @@ public partial class BdoDefinition : BdoSchemaSet, IBdoDefinition
         this.WithName(name);
     }
 
-    #endregion
-
-    // -------------------------------------------------------
-    // IBdoDefinition Implementation
-    // -------------------------------------------------------
-
-    #region IBdoDefinition
-
     /// <summary>
     /// The using file paths of this instance.
     /// </summary>
     public IList<string> UsedItemIds { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IStorable Implementation
-    // ------------------------------------------
-
-    #region IStorable
 
     /// <summary>
     /// Creation date of this instance.
@@ -75,52 +45,20 @@ public partial class BdoDefinition : BdoSchemaSet, IBdoDefinition
     /// </summary>
     public DateTime? LastModificationDate { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // IIndexed Implementation
-    // ------------------------------------------
-
-    #region IIndexed
-
     /// <summary>
     /// The index of this instance.
     /// </summary>
     public int? Index { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IGloballyTitled Implementation
-    // ------------------------------------------
-
-    #region IGloballyTitled
 
     /// <summary>
     /// 
     /// </summary>
     public ITBdoDictionary<string> Title { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // IGloballyDescribed Implementation
-    // ------------------------------------------
-
-    #region IGloballyDescribed
-
     /// <summary>
     /// 
     /// </summary>
     public ITBdoDictionary<string> Description { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // ITParent Implementation
-    // ------------------------------------------
-
-    #region ITParent
 
     public IBdoDefinition Parent { get; set; }
 
@@ -150,6 +88,4 @@ public partial class BdoDefinition : BdoSchemaSet, IBdoDefinition
             }
         }
     }
-
-    #endregion
 }
