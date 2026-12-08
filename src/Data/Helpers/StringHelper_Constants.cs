@@ -1,46 +1,43 @@
 ﻿namespace BindOpen.Data.Helpers;
 
 /// <summary>
-/// This structure represents a string helper.
+/// Defines string constants used across BindOpen helpers and serialization.
 /// </summary>
 public static partial class StringHelper
 {
     /// <summary>
-    /// The unique token.
+    /// The unique separator token.
     /// </summary>
-    public static readonly string __UniqueToken = "|*|";
+    public const string __UniqueToken = "|*|";
 
     /// <summary>
-    /// The pattern empty value.
+    /// The wildcard pattern placeholder.
     /// </summary>
-    public static readonly string __PatternStar = "{{*}}";
+    public const string __PatternStar = "{{*}}";
 
     /// <summary>
-    /// The string that is returned when the instance is not found.
+    /// The sentinel string returned when an instance or value is not found.
     /// </summary>
-    public static readonly string __NoneString = "<!--NONE-->";
+    public const string __NoneString = "<!--NONE-->";
 
-    /// <summary>
-    /// The string that is returned when the instance is not found.
-    /// </summary>
     /// <summary>
     /// The default DateTime format used for serialization.
-    /// Uses the round-trip "o" format (ISO 8601) to ensure invariant, lossless representation.
+    /// Uses the round-trip "o" format (ISO 8601) to ensure an invariant, lossless representation.
     /// </summary>
-    public static readonly string __DateTimeFormat = "o";
+    public const string __DateTimeFormat = "o";
 
     /// <summary>
-    /// The string that is returned when the instance is not found.
+    /// The short DateTime format (ISO 8601 date-only).
     /// </summary>
-    public static readonly string __DateTimeFormatShort = @"yyyy-MM-dd";
+    public const string __DateTimeFormatShort = "yyyy-MM-dd";
 
     /// <summary>
-    /// The string that is returned when the instance is not found.
+    /// The default invariant TimeSpan format ("c").
     /// </summary>
-    public static readonly string __TimeFormat = @"c";
+    public const string __TimeFormat = "c";
 
     /// <summary>
-    /// The string that presents all items.
+    /// The wildcard string representing all items.
     /// </summary>
     public const string __Star = "*";
 }

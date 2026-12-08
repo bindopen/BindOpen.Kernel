@@ -1,102 +1,83 @@
 ﻿using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
-using System.Threading;
 
 namespace BindOpen.Data.Helpers;
 
 /// <summary>
-/// This structure represents a string helper.
+/// Provides string conversion and parsing extension methods.
 /// </summary>
 public static partial class StringHelper
 {
     [GeneratedRegex("[^0-9a-zA-Z_]")]
-    private static partial Regex _Regex2 { get; }
+    private static partial Regex NonAlphanumericRegex();
 
     /// <summary>
-    /// Gets the date string of this instance.
+    /// Formats the date using the invariant ISO 8601 format.
     /// </summary>
-    /// <param name="date">The date to consider.</param>
-    /// <returns>Returns the date string of this instance.</returns>
+    /// <param name="date">The date to format.</param>
+    /// <returns>The formatted date string.</returns>
     public static string ToString(this DateTime date)
-    {
-        return date.ToString(__DateTimeFormat, CultureInfo.InvariantCulture);
-    }
+        => date.ToString(__DateTimeFormat, CultureInfo.InvariantCulture);
 
     /// <summary>
-    /// Gets the date string of this instance.
+    /// Formats the nullable date using the invariant ISO 8601 format.
     /// </summary>
-    /// <param name="date">The date to consider.</param>
-    /// <returns>Returns the date string of this instance.</returns>
+    /// <param name="date">The nullable date to format.</param>
+    /// <returns>The formatted date string, or null if <paramref name="date"/> is null.</returns>
     public static string ToString(this DateTime? date)
-    {
-        return date?.ToString(__DateTimeFormat, CultureInfo.InvariantCulture);
-    }
+        => date?.ToString(__DateTimeFormat, CultureInfo.InvariantCulture);
 
     /// <summary>
-    /// Gets the string shorten to the specified characters.
+    /// Truncates the string to <paramref name="charNumber"/> characters, appending <paramref name="addedString"/> if truncated.
     /// </summary>
-    /// <param name="st">The string to consider.</param>
-    /// <param name="charNumber">The number of characters to consider.</param>
-    /// <param name="addedString">Indicates whether dots are added.</param>
-    /// <returns>Returns the specified string shorten.</returns>
+    /// <param name="st">The string to shorten.</param>
+    /// <param name="charNumber">The maximum total length of the resulting string.</param>
+    /// <param name="addedString">The suffix appended when truncation occurs.</param>
+    /// <returns>The shortened string.</returns>
     public static string ToShortString(this string st, int charNumber, string addedString = "...")
     {
         if (string.IsNullOrEmpty(st) || charNumber <= 0) return string.Empty;
-
         if (st.Length <= charNumber) return st;
 
-        int suffixLength = addedString?.Length ?? 0;
-        int take = Math.Max(0, charNumber - suffixLength);
+        addedString ??= string.Empty;
+        int take = Math.Max(0, charNumber - addedString.Length);
 
-        if (take == 0) return addedString ?? string.Empty;
-
-        // ToSubstring expects endIndex inclusive
-        return st.ToSubstring(0, take - 1) + (addedString ?? string.Empty);
+        return take == 0
+            ? addedString
+            : string.Concat(st.AsSpan(0, take), addedString);
     }
 
     /// <summary>
-    /// Gets the normalized string from the specified string.
+    /// Normalizes the string by replacing any non-alphanumeric character (except '_') with '_'.
     /// </summary>
     /// <param name="st">The string to normalize.</param>
-    /// <returns>Returns the normalized string.</returns>
-    /// <remarks>The normalized string is a string in which only the alphanumeric characters and _ are allowed.</remarks>
+    /// <returns>The normalized string, or null if <paramref name="st"/> is null.</returns>
     public static string ToNormalizedName(this string st)
-    {
-        if (st == null) return null;
-        return _Regex2.Replace(st, "_");
-    }
+        => st == null ? null : NonAlphanumericRegex().Replace(st, "_");
 
     /// <summary>
-    /// Gets the titled string from the specified string.
+    /// Converts the string to Title Case using the current culture.
     /// </summary>
-    /// <param name="st">The string to normalize.</param>
-    /// <returns>Returns the normalized string.</returns>
-    /// <remarks>The normalized string is a string in which only the alphanumeric characters and _ are allowed.</remarks>
-    public static string ToTitleCasedName(string st)
-    {
-        if (string.IsNullOrEmpty(st)) return st;
-        return Thread.CurrentThread.CurrentCulture.TextInfo.ToTitleCase(st);
-    }
+    /// <param name="st">The string to convert.</param>
+    /// <returns>The title-cased string.</returns>
+    public static string ToTitleCasedName(this string st)
+        => string.IsNullOrEmpty(st) ? st : CultureInfo.CurrentCulture.TextInfo.ToTitleCase(st);
 
     /// <summary>
-    /// Gets the object from the specified string.
+    /// Parses the string into a CLR object matching the specified <see cref="DataValueTypes"/>.
     /// </summary>
-    /// <param name="st">The string to consider.</param>
-    /// <param name="valueType">The value type to consider.</param>
-    /// <param name="textFormat">The text format to consider.</param>
-    /// <returns>Returns the object corresponding to the specified string.</returns>
+    /// <param name="st">The string to parse.</param>
+    /// <param name="valueType">The target BindOpen value type.</param>
+    /// <param name="textFormat">Optional custom format string for dates or times.</param>
+    /// <returns>The parsed object, or null if parsing fails or <paramref name="st"/> is null.</returns>
     public static object ToObject(this string st, DataValueTypes valueType = DataValueTypes.Any, string textFormat = null)
     {
-        if (st == null)
-        {
-            return null;
-        }
+        if (st == null) return null;
 
         switch (valueType)
         {
             case DataValueTypes.Any:
-                // Try in order: integer, long, ulong, number, date, time, boolean, fallback to string
                 if (int.TryParse(st, NumberStyles.Integer, CultureInfo.InvariantCulture, out var ai))
                     return ai;
                 if (long.TryParse(st, NumberStyles.Integer, CultureInfo.InvariantCulture, out var al))
@@ -112,77 +93,78 @@ public static partial class StringHelper
                 if (bool.TryParse(st, out var ab))
                     return ab;
                 return st;
+
             case DataValueTypes.Date:
-                if (string.IsNullOrEmpty(textFormat))
-                {
-                    textFormat = st?.Trim().Length == 10 ? __DateTimeFormatShort : __DateTimeFormat;
-                }
-                if (DateTime.TryParseExact(st, textFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dateTime))
-                    return dateTime;
-                return null;
+                textFormat = string.IsNullOrEmpty(textFormat)
+                    ? (st.Trim().Length == 10 ? __DateTimeFormatShort : __DateTimeFormat)
+                    : textFormat;
+                return DateTime.TryParseExact(st, textFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dateTime)
+                    ? dateTime
+                    : null;
+
             case DataValueTypes.Time:
-                if (string.IsNullOrEmpty(textFormat)) textFormat = __TimeFormat;
-                if (TimeSpan.TryParseExact(st, textFormat, CultureInfo.InvariantCulture, out var timeSpan))
-                    return timeSpan;
-                return null;
+                textFormat = string.IsNullOrEmpty(textFormat) ? __TimeFormat : textFormat;
+                return TimeSpan.TryParseExact(st, textFormat, CultureInfo.InvariantCulture, out var timeSpan)
+                    ? timeSpan
+                    : null;
+
             case DataValueTypes.Boolean:
                 if (bool.TryParse(st, out var boolVal)) return boolVal;
                 if (st == "1") return true;
                 if (st == "0") return false;
-                return false;
+                return null;
+
             case DataValueTypes.Number:
-                if (double.TryParse(st, NumberStyles.Any, CultureInfo.InvariantCulture, out var aDouble))
-                    return aDouble;
-                return null;
+                return double.TryParse(st, NumberStyles.Any, CultureInfo.InvariantCulture, out var aDouble)
+                    ? aDouble
+                    : null;
+
             case DataValueTypes.Integer:
-                if (int.TryParse(st, NumberStyles.Integer, CultureInfo.InvariantCulture, out var aInt))
-                    return aInt;
-                return null;
+                return int.TryParse(st, NumberStyles.Integer, CultureInfo.InvariantCulture, out var aInt)
+                    ? aInt
+                    : null;
+
             case DataValueTypes.Long:
-                if (long.TryParse(st, NumberStyles.Integer, CultureInfo.InvariantCulture, out var aLong))
-                    return aLong;
-                return null;
+                return long.TryParse(st, NumberStyles.Integer, CultureInfo.InvariantCulture, out var aLong)
+                    ? aLong
+                    : null;
+
             case DataValueTypes.ULong:
-                if (ulong.TryParse(st, NumberStyles.Integer, CultureInfo.InvariantCulture, out var aULong))
-                    return aULong;
-                return null;
+                return ulong.TryParse(st, NumberStyles.Integer, CultureInfo.InvariantCulture, out var aULong)
+                    ? aULong
+                    : null;
+
             case DataValueTypes.Binary:
                 try
                 {
                     return Convert.FromBase64String(st);
                 }
-                catch
+                catch (FormatException)
                 {
                     return null;
                 }
+
             default:
                 return st;
         }
     }
 
     /// <summary>
-    /// Gets the date time object from the specified string.
+    /// Parses the string into a nullable <see cref="DateTime"/>.
     /// </summary>
-    /// <param name="st">The string to consider.</param>
-    /// <param name="textFormat">The text format to consider.</param>
-    /// <returns>Returns the object corresponding to the specified string.</returns>
+    /// <param name="st">The string to parse.</param>
+    /// <param name="textFormat">Optional custom date format string.</param>
+    /// <returns>The parsed <see cref="DateTime"/>, or null if parsing fails.</returns>
     public static DateTime? ToDateTime(this string st, string textFormat = null)
-    {
-        return st.ToObject(DataValueTypes.Date, textFormat) as DateTime?;
-    }
+        => st.ToObject(DataValueTypes.Date, textFormat) as DateTime?;
 
     /// <summary>
-    /// Gets the enumration from the specified string.
+    /// Parses the string into an enumeration value of type <typeparamref name="T"/>.
     /// </summary>
-    /// <typeparam name="T">The structure to consider.</typeparam>
-    /// <param name="st">The string to consider.</param>
-    /// <param name="defaultEnum">The default enumeration to consider.</param>
-    /// <returns>Returns the object corresponding to the specified string.</returns>
+    /// <typeparam name="T">The enum type.</typeparam>
+    /// <param name="st">The string to parse.</param>
+    /// <param name="defaultEnum">The fallback value returned if parsing fails.</param>
+    /// <returns>The parsed enum value, or <paramref name="defaultEnum"/>.</returns>
     public static T ToEnum<T>(this string st, T defaultEnum = default) where T : struct, IConvertible
-    {
-        T aEnum = defaultEnum;
-        if (st != null && !Enum.TryParse(st, true, out aEnum))
-            aEnum = defaultEnum;
-        return aEnum;
-    }
+        => st != null && Enum.TryParse(st, ignoreCase: true, out T result) ? result : defaultEnum;
 }

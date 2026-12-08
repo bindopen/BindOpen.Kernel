@@ -3,122 +3,117 @@
 namespace BindOpen.Data.Helpers;
 
 /// <summary>
-/// This class represents a helper for objects.
+/// Provides extension methods for string quoting, slicing, and token-aware searching.
 /// </summary>
 public static partial class StringHelper
 {
     /// <summary>
-    /// Indicates whether the specified string is quoted.
+    /// Indicates whether the specified string starts and ends with the given quote character.
     /// </summary>
-    /// <param name="quote">The quote parameter.</param>
-    /// <param name="st">The string to normalize.</param>
-    /// <returns>Returns the quoted string.</returns>
+    /// <param name="st">The string to evaluate.</param>
+    /// <param name="quote">The quote character to check.</param>
+    /// <returns>True if the string is enclosed in the specified quote character; otherwise, false.</returns>
     public static bool IsQuoted(this string st, char quote = '\'')
-    {
-        return !string.IsNullOrEmpty(st) && st.StartsWith(quote.ToString()) && st.EndsWith(quote.ToString());
-    }
+        => !string.IsNullOrEmpty(st) && st.Length >= 2 && st[0] == quote && st[^1] == quote;
 
     /// <summary>
-    /// Gets the quoted string.
+    /// Encloses the specified string in the given quote character, escaping internal occurrences by doubling them.
     /// </summary>
-    /// <param name="quote">The quote parameter.</param>
-    /// <param name="st">The string to normalize.</param>
-    /// <returns>Returns the quoted string.</returns>
+    /// <param name="st">The string to quote.</param>
+    /// <param name="quote">The quote character to use.</param>
+    /// <returns>The quoted string.</returns>
     public static string ToQuoted(this string st, char quote = '\'')
     {
-        string quotes = string.Concat(quote, quote);
-        return quote + (st ?? string.Empty).Replace(quote.ToString(), quotes) + quote;
+        string qStr = quote.ToString();
+        string escaped = (st ?? string.Empty).Replace(qStr, string.Concat(qStr, qStr), StringComparison.Ordinal);
+        return string.Concat(qStr, escaped, qStr);
     }
 
     /// <summary>
-    /// Gets the unquoted string.
+    /// Removes enclosing quote characters from the specified string and unescapes doubled internal quotes.
     /// </summary>
-    /// <param name="quote">The quote parameter.</param>
-    /// <param name="st">The string to normalize.</param>
-    /// <param name="quoteChar">The quote character to consider.</param>
-    /// <returns>Returns the quoted string.</returns>
+    /// <param name="st">The string to unquote.</param>
+    /// <param name="quote">The quote character to remove.</param>
+    /// <returns>The unquoted string, or the original string if not quoted.</returns>
     public static string ToUnquoted(this string st, char quote = '\'')
     {
-        if (st == null) return null;
-        if (st.Length >= 2 && st.StartsWith(quote.ToString()) && st.EndsWith(quote.ToString()))
-        {
-            string quotes = string.Concat(quote, quote);
-            var inner = st.Length > 2 ? st[1..^1] : string.Empty;
-            st = inner.Replace(quotes, quote.ToString());
-        }
-        return st;
+        if (st == null || !st.IsQuoted(quote)) return st;
+
+        var inner = st.AsSpan(1, st.Length - 2);
+        if (inner.IsEmpty) return string.Empty;
+
+        string qStr = quote.ToString();
+        return inner.ToString().Replace(string.Concat(qStr, qStr), qStr, StringComparison.Ordinal);
     }
 
     /// <summary>
-    /// Gets the specified sub string.
+    /// Extracts a substring using inclusive start and end indices.
     /// </summary>
-    /// <param name="st">The string to consider.</param>
-    /// <param name="startIndex">The start index to consider.</param>
-    /// <param name="endIndex">The end index to consider.</param>
-    /// <returns>The formated path.</returns>
+    /// <param name="st">The source string.</param>
+    /// <param name="startIndex">The inclusive zero-based starting index.</param>
+    /// <param name="endIndex">The inclusive zero-based ending index, or -1 for the end of the string.</param>
+    /// <returns>The extracted substring, or null if <paramref name="st"/> is null.</returns>
     public static string ToSubstring(this string st, int startIndex, int endIndex = -1)
     {
         if (st == null) return null;
 
         if (startIndex < 0) startIndex = 0;
         if (endIndex == -1 || endIndex >= st.Length) endIndex = st.Length - 1;
-        if (st?.Length == 0 || startIndex >= st.Length || endIndex < startIndex) return string.Empty;
+        if (st.Length == 0 || startIndex >= st.Length || endIndex < startIndex) return string.Empty;
 
         return st.Substring(startIndex, endIndex - startIndex + 1);
     }
 
     /// <summary>
-    /// Gets the string with the specified starting string.
+    /// Ensures the specified string starts with <paramref name="startingString"/>.
     /// </summary>
-    /// <param name="st">The string to consider.</param>
-    /// <param name="startingString">The starting string to consider.</param>
-    /// <returns>The formated path.</returns>
+    /// <param name="st">The source string.</param>
+    /// <param name="startingString">The prefix to ensure.</param>
+    /// <returns>The prefixed string, or <see cref="string.Empty"/> if <paramref name="st"/> is null or empty.</returns>
     public static string StartingWith(this string st, string startingString)
     {
-        return string.IsNullOrEmpty(st) ? string.Empty :
-            startingString != null && st.StartsWith(startingString) ? st : startingString + st;
+        if (string.IsNullOrEmpty(st)) return string.Empty;
+        if (string.IsNullOrEmpty(startingString) || st.StartsWith(startingString, StringComparison.Ordinal)) return st;
+
+        return string.Concat(startingString, st);
     }
 
     /// <summary>
-    /// Gets the string with the specified ending string.
+    /// Ensures the specified string ends with <paramref name="endingString"/>.
     /// </summary>
-    /// <param name="st">The string to consider.</param>
-    /// <param name="endingString">The ending string to consider.</param>
-    /// <returns>The formated path.</returns>
+    /// <param name="st">The source string.</param>
+    /// <param name="endingString">The suffix to ensure.</param>
+    /// <returns>The suffixed string, or <see cref="string.Empty"/> if <paramref name="st"/> is null or empty.</returns>
     public static string EndingWith(this string st, string endingString)
     {
-        return string.IsNullOrEmpty(st) ? string.Empty :
-            endingString != null && st.EndsWith(endingString) ? st : st + endingString;
+        if (string.IsNullOrEmpty(st)) return string.Empty;
+        if (string.IsNullOrEmpty(endingString) || st.EndsWith(endingString, StringComparison.Ordinal)) return st;
+
+        return string.Concat(st, endingString);
     }
 
     /// <summary>
-    /// Gets the index of the last sub string in the specified string.
+    /// Searches backward from <paramref name="startIndex"/> for the last occurrence of <paramref name="stv"/>,
+    /// skipping quoted and bracketed sections, and updates <paramref name="startIndex"/> with the found position.
     /// </summary>
-    /// <param name="st">The string to consider.</param>
-    /// <param name="stv">The string to search.</param>
-    /// <param name="startIndex">The start index to consider.</param>
-    /// <returns>The formated string.</returns>
     public static void IndexOfLastString(this string st, string stv, ref int startIndex)
-    {
-        startIndex = st.IndexOfLastString(stv, startIndex);
-    }
+        => startIndex = st.IndexOfLastString(stv, startIndex);
 
     /// <summary>
-    /// Gets the index of the last sub string in the specified string.
+    /// Searches backward from <paramref name="startIndex"/> for the last occurrence of <paramref name="stv"/>,
+    /// skipping quoted and bracketed sections.
     /// </summary>
-    /// <param name="st">The string to consider.</param>
-    /// <param name="stv">The string to search.</param>
-    /// <param name="startIndex">The start index to consider.</param>
-    /// <returns>The formated string.</returns>
     public static int IndexOfLastString(this string st, string stv, int startIndex)
     {
         if (string.IsNullOrEmpty(st) || string.IsNullOrEmpty(stv)) return -1;
 
         int index = Math.Min(startIndex, st.Length - 1);
+        var span = st.AsSpan();
+        var target = stv.AsSpan();
 
         while (index >= 0)
         {
-            char c = st[index];
+            char c = span[index];
 
             // Skip double-quoted sections when searching for other tokens
             if (c == '"' && stv != "\"")
@@ -155,18 +150,17 @@ public static partial class StringHelper
                 continue;
             }
 
-            // Match single-char token
-            if (stv.Length == 1)
+            // Match token
+            if (target.Length == 1)
             {
-                if (c == stv[0]) return index;
+                if (c == target[0]) return index;
             }
             else
             {
-                int start = index - stv.Length + 1;
-                if (start >= 0)
+                int start = index - target.Length + 1;
+                if (start >= 0 && span.Slice(start, target.Length).Equals(target, StringComparison.Ordinal))
                 {
-                    if (string.Equals(st.Substring(start, stv.Length), stv, StringComparison.Ordinal))
-                        return start;
+                    return start;
                 }
             }
 
@@ -177,26 +171,16 @@ public static partial class StringHelper
     }
 
     /// <summary>
-    /// Gets the index of the next sub string in the specified string.
+    /// Searches forward from <paramref name="startIndex"/> for the next occurrence of <paramref name="stv"/>,
+    /// skipping quoted and bracketed sections, and updates <paramref name="startIndex"/> with the found position.
     /// </summary>
-    /// <param name="st">The string to consider.</param>
-    /// <param name="stv">The string to search.</param>
-    /// <param name="startIndex">The start index to consider.</param>
-    /// <returns>The formated string.</returns>
     public static void IndexOfNextString(this string st, string stv, ref int startIndex)
-    {
-        startIndex = st.IndexOfNextString(stv, startIndex);
-    }
+        => startIndex = st.IndexOfNextString(stv, startIndex);
 
     /// <summary>
-    /// Gets the index of the next sub string in the specified string.
+    /// Searches forward from <paramref name="startIndex"/> for the next occurrence of <paramref name="stv"/>,
+    /// skipping quoted and bracketed sections.
     /// </summary>
-    /// <param name="quote">The quote parameter.</param>
-    /// <param name="st">The string to consider.</param>
-    /// <param name="stv">The string to search.</param>
-    /// <param name="startIndex">The start index to consider.</param>
-    /// <param name="stringComparison">The string comparison to consider.</param>
-    /// <returns>The formated string.</returns>
     public static int IndexOfNextString(
         this string st,
         string stv,
@@ -204,23 +188,23 @@ public static partial class StringHelper
         StringComparison stringComparison = StringComparison.OrdinalIgnoreCase,
         char quote = '\0')
     {
-        if (string.IsNullOrEmpty(st) || string.IsNullOrEmpty(stv))
-        {
-            return -1;
-        }
-        int index = Math.Max(0, startIndex);
-        int st_l = st.Length;
-        int stv_l = stv.Length;
+        if (string.IsNullOrEmpty(st) || string.IsNullOrEmpty(stv)) return -1;
 
-        while (index < st_l)
+        int index = Math.Max(0, startIndex);
+        int stLen = st.Length;
+        int stvLen = stv.Length;
+        var span = st.AsSpan();
+        var target = stv.AsSpan();
+
+        while (index < stLen)
         {
-            char c = st[index];
+            char c = span[index];
 
             // Handle quoted sections
-            if (quote != '\0' && c == quote && stv.Length > 0 && stv[0] != quote)
+            if (quote != '\0' && c == quote && target[0] != quote)
             {
-                // handle doubled quotes ""
-                if (index + 1 < st_l && st[index + 1] == quote)
+                // Handle doubled quotes ""
+                if (index + 1 < stLen && span[index + 1] == quote)
                 {
                     index += 2;
                     continue;
@@ -241,7 +225,7 @@ public static partial class StringHelper
                 continue;
             }
 
-            if (stv == "}}" && index + 1 < st_l && st[index] == '{' && st[index + 1] == '{')
+            if (stv == "}}" && index + 1 < stLen && span[index] == '{' && span[index + 1] == '{')
             {
                 int next = st.IndexOf("}}", index + 2, StringComparison.Ordinal);
                 if (next == -1) return -1;
@@ -258,7 +242,7 @@ public static partial class StringHelper
             }
 
             // Check for match at current position
-            if (index <= st_l - stv_l && string.Equals(st.Substring(index, stv_l), stv, stringComparison))
+            if (index <= stLen - stvLen && span.Slice(index, stvLen).Equals(target, stringComparison))
             {
                 return index;
             }
