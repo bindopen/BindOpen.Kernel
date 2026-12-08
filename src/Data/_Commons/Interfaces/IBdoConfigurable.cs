@@ -1,15 +1,13 @@
 ﻿using BindOpen.Data.Meta;
+namespace BindOpen.Data;
 
-namespace BindOpen.Data
+/// <summary>
+/// This interface defines a configurable object.
+/// </summary>
+public interface IBdoConfigurable
 {
     /// <summary>
-    /// This interface defines a configurable object.
+    /// The configuration of this object.
     /// </summary>
-    public interface IBdoConfigurable
-    {
-        /// <summary>
-        /// The configuration of this object.
-        /// </summary>
-        IBdoConfiguration Config { get; set; }
-    }
+    IBdoConfiguration Config { get; set; }
 }

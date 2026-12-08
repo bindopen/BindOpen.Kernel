@@ -1,13 +1,12 @@
-﻿namespace BindOpen.Data
+﻿namespace BindOpen.Data;
+
+/// <summary>
+/// This interface defines an object that can be default.
+/// </summary>
+public interface IDefaultable
 {
     /// <summary>
-    /// This interface defines an object that can be default.
+    /// Indicates whether this object is default.
     /// </summary>
-    public interface IDefaultable
-    {
-        /// <summary>
-        /// Indicates whether this object is default.
-        /// </summary>
-        bool IsDefault { get; set; }
-    }
+    bool IsDefault { get; set; }
 }

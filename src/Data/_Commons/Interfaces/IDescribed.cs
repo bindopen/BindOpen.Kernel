@@ -1,13 +1,12 @@
-﻿namespace BindOpen.Data
+﻿namespace BindOpen.Data;
+
+/// <summary>
+/// This interface defines a described object.
+/// </summary>
+public interface IDescribed
 {
     /// <summary>
-    /// This interface defines a described object.
+    /// The description of this object.
     /// </summary>
-    public interface IDescribed
-    {
-        /// <summary>
-        /// The description of this object.
-        /// </summary>
-        string Description { get; set; }
-    }
+    string Description { get; set; }
 }

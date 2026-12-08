@@ -1,20 +1,19 @@
-﻿namespace BindOpen.Data
+﻿namespace BindOpen.Data;
+
+/// <summary>
+/// This instance represents a clonable object.
+/// </summary>
+public interface IClonable
 {
     /// <summary>
-    /// This instance represents a clonable object.
+    /// Clones this object.
     /// </summary>
-    public interface IClonable
-    {
-        /// <summary>
-        /// Clones this object.
-        /// </summary>
-        /// <returns>Returns the cloned object.</returns>
-        object Clone();
+    /// <returns>Returns the cloned object.</returns>
+    object Clone();
 
-        /// <summary>
-        /// Clones this object by specifying the class of the cloned object.
-        /// </summary>
-        /// <returns>Returns the cloned object.</returns>
-        T Clone<T>();
-    }
+    /// <summary>
+    /// Clones this object by specifying the class of the cloned object.
+    /// </summary>
+    /// <returns>Returns the cloned object.</returns>
+    T Clone<T>();
 }

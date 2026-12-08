@@ -1,13 +1,12 @@
-﻿namespace BindOpen.Data
+﻿namespace BindOpen.Data;
+
+/// <summary>
+/// This interface defines a named data.
+/// </summary>
+public interface INamed
 {
     /// <summary>
-    /// This interface defines a named data.
+    /// The name of this instance.
     /// </summary>
-    public interface INamed
-    {
-        /// <summary>
-        /// The name of this instance.
-        /// </summary>
-        string Name { get; set; }
-    }
+    string Name { get; set; }
 }

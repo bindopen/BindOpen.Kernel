@@ -1,7 +1,6 @@
 ﻿using BindOpen.Data.Helpers;
 using BindOpen.Logging;
 using BindOpen.Scoping;
-using Microsoft.Extensions.Hosting;
 using System;
 
 namespace BindOpen.Data.Assemblies;

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -6,7 +6,7 @@
     <PackageId>BindOpen.Hosting</PackageId>
     <Product>BindOpen.Kernel</Product>
     <Company>BindOpen</Company>
-    <Copyright>Copyright © BindOpen 2011-2026</Copyright>
+    <Copyright>Copyright � BindOpen 2011-2026</Copyright>
     <Description>BindOpen.Hosting provides full integration of BindOpen to the .NET standard configuration and dependency injection mechanisms.</Description>
     <Authors>Sumer Team</Authors>
     <RootNamespace>BindOpen.Hosting</RootNamespace>

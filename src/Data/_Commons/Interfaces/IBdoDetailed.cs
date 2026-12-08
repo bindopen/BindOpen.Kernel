@@ -1,15 +1,13 @@
 ﻿using BindOpen.Data.Meta;
+namespace BindOpen.Data;
 
-namespace BindOpen.Data
+/// <summary>
+/// This interface defines an object that has a data detail that is a meta set.
+/// </summary>
+public interface IBdoDetailed
 {
     /// <summary>
-    /// This interface defines an object that has a data detail that is a meta set.
+    /// The detail of this object that is a meta data set.
     /// </summary>
-    public interface IBdoDetailed
-    {
-        /// <summary>
-        /// The detail of this object that is a meta data set.
-        /// </summary>
-        IBdoMetaSet Detail { get; set; }
-    }
+    IBdoMetaSet Detail { get; set; }
 }

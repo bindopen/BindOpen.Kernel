@@ -1,13 +1,12 @@
-﻿namespace BindOpen.Data
+﻿namespace BindOpen.Data;
+
+/// <summary>
+/// This interface defines a parent object.
+/// </summary>
+public interface ITSingleChildParent<T> : IReferenced where T : IReferenced
 {
     /// <summary>
-    /// This interface defines a parent object.
+    /// The child of this object.
     /// </summary>
-    public interface ITSingleChildParent<T> : IReferenced where T : IReferenced
-    {
-        /// <summary>
-        /// The child of this object.
-        /// </summary>
-        T Child { get; set; }
-    }
+    T Child { get; set; }
 }

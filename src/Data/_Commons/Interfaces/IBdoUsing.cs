@@ -1,15 +1,13 @@
 ﻿using System.Collections.Generic;
+namespace BindOpen.Data;
 
-namespace BindOpen.Data
+/// <summary>
+/// This interface defines an using data.
+/// </summary>
+public interface IBdoUsing
 {
     /// <summary>
-    /// This interface defines an using data.
+    /// 
     /// </summary>
-    public interface IBdoUsing
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        IList<string> UsedItemIds { get; set; }
-    }
+    IList<string> UsedItemIds { get; set; }
 }

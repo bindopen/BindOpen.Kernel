@@ -1,13 +1,12 @@
-﻿namespace BindOpen.Data
+﻿namespace BindOpen.Data;
+
+/// <summary>
+/// This interface defines an identified object.
+/// </summary>
+public interface IIdentified
 {
     /// <summary>
-    /// This interface defines an identified object.
+    /// ID of this object.
     /// </summary>
-    public interface IIdentified
-    {
-        /// <summary>
-        /// ID of this object.
-        /// </summary>
-        string Identifier { get; set; }
-    }
+    string Identifier { get; set; }
 }

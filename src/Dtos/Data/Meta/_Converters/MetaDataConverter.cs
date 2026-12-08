@@ -1,139 +1,137 @@
 ﻿using BindOpen.Scoping.Script;
+namespace BindOpen.Data.Meta;
 
-namespace BindOpen.Data.Meta
+/// <summary>
+/// This class represents a IO converter of meta data items.
+/// </summary>
+public static class MetaDataConverter
 {
     /// <summary>
-    /// This class represents a IO converter of meta data items.
+    /// Converts an assembly reference poco into a DTO one.
     /// </summary>
-    public static class MetaDataConverter
+    /// <param name="poco">The poco to consider.</param>
+    /// <returns>The DTO object.</returns>
+    public static MetaDataDto ToDto(this IBdoMetaData poco)
     {
-        /// <summary>
-        /// Converts an assembly reference poco into a DTO one.
-        /// </summary>
-        /// <param name="poco">The poco to consider.</param>
-        /// <returns>The DTO object.</returns>
-        public static MetaDataDto ToDto(this IBdoMetaData poco)
+        if (poco == null) return null;
+
+        if (poco is IBdoScriptword script)
         {
-            if (poco == null) return null;
-
-            if (poco is IBdoScriptword script)
-            {
-                var dto = ScriptwordIOConverter.ToDto(script);
-                return dto;
-            }
-            else if (poco is IBdoMetaObject obj)
-            {
-                var dto = obj.ToDto();
-                return dto;
-            }
-            else if (poco is IBdoMetaScalar scalar)
-            {
-                var dto = scalar.ToDto();
-                return dto;
-            }
-            else if (poco is IBdoMetaSet set)
-            {
-                var dto = set.ToDto();
-                return dto;
-            }
-
-            return null;
+            var dto = ScriptwordIOConverter.ToDto(script);
+            return dto;
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="dto"></param>
-        /// <param name="poco"></param>
-        /// <returns></returns>
-        public static MetaDataDto UpdateFromPoco(
-            this MetaDataDto dto,
-            IBdoMetaData poco)
+        else if (poco is IBdoMetaObject obj)
         {
-            if (poco == null) return null;
-
-            if (dto is ScriptwordDto scriptDto && poco is IBdoScriptword script)
-            {
-                scriptDto.UpdateFromPoco(script);
-            }
-            else if (dto is MetaObjectDto metaObjectDto && poco is IBdoMetaObject obj)
-            {
-                metaObjectDto.UpdateFromPoco(obj);
-            }
-            else if (dto is MetaScalarDto scalarDto && poco is IBdoMetaScalar scalar)
-            {
-                scalarDto.UpdateFromPoco(scalar);
-            }
-            else if (dto is MetaSetDto metaSetDto && poco is IBdoMetaSet set)
-            {
-                metaSetDto.UpdateFromPoco(set);
-            }
-
+            var dto = obj.ToDto();
+            return dto;
+        }
+        else if (poco is IBdoMetaScalar scalar)
+        {
+            var dto = scalar.ToDto();
+            return dto;
+        }
+        else if (poco is IBdoMetaSet set)
+        {
+            var dto = set.ToDto();
             return dto;
         }
 
-        /// <summary>
-        /// Converts an assembly reference DTO into a poco one.
-        /// </summary>
-        /// <param name="dto">The DTO to consider.</param>
-        /// <returns>The poco object.</returns>
-        public static IBdoMetaData ToPoco(
-            this MetaDataDto dto)
+        return null;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="dto"></param>
+    /// <param name="poco"></param>
+    /// <returns></returns>
+    public static MetaDataDto UpdateFromPoco(
+        this MetaDataDto dto,
+        IBdoMetaData poco)
+    {
+        if (poco == null) return null;
+
+        if (dto is ScriptwordDto scriptDto && poco is IBdoScriptword script)
         {
-            if (dto == null) return null;
-
-            BdoMetaData poco = null;
-
-            if (dto is ScriptwordDto script)
-            {
-                return ScriptwordIOConverter.ToPoco(script);
-            }
-            else if (dto is MetaObjectDto obj)
-            {
-                return obj.ToPoco();
-            }
-            else if (dto is MetaScalarDto scalar)
-            {
-                return scalar.ToPoco();
-            }
-            else if (dto is MetaSetDto list)
-            {
-                return list.ToPoco();
-            }
-
-            return poco;
+            scriptDto.UpdateFromPoco(script);
+        }
+        else if (dto is MetaObjectDto metaObjectDto && poco is IBdoMetaObject obj)
+        {
+            metaObjectDto.UpdateFromPoco(obj);
+        }
+        else if (dto is MetaScalarDto scalarDto && poco is IBdoMetaScalar scalar)
+        {
+            scalarDto.UpdateFromPoco(scalar);
+        }
+        else if (dto is MetaSetDto metaSetDto && poco is IBdoMetaSet set)
+        {
+            metaSetDto.UpdateFromPoco(set);
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="poco"></param>
-        /// <param name="dto"></param>
-        /// <returns></returns>
-        public static IBdoMetaData UpdateFromDto(
-            this IBdoMetaData poco,
-            MetaDataDto dto)
+        return dto;
+    }
+
+    /// <summary>
+    /// Converts an assembly reference DTO into a poco one.
+    /// </summary>
+    /// <param name="dto">The DTO to consider.</param>
+    /// <returns>The poco object.</returns>
+    public static IBdoMetaData ToPoco(
+        this MetaDataDto dto)
+    {
+        if (dto == null) return null;
+
+        BdoMetaData poco = null;
+
+        if (dto is ScriptwordDto script)
         {
-            if (dto == null) return null;
-
-            if (dto is ScriptwordDto script)
-            {
-                return poco.UpdateFromDto(script);
-            }
-            else if (dto is MetaObjectDto obj)
-            {
-                return poco.UpdateFromDto(obj);
-            }
-            else if (dto is MetaScalarDto scalar)
-            {
-                return poco.UpdateFromDto(scalar);
-            }
-            else if (dto is MetaSetDto list)
-            {
-                return poco.UpdateFromDto(list);
-            }
-
-            return poco;
+            return ScriptwordIOConverter.ToPoco(script);
         }
+        else if (dto is MetaObjectDto obj)
+        {
+            return obj.ToPoco();
+        }
+        else if (dto is MetaScalarDto scalar)
+        {
+            return scalar.ToPoco();
+        }
+        else if (dto is MetaSetDto list)
+        {
+            return list.ToPoco();
+        }
+
+        return poco;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="poco"></param>
+    /// <param name="dto"></param>
+    /// <returns></returns>
+    public static IBdoMetaData UpdateFromDto(
+        this IBdoMetaData poco,
+        MetaDataDto dto)
+    {
+        if (dto == null) return null;
+
+        if (dto is ScriptwordDto script)
+        {
+            return poco.UpdateFromDto(script);
+        }
+        else if (dto is MetaObjectDto obj)
+        {
+            return poco.UpdateFromDto(obj);
+        }
+        else if (dto is MetaScalarDto scalar)
+        {
+            return poco.UpdateFromDto(scalar);
+        }
+        else if (dto is MetaSetDto list)
+        {
+            return poco.UpdateFromDto(list);
+        }
+
+        return poco;
     }
 }

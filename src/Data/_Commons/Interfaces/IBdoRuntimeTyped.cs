@@ -1,15 +1,13 @@
 ﻿using System;
+namespace BindOpen.Data;
 
-namespace BindOpen.Data
+/// <summary>
+/// This interface defines an object that defines a runtimee type.
+/// </summary>
+public interface IBdoRuntimeTyped
 {
     /// <summary>
-    /// This interface defines an object that defines a runtimee type.
+    /// The runtime type of this object.
     /// </summary>
-    public interface IBdoRuntimeTyped
-    {
-        /// <summary>
-        /// The runtime type of this object.
-        /// </summary>
-        Type RuntimeType { get; set; }
-    }
+    Type RuntimeType { get; set; }
 }

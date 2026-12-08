@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -6,7 +6,7 @@
     <PackageId>BindOpen.Data.Tests</PackageId>
     <Product>BindOpen.Kernel</Product>
     <Company>BindOpen</Company>
-    <Copyright>Copyright © BindOpen 2011-2026</Copyright>
+    <Copyright>Copyright � BindOpen 2011-2026</Copyright>
     <Description>This package conducts unit tests on BindOpen.</Description>
     <Authors>Sumer Team</Authors>
     <RootNamespace>BindOpen.Data.Tests</RootNamespace>

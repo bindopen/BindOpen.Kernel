@@ -1,13 +1,12 @@
-﻿namespace BindOpen.Data
+﻿namespace BindOpen.Data;
+
+/// <summary>
+/// This interface defines a titled object.
+/// </summary>
+public interface ITitled
 {
     /// <summary>
-    /// This interface defines a titled object.
+    /// The title of this instance.
     /// </summary>
-    public interface ITitled
-    {
-        /// <summary>
-        /// The title of this instance.
-        /// </summary>
-        string Title { get; set; }
-    }
+    string Title { get; set; }
 }

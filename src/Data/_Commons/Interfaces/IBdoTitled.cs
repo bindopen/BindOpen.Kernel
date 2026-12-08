@@ -1,15 +1,13 @@
 ﻿using BindOpen.Data.Objects;
+namespace BindOpen.Data;
 
-namespace BindOpen.Data
+/// <summary>
+/// This interface defines a globally titled data.
+/// </summary>
+public interface IBdoTitled
 {
     /// <summary>
-    /// This interface defines a globally titled data.
+    /// The title of this object that is a string dictionary.
     /// </summary>
-    public interface IBdoTitled
-    {
-        /// <summary>
-        /// The title of this object that is a string dictionary.
-        /// </summary>
-        ITBdoDictionary<string> Title { get; set; }
-    }
+    ITBdoDictionary<string> Title { get; set; }
 }

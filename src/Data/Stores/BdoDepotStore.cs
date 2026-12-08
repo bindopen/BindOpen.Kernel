@@ -2,111 +2,109 @@
 using BindOpen.Scoping;
 using System;
 using System.Collections.Generic;
+namespace BindOpen.Data.Stores;
 
-namespace BindOpen.Data.Stores
+/// <summary>
+/// This class represents a set of depots.
+/// </summary>
+public class BdoDepotStore : BdoObject, IBdoDepotStore
 {
+    // ------------------------------------------
+    // PROPERTIES
+    // ------------------------------------------
+
+    #region Properties
+
     /// <summary>
-    /// This class represents a set of depots.
+    /// The set of depots of this instance.
     /// </summary>
-    public class BdoDepotStore : BdoObject, IBdoDepotStore
+    public Dictionary<Type, IBdoDepot> Depots { get; } = [];
+
+    #endregion
+
+    // ------------------------------------------
+    // CONSTRUCTORS
+    // ------------------------------------------
+
+    #region Constructors
+
+    /// <summary>
+    /// Instantiates a new instance of the BdoDataStore class.
+    /// </summary>
+    public BdoDepotStore()
     {
-        // ------------------------------------------
-        // PROPERTIES
-        // ------------------------------------------
+    }
 
-        #region Properties
+    #endregion
 
-        /// <summary>
-        /// The set of depots of this instance.
-        /// </summary>
-        public Dictionary<Type, IBdoDepot> Depots { get; } = [];
+    // ------------------------------------------
+    // MUTATORS
+    // ------------------------------------------
 
-        #endregion
+    #region Mutators
 
-        // ------------------------------------------
-        // CONSTRUCTORS
-        // ------------------------------------------
+    /// <summary>
+    /// Adds the specified depot executing the specified action.
+    /// </summary>
+    /// <param name="depot">The depot to consider.</param>
+    /// <param name="action">The action to execute on the newly created depot.</param>
+    /// <typeparam name="T">The depot class to consider.</typeparam>
+    public IBdoDepotStore Add<T>(T depot, Action<T> action = null) where T : IBdoDepot
+    {
+        Depots.Add(typeof(T), depot);
+        action?.Invoke(depot);
 
-        #region Constructors
+        return this;
+    }
 
-        /// <summary>
-        /// Instantiates a new instance of the BdoDataStore class.
-        /// </summary>
-        public BdoDepotStore()
+    /// <summary>
+    /// Gets the depot of the specified type.
+    /// </summary>
+    public T Get<T>() where T : IBdoDepot
+    {
+        if (Depots.ContainsKey(typeof(T)))
         {
+            return (T)Depots[typeof(T)];
         }
 
-        #endregion
+        return default;
+    }
 
-        // ------------------------------------------
-        // MUTATORS
-        // ------------------------------------------
+    /// <summary>
+    /// Clears this instance.
+    /// </summary>
+    public void Clear()
+    {
+        Depots?.Clear();
+    }
 
-        #region Mutators
+    /// <summary>
+    /// Executes the lazy functions of all the depots of this instance.
+    /// </summary>
+    /// <param name="scope">The scope to append.</param>
+    /// <param name="log">The BindOpen log used for tracking.</param>
+    public bool LoadLazy(IBdoScope scope, IBdoLog log = null)
+    {
+        bool loaded = true;
 
-        /// <summary>
-        /// Adds the specified depot executing the specified action.
-        /// </summary>
-        /// <param name="depot">The depot to consider.</param>
-        /// <param name="action">The action to execute on the newly created depot.</param>
-        /// <typeparam name="T">The depot class to consider.</typeparam>
-        public IBdoDepotStore Add<T>(T depot, Action<T> action = null) where T : IBdoDepot
+        foreach (var depotEntry in Depots)
         {
-            Depots.Add(typeof(T), depot);
-            action?.Invoke(depot);
-
-            return this;
-        }
-
-        /// <summary>
-        /// Gets the depot of the specified type.
-        /// </summary>
-        public T Get<T>() where T : IBdoDepot
-        {
-            if (Depots.ContainsKey(typeof(T)))
+            var depot = depotEntry.Value;
+            if (depot != null)
             {
-                return (T)Depots[typeof(T)];
-            }
+                depot.WithScope(scope);
+                var childLog = log?.InsertChild(BdoEventKinds.Message, "Loading depot '" + depot.Identifier + "'...");
+                loaded &= depot.LoadLazy(childLog);
 
-            return default;
-        }
-
-        /// <summary>
-        /// Clears this instance.
-        /// </summary>
-        public void Clear()
-        {
-            Depots?.Clear();
-        }
-
-        /// <summary>
-        /// Executes the lazy functions of all the depots of this instance.
-        /// </summary>
-        /// <param name="scope">The scope to append.</param>
-        /// <param name="log">The BindOpen log used for tracking.</param>
-        public bool LoadLazy(IBdoScope scope, IBdoLog log = null)
-        {
-            bool loaded = true;
-
-            foreach (var depotEntry in Depots)
-            {
-                var depot = depotEntry.Value;
-                if (depot != null)
+                if (childLog?.HasEvent(BdoEventKinds.Error, BdoEventKinds.Exception) == true)
                 {
-                    depot.WithScope(scope);
-                    var childLog = log?.InsertChild(BdoEventKinds.Message, "Loading depot '" + depot.Identifier + "'...");
-                    loaded &= depot.LoadLazy(childLog);
-
-                    if (childLog?.HasEvent(BdoEventKinds.Error, BdoEventKinds.Exception) == true)
-                    {
-                        childLog.AddEvent(BdoEventKinds.Message, "Could not load depot");
-                    }
+                    childLog.AddEvent(BdoEventKinds.Message, "Could not load depot");
                 }
             }
-
-            return loaded;
         }
 
-        #endregion
+        return loaded;
     }
+
+    #endregion
 }

@@ -1,15 +1,14 @@
-﻿namespace BindOpen.Data.Meta
+﻿namespace BindOpen.Data.Meta;
+
+/// <summary>
+/// This class represents a data element.
+/// </summary>
+public abstract class BdoBaseMetaWrapper : TBdoMetaWrapper<BdoMetaSet>
 {
     /// <summary>
-    /// This class represents a data element.
+    /// Initializes a new instance of the BdoBaseMetaWrapper class.
     /// </summary>
-    public abstract class BdoBaseMetaWrapper : TBdoMetaWrapper<BdoMetaSet>
+    public BdoBaseMetaWrapper() : base()
     {
-        /// <summary>
-        /// Initializes a new instance of the BdoBaseMetaWrapper class.
-        /// </summary>
-        public BdoBaseMetaWrapper() : base()
-        {
-        }
     }
 }

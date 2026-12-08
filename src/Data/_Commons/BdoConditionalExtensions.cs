@@ -1,57 +1,55 @@
 ﻿using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
+namespace BindOpen.Data;
 
-namespace BindOpen.Data
+/// <summary>
+/// This static class provides methods to handle conditions.
+/// </summary>
+public static class BdoConditionalExtensions
 {
     /// <summary>
-    /// This static class provides methods to handle conditions.
+    /// Creates the exp.
     /// </summary>
-    public static class BdoConditionalExtensions
-    {
-        /// <summary>
-        /// Creates the exp.
-        /// </summary>
-        /// <param name="obj">The obj parameter.</param>
-        /// <param name="conditions">The conditions parameter.</param>
-        /// <param name="kind">The kind of exp to consider.</param>
-        /// <param name="text">The text to consider.</param>
-        /// <returns>Returns the created exp.</returns>
-        public static T WithCondition<T>(
-            this T obj,
-            BdoCompositeConditionKind kind,
-            params IBdoCondition[] conditions)
-            where T : IBdoConditional
-            => obj.WithCondition(new BdoCompositeCondition(kind, conditions));
+    /// <param name="obj">The obj parameter.</param>
+    /// <param name="conditions">The conditions parameter.</param>
+    /// <param name="kind">The kind of exp to consider.</param>
+    /// <param name="text">The text to consider.</param>
+    /// <returns>Returns the created exp.</returns>
+    public static T WithCondition<T>(
+        this T obj,
+        BdoCompositeConditionKind kind,
+        params IBdoCondition[] conditions)
+        where T : IBdoConditional
+        => obj.WithCondition(new BdoCompositeCondition(kind, conditions));
 
-        /// <summary>
-        /// Creates a basic condition from the given data arguments and applies it to the object.
-        /// </summary>
-        /// <typeparam name="T">The type of the conditional object.</typeparam>
-        /// <param name="obj">The conditional object.</param>
-        /// <param name="arg1">The first data argument.</param>
-        /// <param name="ope">The operator to apply.</param>
-        /// <param name="arg2">The optional second data argument.</param>
-        /// <returns>Returns the object with the condition applied.</returns>
-        public static T WithCondition<T>(
-            this T obj,
-            IBdoMetaData arg1,
-            DataOperators ope,
-            IBdoMetaData arg2 = null)
-            where T : IBdoConditional
-            => obj.WithCondition(new BdoBasicCondition(arg1, ope, arg2));
+    /// <summary>
+    /// Creates a basic condition from the given data arguments and applies it to the object.
+    /// </summary>
+    /// <typeparam name="T">The type of the conditional object.</typeparam>
+    /// <param name="obj">The conditional object.</param>
+    /// <param name="arg1">The first data argument.</param>
+    /// <param name="ope">The operator to apply.</param>
+    /// <param name="arg2">The optional second data argument.</param>
+    /// <returns>Returns the object with the condition applied.</returns>
+    public static T WithCondition<T>(
+        this T obj,
+        IBdoMetaData arg1,
+        DataOperators ope,
+        IBdoMetaData arg2 = null)
+        where T : IBdoConditional
+        => obj.WithCondition(new BdoBasicCondition(arg1, ope, arg2));
 
-        /// <summary>
-        /// Creates a condition from the given expression and applies it to the object.
-        /// </summary>
-        /// <typeparam name="T">The type of the conditional object.</typeparam>
-        /// <param name="obj">The conditional object.</param>
-        /// <param name="exp">The expression to wrap in the condition.</param>
-        /// <returns>Returns the object with the condition applied.</returns>
-        public static T WithCondition<T>(
-            this T obj,
-            IBdoExpression exp)
-             where T : IBdoConditional
-            => obj.WithCondition(new BdoExpressionCondition(exp));
-    }
+    /// <summary>
+    /// Creates a condition from the given expression and applies it to the object.
+    /// </summary>
+    /// <typeparam name="T">The type of the conditional object.</typeparam>
+    /// <param name="obj">The conditional object.</param>
+    /// <param name="exp">The expression to wrap in the condition.</param>
+    /// <returns>Returns the object with the condition applied.</returns>
+    public static T WithCondition<T>(
+        this T obj,
+        IBdoExpression exp)
+         where T : IBdoConditional
+        => obj.WithCondition(new BdoExpressionCondition(exp));
 }

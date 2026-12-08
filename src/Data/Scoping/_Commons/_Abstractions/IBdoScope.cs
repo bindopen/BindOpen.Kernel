@@ -4,66 +4,64 @@ using BindOpen.Logging;
 using BindOpen.Scoping.Script;
 using BindOpen.Scoping;
 using System;
+namespace BindOpen.Scoping;
 
-namespace BindOpen.Scoping
+/// <summary>
+/// This interface defines an application scope.
+/// </summary>
+public partial interface IBdoScope : IDisposable
 {
     /// <summary>
-    /// This interface defines an application scope.
+    /// The application domain.
     /// </summary>
-    public partial interface IBdoScope : IDisposable
-    {
-        /// <summary>
-        /// The application domain.
-        /// </summary>
-        AppDomain AppDomain { get; }
+    AppDomain AppDomain { get; }
 
-        /// <summary>
-        /// The extension item definition store.
-        /// </summary>
-        IBdoExtensionStore ExtensionStore { get; }
+    /// <summary>
+    /// The extension item definition store.
+    /// </summary>
+    IBdoExtensionStore ExtensionStore { get; }
 
-        /// <summary>
-        /// The depot store of this instance.
-        /// </summary>
-        IBdoDepotStore DepotStore { get; }
+    /// <summary>
+    /// The depot store of this instance.
+    /// </summary>
+    IBdoDepotStore DepotStore { get; }
 
-        /// <summary>
-        /// The data store of this instance.
-        /// </summary>
-        IBdoMetaSet DataStore { get; }
+    /// <summary>
+    /// The data store of this instance.
+    /// </summary>
+    IBdoMetaSet DataStore { get; }
 
-        /// <summary>
-        /// The data context.
-        /// </summary>
-        IBdoScriptInterpreter Interpreter { get; }
+    /// <summary>
+    /// The data context.
+    /// </summary>
+    IBdoScriptInterpreter Interpreter { get; }
 
-        /// <summary>
-        /// Creates a new script domain.
-        /// </summary>
-        /// <param name="metaSet">The meta set to consider.</param>
-        /// <param name="scriptword">The script word to consider, if any.</param>
-        /// <param name="log">The log object to consider, if any.</param>
-        /// <returns>Returns the created script domain.</returns>
-        IBdoScriptDomain NewScriptDomain(
-            IBdoMetaSet metaSet,
-            IBdoScriptword scriptword = null,
-            IBdoLog log = null);
+    /// <summary>
+    /// Creates a new script domain.
+    /// </summary>
+    /// <param name="metaSet">The meta set to consider.</param>
+    /// <param name="scriptword">The script word to consider, if any.</param>
+    /// <param name="log">The log object to consider, if any.</param>
+    /// <returns>Returns the created script domain.</returns>
+    IBdoScriptDomain NewScriptDomain(
+        IBdoMetaSet metaSet,
+        IBdoScriptword scriptword = null,
+        IBdoLog log = null);
 
-        /// <summary>
-        /// Clears this instance.
-        /// </summary>
-        void Clear();
+    /// <summary>
+    /// Clears this instance.
+    /// </summary>
+    void Clear();
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="checkExtensionStore"></param>
-        /// <param name="checkDataStore"></param>
-        /// <param name="log"></param>
-        /// <returns></returns>
-        bool Check(
-            bool checkExtensionStore = false,
-            bool checkDataStore = false,
-            IBdoLog log = null);
-    }
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="checkExtensionStore"></param>
+    /// <param name="checkDataStore"></param>
+    /// <param name="log"></param>
+    /// <returns></returns>
+    bool Check(
+        bool checkExtensionStore = false,
+        bool checkDataStore = false,
+        IBdoLog log = null);
 }
