@@ -1,9 +1,10 @@
-﻿using BindOpen.Data.Meta;
+using BindOpen.Data.Meta;
 using BindOpen.Scoping.Script;
 using System;
 using System.Globalization;
 using System.Collections;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -327,5 +328,33 @@ public static partial class ObjectHelper
                 or TypeCode.Single => true,
             _ => false,
         };
+    }
+
+
+    /// <summary>
+    /// Clones the specified data row into the provided data table.
+    /// </summary>
+    /// <param name="dataRow">The source data row to clone.</param>
+    /// <param name="dataTable">The target data table that will receive the cloned row.</param>
+    /// <returns>Returns the newly created DataRow if successful; otherwise, null.</returns>
+    /// <remarks>
+    /// The target table must have columns with names that match the source row's table columns.
+    /// </remarks>
+    public static DataRow CloneDataRow(DataRow dataRow, DataTable dataTable)
+    {
+        if (dataRow == null || dataTable == null)
+            return null;
+
+        DataRow cloneDataRow = dataTable.NewRow();
+
+        foreach (DataColumn currentDataColumn in dataRow.Table.Columns)
+        {
+            if (dataTable.Columns.Contains(currentDataColumn.ColumnName))
+            {
+                cloneDataRow[currentDataColumn.ColumnName] = dataRow[currentDataColumn.ColumnName];
+            }
+        }
+
+        return cloneDataRow;
     }
 }
