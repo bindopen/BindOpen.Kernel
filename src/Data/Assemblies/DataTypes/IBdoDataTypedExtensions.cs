@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Assemblies;
+using System;
 
 namespace BindOpen.Data;
 
@@ -20,7 +21,8 @@ public static partial class IBdoDataTypedExtensions
         IBdoDataType dataType)
         where T : IBdoDataTyped
     {
-        dataTyped?.DataType = dataType;
+        ArgumentNullException.ThrowIfNull(dataTyped);
+        dataTyped.DataType = dataType;
 
         return dataTyped;
     }

@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data.Schema;
+﻿using System;
+namespace BindOpen.Data.Schema;
 
 /// <summary>
 /// Provides extension methods for IBdoSchemaRule to facilitate fluent configuration 
@@ -18,7 +19,8 @@ public static partial class IBdoSchemaRuleExtensions
         string resultCode)
         where T : IBdoSchemaRule
     {
-        obj?.ResultCode = resultCode;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.ResultCode = resultCode;
 
         return obj;
     }
@@ -35,7 +37,8 @@ public static partial class IBdoSchemaRuleExtensions
         object value)
         where T : IBdoSchemaRule
     {
-        obj?.Value = value;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Value = value;
 
         return obj;
     }
@@ -52,7 +55,8 @@ public static partial class IBdoSchemaRuleExtensions
         BdoSchemaRuleKinds kind)
         where T : IBdoSchemaRule
     {
-        obj?.Kind = kind;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Kind = kind;
 
         return obj;
     }

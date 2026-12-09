@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Meta;
+using System;
 
 namespace BindOpen.Data;
 
@@ -18,7 +19,8 @@ public static class IBdoConfigurableExtensions
         IBdoConfiguration config)
         where T : IBdoConfigurable
     {
-        obj?.Config = config;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Config = config;
 
         return obj;
     }

@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
+using System;
 
 namespace BindOpen.Data;
 
@@ -21,7 +22,8 @@ public static class IBdoBasicConditionExtensions
         IBdoMetaData argument1)
         where T : IBdoBasicCondition
     {
-        obj?.Argument1 = argument1;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Argument1 = argument1;
 
         return obj;
     }
@@ -38,7 +40,8 @@ public static class IBdoBasicConditionExtensions
         IBdoMetaData argument2)
         where T : IBdoBasicCondition
     {
-        obj?.Argument2 = argument2;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Argument2 = argument2;
 
         return obj;
     }
@@ -55,7 +58,8 @@ public static class IBdoBasicConditionExtensions
         DataOperators op)
         where T : IBdoBasicCondition
     {
-        obj?.Operator = op;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Operator = op;
 
         return obj;
     }

@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Conditions;
+using System;
 
 namespace BindOpen.Data;
 
@@ -19,7 +20,8 @@ public static class BdoConditionxtensions
         params IBdoCondition[] conditions)
         where T : IBdoCompositeCondition
     {
-        obj?._Children = new TBdoSet<IBdoCondition>(conditions);
+        ArgumentNullException.ThrowIfNull(obj);
+        obj._Children = new TBdoSet<IBdoCondition>(conditions);
 
         return obj;
     }

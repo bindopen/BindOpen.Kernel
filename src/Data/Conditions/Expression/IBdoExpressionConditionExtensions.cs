@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Conditions;
 using BindOpen.Data.Objects;
+using System;
 
 namespace BindOpen.Data;
 
@@ -21,7 +22,8 @@ public static class IBdoExpressionConditionExtensions
         IBdoExpression exp)
         where T : IBdoExpressionCondition
     {
-        obj?.Expression = exp;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Expression = exp;
 
         return obj;
     }

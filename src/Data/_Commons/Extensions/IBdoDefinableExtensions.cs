@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data;
+﻿using System;
+namespace BindOpen.Data;
 
 /// <summary>
 /// 
@@ -17,7 +18,8 @@ public static class IBdoDefinableExtensions
         string definitionUniqueName)
         where T : IBdoDefinable
     {
-        obj?.DefinitionUniqueName = definitionUniqueName;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.DefinitionUniqueName = definitionUniqueName;
         return obj;
     }
 }

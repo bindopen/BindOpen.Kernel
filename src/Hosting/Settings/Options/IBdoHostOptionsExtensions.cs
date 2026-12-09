@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Helpers;
 using BindOpen.Hosting.Settings;
+using System;
 
 namespace BindOpen.Hosting;
 
@@ -16,7 +17,8 @@ public static class IBdoHostOptionsExtensions
     public static T WithLibraryFolder<T>(this T settings, string path)
         where T : IBdoHostOptions
     {
-        settings?.LibraryFolderPath = path;
+        ArgumentNullException.ThrowIfNull(settings);
+        settings.LibraryFolderPath = path;
 
         return settings;
     }

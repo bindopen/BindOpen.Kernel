@@ -34,7 +34,8 @@ public static class IBdoSchematizedExtensions
         params IBdoSchemaRule[] rules)
         where T : IBdoSchematized
     {
-        obj?.Schema = BdoData.NewSchema()
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Schema = BdoData.NewSchema()
                 .WithRules(rules);
 
         return obj;
@@ -100,7 +101,8 @@ public static class IBdoSchematizedExtensions
         IBdoSchema schema)
         where T : IBdoSchematized
     {
-        obj?.Schema = schema;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Schema = schema;
 
         return obj;
     }

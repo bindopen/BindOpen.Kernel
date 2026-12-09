@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Assemblies;
+using System;
 
 namespace BindOpen.Data;
 
@@ -20,7 +21,8 @@ public static partial class IBdoClassReferenceExtensions
         string className)
         where T : IBdoClassReference
     {
-        obj?.ClassName = className;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.ClassName = className;
         return obj;
     }
 

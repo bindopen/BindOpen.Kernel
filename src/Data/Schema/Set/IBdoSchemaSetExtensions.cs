@@ -4,6 +4,7 @@ using BindOpen.Logging;
 using BindOpen.Scoping;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
 namespace BindOpen.Data.Schema;
 
@@ -113,7 +114,8 @@ public static partial class IBdoSchemaSetExtensions
         params DataMode[] modes)
         where T : IBdoSchema
     {
-        schema?.AvailableDataModes = modes;
+        ArgumentNullException.ThrowIfNull(schema);
+        schema.AvailableDataModes = modes;
         return schema;
     }
 
@@ -125,7 +127,8 @@ public static partial class IBdoSchemaSetExtensions
         params string[] aliases)
         where T : IBdoSchema
     {
-        schema?.Aliases = aliases;
+        ArgumentNullException.ThrowIfNull(schema);
+        schema.Aliases = aliases;
         return schema;
     }
 
@@ -159,7 +162,8 @@ public static partial class IBdoSchemaSetExtensions
         uint? number = null)
         where T : IBdoSchema
     {
-        schema?.MaxDataItemNumber = number;
+        ArgumentNullException.ThrowIfNull(schema);
+        schema.MaxDataItemNumber = number;
         return schema;
     }
 
@@ -171,7 +175,8 @@ public static partial class IBdoSchemaSetExtensions
         uint number)
         where T : IBdoSchema
     {
-        schema?.MinDataItemNumber = number;
+        ArgumentNullException.ThrowIfNull(schema);
+        schema.MinDataItemNumber = number;
         return schema;
     }
 
@@ -183,7 +188,8 @@ public static partial class IBdoSchemaSetExtensions
         AccessibilityLevels level)
         where T : IBdoSchema
     {
-        schema?.AccessibilityLevel = level;
+        ArgumentNullException.ThrowIfNull(schema);
+        schema.AccessibilityLevel = level;
         return schema;
     }
 
@@ -195,7 +201,8 @@ public static partial class IBdoSchemaSetExtensions
         InheritanceLevels level)
         where T : IBdoSchema
     {
-        schema?.InheritanceLevel = level;
+        ArgumentNullException.ThrowIfNull(schema);
+        schema.InheritanceLevel = level;
         return schema;
     }
 
@@ -207,7 +214,8 @@ public static partial class IBdoSchemaSetExtensions
         string label)
         where T : IBdoSchema
     {
-        schema?.Label = label;
+        ArgumentNullException.ThrowIfNull(schema);
+        schema.Label = label;
         return schema;
     }
 
@@ -219,7 +227,8 @@ public static partial class IBdoSchemaSetExtensions
         LabelFormats label)
         where T : IBdoSchema
     {
-        schema?.Label = label.GetScript();
+        ArgumentNullException.ThrowIfNull(schema);
+        schema.Label = label.GetScript();
         return schema;
     }
 

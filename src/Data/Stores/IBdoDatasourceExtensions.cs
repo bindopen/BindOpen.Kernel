@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data.Stores;
+﻿using System;
+namespace BindOpen.Data.Stores;
 
 /// <summary>
 /// Provides extension methods for IBdoDatasource to facilitate fluent configuration 
@@ -16,7 +17,8 @@ public static class IBdoDatasourceExtensions
         this IBdoDatasource datasource,
         DatasourceKind datasourceKind)
     {
-        datasource?.DatasourceKind = datasourceKind;
+        ArgumentNullException.ThrowIfNull(datasource);
+        datasource.DatasourceKind = datasourceKind;
 
         return datasource;
     }
@@ -31,7 +33,8 @@ public static class IBdoDatasourceExtensions
         this IBdoDatasource datasource,
         string connectionString)
     {
-        datasource?.ConnectionString = connectionString;
+        ArgumentNullException.ThrowIfNull(datasource);
+        datasource.ConnectionString = connectionString;
 
         return datasource;
     }

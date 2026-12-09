@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data;
+﻿using System;
+namespace BindOpen.Data;
 
 /// <summary>
 /// This interface defines a indexed data.
@@ -15,7 +16,8 @@ public static class IIndexedExtensions
         int? index)
         where T : IIndexed
     {
-        obj?.Index = index;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Index = index;
 
         return obj;
     }

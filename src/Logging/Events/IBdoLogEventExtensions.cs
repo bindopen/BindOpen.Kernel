@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Logging.Events;
+﻿using System;
+namespace BindOpen.Logging.Events;
 
 /// <summary>
 /// This static class provides extensions to IBdoLogEvent class.
@@ -17,7 +18,8 @@ public static class IBdoLogEventExtensions
         IBdoLog log)
         where T : IBdoLogEvent
     {
-        ev?.Log = log as IBdoCompleteLog;
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.Log = log as IBdoCompleteLog;
 
         return ev;
     }
@@ -33,7 +35,8 @@ public static class IBdoLogEventExtensions
         IBdoCompleteLog parent)
         where T : IBdoLogEvent
     {
-        ev?.Parent = parent;
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.Parent = parent;
 
         return ev;
     }
@@ -50,7 +53,8 @@ public static class IBdoLogEventExtensions
         string resultCode)
         where T : IBdoLogEvent
     {
-        ev?.ResultCode = resultCode;
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.ResultCode = resultCode;
 
         return ev;
     }
@@ -67,7 +71,8 @@ public static class IBdoLogEventExtensions
         string source)
         where T : IBdoLogEvent
     {
-        ev?.Source = source;
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.Source = source;
 
         return ev;
     }
@@ -84,7 +89,8 @@ public static class IBdoLogEventExtensions
         params IBdoLogEventStackTrace[] stackTraces)
         where T : IBdoLogEvent
     {
-        ev?.StackTraces = stackTraces;
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.StackTraces = stackTraces;
 
         return ev;
     }

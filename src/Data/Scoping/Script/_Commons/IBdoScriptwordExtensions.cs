@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Scoping.Script;
+﻿using System;
+namespace BindOpen.Scoping.Script;
 
 /// <summary>
 /// Provides extension methods for constructing and navigating <see cref="IBdoScriptword"/> chains.
@@ -17,7 +18,8 @@ public static class IBdoScriptwordExtensions
         ScriptTokenKinds kind)
         where T : IBdoScriptword
     {
-        word?.TokenKind = kind;
+        ArgumentNullException.ThrowIfNull(word);
+        word.TokenKind = kind;
 
         return word;
     }
@@ -33,7 +35,8 @@ public static class IBdoScriptwordExtensions
         this T word, IBdoScriptword scriptword)
         where T : IBdoScriptword
     {
-        word?.Child = scriptword;
+        ArgumentNullException.ThrowIfNull(word);
+        word.Child = scriptword;
 
         scriptword?.Parent = word;
 

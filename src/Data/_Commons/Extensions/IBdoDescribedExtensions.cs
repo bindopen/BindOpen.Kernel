@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Helpers;
 using BindOpen.Data.Objects;
+using System;
 
 namespace BindOpen.Data;
 
@@ -20,7 +21,8 @@ public static class IBdoDescribedExtensions
         ITBdoDictionary<string> dictionary)
         where T : IBdoDescribed
     {
-        obj?.Description = dictionary;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Description = dictionary;
 
         return obj;
     }

@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Helpers;
+using System;
 
 namespace BindOpen.Data;
 
@@ -19,7 +20,8 @@ public static class IBdoReferencedExtensions
         IBdoReference reference = null)
         where T : IBdoReferenced
     {
-        obj?.Reference = reference;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Reference = reference;
 
         return obj;
     }

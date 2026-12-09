@@ -18,7 +18,8 @@ public static class IBdoLogExtensions
         IBdoProcessExecution execution)
         where T : IBdoLog
     {
-        log?.Execution = execution;
+        ArgumentNullException.ThrowIfNull(log);
+        log.Execution = execution;
         return log;
     }
 
@@ -30,7 +31,8 @@ public static class IBdoLogExtensions
         string resultCode)
         where T : IBdoLog
     {
-        log?.ResultCode = resultCode;
+        ArgumentNullException.ThrowIfNull(log);
+        log.ResultCode = resultCode;
         return log;
     }
 
@@ -42,7 +44,8 @@ public static class IBdoLogExtensions
         IBdoConfiguration config)
         where T : IBdoLog
     {
-        log?.TaskConfig = config;
+        ArgumentNullException.ThrowIfNull(log);
+        log.TaskConfig = config;
         return log;
     }
 

@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Conditions;
+using System;
 
 namespace BindOpen.Data;
 
@@ -19,7 +20,8 @@ public static class IBdoConditionalExtensions
         IBdoCondition condition)
         where T : IBdoConditional
     {
-        obj?.Condition = condition;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Condition = condition;
 
         return obj;
     }

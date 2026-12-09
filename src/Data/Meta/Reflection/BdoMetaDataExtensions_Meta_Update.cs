@@ -100,7 +100,7 @@ public static partial class BdoMetaDataExtensions
                                 subMeta = propValue.ToMeta(propInfo.PropertyType, propName, onlyMetaAttributes, includeNullValues);
                                 if (change)
                                 {
-                                    subMeta.WithSchema(schema);
+                                    subMeta?.WithSchema(schema);
                                 }
                             }
 

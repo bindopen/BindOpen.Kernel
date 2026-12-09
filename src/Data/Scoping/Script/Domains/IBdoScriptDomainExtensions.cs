@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Meta;
 using BindOpen.Logging;
+using System;
 
 namespace BindOpen.Scoping.Script;
 
@@ -16,7 +17,8 @@ public static class IBdoScriptDomainExtensions
         IBdoScope scope)
         where T : IBdoScriptDomain
     {
-        function?.Scope = scope;
+        ArgumentNullException.ThrowIfNull(function);
+        function.Scope = scope;
 
         return function;
     }
@@ -29,7 +31,8 @@ public static class IBdoScriptDomainExtensions
         IBdoMetaSet variableSet)
         where T : IBdoScriptDomain
     {
-        function?.VariableSet = variableSet;
+        ArgumentNullException.ThrowIfNull(function);
+        function.VariableSet = variableSet;
 
         return function;
     }
@@ -42,7 +45,8 @@ public static class IBdoScriptDomainExtensions
         IBdoLog log)
         where T : IBdoScriptDomain
     {
-        function?.Log = log;
+        ArgumentNullException.ThrowIfNull(function);
+        function.Log = log;
 
         return function;
     }
@@ -55,7 +59,8 @@ public static class IBdoScriptDomainExtensions
         IBdoScriptword word)
         where T : IBdoScriptDomain
     {
-        function?.Scriptword = word;
+        ArgumentNullException.ThrowIfNull(function);
+        function.Scriptword = word;
 
         return function;
     }

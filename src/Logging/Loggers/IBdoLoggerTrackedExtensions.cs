@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Logging.Loggers;
+﻿using System;
+namespace BindOpen.Logging.Loggers;
 
 /// <summary>
 /// 
@@ -13,7 +14,8 @@ public static class IBdoLoggerTrackedExtensions
         params IBdoLogger[] loggers)
         where T : IBdoLoggerTracked
     {
-        tracked?.Loggers = [.. loggers];
+        ArgumentNullException.ThrowIfNull(tracked);
+        tracked.Loggers = [.. loggers];
 
         return tracked;
     }

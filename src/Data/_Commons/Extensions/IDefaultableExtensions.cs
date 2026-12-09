@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data;
+﻿using System;
+namespace BindOpen.Data;
 
 /// <summary>
 /// This static class extends IDefaultable interface.
@@ -16,7 +17,8 @@ public static class IDefaultableExtensions
         bool isDefault = true)
         where T : IDefaultable
     {
-        source?.IsDefault = isDefault;
+        ArgumentNullException.ThrowIfNull(source);
+        source.IsDefault = isDefault;
 
         return source;
     }

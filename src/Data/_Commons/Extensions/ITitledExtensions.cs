@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data;
+﻿using System;
+namespace BindOpen.Data;
 
 /// <summary>
 /// This interface defines an described data item.
@@ -17,7 +18,8 @@ public static class ITitledExtensions
         string text)
         where T : ITitled
     {
-        obj?.Title = text;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Title = text;
 
         return obj;
     }

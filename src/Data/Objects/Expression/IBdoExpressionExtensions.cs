@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data.Objects;
+﻿using System;
+namespace BindOpen.Data.Objects;
 
 /// <summary>
 /// This class provides extension methods for the IBdoExpression interface.
@@ -41,7 +42,8 @@ public static class IBdoExpressionExtensions
         this T exp)
         where T : IBdoExpression
     {
-        exp?.ExpressionKind = BdoExpressionKind.Script;
+        ArgumentNullException.ThrowIfNull(exp);
+        exp.ExpressionKind = BdoExpressionKind.Script;
 
         return exp;
     }
@@ -56,7 +58,8 @@ public static class IBdoExpressionExtensions
         this T exp)
         where T : IBdoExpression
     {
-        exp?.ExpressionKind = BdoExpressionKind.Literal;
+        ArgumentNullException.ThrowIfNull(exp);
+        exp.ExpressionKind = BdoExpressionKind.Literal;
 
         return exp;
     }
@@ -71,7 +74,8 @@ public static class IBdoExpressionExtensions
         this T exp)
         where T : IBdoExpression
     {
-        exp?.ExpressionKind = BdoExpressionKind.Auto;
+        ArgumentNullException.ThrowIfNull(exp);
+        exp.ExpressionKind = BdoExpressionKind.Auto;
 
         return exp;
     }

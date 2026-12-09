@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Conditions;
+using System;
 
 namespace BindOpen.Data;
 
@@ -20,7 +21,8 @@ public static class IBdoCompositeConditionExtensions
         BdoCompositeConditionKind kind)
         where T : IBdoCompositeCondition
     {
-        obj?.CompositionKind = kind;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.CompositionKind = kind;
 
         return obj;
     }

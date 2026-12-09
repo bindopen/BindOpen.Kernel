@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data;
+﻿using System;
+namespace BindOpen.Data;
 
 /// <summary>
 /// This static class extends IDescribed interface.
@@ -16,7 +17,8 @@ public static class IDescribedExtensions
         string text)
         where T : IDescribed
     {
-        obj?.Description = text;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Description = text;
 
         return obj;
     }

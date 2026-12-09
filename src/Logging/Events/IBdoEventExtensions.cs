@@ -20,7 +20,8 @@ public static class IBdoEventExtensions
         Criticalities criticality)
         where T : IBdoEvent
     {
-        ev?.Criticality = criticality;
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.Criticality = criticality;
 
         return ev;
     }
@@ -36,7 +37,8 @@ public static class IBdoEventExtensions
         DateTime? date)
         where T : IBdoEvent
     {
-        ev?.Date = date;
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.Date = date;
 
         return ev;
     }
@@ -52,7 +54,8 @@ public static class IBdoEventExtensions
         BdoEventKinds kind)
         where T : IBdoEvent
     {
-        ev?.Kind = kind;
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.Kind = kind;
 
         return ev;
     }
@@ -68,7 +71,8 @@ public static class IBdoEventExtensions
         string longDescription)
         where T : IBdoEvent
     {
-        ev?.LongDescription = longDescription;
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.LongDescription = longDescription;
 
         return ev;
     }

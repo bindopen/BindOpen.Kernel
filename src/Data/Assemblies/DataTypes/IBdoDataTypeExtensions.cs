@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Assemblies;
 using BindOpen.Scoping;
+using System;
 
 namespace BindOpen.Data;
 
@@ -21,7 +22,8 @@ public static class IBdoDataTypeExtensions
         DataValueTypes valueType)
         where T : IBdoDataType
     {
-        dataType?.ValueType = valueType;
+        ArgumentNullException.ThrowIfNull(dataType);
+        dataType.ValueType = valueType;
 
         return dataType;
     }

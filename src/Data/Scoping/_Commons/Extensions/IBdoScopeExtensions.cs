@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Scoping;
+﻿using System;
+namespace BindOpen.Scoping;
 
 /// <summary>
 /// This static class provides extension methods for managing scoped objects.
@@ -17,7 +18,8 @@ public static class IBdoScopeExtensions
         IBdoScope scope)
         where T : IBdoScoped
     {
-        scoped?.Scope = scope;
+        ArgumentNullException.ThrowIfNull(scoped);
+        scoped.Scope = scope;
 
         return scoped;
     }

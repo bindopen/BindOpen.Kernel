@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Helpers;
+using System;
 
 namespace BindOpen.Data;
 
@@ -17,7 +18,8 @@ public static class IIdentifiedExtensions
         string id = null)
         where T : IIdentified
     {
-        obj?.Identifier = id ?? StringHelper.NewGuid();
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Identifier = id ?? StringHelper.NewGuid();
 
         return obj;
     }

@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data;
+﻿using System;
+namespace BindOpen.Data;
 
 /// <summary>
 /// This static class provides methods to handle conditions.
@@ -17,7 +18,8 @@ public static class IResultItemExtensions
         string key)
         where T : IResultItem
     {
-        obj?.Key = key;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Key = key;
 
         return obj;
     }
@@ -34,7 +36,8 @@ public static class IResultItemExtensions
         ResourceStatus status)
         where T : IResultItem
     {
-        obj?.Status = status;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Status = status;
 
         return obj;
     }

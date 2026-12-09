@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data;
+﻿using System;
+namespace BindOpen.Data;
 
 /// <summary>
 /// This interface defines an named data item.
@@ -15,7 +16,8 @@ public static class IUniqueNamedExtensions
         string name)
         where T : IUniqueNamed
     {
-        obj?.UniqueName = name;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.UniqueName = name;
 
         return obj;
     }

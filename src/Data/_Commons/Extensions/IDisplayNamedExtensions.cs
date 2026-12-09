@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data;
+﻿using System;
+namespace BindOpen.Data;
 
 /// <summary>
 /// This interface defines an named data item.
@@ -16,7 +17,8 @@ public static class IDisplayNamedExtensions
         string displayName)
         where T : IDisplayNamed
     {
-        obj?.DisplayName = displayName;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.DisplayName = displayName;
 
         return obj;
     }

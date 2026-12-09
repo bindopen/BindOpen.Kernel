@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data.Meta;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 namespace BindOpen.Data;
 
 /// <summary>
@@ -18,7 +19,8 @@ public static class IBdoDetailedExtensions
         IBdoMetaSet detail)
         where T : IBdoDetailed
     {
-        obj?.Detail = detail;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Detail = detail;
         return obj;
     }
 

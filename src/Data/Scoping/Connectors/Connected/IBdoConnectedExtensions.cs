@@ -1,4 +1,5 @@
 ﻿using BindOpen.Scoping.Connectors;
+using System;
 
 namespace BindOpen.Scoping;
 
@@ -23,7 +24,8 @@ public static class IBdoConnectedExtensions
         IBdoConnector connector)
         where T : IBdoConnected
     {
-        connected?.Connector = connector;
+        ArgumentNullException.ThrowIfNull(connected);
+        connected.Connector = connector;
 
         return connected;
     }

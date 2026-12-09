@@ -21,7 +21,8 @@ public static partial class BdoDataTypedExtensions
         DataValueTypes valueType)
         where T : IBdoDataTyped
     {
-        dataTyped?.DataType = BdoData.NewDataType(valueType);
+        ArgumentNullException.ThrowIfNull(dataTyped);
+        dataTyped.DataType = BdoData.NewDataType(valueType);
 
         return dataTyped;
     }
@@ -38,7 +39,8 @@ public static partial class BdoDataTypedExtensions
         Type type)
         where T : IBdoDataTyped
     {
-        dataTyped?.DataType = BdoData.NewDataType(type);
+        ArgumentNullException.ThrowIfNull(dataTyped);
+        dataTyped.DataType = BdoData.NewDataType(type);
 
         return dataTyped;
     }
@@ -53,7 +55,8 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        dataTyped?.DataType = BdoData.NewDataType<T>();
+        ArgumentNullException.ThrowIfNull(dataTyped);
+        dataTyped.DataType = BdoData.NewDataType<T>();
 
         return dataTyped;
     }
@@ -72,7 +75,8 @@ public static partial class BdoDataTypedExtensions
         string definitionUniqueName = null)
         where T : IBdoDataTyped
     {
-        dataTyped?.DataType = BdoData.NewDataType(definitionExtensionKind, definitionUniqueName);
+        ArgumentNullException.ThrowIfNull(dataTyped);
+        dataTyped.DataType = BdoData.NewDataType(definitionExtensionKind, definitionUniqueName);
 
         return dataTyped;
     }
@@ -100,7 +104,8 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        dataTyped?.DataType = BdoData.NewDataType(DataValueTypes.Null);
+        ArgumentNullException.ThrowIfNull(dataTyped);
+        dataTyped.DataType = BdoData.NewDataType(DataValueTypes.Null);
 
         return dataTyped;
     }
@@ -115,7 +120,8 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        dataTyped?.DataType = BdoData.NewDataType(DataValueTypes.Text);
+        ArgumentNullException.ThrowIfNull(dataTyped);
+        dataTyped.DataType = BdoData.NewDataType(DataValueTypes.Text);
 
         return dataTyped;
     }
@@ -130,7 +136,8 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        dataTyped?.DataType = BdoData.NewDataType(DataValueTypes.Binary);
+        ArgumentNullException.ThrowIfNull(dataTyped);
+        dataTyped.DataType = BdoData.NewDataType(DataValueTypes.Binary);
 
         return dataTyped;
     }
@@ -145,7 +152,8 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        dataTyped?.DataType = BdoData.NewDataType(DataValueTypes.Boolean);
+        ArgumentNullException.ThrowIfNull(dataTyped);
+        dataTyped.DataType = BdoData.NewDataType(DataValueTypes.Boolean);
 
         return dataTyped;
     }
@@ -160,7 +168,8 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        dataTyped?.DataType = BdoData.NewDataType(DataValueTypes.Integer);
+        ArgumentNullException.ThrowIfNull(dataTyped);
+        dataTyped.DataType = BdoData.NewDataType(DataValueTypes.Integer);
 
         return dataTyped;
     }
@@ -175,7 +184,8 @@ public static partial class BdoDataTypedExtensions
         this T dataTyped)
         where T : IBdoDataTyped
     {
-        dataTyped?.DataType = BdoData.NewDataType(DataValueTypes.Number);
+        ArgumentNullException.ThrowIfNull(dataTyped);
+        dataTyped.DataType = BdoData.NewDataType(DataValueTypes.Number);
 
         return dataTyped;
     }

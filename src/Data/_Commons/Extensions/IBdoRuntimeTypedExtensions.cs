@@ -17,7 +17,8 @@ public static class IBdoRuntimeTypedExtensions
         Type runtimeType)
         where T : IBdoRuntimeTyped
     {
-        obj?.RuntimeType = runtimeType;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.RuntimeType = runtimeType;
 
         return obj;
     }

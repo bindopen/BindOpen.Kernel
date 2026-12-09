@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Logging;
+﻿using System;
+namespace BindOpen.Logging;
 
 /// <summary>
 /// This static class provides extension methods for objects that support internal logging.
@@ -17,7 +18,8 @@ public static class IBdoLoggedExtensions
         IBdoLog log)
         where T : IBdoLogged
     {
-        logged?.Log = log;
+        ArgumentNullException.ThrowIfNull(logged);
+        logged.Log = log;
 
         return logged;
     }

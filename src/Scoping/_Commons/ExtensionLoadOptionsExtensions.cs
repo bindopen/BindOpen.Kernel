@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
 namespace BindOpen.Scoping;
 
@@ -46,7 +47,8 @@ public static partial class ExtensionLoadOptionsExtensions
         where T : IExtensionLoadOptions
     {
         // Replace the existing list with a new one from the params array
-        options?.ExtensionKinds = extensionKinds?.ToList() ?? [];
+        ArgumentNullException.ThrowIfNull(options);
+        options.ExtensionKinds = extensionKinds?.ToList() ?? [];
         return options;
     }
 }

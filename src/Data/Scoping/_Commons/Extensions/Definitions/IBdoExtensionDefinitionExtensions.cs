@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Scoping;
+﻿using System;
+namespace BindOpen.Scoping;
 
 /// <summary>
 /// This static class provides extension methods for <see cref="IBdoExtensionDefinition"/>.
@@ -15,7 +16,8 @@ public static class IBdoExtensionDefinitionExtensions
         IBdoPackageDefinition definition)
         where T : IBdoExtensionDefinition
     {
-        obj?.PackageDefinition = definition;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.PackageDefinition = definition;
         return obj;
     }
 
@@ -29,7 +31,8 @@ public static class IBdoExtensionDefinitionExtensions
         string imageUri)
         where T : IBdoExtensionDefinition
     {
-        obj?.ImageUri = imageUri;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.ImageUri = imageUri;
         return obj;
     }
 
@@ -43,7 +46,8 @@ public static class IBdoExtensionDefinitionExtensions
         bool isEditable)
         where T : IBdoExtensionDefinition
     {
-        obj?.IsEditable = isEditable;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.IsEditable = isEditable;
         return obj;
     }
 
@@ -57,7 +61,8 @@ public static class IBdoExtensionDefinitionExtensions
         bool isIndexed)
         where T : IBdoExtensionDefinition
     {
-        obj?.IsIndexed = isIndexed;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.IsIndexed = isIndexed;
         return obj;
     }
 
@@ -71,7 +76,8 @@ public static class IBdoExtensionDefinitionExtensions
         string libraryId)
         where T : IBdoExtensionDefinition
     {
-        obj?.LibraryId = libraryId;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.LibraryId = libraryId;
         return obj;
     }
 }

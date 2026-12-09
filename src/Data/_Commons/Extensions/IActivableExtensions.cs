@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data;
+﻿using System;
+namespace BindOpen.Data;
 
 /// <summary>
 /// This interface defines a storable data item.
@@ -17,7 +18,8 @@ public static class IActivableExtensions
         bool active = true)
         where T : IActivable
     {
-        obj?.IsActive = active;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.IsActive = active;
 
         return obj;
     }

@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Helpers;
+using System;
 
 namespace BindOpen.Data;
 
@@ -17,7 +18,8 @@ public static class IGroupedExtensions
         string groupId)
         where T : IGrouped
     {
-        obj?.GroupId = groupId;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.GroupId = groupId;
 
         return obj;
     }

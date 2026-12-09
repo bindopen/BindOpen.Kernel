@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data;
+﻿using System;
+namespace BindOpen.Data;
 
 /// <summary>
 /// 
@@ -16,7 +17,8 @@ public static class IBdoUsingExtensions
         params string[] usedItemIds)
         where T : IBdoUsing
     {
-        obj?.UsedItemIds = usedItemIds;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.UsedItemIds = usedItemIds;
         return obj;
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System;
 namespace BindOpen.Data;
 
 /// <summary>
@@ -38,7 +39,8 @@ public static class BdoDescribedExtensions
         string st)
         where T : IBdoDescribed
     {
-        obj?.Description = BdoData.NewDictionary<string>(st);
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Description = BdoData.NewDictionary<string>(st);
 
         return obj;
     }
@@ -54,7 +56,8 @@ public static class BdoDescribedExtensions
         params KeyValuePair<string, string>[] pairs)
         where T : IBdoDescribed
     {
-        obj?.Description = BdoData.NewDictionary<string>(pairs);
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Description = BdoData.NewDictionary<string>(pairs);
 
         return obj;
     }
@@ -70,7 +73,8 @@ public static class BdoDescribedExtensions
         params (string Key, string Value)[] pairs)
         where T : IBdoDescribed
     {
-        obj?.Description = BdoData.NewDictionary<string>(pairs);
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Description = BdoData.NewDictionary<string>(pairs);
 
         return obj;
     }

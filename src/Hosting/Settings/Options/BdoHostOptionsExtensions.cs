@@ -85,7 +85,8 @@ public static class BdoHostOptionsExtensions
     public static T SetLogger<T>(this T options, Func<IBdoHost, IBdoLogger> initLogger)
         where T : IBdoHostOptions
     {
-        options?.LoggerInit = initLogger;
+        ArgumentNullException.ThrowIfNull(options);
+        options.LoggerInit = initLogger;
 
         return options;
     }

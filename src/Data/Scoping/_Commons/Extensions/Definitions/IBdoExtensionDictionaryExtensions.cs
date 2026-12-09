@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System;
 
 namespace BindOpen.Scoping;
 
@@ -18,7 +19,8 @@ public static class IBdoExtensionDictionaryExtensions
         params IBdoExtensionGroup[] groups)
         where T : IBdoExtensionDictionary
     {
-        obj?.Groups = groups?.ToList() ?? [];
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.Groups = groups?.ToList() ?? [];
         return obj;
     }
 
@@ -53,7 +55,8 @@ public static class IBdoExtensionDictionaryExtensions
         string libraryId)
         where T : IBdoExtensionDictionary
     {
-        obj?.LibraryId = libraryId;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.LibraryId = libraryId;
         return obj;
     }
 
@@ -67,7 +70,8 @@ public static class IBdoExtensionDictionaryExtensions
         string libraryName)
         where T : IBdoExtensionDictionary
     {
-        obj?.LibraryName = libraryName;
+        ArgumentNullException.ThrowIfNull(obj);
+        obj.LibraryName = libraryName;
         return obj;
     }
 }

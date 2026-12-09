@@ -17,7 +17,8 @@ public static class IBdoProcessExecutionExtensions
         string status)
         where T : IBdoProcessExecution
     {
-        execution?.CustomStatus = status;
+        ArgumentNullException.ThrowIfNull(execution);
+        execution.CustomStatus = status;
 
         return execution;
     }
@@ -32,7 +33,8 @@ public static class IBdoProcessExecutionExtensions
         DateTime? endDate)
         where T : IBdoProcessExecution
     {
-        execution?.EndDate = endDate;
+        ArgumentNullException.ThrowIfNull(execution);
+        execution.EndDate = endDate;
 
         return execution;
     }
@@ -47,7 +49,8 @@ public static class IBdoProcessExecutionExtensions
         string location)
         where T : IBdoProcessExecution
     {
-        execution?.Location = location;
+        ArgumentNullException.ThrowIfNull(execution);
+        execution.Location = location;
 
         return execution;
     }
@@ -62,7 +65,8 @@ public static class IBdoProcessExecutionExtensions
         float index)
         where T : IBdoProcessExecution
     {
-        execution?.ProgressIndex = index;
+        ArgumentNullException.ThrowIfNull(execution);
+        execution.ProgressIndex = index;
 
         return execution;
     }
@@ -77,7 +81,8 @@ public static class IBdoProcessExecutionExtensions
         float max)
         where T : IBdoProcessExecution
     {
-        execution?.ProgressMax = max;
+        ArgumentNullException.ThrowIfNull(execution);
+        execution.ProgressMax = max;
 
         return execution;
     }
@@ -92,7 +97,8 @@ public static class IBdoProcessExecutionExtensions
         DateTime? date)
         where T : IBdoProcessExecution
     {
-        execution?.RestartDate = date;
+        ArgumentNullException.ThrowIfNull(execution);
+        execution.RestartDate = date;
 
         return execution;
     }
@@ -107,7 +113,8 @@ public static class IBdoProcessExecutionExtensions
         int level)
         where T : IBdoProcessExecution
     {
-        execution?.ResultLevel = level;
+        ArgumentNullException.ThrowIfNull(execution);
+        execution.ResultLevel = level;
 
         return execution;
     }
@@ -122,7 +129,8 @@ public static class IBdoProcessExecutionExtensions
         DateTime? date)
         where T : IBdoProcessExecution
     {
-        execution?.StartDate = date;
+        ArgumentNullException.ThrowIfNull(execution);
+        execution.StartDate = date;
 
         return execution;
     }
@@ -137,7 +145,8 @@ public static class IBdoProcessExecutionExtensions
         ProcessExecutionState state)
         where T : IBdoProcessExecution
     {
-        execution?.State = state;
+        ArgumentNullException.ThrowIfNull(execution);
+        execution.State = state;
 
         return execution;
     }
@@ -152,7 +161,8 @@ public static class IBdoProcessExecutionExtensions
         ProcessExecutionStatus status)
         where T : IBdoProcessExecution
     {
-        execution?.Status = status;
+        ArgumentNullException.ThrowIfNull(execution);
+        execution.Status = status;
 
         return execution;
     }

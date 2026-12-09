@@ -1,4 +1,5 @@
-﻿namespace BindOpen.Data;
+﻿using System;
+namespace BindOpen.Data;
 
 /// <summary>
 /// This static class extends IActivable interface.
@@ -15,7 +16,8 @@ public static class ITSingleChildParentExtensions
         where Q : ITSingleChildParent<T>
         where T : IReferenced
     {
-        item?.Child = child;
+        ArgumentNullException.ThrowIfNull(item);
+        item.Child = child;
 
         return item;
     }

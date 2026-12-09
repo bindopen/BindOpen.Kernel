@@ -22,7 +22,8 @@ public static class IBdoConnectorExtensions
         string connectionString)
         where T : IBdoConnector
     {
-        connector?.ConnectionString = connectionString;
+        ArgumentNullException.ThrowIfNull(connector);
+        connector.ConnectionString = connectionString;
 
         return connector;
     }
@@ -39,7 +40,8 @@ public static class IBdoConnectorExtensions
         int timeOut)
         where T : IBdoConnector
     {
-        connector?.ConnectionTimeOut = timeOut;
+        ArgumentNullException.ThrowIfNull(connector);
+        connector.ConnectionTimeOut = timeOut;
 
         return connector;
     }
