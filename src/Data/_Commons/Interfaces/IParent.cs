@@ -5,12 +5,12 @@ namespace BindOpen.Data;
 /// <summary>
 /// This interface defines a parent object.
 /// </summary>
-public interface ITParent<T> : IReferenced where T : IReferenced
+public interface IParent<T> : IReferenced where T : IReferenced
 {
     /// <summary>
     /// The children of this object.
     /// </summary>
-    ITBdoSet<T> _Children { get; set; }
+    IBdoSet<T> _Children { get; set; }
 
     /// <summary>
     /// Inserts a new child using the specified updater.

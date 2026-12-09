@@ -19,7 +19,7 @@ public static class BdoTaskExtensions_Configuration
     /// </summary>
     /// <param name="set">The set to consider.</param>
     /// <returns>Returns the properties from the set.</returns>
-    public static ITBdoSet<IBdoMetaData> Properties(this IBdoMetaSet set)
+    public static IBdoSet<IBdoMetaData> Properties(this IBdoMetaSet set)
         => BdoData.NewSet(set?.Where(q => q.IsProperty())?.ToArray());
 
     /// <summary>
@@ -27,7 +27,7 @@ public static class BdoTaskExtensions_Configuration
     /// </summary>
     /// <param name="set">The set to consider.</param>
     /// <returns>Returns the inputs from the set.</returns>
-    public static ITBdoSet<IBdoMetaData> Inputs(this IBdoMetaSet set)
+    public static IBdoSet<IBdoMetaData> Inputs(this IBdoMetaSet set)
         => BdoData.NewSet(set?.Where(q => q.IsInput())?.ToArray());
 
     /// <summary>
@@ -35,7 +35,7 @@ public static class BdoTaskExtensions_Configuration
     /// </summary>
     /// <param name="set">The set to consider.</param>
     /// <returns>Returns the outputs from the set.</returns>
-    public static ITBdoSet<IBdoMetaData> Outputs(this IBdoMetaSet set)
+    public static IBdoSet<IBdoMetaData> Outputs(this IBdoMetaSet set)
         => BdoData.NewSet(set?.Where(q => q.IsOutput())?.ToArray());
 
     // Is

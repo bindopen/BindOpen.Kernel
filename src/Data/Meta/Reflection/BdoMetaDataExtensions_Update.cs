@@ -151,7 +151,7 @@ public static partial class BdoMetaDataExtensions
                                 }
                                 else if (
                                     type.IsGenericType
-                                    && (typeof(ITBdoDictionary<>).IsAssignableFrom(metaType)
+                                    && (typeof(IBdoDictionary<>).IsAssignableFrom(metaType)
                                         || typeof(TBdoDictionary<>).IsAssignableFrom(metaType)
                                         || typeof(IDictionary<,>).IsAssignableFrom(metaType)
                                         || typeof(Dictionary<,>).IsAssignableFrom(metaType)))

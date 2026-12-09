@@ -16,8 +16,8 @@ public static class TBdoSetExtensions
     /// <returns>Returns the new item that has been added.
     /// Returns null if the new item is null or else its name is null.</returns>
     /// <remarks>The new item must have a name.</remarks>
-    public static ITBdoSet<T> AddItems<T>(
-        this ITBdoSet<T> set,
+    public static IBdoSet<T> AddItems<T>(
+        this IBdoSet<T> set,
         params T[] items)
         where T : IReferenced
     {
@@ -41,9 +41,9 @@ public static class TBdoSetExtensions
     /// <returns>Returns the new item that has been added.
     /// Returns null if the new item is null or else its name is null.</returns>
     /// <remarks>The new item must have a name.</remarks>
-    public static ITBdoSet<T> AddItems<T>(
-        this ITBdoSet<T> set,
-        ITBdoSet<T> list)
+    public static IBdoSet<T> AddItems<T>(
+        this IBdoSet<T> set,
+        IBdoSet<T> list)
         where T : IReferenced
     {
         set?.AddItems(list?.Items?.ToArray());
@@ -53,9 +53,9 @@ public static class TBdoSetExtensions
 
     // Update
 
-    public static ITBdoSet<T> Update<T>(
-        this ITBdoSet<T> set,
-        ITBdoSet<T> refSet = default,
+    public static IBdoSet<T> Update<T>(
+        this IBdoSet<T> set,
+        IBdoSet<T> refSet = default,
         UpdateModes[] updateModes = null,
         string[] areas = null,
         IBdoLog log = null)
@@ -138,8 +138,8 @@ public static class TBdoSetExtensions
         return set;
     }
 
-    public static ITBdoSet<T> Update<T>(
-        this ITBdoSet<T> set,
+    public static IBdoSet<T> Update<T>(
+        this IBdoSet<T> set,
         T item = default,
         UpdateModes[] updateModes = null,
         string[] areas = null,

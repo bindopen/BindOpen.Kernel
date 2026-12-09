@@ -11,7 +11,7 @@ namespace BindOpen.Logging;
 public interface IBdoLog :
     IIdentified, INamed,
     ITitled, IDescribed,
-    ITTreeNode<IBdoLog>,
+    ITreeNode<IBdoLog>,
     IBdoDetailed, IBdoObject
 {
     /// <summary>

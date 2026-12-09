@@ -18,7 +18,7 @@ public static class IBdoTitledExtensions
     /// <returns>Returns the object with the title assigned.</returns>
     public static T WithTitle<T>(
         this T obj,
-        ITBdoDictionary<string> dictionary)
+        IBdoDictionary<string> dictionary)
         where T : IBdoTitled
     {
         ArgumentNullException.ThrowIfNull(obj);

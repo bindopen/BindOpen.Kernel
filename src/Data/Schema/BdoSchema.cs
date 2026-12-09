@@ -35,9 +35,9 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     {
     }
 
-    protected ITBdoSet<IBdoSchema> _children = null;
+    protected IBdoSet<IBdoSchema> _children = null;
 
-    public ITBdoSet<IBdoSchema> _Children { get => _children; set { _children = value; } }
+    public IBdoSet<IBdoSchema> _Children { get => _children; set { _children = value; } }
 
     public Q InsertChild<Q>(Action<Q> updater) where Q : IBdoSchema, new()
     {
@@ -112,12 +112,12 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Title { get; set; }
+    public IBdoDictionary<string> Title { get; set; }
 
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Description { get; set; }
+    public IBdoDictionary<string> Description { get; set; }
 
     /// <summary>
     /// 

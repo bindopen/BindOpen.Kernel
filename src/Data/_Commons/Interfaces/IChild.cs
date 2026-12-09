@@ -3,7 +3,7 @@
 /// <summary>
 /// This interface defines a child object.
 /// </summary>
-public interface ITChild<T> : IReferenced where T : IReferenced
+public interface IChild<T> : IReferenced where T : IReferenced
 {
     /// <summary>
     /// The parent of this object.

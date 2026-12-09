@@ -18,7 +18,7 @@ public static class ITParentExtensions
     /// <param name="isRecursive">Whether to search recursively through the children.</param>
     /// <returns>Returns the matching children.</returns>
     public static IEnumerable<T> Children<T>(
-        this ITParent<T> parent,
+        this IParent<T> parent,
         Predicate<T> filter = null,
         bool isRecursive = false)
         where T : IReferenced
@@ -33,7 +33,7 @@ public static class ITParentExtensions
                 if (filter?.Invoke(child) != false)
                     children.Add(child);
 
-                if (isRecursive && child is ITParent<T> parentChild)
+                if (isRecursive && child is IParent<T> parentChild)
                 {
                     children.AddRange(parentChild.Children(filter, isRecursive));
                 }
@@ -52,7 +52,7 @@ public static class ITParentExtensions
     /// <param name="isRecursive">Whether to search recursively through the children.</param>
     /// <returns>Returns the matching child or default if not found.</returns>
     public static T Child<T>(
-        this ITParent<T> parent,
+        this IParent<T> parent,
         Predicate<T> filter = null,
         bool isRecursive = false)
         where T : IReferenced
@@ -65,7 +65,7 @@ public static class ITParentExtensions
                 if (filter?.Invoke(child) != false)
                     return child;
 
-                if (isRecursive && child is ITParent<T> parentChild)
+                if (isRecursive && child is IParent<T> parentChild)
                 {
                     var subChild = parentChild.Child(filter, true);
                     if (subChild != null) return subChild;
@@ -85,11 +85,11 @@ public static class ITParentExtensions
     /// <param name="isRecursive">Whether to search recursively through the children.</param>
     /// <returns>Returns true if the parent has a matching child.</returns>
     public static bool HasChild<T>(
-        this ITParent<T> parent,
+        this IParent<T> parent,
         Predicate<T> filter = null,
         bool isRecursive = false)
         where T : IReferenced
-        => parent?._Children?.Any(q => filter?.Invoke(q) != false || (isRecursive && q is ITParent<T> parentQ && parentQ.HasChild(filter, true))) == true;
+        => parent?._Children?.Any(q => filter?.Invoke(q) != false || (isRecursive && q is IParent<T> parentQ && parentQ.HasChild(filter, true))) == true;
 
 
     /// <summary>
@@ -100,7 +100,7 @@ public static class ITParentExtensions
     /// <param name="isRecursive">Whether to search recursively through the children.</param>
     /// <returns>Returns the children.</returns>
     public static IEnumerable<T> Children<T>(
-        this ITParent<T> parent,
+        this IParent<T> parent,
         bool isRecursive)
         where T : IReferenced
         => parent == null ? default : parent.Children(null, isRecursive);
@@ -112,7 +112,7 @@ public static class ITParentExtensions
     /// <param name="parent">The parent object.</param>
     /// <returns>Returns the first child or default if not found.</returns>
     public static T FirstChild<T>(
-        this ITParent<T> parent)
+        this IParent<T> parent)
         where T : IReferenced
         => parent == null ? default : parent.Child(null as Predicate<T>, false);
 
@@ -125,7 +125,7 @@ public static class ITParentExtensions
     /// <param name="isRecursive">Whether to search recursively through the children.</param>
     /// <returns>Returns the matching child or default if not found.</returns>
     public static T Child<T>(
-        this ITParent<T> parent,
+        this IParent<T> parent,
         string id,
         bool isRecursive = false)
         where T : IReferenced
@@ -142,7 +142,7 @@ public static class ITParentExtensions
     public static TParent WithChildren<TParent, TChild>(
         this TParent parent,
         params TChild[] children)
-        where TParent : ITParent<TChild>
+        where TParent : IParent<TChild>
         where TChild : IReferenced
     {
         if (parent != null)
@@ -171,7 +171,7 @@ public static class ITParentExtensions
     public static TParent AddChildren<TParent, TChild>(
         this TParent parent,
         params TChild[] children)
-        where TParent : ITParent<TChild>
+        where TParent : IParent<TChild>
         where TChild : IReferenced
     {
         if (parent != null)

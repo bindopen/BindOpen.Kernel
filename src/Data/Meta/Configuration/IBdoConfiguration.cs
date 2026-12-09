@@ -6,7 +6,7 @@
 /// hierarchy, titling, description, and lifecycle management.
 /// </summary>
 public interface IBdoConfiguration :
-    IBdoMetaSet, ITTreeNode<IBdoConfiguration>,
+    IBdoMetaSet, ITreeNode<IBdoConfiguration>,
     IBdoTitled, IBdoDescribed,
     IIndexed, IDated, IBdoUsing
 {

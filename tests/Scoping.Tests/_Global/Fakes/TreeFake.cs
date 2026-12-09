@@ -9,7 +9,7 @@ namespace BindOpen.Scoping.Tests;
 /// This class represents a fake tree node used for testing hierarchical navigation, 
 /// recursive operations, and set management within the BindOpen framework.
 /// </summary>
-public class TreeFake : INamed, ITTreeNode<TreeFake>
+public class TreeFake : INamed, ITreeNode<TreeFake>
 {
     private TreeFake _parent;
 
@@ -37,7 +37,7 @@ public class TreeFake : INamed, ITTreeNode<TreeFake>
     /// <summary>
     /// Gets or sets the set of child nodes.
     /// </summary>
-    public ITBdoSet<TreeFake> _Children { get; set; }
+    public IBdoSet<TreeFake> _Children { get; set; }
 
     /// <summary>
     /// Gets or sets the parent node of this instance.

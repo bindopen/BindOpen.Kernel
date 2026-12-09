@@ -24,7 +24,7 @@ public partial class DataDbContext : DbContext
     /// <typeparam name="TItem">The type of value to consider.</typeparam>
     /// <param name="poco">The poco to consider.</param>
     /// <returns>The resulting string dictionary entity.</returns>
-    public StringDictionaryDb Upsert<TItem>(ITBdoDictionary<TItem> poco)
+    public StringDictionaryDb Upsert<TItem>(IBdoDictionary<TItem> poco)
     {
         if (poco == null) return default;
 
@@ -48,7 +48,7 @@ public partial class DataDbContext : DbContext
     /// </summary>
     /// <param name="poco">The poco to consider.</param>
     /// <returns>The deleted string dictionary entity, or null if none was found.</returns>
-    public StringDictionaryDb Delete(ITBdoDictionary<string> poco)
+    public StringDictionaryDb Delete(IBdoDictionary<string> poco)
     {
         if (poco == null) return null;
 

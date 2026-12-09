@@ -9,5 +9,5 @@ public interface IBdoTitled
     /// <summary>
     /// The title of this object that is a string dictionary.
     /// </summary>
-    ITBdoDictionary<string> Title { get; set; }
+    IBdoDictionary<string> Title { get; set; }
 }

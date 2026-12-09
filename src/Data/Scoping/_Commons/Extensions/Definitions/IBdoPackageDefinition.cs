@@ -50,7 +50,7 @@ public interface IBdoPackageDefinition : IReferenced,
     /// <summary>
     /// Gets or sets a dictionary mapping full names to item indices for fast lookup.
     /// </summary>
-    ITBdoDictionary<string> ItemIndexFullNameDictionary { get; set; }
+    IBdoDictionary<string> ItemIndexFullNameDictionary { get; set; }
 
     /// <summary>
     /// Gets or sets the primary root namespace of the package's code.

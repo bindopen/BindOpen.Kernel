@@ -53,18 +53,18 @@ public partial class BdoDefinition : BdoSchemaSet, IBdoDefinition
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Title { get; set; }
+    public IBdoDictionary<string> Title { get; set; }
 
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Description { get; set; }
+    public IBdoDictionary<string> Description { get; set; }
 
     public IBdoDefinition Parent { get; set; }
 
-    protected ITBdoSet<IBdoDefinition> _children = null;
+    protected IBdoSet<IBdoDefinition> _children = null;
 
-    public ITBdoSet<IBdoDefinition> _Children { get => _children; set { _children = value; } }
+    public IBdoSet<IBdoDefinition> _Children { get => _children; set { _children = value; } }
 
     public Q InsertChild<Q>(Action<Q> updater) where Q : IBdoDefinition, new()
     {

@@ -34,7 +34,7 @@ public partial class BdoConfiguration : BdoMetaSet, IBdoConfiguration
                 _children?.Update(config._Children, areas, updateModes, log);
             }
         }
-        else if (item is ITBdoSet<IBdoMetaData> set)
+        else if (item is IBdoSet<IBdoMetaData> set)
         {
             TBdoSetExtensions.Update(this, set, updateModes, areas, log);
         }

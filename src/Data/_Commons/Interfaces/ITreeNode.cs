@@ -3,7 +3,7 @@
 /// <summary>
 /// This interface defines a tree node.
 /// </summary>
-public interface ITTreeNode<T> : IReferenced, ITParent<T>, ITChild<T>
+public interface ITreeNode<T> : IReferenced, IParent<T>, IChild<T>
     where T : IReferenced
 {
 }

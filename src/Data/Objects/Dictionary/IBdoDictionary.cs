@@ -9,7 +9,7 @@ namespace BindOpen.Data.Objects;
 /// rather than a metadata element within a tree.
 /// </summary>
 /// <typeparam name="T">The type of elements in the dictionary.</typeparam>
-public interface ITBdoDictionary<T> :
+public interface IBdoDictionary<T> :
     IBdoObjectNotMetable, IIdentified, IReferenced,
     IDictionary<string, T>
 {
@@ -28,7 +28,7 @@ public interface ITBdoDictionary<T> :
     /// <param name="key">The key of the item to add.</param>
     /// <param name="item">The item to add.</param>
     /// <returns>Returns this instance for fluent chaining.</returns>
-    new ITBdoDictionary<T> Add(string key, T item);
+    new IBdoDictionary<T> Add(string key, T item);
 
     /// <summary>
     /// Removes the items associated with the specified keys.
@@ -49,5 +49,5 @@ public interface ITBdoDictionary<T> :
     /// </summary>
     /// <param name="dictionary">The dictionary to compare with.</param>
     /// <returns>True if the dictionaries are equal; otherwise, false.</returns>
-    bool Equals(ITBdoDictionary<T> dictionary);
+    bool Equals(IBdoDictionary<T> dictionary);
 }

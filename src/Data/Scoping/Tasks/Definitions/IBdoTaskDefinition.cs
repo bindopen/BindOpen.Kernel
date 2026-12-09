@@ -23,7 +23,7 @@ public interface IBdoTaskDefinition : IBdoExtensionDefinition, IBdoRuntimeTyped
     /// Gets or sets the collection of schemas defining the structure of the data 
     /// produced by this task.
     /// </summary>
-    ITBdoSet<IBdoSchema> Outputs { get; set; }
+    IBdoSet<IBdoSchema> Outputs { get; set; }
 
     /// <summary>
     /// Gets or sets the maximum index or priority level for this task.

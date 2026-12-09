@@ -1,7 +1,7 @@
 ﻿namespace BindOpen.Data.Objects;
 
 /// <summary>
-/// This class provides extension methods for the ITBdoSet interface to facilitate
+/// This class provides extension methods for the IBdoSet interface to facilitate
 /// fluent collection population and management.
 /// </summary>
 public static class ITBdoSetExtensions
@@ -19,7 +19,7 @@ public static class ITBdoSetExtensions
     public static Q AddItems<Q, T>(
         this Q set,
         params T[] items)
-        where Q : ITBdoSet<T>
+        where Q : IBdoSet<T>
         where T : IReferenced
     {
         if (set != null && items != null)
@@ -43,8 +43,8 @@ public static class ITBdoSetExtensions
     /// <returns>Returns the target set instance for fluent chaining.</returns>
     public static Q AddRange<Q, T>(
         this Q set,
-        ITBdoSet<T> list)
-        where Q : ITBdoSet<T>
+        IBdoSet<T> list)
+        where Q : IBdoSet<T>
         where T : IReferenced
     {
         set?.AddItems(list?.Items?.ToArray());

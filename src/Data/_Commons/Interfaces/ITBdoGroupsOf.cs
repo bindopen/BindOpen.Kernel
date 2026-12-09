@@ -4,7 +4,7 @@ namespace BindOpen.Data;
 /// <summary>
 /// This interface defines a group.
 /// </summary>
-public interface ITBdoGroupsOf<T> : ITBdoSet<T>
+public interface ITBdoGroupsOf<T> : IBdoSet<T>
     where T : IReferenced, IGrouped
 {
     /// <summary>

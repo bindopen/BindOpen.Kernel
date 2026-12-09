@@ -37,7 +37,7 @@ public class BdoEntityDefinition(
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> ViewerDictionary { get; set; }
+    public IBdoDictionary<string> ViewerDictionary { get; set; }
 
     #endregion
     #region Constructors

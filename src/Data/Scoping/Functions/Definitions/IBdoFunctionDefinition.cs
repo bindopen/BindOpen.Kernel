@@ -18,7 +18,7 @@ public interface IBdoFunctionDefinition : IBdoExtensionDefinition
     /// Gets or sets the collection of additional schemas required to validate 
     /// the inputs or outputs of this function.
     /// </summary>
-    ITBdoSet<IBdoSchema> AdditionalSchemas { get; set; }
+    IBdoSet<IBdoSchema> AdditionalSchemas { get; set; }
 
     /// <summary>
     /// Gets or sets the data type of the parent object (the object this function is called on).

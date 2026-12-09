@@ -69,7 +69,7 @@ public class BdoPackageDefinition : BdoObject, IBdoPackageDefinition
     /// <summary>
     /// Dictionary full names of this instance.
     /// </summary>
-    public ITBdoDictionary<string> ItemIndexFullNameDictionary { get; set; }
+    public IBdoDictionary<string> ItemIndexFullNameDictionary { get; set; }
 
     /// <summary>
     /// Gets the root namespace.
@@ -173,7 +173,7 @@ public class BdoPackageDefinition : BdoObject, IBdoPackageDefinition
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Title { get; set; }
+    public IBdoDictionary<string> Title { get; set; }
 
     #endregion
 
@@ -186,7 +186,7 @@ public class BdoPackageDefinition : BdoObject, IBdoPackageDefinition
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Description { get; set; }
+    public IBdoDictionary<string> Description { get; set; }
 
     #endregion
 }

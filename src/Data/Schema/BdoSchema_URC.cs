@@ -20,7 +20,7 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     {
         if (item is IBdoSchema schema)
         {
-            _children = schema?._Children?.Clone<ITBdoSet<IBdoSchema>>();
+            _children = schema?._Children?.Clone<IBdoSet<IBdoSchema>>();
             AccessibilityLevel = schema?.AccessibilityLevel ?? AccessibilityLevels.None;
             Aliases = schema?.Aliases == null ? null : new List<string>(schema?.Aliases);
             AvailableDataModes = schema?.AvailableDataModes == null ? null : new List<DataMode>(schema?.AvailableDataModes);

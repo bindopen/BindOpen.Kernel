@@ -19,7 +19,7 @@ public static class BdoTaskExtensions_Definition
     /// </summary>
     /// <param name="set">The set to consider.</param>
     /// <returns>Returns the properties from the set.</returns>
-    public static ITBdoSet<IBdoSchema> Properties(this ITBdoSet<IBdoSchema> set)
+    public static IBdoSet<IBdoSchema> Properties(this IBdoSet<IBdoSchema> set)
         => BdoData.NewItemSet(set?.Where(q => q.IsProperty())?.ToArray());
 
     /// <summary>
@@ -27,7 +27,7 @@ public static class BdoTaskExtensions_Definition
     /// </summary>
     /// <param name="set">The set to consider.</param>
     /// <returns>Returns the inputs from the set.</returns>
-    public static ITBdoSet<IBdoSchema> Inputs(this ITBdoSet<IBdoSchema> set)
+    public static IBdoSet<IBdoSchema> Inputs(this IBdoSet<IBdoSchema> set)
         => BdoData.NewItemSet(set?.Where(q => q.IsInput())?.ToArray());
 
     /// <summary>
@@ -35,7 +35,7 @@ public static class BdoTaskExtensions_Definition
     /// </summary>
     /// <param name="set">The set to consider.</param>
     /// <returns>Returns the outputs from the set.</returns>
-    public static ITBdoSet<IBdoSchema> Outputs(this ITBdoSet<IBdoSchema> set)
+    public static IBdoSet<IBdoSchema> Outputs(this IBdoSet<IBdoSchema> set)
         => BdoData.NewItemSet(set?.Where(q => q.IsOutput())?.ToArray());
 
     // Is

@@ -11,7 +11,7 @@ namespace BindOpen.Data;
 /// This class represents a dico data item.
 /// </summary>
 /// <example>Titles, Descriptions.</example>
-public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<TItem>
+public class TBdoDictionary<TItem> : Dictionary<string, TItem>, IBdoDictionary<TItem>
 {
     /// <summary>
     /// 
@@ -88,7 +88,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// <param name="text">The text to consider.</param>
     /// <param name="availableKeys">The available keys to consider.</param>
     /// <returns>Returns the added data key value.</returns>
-    public new ITBdoDictionary<TItem> Add(string key, TItem item)
+    public new IBdoDictionary<TItem> Add(string key, TItem item)
     {
         Remove(key);
         base.Add(key, item);
@@ -129,7 +129,7 @@ public class TBdoDictionary<TItem> : Dictionary<string, TItem>, ITBdoDictionary<
     /// </summary>
     /// <param name="dico">The dictionar to consider.</param>
     /// <returns>Returns true if this instance equals the specified dico. False otherwise.</returns>
-    public bool Equals(ITBdoDictionary<TItem> dico)
+    public bool Equals(IBdoDictionary<TItem> dico)
     {
         if (dico == null || Values == null || dico.Values == null || Values.Count != dico.Values.Count)
         {

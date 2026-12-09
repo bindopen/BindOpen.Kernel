@@ -12,7 +12,7 @@ namespace BindOpen.Data.Schema;
 /// It governs validation rules, cardinality, default values, and accessibility levels.
 /// </summary>
 public interface IBdoSchema :
-    IBdoObject, ITTreeNode<IBdoSchema>,
+    IBdoObject, ITreeNode<IBdoSchema>,
     IReferenced, IBdoDataTyped, IBdoConditional, IGrouped,
     IIdentified, INamed, IIndexed, IBdoReferenced,
     IBdoTitled, IBdoDescribed, IBdoDetailed,

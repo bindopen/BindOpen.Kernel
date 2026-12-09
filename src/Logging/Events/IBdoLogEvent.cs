@@ -6,7 +6,7 @@ namespace BindOpen.Logging.Events;
 /// <summary>
 /// This interface defines a log event.
 /// </summary>
-public interface IBdoLogEvent : IBdoEvent, ITChild<IBdoCompleteLog>, ITChildClonable<IBdoLogEvent, IBdoCompleteLog>
+public interface IBdoLogEvent : IBdoEvent, IChild<IBdoCompleteLog>, ITChildClonable<IBdoLogEvent, IBdoCompleteLog>
 {
     /// <summary>
     /// The log.

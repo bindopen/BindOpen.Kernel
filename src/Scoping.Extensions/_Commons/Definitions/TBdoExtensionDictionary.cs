@@ -104,7 +104,7 @@ public class TBdoExtensionDictionary<T> : TBdoSet<T>,
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Title { get; set; }
+    public IBdoDictionary<string> Title { get; set; }
 
     #endregion
 
@@ -117,7 +117,7 @@ public class TBdoExtensionDictionary<T> : TBdoSet<T>,
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Description { get; set; }
+    public IBdoDictionary<string> Description { get; set; }
 
     #endregion
 }

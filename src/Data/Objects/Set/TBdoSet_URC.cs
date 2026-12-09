@@ -5,7 +5,7 @@ namespace BindOpen.Data;
 /// <summary>
 /// This class represents a data item set.
 /// </summary>
-public partial class TBdoSet<T> : BdoObject, ITBdoSet<T>
+public partial class TBdoSet<T> : BdoObject, IBdoSet<T>
     where T : IReferenced
 {
     public virtual void Update(
@@ -14,7 +14,7 @@ public partial class TBdoSet<T> : BdoObject, ITBdoSet<T>
         UpdateModes[] updateModes = null,
         IBdoLog log = null)
     {
-        if (item is ITBdoSet<T> set)
+        if (item is IBdoSet<T> set)
         {
             TBdoSetExtensions.Update(this, set, updateModes, areas, log);
         }

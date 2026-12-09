@@ -14,7 +14,7 @@ namespace BindOpen.Data.Meta;
 public interface IBdoMetaData :
     IBdoObjectNotMetable, IBdoReferenced, IBdoConditional, IBdoScoped, IIdentified,
     INamed, IReferenced, IIndexed, IBdoDataTyped,
-    ITChild<IBdoMetaData>, IBdoSchematized,
+    IChild<IBdoMetaData>, IBdoSchematized,
     IUpdatable
 {
     // ------------------------------------------

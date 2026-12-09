@@ -23,5 +23,5 @@ public interface IBdoEntityDefinition : IBdoExtensionDefinition, IBdoRuntimeType
     /// Gets or sets a dictionary of viewer keys used to identify specialized UI components 
     /// for this entity across different platforms.
     /// </summary>
-    ITBdoDictionary<string> ViewerDictionary { get; set; }
+    IBdoDictionary<string> ViewerDictionary { get; set; }
 }

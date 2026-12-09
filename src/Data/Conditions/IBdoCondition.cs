@@ -6,6 +6,6 @@ namespace BindOpen.Data.Conditions;
 /// This interface defines a condition.
 /// </summary>
 public interface IBdoCondition : IIdentified,
-    INamed, IReferenced, IBdoObjectNotMetable, ITChild<IBdoCompositeCondition>
+    INamed, IReferenced, IBdoObjectNotMetable, IChild<IBdoCompositeCondition>
 {
 }

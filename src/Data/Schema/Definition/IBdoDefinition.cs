@@ -6,7 +6,7 @@
 /// and constraints that metadata sets must adhere to.
 /// </summary>
 public interface IBdoDefinition :
-    IBdoSchemaSet, ITTreeNode<IBdoDefinition>,
+    IBdoSchemaSet, ITreeNode<IBdoDefinition>,
     IBdoTitled, IBdoDescribed,
     IIndexed, IDated, IBdoUsing
 {

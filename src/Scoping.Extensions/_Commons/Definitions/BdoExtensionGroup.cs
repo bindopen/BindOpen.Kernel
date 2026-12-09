@@ -125,7 +125,7 @@ public class BdoExtensionGroup : BdoObject, IBdoExtensionGroup
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Title { get; set; }
+    public IBdoDictionary<string> Title { get; set; }
 
     #endregion
 
@@ -138,7 +138,7 @@ public class BdoExtensionGroup : BdoObject, IBdoExtensionGroup
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Description { get; set; }
+    public IBdoDictionary<string> Description { get; set; }
 
     #endregion
 

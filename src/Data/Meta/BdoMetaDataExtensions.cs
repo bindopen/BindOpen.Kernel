@@ -229,7 +229,7 @@ public static partial class BdoMetaDataExtensions
     /// <param name="log">The log to populate.</param>
     /// <typeparam name="TItem">The item type of the resulting dictionary.</typeparam>
     /// <returns>Returns a dictionary of the items of the specified set.</returns>
-    public static ITBdoDictionary<TItem> ToDictionary<TItem>(
+    public static IBdoDictionary<TItem> ToDictionary<TItem>(
         this IBdoMetaSet set,
         IBdoScope scope = null,
         IBdoMetaSet varSet = null,

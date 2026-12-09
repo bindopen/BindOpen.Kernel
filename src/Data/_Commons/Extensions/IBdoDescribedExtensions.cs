@@ -18,7 +18,7 @@ public static class IBdoDescribedExtensions
     /// <returns>Returns the object with the description assigned.</returns>
     public static T WithDescription<T>(
         this T obj,
-        ITBdoDictionary<string> dictionary)
+        IBdoDictionary<string> dictionary)
         where T : IBdoDescribed
     {
         ArgumentNullException.ThrowIfNull(obj);

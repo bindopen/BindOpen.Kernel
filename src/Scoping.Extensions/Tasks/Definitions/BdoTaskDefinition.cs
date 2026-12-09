@@ -44,7 +44,7 @@ public class BdoTaskDefinition(
     /// <summary>
     /// Output schema of this instance.
     /// </summary>
-    public ITBdoSet<IBdoSchema> Outputs { get; set; }
+    public IBdoSet<IBdoSchema> Outputs { get; set; }
 
     /// <summary>
     /// The runtime type of this instance.

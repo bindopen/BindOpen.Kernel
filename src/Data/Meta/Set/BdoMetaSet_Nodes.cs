@@ -126,7 +126,7 @@ public partial class BdoMetaSet : IBdoMetaSet
         UpdateModes[] updateModes = null,
         IBdoLog log = null)
     {
-        if (refItem is ITBdoSet<IBdoMetaData> set)
+        if (refItem is IBdoSet<IBdoMetaData> set)
         {
             TBdoSetExtensions.Update(this, set, updateModes, areas, log);
         }

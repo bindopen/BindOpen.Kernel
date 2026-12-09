@@ -13,7 +13,7 @@ public static class StringDictionaryIOConverter
     /// </summary>
     /// <param name="poco">The poco to consider.</param>
     /// <returns>The DTO object.</returns>
-    public static StringDictionaryDto ToDto<TItem>(this ITBdoDictionary<TItem> poco)
+    public static StringDictionaryDto ToDto<TItem>(this IBdoDictionary<TItem> poco)
     {
         if (poco == null) return null;
 
@@ -31,7 +31,7 @@ public static class StringDictionaryIOConverter
     /// <returns></returns>
     public static StringDictionaryDto UpdateFromPoco<TItem>(
         this StringDictionaryDto dto,
-        ITBdoDictionary<TItem> poco)
+        IBdoDictionary<TItem> poco)
     {
         if (dto == null) return null;
 
@@ -48,7 +48,7 @@ public static class StringDictionaryIOConverter
     /// </summary>
     /// <param name="dto">The DTO to consider.</param>
     /// <returns>The poco object.</returns>
-    public static ITBdoDictionary<TItem> ToPoco<TItem>(
+    public static IBdoDictionary<TItem> ToPoco<TItem>(
         this StringDictionaryDto dto)
     {
         if (dto == null) return null;
@@ -65,8 +65,8 @@ public static class StringDictionaryIOConverter
     /// <param name="poco"></param>
     /// <param name="dto"></param>
     /// <returns></returns>
-    public static ITBdoDictionary<TItem> UpdateFromDto<TItem>(
-        this ITBdoDictionary<TItem> poco,
+    public static IBdoDictionary<TItem> UpdateFromDto<TItem>(
+        this IBdoDictionary<TItem> poco,
         StringDictionaryDto dto)
     {
         if (poco == null) return null;

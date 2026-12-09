@@ -40,10 +40,10 @@ public class BdoStringDictionaryTests
     }
 
     /// <summary>
-    /// Validates that the core entries of the specified <see cref="ITBdoDictionary{T}"/> match the expected test dataset.
+    /// Validates that the core entries of the specified <see cref="IBdoDictionary{T}"/> match the expected test dataset.
     /// </summary>
     /// <param name="dico">The string dictionary instance to validate.</param>
-    public void Test(ITBdoDictionary<string> dico)
+    public void Test(IBdoDictionary<string> dico)
     {
         dico["value1"].Should().Be((string)_valueSet.value1);
         dico["value2"].Should().Be((string)_valueSet.value2);
@@ -94,7 +94,7 @@ public class BdoStringDictionaryTests
     }
 
     /// <summary>
-    /// Verifies reflexive equality evaluation for <see cref="ITBdoDictionary{T}"/> instances.
+    /// Verifies reflexive equality evaluation for <see cref="IBdoDictionary{T}"/> instances.
     /// </summary>
     [Test]
     public void EqualsTest()

@@ -17,7 +17,7 @@ public partial class BdoMetaObject : BdoMetaData,
     /// <param name="updateModes">The update modes to consider.</param>
     /// <param name="log">The log to populate.</param>
     public void Update(
-        ITBdoSet<IBdoMetaData> refSet,
+        IBdoSet<IBdoMetaData> refSet,
         string[] areas = null,
         UpdateModes[] updateModes = null,
         IBdoLog log = null)

@@ -177,7 +177,7 @@ public partial class BdoMetaObject : BdoMetaData, IBdoMetaObject
     public IBdoMetaSet Add(
         params IBdoMetaData[] items)
     {
-        (this as ITBdoSet<IBdoMetaData>).AddItems(items);
+        (this as IBdoSet<IBdoMetaData>).AddItems(items);
         return this;
     }
 

@@ -9,5 +9,5 @@ public interface IBdoDescribed
     /// <summary>
     /// The description of this object that is a string dictionary.
     /// </summary>
-    ITBdoDictionary<string> Description { get; set; }
+    IBdoDictionary<string> Description { get; set; }
 }

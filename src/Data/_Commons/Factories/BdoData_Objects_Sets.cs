@@ -17,7 +17,7 @@ public static partial class BdoData
     /// <typeparam name="Q">The data item set type to consider.</typeparam>
     /// <typeparam name="T">The identified data item to consider.</typeparam>
     public static TSet NewItemSet<TSet, TItem>(params TItem[] items)
-        where TSet : ITBdoSet<TItem>, new()
+        where TSet : IBdoSet<TItem>, new()
         where TItem : IReferenced
     {
         var q = new TSet();
@@ -45,7 +45,7 @@ public static partial class BdoData
     /// <typeparam name="T">The identified data item to consider.</typeparam>
     public static TSet ToBdoItemSet<TSet, TItem>(
         this IEnumerable<TItem> enumerable)
-        where TSet : class, ITBdoSet<TItem>, new()
+        where TSet : class, IBdoSet<TItem>, new()
         where TItem : IReferenced
     {
         var set = NewItemSet<TSet, TItem>(enumerable?.ToArray());

@@ -81,12 +81,12 @@ public partial class BdoConfiguration : BdoMetaSet, IBdoConfiguration
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Title { get; set; }
+    public IBdoDictionary<string> Title { get; set; }
 
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Description { get; set; }
+    public IBdoDictionary<string> Description { get; set; }
 
     /// <summary>
     /// The parent of this instance.
@@ -96,12 +96,12 @@ public partial class BdoConfiguration : BdoMetaSet, IBdoConfiguration
     /// <summary>
     /// The children of this instance.
     /// </summary>
-    protected ITBdoSet<IBdoConfiguration> _children = null;
+    protected IBdoSet<IBdoConfiguration> _children = null;
 
     /// <summary>
     /// The children of this instance.
     /// </summary>
-    public ITBdoSet<IBdoConfiguration> _Children { get => _children; set { _children = value; } }
+    public IBdoSet<IBdoConfiguration> _Children { get => _children; set { _children = value; } }
 
     /// <summary>
     /// Inserts a new child of the specified type into this instance.

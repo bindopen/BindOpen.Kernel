@@ -10,7 +10,7 @@ namespace BindOpen.Scoping;
 /// This interface combines the metadata of an extension dictionary with the 
 /// set operations of a BindOpen set, providing a robust container for plugin management.
 /// </remarks>
-public interface ITBdoExtensionDictionary<T> : IBdoExtensionDictionary, ITBdoSet<T>
+public interface ITBdoExtensionDictionary<T> : IBdoExtensionDictionary, IBdoSet<T>
     where T : IBdoExtensionDefinition
 {
 }

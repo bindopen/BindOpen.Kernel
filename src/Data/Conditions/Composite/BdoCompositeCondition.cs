@@ -73,12 +73,12 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
     /// <summary>
     /// The children of this instance.
     /// </summary>
-    protected ITBdoSet<IBdoCondition> _children = null;
+    protected IBdoSet<IBdoCondition> _children = null;
 
     /// <summary>
     /// The children of this instance.
     /// </summary>
-    public ITBdoSet<IBdoCondition> _Children { get => _children; set { _children = value; } }
+    public IBdoSet<IBdoCondition> _Children { get => _children; set { _children = value; } }
 
     /// <summary>
     /// Inserts a child condition into this composite condition.

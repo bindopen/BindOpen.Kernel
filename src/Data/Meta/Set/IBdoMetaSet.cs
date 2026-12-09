@@ -9,7 +9,7 @@ namespace BindOpen.Data.Meta;
 /// A meta-set is a collection of metadata elements that itself acts as a 
 /// metadata element, allowing for hierarchical and recursive data structures.
 /// </summary>
-public partial interface IBdoMetaSet : ITBdoSet<IBdoMetaData>, IBdoMetaData, INamed, IBdoScoped
+public partial interface IBdoMetaSet : IBdoSet<IBdoMetaData>, IBdoMetaData, INamed, IBdoScoped
 {
     /// <summary>
     /// Retrieves the data at the specified index, resolving any dynamic content.

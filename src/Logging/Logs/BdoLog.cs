@@ -64,17 +64,17 @@ public class BdoLog : BdoObject, IBdoCompleteLog
     #endregion
 
     // ------------------------------------------
-    // ITParent implementation
+    // IParent implementation
     // ------------------------------------------
 
-    #region ITParent
+    #region IParent
 
     /// <summary>
     /// Parent of this instance.
     /// </summary>
     public IBdoLog Parent { get; set; }
 
-    public ITBdoSet<IBdoLog> _Children
+    public IBdoSet<IBdoLog> _Children
     {
         get => BdoData.NewItemSet(this.Children()?.ToArray());
         set

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace BindOpen.Data.Objects;
 
 /// <summary>
-/// This class provides extension methods for the ITBdoDictionary interface.
+/// This class provides extension methods for the IBdoDictionary interface.
 /// It facilitates the fluent configuration of dictionaries such as Titles or Descriptions.
 /// </summary>
 public static class ITBdoDictionaryExtensions
@@ -22,7 +22,7 @@ public static class ITBdoDictionaryExtensions
     public static T With<T, TItem>(
         this T dico,
         params KeyValuePair<string, TItem>[] pairs)
-        where T : ITBdoDictionary<TItem>
+        where T : IBdoDictionary<TItem>
     {
         if (dico != null && pairs != null)
         {
@@ -46,7 +46,7 @@ public static class ITBdoDictionaryExtensions
     public static T With<T, TItem>(
         this T dico,
         TItem item)
-        where T : ITBdoDictionary<TItem>
+        where T : IBdoDictionary<TItem>
     {
         dico?.Add(StringHelper.__Star, item);
 
@@ -66,7 +66,7 @@ public static class ITBdoDictionaryExtensions
         this T dico,
         string key,
         TItem item)
-        where T : ITBdoDictionary<TItem>
+        where T : IBdoDictionary<TItem>
     {
         dico?.Add(key, item);
 

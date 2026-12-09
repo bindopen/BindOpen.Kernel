@@ -18,7 +18,7 @@ public static class StringDictionaryDbConverter
     /// <param name="context">The database context to use.</param>
     /// <returns>The database entity object.</returns>
     public static StringDictionaryDb ToDb<TItem>(
-        this ITBdoDictionary<TItem> poco,
+        this IBdoDictionary<TItem> poco,
         DataDbContext context)
     {
         if (poco == null) return null;
@@ -39,7 +39,7 @@ public static class StringDictionaryDbConverter
     /// <returns>The updated database entity object.</returns>
     public static StringDictionaryDb UpdateFromPoco<TItem>(
         this StringDictionaryDb dbItem,
-        ITBdoDictionary<TItem> poco,
+        IBdoDictionary<TItem> poco,
         DataDbContext context)
     {
         if (dbItem == null) return null;
@@ -98,7 +98,7 @@ public static class StringDictionaryDbConverter
     /// <typeparam name="TItem">The type of value to consider.</typeparam>
     /// <param name="dbItem">The database entity to consider.</param>
     /// <returns>The poco object.</returns>
-    public static ITBdoDictionary<TItem> ToPoco<TItem>(this StringDictionaryDb dbItem)
+    public static IBdoDictionary<TItem> ToPoco<TItem>(this StringDictionaryDb dbItem)
     {
         if (dbItem == null) return null;
 
