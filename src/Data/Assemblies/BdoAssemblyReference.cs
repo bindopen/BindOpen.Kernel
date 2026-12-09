@@ -83,7 +83,9 @@ public class BdoAssemblyReference : BdoObject, IBdoAssemblyReference
     /// <returns>The hash code of this instance.</returns>
     public override int GetHashCode()
     {
-        return Key()?.GetHashCode() ?? 0;
+        return HashCode.Combine(
+            AssemblyName?.ToUpperInvariant(),
+            AssemblyVersion);
     }
 
     /// <summary>
@@ -94,10 +96,14 @@ public class BdoAssemblyReference : BdoObject, IBdoAssemblyReference
     /// <returns>True if the references are equal; otherwise, false.</returns>
     public static bool operator ==(BdoAssemblyReference left, IBdoAssemblyReference right)
     {
+        if (left is null || right is null)
+        {
+            return ReferenceEquals(left, right);
+        }
+
         return
-            left != null && right != null
-            && left.AssemblyName?.Equals(right.AssemblyName, StringComparison.OrdinalIgnoreCase) == true
-            && left.AssemblyVersion?.Equals(right.AssemblyVersion) == true;
+            EqualsNullable(left.AssemblyName, right.AssemblyName, StringComparison.OrdinalIgnoreCase)
+            && EqualsVersion(left.AssemblyVersion, right.AssemblyVersion);
     }
 
     /// <summary>
@@ -108,7 +114,27 @@ public class BdoAssemblyReference : BdoObject, IBdoAssemblyReference
     /// <returns>True if the references are not equal; otherwise, false.</returns>
     public static bool operator !=(BdoAssemblyReference left, IBdoAssemblyReference right)
     {
-        return !left.Equals(right);
+        return !(left == right);
+    }
+
+    private static bool EqualsNullable(string left, string right, StringComparison comparison)
+    {
+        if (left is null || right is null)
+        {
+            return left is null && right is null;
+        }
+
+        return left.Equals(right, comparison);
+    }
+
+    private static bool EqualsVersion(Version left, Version right)
+    {
+        if (left is null || right is null)
+        {
+            return left is null && right is null;
+        }
+
+        return left.Equals(right);
     }
 
     /// <summary>
