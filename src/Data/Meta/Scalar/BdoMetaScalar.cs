@@ -12,7 +12,7 @@ namespace BindOpen.Data.Meta;
 /// </remarks>
 /// <param name="name">The name to consider.</param>
 /// <param name="id">The ID to consider.</param>
-public partial class BdoMetaScalar(string name = null, string id = null) : BdoMetaData(name, "scalar_", id),
+public class BdoMetaScalar(string name = null, string id = null) : BdoMetaData(name, "scalar_", id),
     IBdoMetaScalar
 {
     /// <summary>

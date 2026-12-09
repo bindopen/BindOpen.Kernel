@@ -20,15 +20,12 @@ public static class IBdoExpressionExtensions
         BdoExpressionKind kind = BdoExpressionKind.Any)
         where T : IBdoExpression
     {
-        if (exp != null)
+        ArgumentNullException.ThrowIfNull(exp);
+        exp.Text = text;
+        if (kind != BdoExpressionKind.Any)
         {
-            exp.Text = text;
-            if (kind != BdoExpressionKind.Any)
-            {
-                exp.ExpressionKind = kind;
-            }
+            exp.ExpressionKind = kind;
         }
-
         return exp;
     }
 

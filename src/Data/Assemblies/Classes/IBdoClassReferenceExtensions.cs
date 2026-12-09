@@ -38,7 +38,8 @@ public static partial class IBdoClassReferenceExtensions
         System.Type type)
         where T : IBdoClassReference
     {
-        if (obj != null && type != null)
+        ArgumentNullException.ThrowIfNull(obj);
+        if (type != null)
         {
             obj.ClassName = type.FullName;
         }

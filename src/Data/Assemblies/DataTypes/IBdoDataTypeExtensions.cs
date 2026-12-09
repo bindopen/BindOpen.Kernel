@@ -42,15 +42,12 @@ public static class IBdoDataTypeExtensions
         string definitionUniqueName = null)
         where T : IBdoDataType
     {
-        if (dataType != null)
-        {
-            // Infers the fundamental ValueType from the extension kind logic
-            dataType.ValueType = definitionExtensionKind.GetValueType();
+        ArgumentNullException.ThrowIfNull(dataType);
+        dataType.ValueType = definitionExtensionKind.GetValueType();
 
-            if (definitionUniqueName != null)
-            {
-                dataType.WithDefinition(definitionUniqueName);
-            }
+        if (definitionUniqueName != null)
+        {
+            dataType.WithDefinition(definitionUniqueName);
         }
         return dataType;
     }

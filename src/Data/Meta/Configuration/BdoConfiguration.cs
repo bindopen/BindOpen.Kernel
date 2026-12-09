@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Helpers;
 using BindOpen.Data.Objects;
+using BindOpen.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +9,7 @@ namespace BindOpen.Data.Meta;
 /// <summary>
 /// This class represents a config.
 /// </summary>
-public partial class BdoConfiguration : BdoMetaSet, IBdoConfiguration
+public class BdoConfiguration : BdoMetaSet, IBdoConfiguration
 {
     /// <summary>
     /// Instantiates a new instance of the BdoBaseConfiguration class.
@@ -127,5 +128,38 @@ public partial class BdoConfiguration : BdoMetaSet, IBdoConfiguration
     public void RemoveChildren(Predicate<IBdoConfiguration> filter = null, bool isRecursive = false)
     {
         _children?.Remove(filter);
+    }
+
+    /// <summary>
+    /// Updates this instance from the specified item.
+    /// </summary>
+    /// <param name="item">The item to update from.</param>
+    /// <param name="areas">The areas to consider.</param>
+    /// <param name="updateModes">The update modes to consider.</param>
+    /// <param name="log">The log to populate.</param>
+    public override void Update(
+        object item,
+        string[] areas = null,
+        UpdateModes[] updateModes = null,
+        IBdoLog log = null)
+    {
+        if (item is IBdoConfiguration config)
+        {
+            base.Update(item, areas, updateModes, log);
+
+            if (config._Children?.Count > 0)
+            {
+                _children ??= BdoData.NewItemSet<IBdoConfiguration>();
+                _children?.Update(config._Children, areas, updateModes, log);
+            }
+        }
+        else if (item is IBdoSet<IBdoMetaData> set)
+        {
+            TBdoSetExtensions.Update(this, set, updateModes, areas, log);
+        }
+        else if (item is IBdoMetaData setItem)
+        {
+            TBdoSetExtensions.Update(this, setItem, updateModes, areas, log);
+        }
     }
 }
