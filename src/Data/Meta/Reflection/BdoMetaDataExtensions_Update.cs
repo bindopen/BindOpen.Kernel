@@ -229,7 +229,6 @@ public static partial class BdoMetaDataExtensions
                                     var metaObj = AssemblyHelper.CreateInstance(type, log);
                                     metaObj.UpdateFromMeta(metaObject, onlyMetaAttributes);
                                     meta.WithData(metaObj);
-                                    meta.WithDataType(DataValueTypes.Null);
 
                                     value = metaObj;
                                 }

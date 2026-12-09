@@ -141,11 +141,17 @@ public class BdoDataType : BdoClassReference, IBdoDataType
                 || leftValueType == right.ValueType
             )
             && (
-                left?.DefinitionUniqueName != null
-                && left.DefinitionUniqueName?.BdoKeyEquals(right.DefinitionUniqueName) == true
-                && left.AssemblyVersion == right.AssemblyVersion
-            )
-            && (left?.DefinitionUniqueName == null && (BdoClassReference)left == (BdoClassReference)right);
+                (
+                    left?.DefinitionUniqueName != null
+                    && left.DefinitionUniqueName?.BdoKeyEquals(right.DefinitionUniqueName) == true
+                    && left.AssemblyVersion == right.AssemblyVersion
+                )
+                ||
+                (
+                    left?.DefinitionUniqueName == null
+                    && (BdoClassReference)left == (BdoClassReference)right
+                )
+            );
     }
 
     /// <summary>

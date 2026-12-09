@@ -39,11 +39,6 @@ public partial class BdoMetaSet : IBdoMetaSet
             }
             else
             {
-                if (Reference == null)
-                {
-                    log?.AddEvent(BdoEventKinds.Warning, "Script missing");
-                }
-
                 var obj = scope.Interpreter.Evaluate<object>(Reference, varSet, log);
                 return obj;
             }

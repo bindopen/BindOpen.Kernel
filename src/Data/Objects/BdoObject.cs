@@ -17,14 +17,6 @@ public abstract class BdoObject : IBdoObject, IClonable
     }
 
     /// <summary>
-    /// Disposes this instance.
-    /// </summary>
-    ~BdoObject()
-    {
-        Dispose(false);
-    }
-
-    /// <summary>
     /// Clones this instance.
     /// </summary>
     /// <param name="areas">The areas to consider.</param>

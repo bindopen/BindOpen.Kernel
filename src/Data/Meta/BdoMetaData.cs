@@ -146,11 +146,6 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
             }
             else
             {
-                if (Reference == null)
-                {
-                    log?.AddEvent(BdoEventKinds.Warning, "Script missing");
-                }
-
                 obj = scope.Interpreter.Evaluate<object>(Reference, varSet, log);
             }
         }
@@ -170,6 +165,7 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     public virtual void Clear()
     {
         _data = null;
+        Reference = null;
     }
 
     /// <summary>
