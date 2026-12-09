@@ -3,6 +3,7 @@ using BindOpen.Data.Meta;
 using BindOpen.Logging;
 using BindOpen.Scoping;
 using BindOpen.Scoping.Script;
+using System;
 
 namespace BindOpen.Data;
 
@@ -106,10 +107,16 @@ public static class IBdoConditionExtensions
                 b = condition.Argument1 != null;
                 break;
             case DataOperators.GreaterThan:
-                //b = (condition.Argument1 > condition.Argument2);
+                b = CompareGreaterThan(condition.Argument1, condition.Argument2);
+                break;
+            case DataOperators.GreaterOrEqualThan:
+                b = CompareGreaterOrEqualThan(condition.Argument1, condition.Argument2);
                 break;
             case DataOperators.LesserThan:
-                //b = (Argument1 < Argument2);
+                b = CompareLesserThan(condition.Argument1, condition.Argument2);
+                break;
+            case DataOperators.LesserOrEqualThan:
+                b = CompareLesserOrEqualThan(condition.Argument1, condition.Argument2);
                 break;
         }
 
@@ -140,5 +147,107 @@ public static class IBdoConditionExtensions
         var b = interpreter?.Evaluate<bool?>(condition.Expression, varSet, log);
 
         return b ?? false;
+    }
+
+    /// <summary>
+    /// Determines whether the first metadata argument is greater than the second one.
+    /// </summary>
+    /// <param name="arg1">The first argument to consider.</param>
+    /// <param name="arg2">The second argument to consider.</param>
+    /// <returns>Returns true if the first argument is greater than the second one, otherwise false.</returns>
+    private static bool CompareGreaterThan(
+        IBdoMetaData arg1,
+        IBdoMetaData arg2)
+    {
+        var result = TryCompareValues(arg1, arg2);
+
+        return result.HasValue && result.Value > 0;
+    }
+
+    /// <summary>
+    /// Determines whether the first metadata argument is greater than or equal to the second one.
+    /// </summary>
+    /// <param name="arg1">The first argument to consider.</param>
+    /// <param name="arg2">The second argument to consider.</param>
+    /// <returns>Returns true if the first argument is greater than or equal to the second one, otherwise false.</returns>
+    private static bool CompareGreaterOrEqualThan(
+        IBdoMetaData arg1,
+        IBdoMetaData arg2)
+    {
+        var result = TryCompareValues(arg1, arg2);
+
+        return result.HasValue && result.Value >= 0;
+    }
+
+    /// <summary>
+    /// Determines whether the first metadata argument is lesser than the second one.
+    /// </summary>
+    /// <param name="arg1">The first argument to consider.</param>
+    /// <param name="arg2">The second argument to consider.</param>
+    /// <returns>Returns true if the first argument is lesser than the second one, otherwise false.</returns>
+    private static bool CompareLesserThan(
+        IBdoMetaData arg1,
+        IBdoMetaData arg2)
+    {
+        var result = TryCompareValues(arg1, arg2);
+
+        return result.HasValue && result.Value < 0;
+    }
+
+    /// <summary>
+    /// Determines whether the first metadata argument is lesser than or equal to the second one.
+    /// </summary>
+    /// <param name="arg1">The first argument to consider.</param>
+    /// <param name="arg2">The second argument to consider.</param>
+    /// <returns>Returns true if the first argument is lesser than or equal to the second one, otherwise false.</returns>
+    private static bool CompareLesserOrEqualThan(
+        IBdoMetaData arg1,
+        IBdoMetaData arg2)
+    {
+        var result = TryCompareValues(arg1, arg2);
+
+        return result.HasValue && result.Value <= 0;
+    }
+
+    /// <summary>
+    /// Compares the data values of two metadata arguments.
+    /// </summary>
+    /// <param name="arg1">The first argument to consider.</param>
+    /// <param name="arg2">The second argument to consider.</param>
+    /// <returns>Returns the comparison result, or null when the arguments are not comparable.</returns>
+    private static int? TryCompareValues(
+        IBdoMetaData arg1,
+        IBdoMetaData arg2)
+    {
+        var value1 = GetDataOrNull(arg1);
+        var value2 = GetDataOrNull(arg2);
+
+        if (
+            value1 is IComparable comparable &&
+            value2 is IComparable &&
+            comparable.GetType() == value2.GetType())
+            return comparable.CompareTo(value2);
+
+        return null;
+    }
+
+    /// <summary>
+    /// Safely gets the data value of the given metadata.
+    /// </summary>
+    /// <param name="arg">The metadata to consider.</param>
+    /// <returns>Returns the data value, or null when it cannot be resolved.</returns>
+    private static object GetDataOrNull(IBdoMetaData arg)
+    {
+        if (arg == null)
+            return null;
+
+        try
+        {
+            return arg.GetData();
+        }
+        catch (Exception)
+        {
+            return null;
+        }
     }
 }

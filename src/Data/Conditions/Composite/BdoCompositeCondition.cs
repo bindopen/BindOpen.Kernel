@@ -28,19 +28,46 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
         BdoCompositeConditionKind kind,
         params IBdoCondition[] conditions)
     {
+        CompositionKind = kind;
         _children = new TBdoSet<IBdoCondition>(conditions);
     }
 
     /// <summary>
-    /// Clones this instance.
+    /// Clones this instance: the composition kind is preserved and every child condition
+    /// is cloned recursively, then re-linked to the new instance.
     /// </summary>
-    /// <param name="areas">The areas to consider.</param>
+    /// <returns>Returns a deep-cloned instance of this composite condition.</returns>
     public override object Clone()
     {
-        var condition = new BdoCompositeCondition();
-        //condition.Conditions.AddRange(Conditions.Select(p => p.Clone() as BdoCondition));
+        var clone = new BdoCompositeCondition();
+        clone.CompositionKind = this.CompositionKind;
 
-        return condition;
+        var children = new TBdoSet<IBdoCondition>();
+
+        if (_children != null)
+        {
+            foreach (var child in _children)
+            {
+                if (child == null)
+                {
+                    continue;
+                }
+
+                var childClone = child.Clone() as IBdoCondition;
+
+                if (childClone == null)
+                {
+                    continue;
+                }
+
+                childClone.WithParent<IBdoCondition, IBdoCompositeCondition>(clone);
+                children.Insert(childClone);
+            }
+        }
+
+        clone._children = children;
+
+        return clone;
     }
 
     /// <summary>

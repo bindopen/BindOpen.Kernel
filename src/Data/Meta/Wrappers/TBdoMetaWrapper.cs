@@ -23,9 +23,7 @@ public abstract class TBdoMetaWrapper<TDetail> : BdoObject, ITBdoMetaWrapper<TDe
     public TBdoMetaWrapper(IBdoScope scope, TDetail detail)
     {
         Scope = scope;
-        Detail = detail;
-
-        Detail = new TDetail();
+        Detail = detail ?? new TDetail();
     }
 
     /// <summary>

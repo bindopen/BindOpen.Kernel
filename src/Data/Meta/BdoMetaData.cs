@@ -174,6 +174,10 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
 
     /// <summary>
     /// Sets the data of this instance.
+    /// A reference object is stored in the reference slot, while any other
+    /// value is kept as a fallback data value. Both may coexist: the
+    /// reference is evaluated first when a scope is available, and the
+    /// stored data acts as a default value otherwise.
     /// </summary>
     /// <param name="obj">The item to set as the data of this instance.</param>
     public virtual void SetData(object obj)

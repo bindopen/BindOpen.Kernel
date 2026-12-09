@@ -85,12 +85,22 @@ public partial class BdoMetaObject : BdoMetaData, IBdoMetaObject
     }
 
     /// <summary>
-    /// Clones this instance.
+    /// Clones this instance and its property set.
     /// </summary>
+    /// <remarks>
+    /// The underlying property set is deep-cloned so that the resulting clone is
+    /// fully independent of this instance.
+    /// </remarks>
     /// <returns>Returns a cloned instance.</returns>
     public override object Clone()
     {
         var el = base.Clone() as BdoMetaObject;
+
+        if (el != null)
+        {
+            el._propertySet = _propertySet?.Clone() as IBdoMetaSet;
+        }
+
         return el;
     }
 
