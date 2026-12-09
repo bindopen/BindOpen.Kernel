@@ -175,7 +175,7 @@ public static partial class BdoMetaDataExtensions
                                         {
                                             var childValue = child?.GetData(scope, varSet, log);
                                             var convertedChildValue = childValue != null && childValue.GetType() != targetItemType
-                                                ? Convert.ChangeType(childValue, targetItemType, CultureInfo.InvariantCulture)
+                                                ? ObjectHelper.ConvertValue(childValue, targetItemType, CultureInfo.InvariantCulture)
                                                 : childValue;
 
                                             method?.Invoke(dictionary, [child?.Name, convertedChildValue]);
@@ -203,7 +203,7 @@ public static partial class BdoMetaDataExtensions
                                         foreach (var item in enumerable)
                                         {
                                             var convertedItem = item != null && item.GetType() != targetItemType
-                                                ? Convert.ChangeType(item, targetItemType, CultureInfo.InvariantCulture)
+                                                ? ObjectHelper.ConvertValue(item, targetItemType, CultureInfo.InvariantCulture)
                                                 : item;
 
                                             method?.Invoke(list, [convertedItem]);
@@ -216,7 +216,7 @@ public static partial class BdoMetaDataExtensions
                                     var targetType = Nullable.GetUnderlyingType(type) ?? type;
                                     if (targetType.IsScalar() && value.GetType() != targetType)
                                     {
-                                        value = Convert.ChangeType(value, targetType, CultureInfo.InvariantCulture);
+                                        value = ObjectHelper.ConvertValue(value, targetType, CultureInfo.InvariantCulture);
                                     }
                                 }
                             }
