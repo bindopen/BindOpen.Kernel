@@ -1,7 +1,6 @@
-﻿using BindOpen.Data.Assemblies;
-using System;
+﻿using System;
 
-namespace BindOpen.Data;
+namespace BindOpen.Data.Assemblies.Fluent;
 
 /// <summary>
 /// Provides extension methods for IBdoDataTyped to simplify type assignment 

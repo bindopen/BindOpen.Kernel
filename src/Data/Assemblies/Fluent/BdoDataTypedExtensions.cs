@@ -1,8 +1,7 @@
-﻿using BindOpen.Data.Assemblies;
-using BindOpen.Scoping;
+﻿using BindOpen.Scoping;
 using System;
 
-namespace BindOpen.Data;
+namespace BindOpen.Data.Assemblies.Fluent;
 
 /// <summary>
 /// Provides extension methods for <see cref="IBdoDataTyped"/> to assign data types fluently.
