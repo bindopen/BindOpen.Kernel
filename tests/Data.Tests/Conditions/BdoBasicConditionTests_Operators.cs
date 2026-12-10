@@ -16,7 +16,7 @@ namespace BindOpen.Data.Conditions;
 /// <remarks>
 /// These tests verify that <see cref="IBdoBasicCondition"/> correctly evaluates
 /// the comparison operators GreaterThan (&gt;), LesserThan (&lt;),
-/// GreaterOrEqualThan (&ge;) and LesserOrEqualThan (&le;)
+/// GreaterOrEqualThan (&gt;=) and LesserOrEqualThan (&lt;=)
 /// between <see cref="BdoMetaScalar"/> arguments.
 /// </remarks>
 [TestFixture]
@@ -109,7 +109,7 @@ public class BdoBasicConditionTests_Operators
     // ------------------------------------------
 
     /// <summary>
-    /// Verifies that the GreaterOrEqualThan (&ge;) operator returns true when the left operand
+    /// Verifies that the GreaterOrEqualThan (&gt;=) operator returns true when the left operand
     /// is greater than or equal to the right operand, and false when it is lesser.
     /// </summary>
     [Test]
@@ -140,7 +140,7 @@ public class BdoBasicConditionTests_Operators
     // ------------------------------------------
 
     /// <summary>
-    /// Verifies that the LesserOrEqualThan (&le;) operator returns true when the left operand
+    /// Verifies that the LesserOrEqualThan (&lt;=) operator returns true when the left operand
     /// is lesser than or equal to the right operand, and false when it is greater.
     /// </summary>
     [Test]
@@ -171,7 +171,7 @@ public class BdoBasicConditionTests_Operators
     // ------------------------------------------
 
     /// <summary>
-    /// Verifies that the comparison operators (&gt;, &lt;, &ge;, &le;) also evaluate
+    /// Verifies that the comparison operators (&gt;, &lt;, &gt;=, &lt;=) also evaluate
     /// correctly with non-integer (double) scalar values.
     /// </summary>
     [Test]

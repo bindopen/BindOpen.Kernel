@@ -14,7 +14,7 @@ public static partial class BdoScript
     /// Often used to ensure that complex objects or numbers are treated as strings 
     /// before further processing.
     /// </remarks>
-    public static ITBdoScriptword<string> Text(
+    public static IBdoScriptword<string> Text(
         object obj)
         => Func<string>("text", obj);
 
@@ -26,7 +26,7 @@ public static partial class BdoScript
     /// <example>
     /// BdoScript.Concat("Hello ", BdoScript.Var("userName")) results in "{{concat('Hello ', $userName)}}"
     /// </example>
-    public static ITBdoScriptword<string> Concat(
+    public static IBdoScriptword<string> Concat(
         params object[] parameters)
         => Func<string>("concat", parameters);
 }

@@ -26,7 +26,6 @@ public static class IIndexedExtensions
     /// 
     /// </summary>
     /// <param name="obj">The obj parameter.</param>
-    /// <param name="index"></param>
     public static int? GetIndexValue(this IIndexed obj)
     {
         if (obj == null) return -1;

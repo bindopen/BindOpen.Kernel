@@ -29,10 +29,9 @@ public static class IBdoDetailedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="flagName">The flagName parameter.</param>
-    /// <param name="detailed">The detailed parameter.</param>
-    /// <param name="isAllocatable"></param>
-    /// <returns></returns>
+    /// <param name="flagName">The flag name to read.</param>
+    /// <param name="detailed">The detailed object.</param>
+    /// <returns>The flag value.</returns>
     public static bool GetFlagValue(
         this IBdoDetailed detailed,
         string flagName)
@@ -43,8 +42,7 @@ public static class IBdoDetailedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="obj">The obj parameter.</param>
-    /// <param name="detail"></param>
+    /// <param name="obj">The detailed object.</param>
     public static IBdoMetaSet GetOrNewDetail(this IBdoDetailed obj)
     {
         return obj.Detail ??= BdoData.NewSet();
@@ -53,9 +51,8 @@ public static class IBdoDetailedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="metas">The metas parameter.</param>
-    /// <param name="obj">The obj parameter.</param>
-    /// <param name="detail"></param>
+    /// <param name="obj">The detailed object.</param>
+    /// <param name="metas">The meta data items to add.</param>
     public static T WithDetailData<T>(
         this T obj,
         params IBdoMetaData[] metas)
@@ -87,10 +84,9 @@ public static class IBdoDetailedExtensions
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param name="pairs">The pairs parameter.</param>
-    /// <param name="obj">The obj parameter.</param>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <param name="obj">The detailed object.</param>
+    /// <param name="pairs">The key/value pairs to add.</param>
+    /// <returns>The detailed object.</returns>
     public static T WithDetail<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
@@ -104,10 +100,9 @@ public static class IBdoDetailedExtensions
     /// <summary>
     /// Adds a new value to this instance with the specified key and text.
     /// </summary>
-    /// <param name="pairs">The pairs parameter.</param>
-    /// <param name="obj">The obj parameter.</param>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <param name="obj">The detailed object.</param>
+    /// <param name="pairs">The name/value-type/value triples to add.</param>
+    /// <returns>The detailed object.</returns>
     public static T WithDetail<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
@@ -123,11 +118,10 @@ public static class IBdoDetailedExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="isFlag">The isFlag parameter.</param>
-    /// <param name="flagName">The flagName parameter.</param>
-    /// <param name="schema">The schema to consider.</param>
-    /// <param name="isAllocatable"></param>
-    /// <returns></returns>
+    /// <param name="schema">The detailed object.</param>
+    /// <param name="flagName">The flag name to set.</param>
+    /// <param name="isFlag">The flag value to set.</param>
+    /// <returns>The detailed object.</returns>
     public static T SetFlagValue<T>(
         this T schema,
         string flagName,

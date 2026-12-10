@@ -102,7 +102,7 @@ public static class StringDictionaryDbConverter
     {
         if (dbItem == null) return null;
 
-        TBdoDictionary<TItem> poco = BdoData.NewDictionary(dbItem.Values?.Select(q => q.ToPoco<TItem>()).ToArray());
+        BdoDictionary<TItem> poco = BdoData.NewDictionary(dbItem.Values?.Select(q => q.ToPoco<TItem>()).ToArray());
         poco.WithId(dbItem.Identifier);
 
         return poco;

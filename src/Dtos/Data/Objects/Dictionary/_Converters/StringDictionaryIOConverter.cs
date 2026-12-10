@@ -53,7 +53,7 @@ public static class StringDictionaryIOConverter
     {
         if (dto == null) return null;
 
-        var poco = new TBdoDictionary<TItem>();
+        var poco = new BdoDictionary<TItem>();
         poco.UpdateFromDto(dto);
 
         return poco;

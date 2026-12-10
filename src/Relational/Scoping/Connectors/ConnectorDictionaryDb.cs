@@ -5,7 +5,7 @@ namespace BindOpen.Scoping.Connectors;
 /// <summary>
 /// This class represents a connector dictionary database entity.
 /// </summary>
-public class ConnectorDictionaryDb : TBdoExtensionDictionaryDb<ConnectorDefinitionDb>
+public class ConnectorDictionaryDb : BdoExtensionDictionaryDb<ConnectorDefinitionDb>
 {
     // ------------------------------------------
     // PROPERTIES

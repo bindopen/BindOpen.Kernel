@@ -27,7 +27,7 @@ public static partial class BdoDataValidatorExtensions
         TSchema defaultSchema,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
-            where TValidator : ITBdoDataValidator<TSchemaified, TSchema>, new()
+            where TValidator : IBdoDataValidator<TSchemaified, TSchema>, new()
             where TSchemaified : IBdoSchematized, IReferenced
             where TSchema : IBdoSchema
     {
@@ -43,7 +43,7 @@ public static partial class BdoDataValidatorExtensions
         TSchemaified schemaified,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
-        where TValidator : ITBdoDataValidator<TSchemaified, TSchema>, new()
+        where TValidator : IBdoDataValidator<TSchemaified, TSchema>, new()
         where TSchemaified : IBdoSchematized, IReferenced
         where TSchema : IBdoSchema
     {

@@ -52,7 +52,7 @@ public static partial class BdoScript
     /// <typeparam name="T">The type of the item associated with the word.</typeparam>
     /// <param name="kind">The token kind (Function, Variable, etc.).</param>
     /// <param name="name">The name of the script word.</param>
-    public static ITBdoScriptword<T> NewWord<T>(
+    public static IBdoScriptword<T> NewWord<T>(
         ScriptTokenKinds kind,
         string name = null)
         => new TBdoScriptword<T>()
@@ -62,7 +62,7 @@ public static partial class BdoScript
     /// <summary>
     /// Creates a new strongly-typed script word from a meta object.
     /// </summary>
-    public static ITBdoScriptword<T> NewWord<T>(IBdoMetaSet meta)
+    public static IBdoScriptword<T> NewWord<T>(IBdoMetaSet meta)
     {
         var word = new TBdoScriptword<T>();
         word.WithDataType(BdoExtensionKinds.Scriptword, meta?.DataType?.DefinitionUniqueName)
@@ -94,7 +94,7 @@ public static partial class BdoScript
     /// <summary>
     /// Creates a new script word using a functional builder.
     /// </summary>
-    public static IBdoScriptword NewWord<T>(Func<ITBdoScriptword<T>, IBdoScriptword> func)
+    public static IBdoScriptword NewWord<T>(Func<IBdoScriptword<T>, IBdoScriptword> func)
     {
         return func?.Invoke(This<T>());
     }
@@ -141,7 +141,7 @@ public static partial class BdoScript
     /// <summary>
     /// Creates a new strongly-typed script variable.
     /// </summary>
-    public static ITBdoScriptword<T> Variable<T>(string name)
+    public static IBdoScriptword<T> Variable<T>(string name)
         => NewWord<T>(ScriptTokenKinds.Variable, name);
 
     /// <summary>
@@ -150,7 +150,7 @@ public static partial class BdoScript
     /// <typeparam name="T">The type of the item associated with the word.</typeparam>
     /// <param name="name">The name of the variable.</param>
     /// <returns>Returns a new strongly-typed script variable word.</returns>
-    public static ITBdoScriptword<T> Var<T>(string name) => Variable<T>(name);
+    public static IBdoScriptword<T> Var<T>(string name) => Variable<T>(name);
 
     /// <summary>
     /// Appends a strongly-typed variable to an existing script word chain.
@@ -159,7 +159,7 @@ public static partial class BdoScript
     /// <param name="word">The parent word chain.</param>
     /// <param name="name">The name of the variable.</param>
     /// <returns>Returns the new variable word linked to the parent chain.</returns>
-    public static ITBdoScriptword<T> Variable<T>(this IBdoScriptword word, string name)
+    public static IBdoScriptword<T> Variable<T>(this IBdoScriptword word, string name)
         => Variable<T>(name).WithParent(word);
 
     /// <summary>
@@ -169,7 +169,7 @@ public static partial class BdoScript
     /// <param name="word">The parent word chain.</param>
     /// <param name="name">The name of the variable.</param>
     /// <returns>Returns the new variable word linked to the parent chain.</returns>
-    public static ITBdoScriptword<T> Var<T>(this IBdoScriptword word, string name)
+    public static IBdoScriptword<T> Var<T>(this IBdoScriptword word, string name)
         => word.Variable<T>(name);
 
     #endregion
@@ -183,7 +183,7 @@ public static partial class BdoScript
     /// <summary>
     /// Creates a new strongly-typed script function with parameters.
     /// </summary>
-    public static ITBdoScriptword<T> Function<T>(string name, params object[] parameters)
+    public static IBdoScriptword<T> Function<T>(string name, params object[] parameters)
     {
         var word = NewWord<T>(ScriptTokenKinds.Function, name);
         if (parameters != null)
@@ -228,7 +228,7 @@ public static partial class BdoScript
     /// <param name="name">The name of the function.</param>
     /// <param name="parameters">The function parameters.</param>
     /// <returns>Returns a new function script word.</returns>
-    public static ITBdoScriptword<T> Func<T>(string name, params object[] parameters)
+    public static IBdoScriptword<T> Func<T>(string name, params object[] parameters)
         => Function<T>(name, parameters);
 
     /// <summary>
@@ -250,7 +250,7 @@ public static partial class BdoScript
     /// <summary>
     /// Appends a strongly-typed function to an existing script word chain.
     /// </summary>
-    public static ITBdoScriptword<T> Function<T>(this IBdoScriptword word, string name, params object[] parameters)
+    public static IBdoScriptword<T> Function<T>(this IBdoScriptword word, string name, params object[] parameters)
         => Function<T>(name, parameters).WithParent(word);
 
     /// <summary>
@@ -261,7 +261,7 @@ public static partial class BdoScript
     /// <param name="name">The name of the function.</param>
     /// <param name="parameters">The function parameters.</param>
     /// <returns>Returns the new function word linked to the parent chain.</returns>
-    public static ITBdoScriptword<T> Func<T>(this IBdoScriptword word, string name, params object[] parameters)
+    public static IBdoScriptword<T> Func<T>(this IBdoScriptword word, string name, params object[] parameters)
         => word.Function<T>(name, parameters);
 
     #endregion
@@ -275,13 +275,13 @@ public static partial class BdoScript
     /// <summary>
     /// Creates a script word referring to the current context object ($this).
     /// </summary>
-    public static ITBdoScriptword<T> This<T>()
+    public static IBdoScriptword<T> This<T>()
         => Var<T>(BdoData.__VarName_This);
 
     /// <summary>
     /// Creates a script word chain referring to the parent of the current context ($this.parent).
     /// </summary>
-    public static ITBdoScriptword<T> _Parent<T>()
+    public static IBdoScriptword<T> _Parent<T>()
         => Var(BdoData.__VarName_This).Var<T>("parent");
 
     #endregion

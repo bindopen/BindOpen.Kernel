@@ -19,7 +19,6 @@ public static partial class BdoData
     /// Defines the parameters of this instance.
     /// </summary>
     /// <param name="name">The name.</param>
-    /// <param name="metas">The parameters to consider.</param>
     /// <returns>Return this instance.</returns>
     public static BdoMetaSet NewSet(
         string name)
@@ -70,7 +69,6 @@ public static partial class BdoData
     /// </summary>
     /// <param name="triplets">The triplets parameter.</param>
     /// <param name="name">The name.</param>
-    /// <param name="pairs">The pairs to consider.</param>
     /// <returns>Return this instance.</returns>
     public static BdoMetaSet NewSet(
         string name,
@@ -81,7 +79,6 @@ public static partial class BdoData
     /// Defines the parameters of this instance.
     /// </summary>
     /// <param name="triplets">The triplets parameter.</param>
-    /// <param name="pairs">The pairs to consider.</param>
     /// <returns>Return this instance.</returns>
     public static BdoMetaSet NewSet(
         params (string Name, DataValueTypes ValueType, object Value)[] triplets)
@@ -101,7 +98,6 @@ public static partial class BdoData
     /// Defines the parameters of this instance.
     /// </summary>
     /// <param name="name">The name.</param>
-    /// <param name="items">The items to consider.</param>
     /// <returns>Return this instance.</returns>
     public static T NewSet<T>(string name)
         where T : class, IBdoMetaSet, new()
@@ -169,7 +165,6 @@ public static partial class BdoData
     /// </summary>
     /// <param name="triplets">The triplets parameter.</param>
     /// <param name="name">The name.</param>
-    /// <param name="pairs">The pairs to consider.</param>
     /// <returns>Return this instance.</returns>
     public static T NewSet<T>(
         string name,
@@ -187,7 +182,6 @@ public static partial class BdoData
     /// Defines the parameters of this instance.
     /// </summary>
     /// <param name="triplets">The triplets parameter.</param>
-    /// <param name="pairs">The pairs to consider.</param>
     /// <returns>Return this instance.</returns>
     public static T NewSet<T>(
         params (string Name, DataValueTypes ValueType, object Value)[] triplets)

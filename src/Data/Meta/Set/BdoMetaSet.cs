@@ -13,7 +13,7 @@ namespace BindOpen.Data.Meta;
 /// <summary>
 /// This class represents a catalog element whose elements are metadata entities.
 /// </summary>
-public class BdoMetaSet : TBdoSet<IBdoMetaData>, IBdoMetaSet
+public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
 {
     /// <summary>
     /// Converts from data element array.
@@ -322,7 +322,7 @@ public class BdoMetaSet : TBdoSet<IBdoMetaData>, IBdoMetaSet
     {
         if (refItem is IBdoSet<IBdoMetaData> set)
         {
-            TBdoSetExtensions.Update(this, set, updateModes, areas, log);
+            BdoSetExtensions.Update(this, set, updateModes, areas, log);
         }
     }
 

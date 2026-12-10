@@ -12,7 +12,7 @@ public static partial class BdoScript
     /// </summary>
     /// <param name="meta">The current metadata scriptword.</param>
     /// <returns>Returns a scriptword representing the parent metadata.</returns>
-    public static ITBdoScriptword<IBdoMetaData> _Parent(this ITBdoScriptword<IBdoMetaData> meta)
+    public static IBdoScriptword<IBdoMetaData> _Parent(this IBdoScriptword<IBdoMetaData> meta)
         => meta.Var<IBdoMetaData>("parent");
 
     /// <summary>
@@ -20,7 +20,7 @@ public static partial class BdoScript
     /// </summary>
     /// <param name="meta">The current metadata scriptword.</param>
     /// <returns>Returns a scriptword representing the metadata name as a string.</returns>
-    public static ITBdoScriptword<string> _Name(this ITBdoScriptword<IBdoMetaData> meta)
+    public static IBdoScriptword<string> _Name(this IBdoScriptword<IBdoMetaData> meta)
         => meta.Var<string>("name");
 
     /// <summary>
@@ -28,7 +28,7 @@ public static partial class BdoScript
     /// </summary>
     /// <param name="meta">The current metadata scriptword.</param>
     /// <returns>Returns a scriptword representing the boolean evaluation of the metadata value.</returns>
-    public static ITBdoScriptword<bool> _Value(this ITBdoScriptword<IBdoMetaData> meta)
+    public static IBdoScriptword<bool> _Value(this IBdoScriptword<IBdoMetaData> meta)
         => meta.Func<bool>("value");
 
     /// <summary>
@@ -37,7 +37,7 @@ public static partial class BdoScript
     /// <param name="meta">The current metadata scriptword.</param>
     /// <param name="name">The name of the child to check for.</param>
     /// <returns>Returns a scriptword evaluating to true if the child exists.</returns>
-    public static ITBdoScriptword<bool> _Has(this ITBdoScriptword<IBdoMetaData> meta, string name)
+    public static IBdoScriptword<bool> _Has(this IBdoScriptword<IBdoMetaData> meta, string name)
         => meta.Func<bool>("has", name);
 
     /// <summary>
@@ -46,6 +46,6 @@ public static partial class BdoScript
     /// <param name="schema">The starting metadata or schema scriptword.</param>
     /// <param name="tokens">The tokens identifying the path to the descendant.</param>
     /// <returns>Returns a scriptword representing the target descendant metadata.</returns>
-    public static ITBdoScriptword<IBdoMetaData> _Descendant(this ITBdoScriptword<IBdoMetaData> schema, params object[] tokens)
+    public static IBdoScriptword<IBdoMetaData> _Descendant(this IBdoScriptword<IBdoMetaData> schema, params object[] tokens)
         => schema.Func<IBdoMetaData>("descendant", tokens);
 }

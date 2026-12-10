@@ -26,7 +26,7 @@ public interface IBdoSchema :
     /// Gets or sets the collection of schema rules organized by groups.
     /// These rules define the requirements and constraints of the schema.
     /// </summary>
-    ITBdoGroupsOf<IBdoSchemaRule> RuleSet { get; set; }
+    IBdoGroupsOf<IBdoSchemaRule> RuleSet { get; set; }
 
     /// <summary>
     /// Gets or sets the set of child schema items, allowing for nested specifications.

@@ -7,6 +7,6 @@
 /// This dictionary serves as the central repository for <see cref="IBdoTaskDefinition"/> objects,
 /// enabling the system to manage, categorize, and resolve the blueprints of executable units.
 /// </remarks>
-public interface IBdoTaskDictionary : ITBdoExtensionDictionary<IBdoTaskDefinition>
+public interface IBdoTaskDictionary : IBdoExtensionDictionary<IBdoTaskDefinition>
 {
 }

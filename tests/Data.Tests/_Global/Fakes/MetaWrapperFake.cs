@@ -35,7 +35,7 @@ public class MetaWrapperFake : BdoConfigurationMetaWrapper
     /// Gets or sets the dictionary of integers for testing collection mapping.
     /// </summary>
     [BdoProperty("testDico")]
-    public TBdoDictionary<int> Dico { get; set; }
+    public BdoDictionary<int> Dico { get; set; }
 
     /// <summary>
     /// Gets or sets the list of strings for testing list mapping.

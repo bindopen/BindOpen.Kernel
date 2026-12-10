@@ -41,6 +41,12 @@ public class BdoSnapLoggerFormater : IBdoLoggerFormater
         return null;
     }
 
+    /// <summary>
+    /// Converts the execution of the log to the string.
+    /// </summary>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="indent">The indentation to apply. May be empty.</param>
+    /// <returns>Returns the string that converts the execution of the specified log.</returns>
     public string FormatExecution(IBdoLog log, string indent = "")
     {
         if (log != null)
@@ -55,6 +61,12 @@ public class BdoSnapLoggerFormater : IBdoLoggerFormater
         return null;
     }
 
+    /// <summary>
+    /// Converts the detail of the log to the string.
+    /// </summary>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="indent">The indentation to apply. May be empty.</param>
+    /// <returns>Returns the string that converts the detail of the specified log.</returns>
     public string FormatDetail(IBdoLog log, string indent = "")
     {
         if (log != null)
@@ -72,9 +84,11 @@ public class BdoSnapLoggerFormater : IBdoLoggerFormater
     // Event
 
     /// <summary>
-    /// 
+    /// Converts the log event to the string.
     /// </summary>
-    /// <typeparam name="ev"></typeparam>
+    /// <param name="ev">The event to consider.</param>
+    /// <param name="indent">The indentation to apply. May be empty.</param>
+    /// <returns>Returns the string that converts the specified log event.</returns>
     public string Format(IBdoLogEvent ev, string indent = "")
     {
         if (ev != null)
@@ -111,6 +125,12 @@ public class BdoSnapLoggerFormater : IBdoLoggerFormater
         return null;
     }
 
+    /// <summary>
+    /// Converts the detail of the log event to the string.
+    /// </summary>
+    /// <param name="ev">The event to consider.</param>
+    /// <param name="indent">The indentation to apply. May be empty.</param>
+    /// <returns>Returns the string that converts the detail of the specified log event.</returns>
     public string FormatDetail(IBdoLogEvent ev, string indent = "")
     {
         if (ev != null)

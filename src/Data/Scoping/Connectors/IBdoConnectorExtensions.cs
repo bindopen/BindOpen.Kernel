@@ -93,7 +93,7 @@ public static class IBdoConnectorExtensions
     /// <param name="autoConnect">Indicates whether the connection should be automatically opened.</param>
     /// <param name="log">The log to use for tracking.</param>
     public static void UsingConnection<TConnection>(
-        this ITBdoConnector<TConnection> connector,
+        this IBdoConnector<TConnection> connector,
         Action<TConnection, IBdoLog> action,
         bool autoConnect = true,
         IBdoLog log = null)

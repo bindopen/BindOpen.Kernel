@@ -76,7 +76,7 @@ public static class CompositeConditionIOConverter
         if (dto == null) return poco;
 
         poco.CompositionKind = dto.CompositionKind;
-        poco._Children = new TBdoSet<IBdoCondition>(dto.Children.Select(q => q.ToPoco()));
+        poco._Children = new BdoSet<IBdoCondition>(dto.Children.Select(q => q.ToPoco()));
         poco.Identifier = dto.Identifier;
         poco.Name = dto.Name;
         poco.Parent = null;

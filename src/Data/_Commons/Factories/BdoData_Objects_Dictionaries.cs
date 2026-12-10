@@ -12,9 +12,9 @@ public static partial class BdoData
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
     /// </summary>
-    public static TBdoDictionary<T> NewDictionary<T>()
+    public static BdoDictionary<T> NewDictionary<T>()
     {
-        var dico = new TBdoDictionary<T>();
+        var dico = new BdoDictionary<T>();
         return dico;
     }
 
@@ -23,9 +23,9 @@ public static partial class BdoData
     /// </summary>
     /// <param name="pairs">The pairs parameter.</param>
     /// <param name="values">The values to consider.</param>
-    public static TBdoDictionary<T> NewDictionary<T>(params KeyValuePair<string, T>[] pairs)
+    public static BdoDictionary<T> NewDictionary<T>(params KeyValuePair<string, T>[] pairs)
     {
-        var dico = new TBdoDictionary<T>();
+        var dico = new BdoDictionary<T>();
         dico.With(pairs);
 
         return dico;
@@ -36,9 +36,9 @@ public static partial class BdoData
     /// </summary>
     /// <param name="pairs">The pairs parameter.</param>
     /// <param name="values">The values to consider.</param>
-    public static TBdoDictionary<T> NewDictionary<T>(params (string Key, T Value)[] pairs)
+    public static BdoDictionary<T> NewDictionary<T>(params (string Key, T Value)[] pairs)
     {
-        var dico = new TBdoDictionary<T>();
+        var dico = new BdoDictionary<T>();
         foreach (var (Key, Value) in pairs)
         {
             dico.Add(Key, Value);
@@ -52,9 +52,9 @@ public static partial class BdoData
     /// </summary>
     /// <param name="item">The item parameter.</param>
     /// <param name="values">The values to consider.</param>
-    public static TBdoDictionary<T> NewDictionary<T>(T item)
+    public static BdoDictionary<T> NewDictionary<T>(T item)
     {
-        var dico = new TBdoDictionary<T>();
+        var dico = new BdoDictionary<T>();
         dico.With(item);
 
         return dico;

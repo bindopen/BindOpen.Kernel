@@ -195,10 +195,10 @@ public static class BdoLogging
     /// </summary>
     /// <param name="logger">The logger to consider.</param>
     /// <returns>Returns the created BDO logger.</returns>
-    public static TBdoLogger<T> NewLogger<T>(ILogger logger)
+    public static BdoLogger<T> NewLogger<T>(ILogger logger)
         where T : IBdoLoggerFormater, new()
     {
-        var bdoLogger = BdoData.New<TBdoExternalLogger<T>>();
+        var bdoLogger = BdoData.New<BdoExternalLogger<T>>();
         bdoLogger.SetExternal(logger);
 
         return bdoLogger;
@@ -209,9 +209,9 @@ public static class BdoLogging
     /// </summary>
     /// <param name="logger">The logger to consider.</param>
     /// <returns>Returns the created BDO logger.</returns>
-    public static TBdoLogger<BdoSnapLoggerFormater> NewLogger(ILogger logger)
+    public static BdoLogger<BdoSnapLoggerFormater> NewLogger(ILogger logger)
     {
-        var bdoLogger = BdoData.New<TBdoExternalLogger<BdoSnapLoggerFormater>>();
+        var bdoLogger = BdoData.New<BdoExternalLogger<BdoSnapLoggerFormater>>();
         bdoLogger.SetExternal(logger);
 
         return bdoLogger;
@@ -222,7 +222,7 @@ public static class BdoLogging
     /// </summary>
     /// <param name="factory">The logger factory to consider.</param>
     /// <returns>Returns the created BDO logger.</returns>
-    public static TBdoLogger<BdoSnapLoggerFormater> NewLogger(ILoggerFactory factory)
+    public static BdoLogger<BdoSnapLoggerFormater> NewLogger(ILoggerFactory factory)
     {
         var logger = factory.CreateLogger<IBdoScope>();
 

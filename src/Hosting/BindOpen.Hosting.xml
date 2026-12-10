@@ -252,6 +252,46 @@
             Instantiates a new instance of the <see cref="T:BindOpen.Hosting.Settings.BdoHostSettings"/> class.
             </summary>
         </member>
+        <member name="T:BindOpen.Hosting.Settings.IBdoHostKernelSettings">
+            <summary>
+            This interface defines the kernel settings of a BindOpen host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.ApplicationInstanceName">
+            <summary>
+            Gets or sets the name of the application instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.LibraryFolderPath">
+            <summary>
+            Gets or sets the path of the library folder.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.LoggingExpirationDayNumber">
+            <summary>
+            Gets or sets the number of days after which log files expire.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.LoggingFileName">
+            <summary>
+            Gets or sets the name of the log file.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.LoggingFolderPath">
+            <summary>
+            Gets or sets the path of the logging folder.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.Settings.IBdoSettings">
+            <summary>
+            This interface defines the settings of a BindOpen host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.Settings.IBdoSettings.Kernel">
+            <summary>
+            Gets or sets the kernel settings of the host.
+            </summary>
+        </member>
         <member name="T:BindOpen.Hosting.Settings.BdoHostOptions">
             <summary>
             This class represents the options of a BindOpen host.
@@ -434,46 +474,6 @@
         <member name="F:BindOpen.Hosting.Settings.BdoHostPathKind.LibraryFolder">
             <summary>
             The library folder.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Hosting.Settings.IBdoHostKernelSettings">
-            <summary>
-            This interface defines the kernel settings of a BindOpen host.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.ApplicationInstanceName">
-            <summary>
-            Gets or sets the name of the application instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.LibraryFolderPath">
-            <summary>
-            Gets or sets the path of the library folder.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.LoggingExpirationDayNumber">
-            <summary>
-            Gets or sets the number of days after which log files expire.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.LoggingFileName">
-            <summary>
-            Gets or sets the name of the log file.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Hosting.Settings.IBdoHostKernelSettings.LoggingFolderPath">
-            <summary>
-            Gets or sets the path of the logging folder.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Hosting.Settings.IBdoSettings">
-            <summary>
-            This interface defines the settings of a BindOpen host.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Hosting.Settings.IBdoSettings.Kernel">
-            <summary>
-            Gets or sets the kernel settings of the host.
             </summary>
         </member>
         <member name="T:BindOpen.Hosting.BdoHostOptionsExtensions">

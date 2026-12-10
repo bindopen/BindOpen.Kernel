@@ -2,13 +2,17 @@
 namespace BindOpen.Logging.Loggers;
 
 /// <summary>
-/// 
+/// This class represents an extension of the <see cref="IBdoLoggerTracked"/> interface.
 /// </summary>
 public static class IBdoLoggerTrackedExtensions
 {
     /// <summary>
-    /// 
+    /// Sets the loggers of the specified tracked object.
     /// </summary>
+    /// <typeparam name="T">The type of the tracked object.</typeparam>
+    /// <param name="tracked">The tracked object to consider.</param>
+    /// <param name="loggers">The loggers to set.</param>
+    /// <returns>The tracked object.</returns>
     public static T WithLoggers<T>(
         this T tracked,
         params IBdoLogger[] loggers)

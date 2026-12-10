@@ -10,7 +10,7 @@ namespace BindOpen.Scoping.Tests;
 /// </summary>
 [BdoConnector(Name = "scoping.tests$testConnector")]
 [BdoConnector(CreationDate = "2023-02-25")]
-public class ConnectorFake : BdoConnector, ITBdoConnector<ConnectionFake>
+public class ConnectorFake : BdoConnector, IBdoConnector<ConnectionFake>
 {
     /// <summary>
     /// The unique name used by the scoping engine to identify this extension.
@@ -40,7 +40,7 @@ public class ConnectorFake : BdoConnector, ITBdoConnector<ConnectionFake>
     /// (e.g., scripts or requirements) within the port value.
     /// </summary>
     [BdoProperty(Name = "port")]
-    public ITBdoMetaScalar<int?> Port { get; set; }
+    public IBdoMetaScalar<int?> Port { get; set; }
 
     #endregion
 

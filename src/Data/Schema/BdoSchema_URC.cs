@@ -27,7 +27,7 @@ public partial class BdoSchema : BdoObject, IBdoSchema
             Condition = schema?.Condition?.Clone<IBdoCondition>();
             DataType = schema?.DataType ?? new BdoDataType();
             DefaultData = schema?.DefaultData;
-            Description = schema?.Description?.Clone<TBdoDictionary<string>>();
+            Description = schema?.Description?.Clone<BdoDictionary<string>>();
             Detail = schema?.Detail?.Clone<IBdoMetaSet>();
             GroupId = schema?.GroupId;
             Index = schema?.Index;
@@ -37,8 +37,8 @@ public partial class BdoSchema : BdoObject, IBdoSchema
             MinDataItemNumber = schema?.MinDataItemNumber ?? 0;
             Name = schema?.Name;
             Reference = schema?.Reference?.Clone<IBdoReference>();
-            RuleSet = schema?.RuleSet?.Clone<ITBdoGroupsOf<IBdoSchemaRule>>();
-            Title = schema?.Title?.Clone<TBdoDictionary<string>>();
+            RuleSet = schema?.RuleSet?.Clone<IBdoGroupsOf<IBdoSchemaRule>>();
+            Title = schema?.Title?.Clone<BdoDictionary<string>>();
         }
     }
 }

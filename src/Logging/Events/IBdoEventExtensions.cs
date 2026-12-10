@@ -12,6 +12,7 @@ public static class IBdoEventExtensions
     /// <summary>
     /// Sets the criticality of the specified object.
     /// </summary>
+    /// <typeparam name="T">The type of the event.</typeparam>
     /// <param name="ev">The event to consider.</param>
     /// <param name="criticality">The criticality to consider.</param>
     /// <returns>Returns the specified object.</returns>
@@ -29,6 +30,7 @@ public static class IBdoEventExtensions
     /// <summary>
     /// Sets the date of the specified object.
     /// </summary>
+    /// <typeparam name="T">The type of the event.</typeparam>
     /// <param name="ev">The event to consider.</param>
     /// <param name="date">The date to consider.</param>
     /// <returns>Returns the specified object.</returns>
@@ -46,6 +48,7 @@ public static class IBdoEventExtensions
     /// <summary>
     /// Sets the kind of the specified object.
     /// </summary>
+    /// <typeparam name="T">The type of the event.</typeparam>
     /// <param name="ev">The event to consider.</param>
     /// <param name="kind">The kind to consider.</param>
     /// <returns>Returns the specified object.</returns>
@@ -63,6 +66,7 @@ public static class IBdoEventExtensions
     /// <summary>
     /// Sets the long description of the specified object.
     /// </summary>
+    /// <typeparam name="T">The type of the event.</typeparam>
     /// <param name="ev">The event to consider.</param>
     /// <param name="longDescription">The long description to consider.</param>
     /// <returns>Returns the specified object.</returns>

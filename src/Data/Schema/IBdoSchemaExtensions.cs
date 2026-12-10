@@ -14,7 +14,7 @@ public static partial class IBdoSchemaExtensions
     /// </summary>
     /// <param name="schema">The schema to consider.</param>
     /// <returns>The rule set of the schema.</returns>
-    public static ITBdoGroupsOf<IBdoSchemaRule> GetOrNewRuleSet(this IBdoSchema schema)
+    public static IBdoGroupsOf<IBdoSchemaRule> GetOrNewRuleSet(this IBdoSchema schema)
     {
         return schema.RuleSet ??= BdoData.NewGroupsOf<IBdoSchemaRule>();
     }

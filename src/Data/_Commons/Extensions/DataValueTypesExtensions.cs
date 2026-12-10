@@ -56,7 +56,6 @@ public static class DataValueTypesExtensions
     /// Indicates whether the specified type is a scalar.
     /// </summary>
     /// <param name="type">The type parameter.</param>
-    /// <param name="obj">The type to consider.</param>
     /// <returns>True if the specified type is a scalar.</returns>
     public static bool IsScalar(this Type type)
     {
@@ -90,7 +89,6 @@ public static class DataValueTypesExtensions
     /// 
     /// </summary>
     /// <param name="extensionKind">The extensionKind parameter.</param>
-    /// <param name="valueType"></param>
     /// <returns></returns>
     public static DataValueTypes GetValueType(
         this BdoExtensionKinds extensionKind)

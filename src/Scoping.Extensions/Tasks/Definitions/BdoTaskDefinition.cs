@@ -88,9 +88,9 @@ public class BdoTaskDefinition(
         if (taskDefinition != null)
         {
             if (taskDefinition.Title != null)
-                Title = taskDefinition.Title.Clone() as TBdoDictionary<string>;
+                Title = taskDefinition.Title.Clone() as BdoDictionary<string>;
             if (taskDefinition.Description != null)
-                Description = taskDefinition.Description.Clone() as TBdoDictionary<string>;
+                Description = taskDefinition.Description.Clone() as BdoDictionary<string>;
 
             //InputSpecification.Repair(
             //    taskDefinition.InputSpecification,

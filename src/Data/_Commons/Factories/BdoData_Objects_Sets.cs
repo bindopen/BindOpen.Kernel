@@ -21,7 +21,7 @@ public static partial class BdoData
         where TItem : IReferenced
     {
         var q = new TSet();
-        TBdoSetExtensions.AddItems(q, items);
+        BdoSetExtensions.AddItems(q, items);
         return q;
     }
 
@@ -30,10 +30,10 @@ public static partial class BdoData
     /// </summary>
     /// <param name="items">The items to consider.</param>
     /// <typeparam name="T">The class of the named data items.</typeparam>
-    public static TBdoSet<TItem> NewItemSet<TItem>(params TItem[] items)
+    public static BdoSet<TItem> NewItemSet<TItem>(params TItem[] items)
         where TItem : IReferenced
     {
-        return NewItemSet<TBdoSet<TItem>, TItem>(items);
+        return NewItemSet<BdoSet<TItem>, TItem>(items);
     }
 
     /// <summary>
@@ -58,7 +58,7 @@ public static partial class BdoData
     /// <param name="enumerable">The enumerable parameter.</param>
     /// <param name="items">The items to consider.</param>
     /// <typeparam name="T">The class of the named data items.</typeparam>
-    public static TBdoSet<TItem> ToBdoItemSet<TItem>(
+    public static BdoSet<TItem> ToBdoItemSet<TItem>(
         this IEnumerable<TItem> enumerable)
         where TItem : IReferenced
     {

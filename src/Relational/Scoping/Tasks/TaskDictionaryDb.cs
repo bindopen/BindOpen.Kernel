@@ -5,7 +5,7 @@ namespace BindOpen.Scoping.Tasks;
 /// <summary>
 /// This class represents a task dictionary database entity.
 /// </summary>
-public class TaskDictionaryDb : TBdoExtensionDictionaryDb<TaskDefinitionDb>
+public class TaskDictionaryDb : BdoExtensionDictionaryDb<TaskDefinitionDb>
 {
     // ------------------------------------------
     // PROPERTIES

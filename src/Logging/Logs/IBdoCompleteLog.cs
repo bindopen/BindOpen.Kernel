@@ -9,7 +9,7 @@ namespace BindOpen.Logging;
 /// <summary>
 /// 
 /// </summary>
-public interface IBdoCompleteLog : IBdoLog, ITChildClonable<IBdoCompleteLog, IBdoCompleteLog>, IBdoLoggerTracked
+public interface IBdoCompleteLog : IBdoLog, IChildClonable<IBdoCompleteLog, IBdoCompleteLog>, IBdoLoggerTracked
 {
     /// <summary>
     /// 

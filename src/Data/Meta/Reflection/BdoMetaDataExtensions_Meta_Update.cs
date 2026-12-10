@@ -83,7 +83,7 @@ public static partial class BdoMetaDataExtensions
 
             if (meta is IBdoMetaObject metaObject)
             {
-                var list = new List<IBdoMetaData>();
+                var newItems = new List<IBdoMetaData>();
 
                 if (!type.IsScalar() && !type.IsList()
                     && !typeof(IBdoObjectNotMetable).IsAssignableFrom(type))
@@ -106,25 +106,27 @@ public static partial class BdoMetaDataExtensions
                         else
                         {
                             subMeta = propValue.ToMeta(prop.PropertyType, prop.PropertyName, onlyMetaAttributes, includeNullValues);
-                            if (prop.HasSchemaChanges && subMeta != null)
+                            if (subMeta != null)
                             {
-                                subMeta.WithSchema(prop.SchemaTemplate.Clone<BdoSchema>());
+                                if (prop.HasSchemaChanges)
+                                {
+                                    subMeta.WithSchema(prop.SchemaTemplate.Clone<BdoSchema>());
+                                }
+                                newItems.Add(subMeta);
                             }
-                        }
-
-                        if (subMeta != null)
-                        {
-                            list.Add(subMeta);
                         }
                     }
                 }
 
-                metaObject.AddItems([.. list]);
+                if (newItems.Count > 0)
+                {
+                    metaObject.AddItems([.. newItems]);
+                }
             }
             else if (type.IsList() && meta is IBdoMetaSet metaSet)
             {
-                var list = new List<IBdoMetaData>();
-                var objList = obj.ToObjectList();
+                var objList = obj.ToObjectList() ?? [];
+                var rebuiltItems = new List<IBdoMetaData>(objList.Count);
 
                 int i = 0;
                 foreach (var subObj in objList)
@@ -134,21 +136,25 @@ public static partial class BdoMetaDataExtensions
                     {
                         existing.WithData(subObj);
                         existing.UpdateTree(onlyMetaAttributes, includeNullValues);
-                        list.Add(existing);
+                        rebuiltItems.Add(existing);
                     }
                     else
                     {
                         var subMeta = subObj.ToMeta(null, onlyMetaAttributes, includeNullValues);
                         if (subMeta != null)
                         {
-                            list.Add(subMeta);
+                            rebuiltItems.Add(subMeta);
                         }
                     }
 
                     i++;
                 }
 
-                metaSet.AddItems([.. list]);
+                metaSet.Clear();
+                if (rebuiltItems.Count > 0)
+                {
+                    metaSet.AddItems([.. rebuiltItems]);
+                }
             }
         }
 

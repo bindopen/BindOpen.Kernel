@@ -3,7 +3,7 @@
 /// <summary>
 /// This class represents a DTO entity dico.
 /// </summary>
-public class BdoEntityDictionary : TBdoExtensionDictionary<IBdoEntityDefinition>, IBdoEntityDictionary
+public class BdoEntityDictionary : BdoExtensionDictionary<IBdoEntityDefinition>, IBdoEntityDictionary
 {
     // ------------------------------------------
     // CONSTRUCTORS

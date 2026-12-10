@@ -15,7 +15,7 @@ namespace BindOpen.Scoping.Tests;
 /// This class represents a fake database connection used to test Pull and Push operations
 /// within the BindOpen scoping environment.
 /// </summary>
-public class ConnectionFake : BdoConnection, ITBdoConnection<EntityFake>
+public class ConnectionFake : BdoConnection, IBdoConnection<EntityFake>
 {
     // ------------------------------------------
     // CONSTRUCTORS

@@ -285,7 +285,7 @@
             <param name="identifier">The identifier to look for.</param>
             <returns>The string dictionary entity, or null if not found.</returns>
         </member>
-        <member name="M:BindOpen.Data.DataDbContext.Upsert``1(BindOpen.Data.Objects.ITBdoDictionary{``0})">
+        <member name="M:BindOpen.Data.DataDbContext.Upsert``1(BindOpen.Data.Objects.IBdoDictionary{``0})">
             <summary>
             Inserts or updates a string dictionary entity from a poco.
             </summary>
@@ -293,7 +293,7 @@
             <param name="poco">The poco to consider.</param>
             <returns>The resulting string dictionary entity.</returns>
         </member>
-        <member name="M:BindOpen.Data.DataDbContext.Delete(BindOpen.Data.Objects.ITBdoDictionary{System.String})">
+        <member name="M:BindOpen.Data.DataDbContext.Delete(BindOpen.Data.Objects.IBdoDictionary{System.String})">
             <summary>
             Deletes a string dictionary entity from the database.
             </summary>
@@ -864,7 +864,7 @@
             This class represents a Db converter of dictionaries.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.StringDictionaryDbConverter.ToDb``1(BindOpen.Data.Objects.ITBdoDictionary{``0},BindOpen.Data.DataDbContext)">
+        <member name="M:BindOpen.Data.StringDictionaryDbConverter.ToDb``1(BindOpen.Data.Objects.IBdoDictionary{``0},BindOpen.Data.DataDbContext)">
             <summary>
             Converts a dictionary poco into a database entity one.
             </summary>
@@ -873,7 +873,7 @@
             <param name="context">The database context to use.</param>
             <returns>The database entity object.</returns>
         </member>
-        <member name="M:BindOpen.Data.StringDictionaryDbConverter.UpdateFromPoco``1(BindOpen.Data.StringDictionaryDb,BindOpen.Data.Objects.ITBdoDictionary{``0},BindOpen.Data.DataDbContext)">
+        <member name="M:BindOpen.Data.StringDictionaryDbConverter.UpdateFromPoco``1(BindOpen.Data.StringDictionaryDb,BindOpen.Data.Objects.IBdoDictionary{``0},BindOpen.Data.DataDbContext)">
             <summary>
             Updates a dictionary database entity from a poco.
             </summary>
@@ -1505,6 +1505,42 @@
             This interface defines a BindOpen database entity object.
             </summary>
         </member>
+        <member name="T:BindOpen.Scoping.BdoExtensionDictionaryDb`1">
+            <summary>
+            This class represents a generic BindOpen extension dictionary.
+            </summary>
+            <typeparam name="T">The class of extension item definition to consider.</typeparam>
+        </member>
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDb`1.Identifier">
+            <summary>
+            The identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDb`1.CreationDate">
+            <summary>
+            The creation date of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDb`1.LastModificationDate">
+            <summary>
+            The last modification date of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDb`1.LibraryId">
+            <summary>
+            The ID of the package this instance belongs to.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDb`1.LibraryName">
+            <summary>
+            The name of the package this instance belongs to.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.BdoExtensionDictionaryDb`1.#ctor">
+            <summary>
+            Instantiates a new instance of the TBdoExtensionDictionaryDb class.
+            </summary>
+        </member>
         <member name="T:BindOpen.Scoping.Connectors.ConnectorDefinitionDb">
             <summary>
             This class represents a connector definition database entity.
@@ -1957,42 +1993,6 @@
         <member name="M:BindOpen.Scoping.Tasks.TaskDictionaryDb.#ctor">
             <summary>
             Instantiates a new instance of the TaskDictionaryDb class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Scoping.TBdoExtensionDictionaryDb`1">
-            <summary>
-            This class represents a generic BindOpen extension dictionary.
-            </summary>
-            <typeparam name="T">The class of extension item definition to consider.</typeparam>
-        </member>
-        <member name="P:BindOpen.Scoping.TBdoExtensionDictionaryDb`1.Identifier">
-            <summary>
-            The identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.TBdoExtensionDictionaryDb`1.CreationDate">
-            <summary>
-            The creation date of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.TBdoExtensionDictionaryDb`1.LastModificationDate">
-            <summary>
-            The last modification date of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.TBdoExtensionDictionaryDb`1.LibraryId">
-            <summary>
-            The ID of the package this instance belongs to.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.TBdoExtensionDictionaryDb`1.LibraryName">
-            <summary>
-            The name of the package this instance belongs to.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Scoping.TBdoExtensionDictionaryDb`1.#ctor">
-            <summary>
-            Instantiates a new instance of the TBdoExtensionDictionaryDb class.
             </summary>
         </member>
     </members>

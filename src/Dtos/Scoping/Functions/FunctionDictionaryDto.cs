@@ -9,7 +9,7 @@ namespace BindOpen.Scoping.Functions;
 [XmlType("FunctionDictionaryDto", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "function.dico", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class FunctionDictionaryDto
-    : TBdoExtensionDictionaryDto<FunctionDefinitionDto>
+    : BdoExtensionDictionaryDto<FunctionDefinitionDto>
 {
     // ------------------------------------------
     // PROPERTIES

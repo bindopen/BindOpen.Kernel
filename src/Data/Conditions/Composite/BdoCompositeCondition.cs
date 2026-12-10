@@ -29,7 +29,7 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
         params IBdoCondition[] conditions)
     {
         CompositionKind = kind;
-        _children = new TBdoSet<IBdoCondition>(conditions);
+        _children = new BdoSet<IBdoCondition>(conditions);
     }
 
     /// <summary>
@@ -42,7 +42,7 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
         var clone = new BdoCompositeCondition();
         clone.CompositionKind = this.CompositionKind;
 
-        var children = new TBdoSet<IBdoCondition>();
+        var children = new BdoSet<IBdoCondition>();
 
         if (_children != null)
         {
@@ -92,7 +92,7 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
         if (child != null)
         {
             child.WithParent<IBdoCondition, IBdoCompositeCondition>(this);
-            _children ??= new TBdoSet<IBdoCondition>();
+            _children ??= new BdoSet<IBdoCondition>();
             _children.Insert(child);
         }
 

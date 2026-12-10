@@ -10,8 +10,9 @@ public static class IBdoLogEventExtensions
     /// <summary>
     /// Sets the log of the specified event.
     /// </summary>
+    /// <typeparam name="T">The type of the log event.</typeparam>
     /// <param name="ev">The event to consider.</param>
-    /// <param name="log">The log to consider</param>
+    /// <param name="log">The log to consider.</param>
     /// <returns>Returns the specified object.</returns>
     public static T WithLog<T>(
         this T ev,
@@ -27,6 +28,7 @@ public static class IBdoLogEventExtensions
     /// <summary>
     /// Sets the parent of the specified event.
     /// </summary>
+    /// <typeparam name="T">The type of the log event.</typeparam>
     /// <param name="ev">The event to consider.</param>
     /// <param name="parent">The parent log to consider.</param>
     /// <returns>Returns the specified object.</returns>
@@ -45,6 +47,7 @@ public static class IBdoLogEventExtensions
     /// <summary>
     /// Sets the result code of the specified event.
     /// </summary>
+    /// <typeparam name="T">The type of the log event.</typeparam>
     /// <param name="ev">The event to consider.</param>
     /// <param name="resultCode">The result code to consider.</param>
     /// <returns>Returns the specified object.</returns>
@@ -63,6 +66,7 @@ public static class IBdoLogEventExtensions
     /// <summary>
     /// Sets the source of the specified object.
     /// </summary>
+    /// <typeparam name="T">The type of the log event.</typeparam>
     /// <param name="ev">The event to consider.</param>
     /// <param name="source">The source to consider.</param>
     /// <returns>Returns the specified object.</returns>
@@ -81,6 +85,7 @@ public static class IBdoLogEventExtensions
     /// <summary>
     /// Sets the stack traces of the specified event.
     /// </summary>
+    /// <typeparam name="T">The type of the log event.</typeparam>
     /// <param name="ev">The event to consider.</param>
     /// <param name="stackTraces">The stack traces to consider.</param>
     /// <returns>Returns the specified object.</returns>
@@ -98,10 +103,11 @@ public static class IBdoLogEventExtensions
     /// <summary>
     /// Gets the maximum event kind of the specified event.
     /// </summary>
+    /// <typeparam name="T">The type of the log event.</typeparam>
     /// <param name="ev">The event to consider.</param>
-    /// <param name="isRecursive">Indicate whether the search is recursive.</param>
-    /// <param name="kinds">The kinds to consider.</param>
-    /// <returns>True if this instance has the specified events. False otherwise.</returns>
+    /// <param name="isRecursive">Indicates whether the search is recursive.</param>
+    /// <param name="kinds">The kinds to consider. When empty, all kinds are considered.</param>
+    /// <returns>The maximum event kind found in the event's log, or the kind of the event itself.</returns>
     public static BdoEventKinds GetMaxEventKind<T>(
         this T ev,
         bool isRecursive = true,

@@ -21,7 +21,7 @@ public static class BdoConditionxtensions
         where T : IBdoCompositeCondition
     {
         ArgumentNullException.ThrowIfNull(obj);
-        obj._Children = new TBdoSet<IBdoCondition>(conditions);
+        obj._Children = new BdoSet<IBdoCondition>(conditions);
 
         return obj;
     }

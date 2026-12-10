@@ -10,7 +10,7 @@ namespace BindOpen.Data.Schema;
 /// <summary>
 /// This class represents a data validator.
 /// </summary>
-public class BdoDataValidator : ITBdoDataValidator<IBdoMetaData, IBdoSchema>
+public class BdoDataValidator : IBdoDataValidator<IBdoMetaData, IBdoSchema>
 {
     /// <summary>
     /// The scope of this instance.

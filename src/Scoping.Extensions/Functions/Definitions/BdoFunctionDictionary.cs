@@ -3,7 +3,7 @@
 /// <summary>
 /// This class represents a DTO function dico.
 /// </summary>
-public class BdoFunctionDictionary : TBdoExtensionDictionary<IBdoFunctionDefinition>, IBdoFunctionDictionary
+public class BdoFunctionDictionary : BdoExtensionDictionary<IBdoFunctionDefinition>, IBdoFunctionDictionary
 {
     // ------------------------------------------
     // CONSTRUCTORS

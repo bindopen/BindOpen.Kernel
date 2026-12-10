@@ -11,9 +11,8 @@ public static class IBdoConfigurableExtensions
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="obj">The obj parameter.</param>
-    /// <param name="config">The config parameter.</param>
-    /// <param name="name"></param>
+    /// <param name="obj">The configurable object.</param>
+    /// <param name="config">The configuration to apply.</param>
     public static T WithConfig<T>(
         this T obj,
         IBdoConfiguration config)

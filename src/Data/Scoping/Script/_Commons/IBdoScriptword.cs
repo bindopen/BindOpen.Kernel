@@ -13,7 +13,7 @@ namespace BindOpen.Scoping.Script;
 /// They can represent functions, variables, or literals and can be chained 
 /// together to form complex logic.
 /// </remarks>
-public interface IBdoScriptword : IBdoMetaObject, ITSingleChildParent<IBdoScriptword>, IBdoExpression
+public interface IBdoScriptword : IBdoMetaObject, ISingleChildParent<IBdoScriptword>, IBdoExpression
 {
     /// <summary>
     /// Gets or sets the specific kind of this script token (Function, Variable, etc.).

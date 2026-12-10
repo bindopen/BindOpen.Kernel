@@ -5,7 +5,7 @@ namespace BindOpen.Scoping.Functions;
 /// <summary>
 /// This class represents a function dictionary database entity.
 /// </summary>
-public class FunctionDictionaryDb : TBdoExtensionDictionaryDb<FunctionDefinitionDb>
+public class FunctionDictionaryDb : BdoExtensionDictionaryDb<FunctionDefinitionDb>
 {
     // ------------------------------------------
     // PROPERTIES

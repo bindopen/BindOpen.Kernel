@@ -8,7 +8,7 @@ namespace BindOpen.Data.Stores;
 /// A datasource encapsulates connection information and the type of external 
 /// system (Database, File, API) being accessed.
 /// </summary>
-public interface IBdoDatasource : ITBdoMetaWrapper<IBdoMetaSet>, INamed, IReferenced, IBdoDataTyped
+public interface IBdoDatasource : IBdoMetaWrapper<IBdoMetaSet>, INamed, IReferenced, IBdoDataTyped
 {
     /// <summary>
     /// The metadata key used to store or retrieve the datasource kind.

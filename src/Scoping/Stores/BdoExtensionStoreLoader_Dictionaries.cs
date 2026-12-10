@@ -56,13 +56,13 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
     /// <param name="assembly">The assembly containing the resources.</param>
     /// <param name="log">The log to populate with diagnostic information.</param>
     /// <returns>Returns the deserialized dictionary if successful; otherwise, default.</returns>
-    private static ITBdoExtensionDictionary<T> ExtractDictionaryFromAssembly<T>(
+    private static IBdoExtensionDictionary<T> ExtractDictionaryFromAssembly<T>(
         Assembly assembly,
         IBdoLog log = null) where T : IBdoExtensionDefinition
     {
         if (assembly == null) return default;
 
-        ITBdoExtensionDictionary<T> dico = default;
+        IBdoExtensionDictionary<T> dico = default;
         string resourceFileName = GetDictionaryResourceName<T>();
 
         // Find the resource that matches our expected dictionary name
@@ -89,7 +89,7 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
                 if (type != null)
                 {
                     XmlSerializer serializer = new(type);
-                    dico = (TBdoExtensionDictionary<T>)serializer.Deserialize(stream);
+                    dico = (BdoExtensionDictionary<T>)serializer.Deserialize(stream);
                 }
             }
         }

@@ -166,7 +166,7 @@ public static partial class BdoMetaDataExtensions
                 bool isEnum = !isMetaData && propType.IsEnum;
                 bool isDictionary = !isMetaData && isGeneric && (
                     typeof(IBdoDictionary<>).IsAssignableFrom(genericDef)
-                    || typeof(TBdoDictionary<>).IsAssignableFrom(genericDef)
+                    || typeof(BdoDictionary<>).IsAssignableFrom(genericDef)
                     || typeof(IDictionary<,>).IsAssignableFrom(genericDef)
                     || typeof(Dictionary<,>).IsAssignableFrom(genericDef));
                 bool isList = !isMetaData && !isDictionary && isGeneric && (
@@ -204,18 +204,18 @@ public static partial class BdoMetaDataExtensions
         var metaType = mapping.GenericTypeDefinition;
         var name = mapping.MappedName;
 
-        if (typeof(ITBdoMetaScalar<>).IsAssignableFrom(metaType) && itemType?.IsScalar() == true)
+        if (typeof(IBdoMetaScalar<>).IsAssignableFrom(metaType) && itemType?.IsScalar() == true)
         {
-            var concreteType = typeof(TBdoMetaScalar<>).MakeGenericType(itemType);
+            var concreteType = typeof(BdoMetaScalar<>).MakeGenericType(itemType);
             metaValue = (GetOrCreateActivator(concreteType)() as BdoMetaScalar)?.WithName(name);
         }
         else if (typeof(IBdoMetaScalar).IsAssignableFrom(metaType))
         {
             metaValue = BdoData.NewScalar(name, meta?.DataType?.ValueType ?? DataValueTypes.Any);
         }
-        else if (typeof(ITBdoMetaObject<>).IsAssignableFrom(metaType) && itemType != null)
+        else if (typeof(IBdoMetaObject<>).IsAssignableFrom(metaType) && itemType != null)
         {
-            var concreteType = typeof(TBdoMetaObject<>).MakeGenericType(itemType);
+            var concreteType = typeof(BdoMetaObject<>).MakeGenericType(itemType);
             metaValue = (GetOrCreateActivator(concreteType)() as BdoMetaObject)?.WithName(name);
         }
         else if (typeof(IBdoMetaObject).IsAssignableFrom(mapping.PropertyType))
@@ -245,7 +245,7 @@ public static partial class BdoMetaDataExtensions
         var dictionaryType = mapping.PropertyType.IsInterface
             ? (genericArgs.Length == 2
                 ? typeof(Dictionary<,>).MakeGenericType(genericArgs[0], itemType)
-                : typeof(TBdoDictionary<>).MakeGenericType(itemType))
+                : typeof(BdoDictionary<>).MakeGenericType(itemType))
             : mapping.PropertyType;
 
         var dictionary = GetOrCreateActivator(dictionaryType)();

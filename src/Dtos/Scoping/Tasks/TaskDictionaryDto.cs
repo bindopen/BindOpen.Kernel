@@ -8,7 +8,7 @@ namespace BindOpen.Scoping.Tasks;
 /// </summary>
 [XmlType("TaskDictionary", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "task.dico", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
-public class TaskDictionaryDto : TBdoExtensionDictionaryDto<TaskDefinitionDto>
+public class TaskDictionaryDto : BdoExtensionDictionaryDto<TaskDefinitionDto>
 {
     // ------------------------------------------
     // PROPERTIES

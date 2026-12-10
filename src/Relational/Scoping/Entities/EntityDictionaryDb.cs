@@ -7,7 +7,7 @@ namespace BindOpen.Scoping.Entities;
 /// <summary>
 /// This class represents an entity dictionary database entity.
 /// </summary>
-public class EntityDictionaryDb : TBdoExtensionDictionaryDb<EntityDefinitionDb>
+public class EntityDictionaryDb : BdoExtensionDictionaryDb<EntityDefinitionDb>
 {
     // ------------------------------------------
     // PROPERTIES

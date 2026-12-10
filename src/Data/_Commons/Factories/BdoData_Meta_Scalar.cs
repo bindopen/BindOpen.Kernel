@@ -66,20 +66,19 @@ public static partial class BdoData
     /// Creates a new instance of the ScalarElement class.
     /// </summary>
     /// <param name="items">The items to consider.</param>
-    public static TBdoMetaScalar<TItem> NewScalar<TItem>(
+    public static BdoMetaScalar<TItem> NewScalar<TItem>(
         params object[] items)
-        => NewScalar<TItem, TBdoMetaScalar<TItem>>(items);
+        => NewScalar<TItem, BdoMetaScalar<TItem>>(items);
 
     /// <summary>
     /// Creates a new instance of the ScalarElement class.
     /// </summary>
     /// <param name="name">The name to consider.</param>
-    /// <param name="valueType">The value type to consider.</param>
     /// <param name="items">The items to consider.</param>
-    public static TBdoMetaScalar<TItem> NewScalar<TItem>(
+    public static BdoMetaScalar<TItem> NewScalar<TItem>(
         string name,
         params object[] items)
-        => NewScalar<TItem, TBdoMetaScalar<TItem>>(
+        => NewScalar<TItem, BdoMetaScalar<TItem>>(
             name,
             DataValueTypes.Any,
             items);

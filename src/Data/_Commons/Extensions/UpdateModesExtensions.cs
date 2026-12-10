@@ -12,7 +12,6 @@ public static class UpdateModesExtensions
     /// Indicates whether the specified update mode list contains the specified update mode.
     /// </summary>
     /// <param name="modes">The modes parameter.</param>
-    /// <param name="updateModes">The specified update mode list to consider.</param>
     /// <param name="updateMode">The specified update mode to consider.</param>
     /// <returns></returns>
     public static bool Has(

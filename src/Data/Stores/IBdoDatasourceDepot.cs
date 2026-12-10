@@ -6,7 +6,7 @@
 /// allowing the system to centralize and retrieve connection settings for various
 /// external data systems.
 /// </summary>
-public interface IBdoDatasourceDepot : ITBdoDepot<IBdoDatasource>
+public interface IBdoDatasourceDepot : IBdoDepot<IBdoDatasource>
 {
     // This interface serves as the primary registry for connection strings
     // and data source configurations within a BindOpen scope.

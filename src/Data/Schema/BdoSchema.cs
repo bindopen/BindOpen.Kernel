@@ -65,7 +65,7 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoGroupsOf<IBdoSchemaRule> RuleSet { get; set; }
+    public IBdoGroupsOf<IBdoSchemaRule> RuleSet { get; set; }
 
     /// <summary>
     /// The identifier of the group of this instance.
@@ -229,9 +229,9 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         obj.Reference = Reference?.Clone<BdoReference>();
         obj.DataType = DataType?.Clone<BdoDataType>();
         obj.DefaultData = DefaultData;
-        obj.Description = Condition?.Clone<TBdoDictionary<string>>();
+        obj.Description = Condition?.Clone<BdoDictionary<string>>();
         obj.Detail = Condition?.Clone<BdoMetaSet>();
-        obj.Title = Condition?.Clone<TBdoDictionary<string>>();
+        obj.Title = Condition?.Clone<BdoDictionary<string>>();
 
         return obj;
     }

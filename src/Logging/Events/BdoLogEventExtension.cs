@@ -1,5 +1,4 @@
-﻿using BindOpen.Data;
-using BindOpen.Logging.Events;
+﻿using BindOpen.Logging.Events;
 using BindOpen.Logging.Loggers;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,11 +13,11 @@ public static class BdoLogEventExtension
     // Gets -------------------------
 
     /// <summary>
-    /// Gets the specified events of this instance.
+    /// Gets the events of the specified kinds from the given list of log events.
     /// </summary>
-    /// <param name="logEvents">The log events to consider.</param>
-    /// <param name="kinds">The event kinds to consider.</param>
-    /// <returns>True if this instance has the specified events. False otherwise.</returns>
+    /// <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+    /// <param name="kinds">The event kinds to filter on. When empty, all events are returned.</param>
+    /// <returns>The filtered list of log events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
     public static List<IBdoLogEvent> GetEvents(
         this List<IBdoLogEvent> logEvents,
         params BdoEventKinds[] kinds)
@@ -27,10 +26,10 @@ public static class BdoLogEventExtension
     }
 
     /// <summary>
-    /// Gets the warnings of this instance.
+    /// Gets the warnings of the specified log events.
     /// </summary>
-    /// <param name="logEvents">The log events to consider.</param>
-    /// <returns>True if this instance has the specified events. False otherwise.</returns>
+    /// <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+    /// <returns>The list of warning events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
     public static List<IBdoLogEvent> GetWarnings(
         this List<IBdoLogEvent> logEvents)
     {
@@ -38,10 +37,10 @@ public static class BdoLogEventExtension
     }
 
     /// <summary>
-    /// Gets the errors of this instance.
+    /// Gets the errors of the specified log events.
     /// </summary>
-    /// <param name="logEvents">The log events to consider.</param>
-    /// <returns>True if this instance has the specified events. False otherwise.</returns>
+    /// <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+    /// <returns>The list of error events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
     public static List<IBdoLogEvent> GetErrors(
         this List<IBdoLogEvent> logEvents)
     {
@@ -49,10 +48,10 @@ public static class BdoLogEventExtension
     }
 
     /// <summary>
-    /// Gets the exceptions of this instance.
+    /// Gets the exceptions of the specified log events.
     /// </summary>
-    /// <param name="logEvents">The log events to consider.</param>
-    /// <returns>True if this instance has the specified events. False otherwise.</returns>
+    /// <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+    /// <returns>The list of exception events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
     public static List<IBdoLogEvent> GetExceptions(
         this List<IBdoLogEvent> logEvents)
     {
@@ -60,10 +59,10 @@ public static class BdoLogEventExtension
     }
 
     /// <summary>
-    /// Gets the messages of this instance.
+    /// Gets the messages of the specified log events.
     /// </summary>
-    /// <param name="logEvents">The log events to consider.</param>
-    /// <returns>True if this instance has the specified events. False otherwise.</returns>
+    /// <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+    /// <returns>The list of message events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
     public static List<IBdoLogEvent> GetMessages(
         this List<IBdoLogEvent> logEvents)
     {
@@ -71,10 +70,10 @@ public static class BdoLogEventExtension
     }
 
     /// <summary>
-    /// Gets the errors or exceptions of this instance.
+    /// Gets the errors or exceptions of the specified log events.
     /// </summary>
-    /// <param name="logEvents">The log events to consider.</param>
-    /// <returns>True if this instance has the specified events. False otherwise.</returns>
+    /// <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+    /// <returns>The list of error and exception events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
     public static List<IBdoLogEvent> GetErrorOrExceptions(
         this List<IBdoLogEvent> logEvents)
     {
@@ -82,10 +81,10 @@ public static class BdoLogEventExtension
     }
 
     /// <summary>
-    /// Gets the warnings, errors or exceptions of this instance.
+    /// Gets the warnings, errors or exceptions of the specified log events.
     /// </summary>
-    /// <param name="logEvents">The log events to consider.</param>
-    /// <returns>True if this instance has the specified events. False otherwise.</returns>
+    /// <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+    /// <returns>The list of warning, error and exception events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
     public static List<IBdoLogEvent> GetErrorOrExceptionOrWarnings(
         this List<IBdoLogEvent> logEvents)
     {
@@ -93,10 +92,10 @@ public static class BdoLogEventExtension
     }
 
     /// <summary>
-    /// Executes this instance.
+    /// Determines the <see cref="ProcessExecutionStatus"/> from the specified log events.
     /// </summary>
-    /// <param name="events">The events to consider.</param>
-    /// <returns>Returns the output value of the execution.</returns>
+    /// <param name="events">The log events to consider. May be <see langword="null"/>.</param>
+    /// <returns>The resulting <see cref="ProcessExecutionStatus"/>.</returns>
     public static ProcessExecutionStatus GetStatus(this List<IBdoLogEvent> events)
     {
         if (events != null)
@@ -194,10 +193,11 @@ public static class BdoLogEventExtension
     }
 
     /// <summary>
-    /// Converts the specified event to string.
+    /// Converts the specified event to a string using the specified formatter.
     /// </summary>
+    /// <typeparam name="T">The type of the logger formatter to use.</typeparam>
     /// <param name="ev">The event to consider.</param>
-    /// <returns>The string corresponding to the specified event using the specified formater.</returns>
+    /// <returns>The string representation of the specified event, formatted by <typeparamref name="T"/>.</returns>
     public static string ToString<T>(this IBdoLogEvent ev)
         where T : IBdoLoggerFormater, new()
     {

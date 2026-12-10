@@ -9,7 +9,7 @@ namespace BindOpen.Scoping.Entities;
 [XmlType("EntityDictionary", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "entry.dico", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class EntityDictionaryDto
-    : TBdoExtensionDictionaryDto<EntityDefinitionDto>
+    : BdoExtensionDictionaryDto<EntityDefinitionDto>
 {
     // ------------------------------------------
     // PROPERTIES

@@ -22,7 +22,7 @@ public static partial class BdoData
     /// </summary>
     /// <returns>The new instance of the NewResultItem class.</returns>
     public static T CreateValidator<T, TSpecified, TSpec>(this IBdoScope scope)
-        where T : ITBdoDataValidator<TSpecified, TSpec>, new()
+        where T : IBdoDataValidator<TSpecified, TSpec>, new()
         where TSpecified : IBdoSchematized, IReferenced
         where TSpec : IBdoSchema
     {

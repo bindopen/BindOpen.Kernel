@@ -17,37 +17,47 @@ public partial interface IBdoLogger : IBdoObject
     /// <summary>
     /// Creates a new root log.
     /// </summary>
-    /// <param name="id"></param>
-    /// <returns></returns>
+    /// <param name="id">The identifier of the root log. May be <see langword="null"/>.</param>
+    /// <returns>The new root log.</returns>
     IBdoCompleteLog NewRootLog(string id = null);
 
     /// <summary>
-    /// 
+    /// Logs the specified log item.
     /// </summary>
-    /// <typeparam name="ev"></typeparam>
+    /// <param name="item">The log to consider.</param>
+    /// <param name="log">The log to consider. May be <see langword="null"/>.</param>
+    /// <returns>A result item indicating the status of the operation.</returns>
     IResultItem Log(IBdoLog item, IBdoLog log = null);
 
     /// <summary>
-    /// 
+    /// Updates the execution of the specified log item.
     /// </summary>
-    /// <typeparam name="ev"></typeparam>
+    /// <param name="item">The log to consider.</param>
+    /// <param name="log">The log to consider. May be <see langword="null"/>.</param>
+    /// <returns>A result item indicating the status of the operation.</returns>
     IResultItem UpdateExecution(IBdoLog item, IBdoLog log = null);
 
     /// <summary>
-    /// 
+    /// Updates the detail of the specified log item.
     /// </summary>
-    /// <typeparam name="ev"></typeparam>
+    /// <param name="item">The log to consider.</param>
+    /// <param name="log">The log to consider. May be <see langword="null"/>.</param>
+    /// <returns>A result item indicating the status of the operation.</returns>
     IResultItem UpdateDetail(IBdoLog item, IBdoLog log = null);
 
     /// <summary>
-    /// 
+    /// Logs the specified log event.
     /// </summary>
-    /// <typeparam name="ev"></typeparam>
+    /// <param name="ev">The event to consider.</param>
+    /// <param name="log">The log to consider. May be <see langword="null"/>.</param>
+    /// <returns>A result item indicating the status of the operation.</returns>
     IResultItem LogEvent(IBdoLogEvent ev, IBdoLog log = null);
 
     /// <summary>
-    /// 
+    /// Updates the detail of the specified log event.
     /// </summary>
-    /// <typeparam name="ev"></typeparam>
+    /// <param name="ev">The event to consider.</param>
+    /// <param name="log">The log to consider. May be <see langword="null"/>.</param>
+    /// <returns>A result item indicating the status of the operation.</returns>
     IResultItem UpdateEventDetail(IBdoLogEvent ev, IBdoLog log = null);
 }

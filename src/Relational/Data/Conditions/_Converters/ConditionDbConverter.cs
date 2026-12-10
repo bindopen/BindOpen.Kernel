@@ -124,7 +124,7 @@ public static class ConditionDbConverter
                 return new BdoCompositeCondition()
                 {
                     CompositionKind = dbItem.CompositionKind,
-                    _Children = new TBdoSet<IBdoCondition>(dbItem.Conditions?.Select(q => q.ToPoco())),
+                    _Children = new BdoSet<IBdoCondition>(dbItem.Conditions?.Select(q => q.ToPoco())),
                     Identifier = dbItem.Identifier,
                     Name = dbItem.Name,
                     Parent = null

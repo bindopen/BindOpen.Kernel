@@ -3,7 +3,7 @@
 /// <summary>
 /// This class represents a DTO connector dico.
 /// </summary>
-public class BdoConnectorDictionary : TBdoExtensionDictionary<IBdoConnectorDefinition>, IBdoConnectorDictionary
+public class BdoConnectorDictionary : BdoExtensionDictionary<IBdoConnectorDefinition>, IBdoConnectorDictionary
 {
     // ------------------------------------------
     // CONSTRUCTORS

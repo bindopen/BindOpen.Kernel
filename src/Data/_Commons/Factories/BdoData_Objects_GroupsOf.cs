@@ -16,11 +16,11 @@ public static partial class BdoData
     /// <typeparam name="Q">The data item set type to consider.</typeparam>
     /// <typeparam name="T">The identified data item to consider.</typeparam>
     public static TSet NewGroupsOf<TSet, TItem>(params TItem[] items)
-        where TSet : ITBdoGroupsOf<TItem>, new()
+        where TSet : IBdoGroupsOf<TItem>, new()
         where TItem : IReferenced, IGrouped
     {
         var q = new TSet();
-        TBdoSetExtensions.AddItems(q, items);
+        BdoSetExtensions.AddItems(q, items);
         return q;
     }
 
@@ -29,10 +29,10 @@ public static partial class BdoData
     /// </summary>
     /// <param name="items">The items to consider.</param>
     /// <typeparam name="T">The class of the named data items.</typeparam>
-    public static TBdoGroupsOf<TItem> NewGroupsOf<TItem>(params TItem[] items)
+    public static BdoGroupsOf<TItem> NewGroupsOf<TItem>(params TItem[] items)
         where TItem : IReferenced, IGrouped
     {
-        return NewGroupsOf<TBdoGroupsOf<TItem>, TItem>(items);
+        return NewGroupsOf<BdoGroupsOf<TItem>, TItem>(items);
     }
 
     /// <summary>
@@ -44,7 +44,7 @@ public static partial class BdoData
     /// <typeparam name="T">The identified data item to consider.</typeparam>
     public static TSet ToBdoGroupsOf<TSet, TItem>(
         this IEnumerable<TItem> enumerable)
-        where TSet : class, ITBdoGroupsOf<TItem>, new()
+        where TSet : class, IBdoGroupsOf<TItem>, new()
         where TItem : IReferenced, IGrouped
     {
         var set = NewGroupsOf<TSet, TItem>(enumerable?.ToArray());
@@ -57,7 +57,7 @@ public static partial class BdoData
     /// <param name="enumerable">The enumerable parameter.</param>
     /// <param name="items">The items to consider.</param>
     /// <typeparam name="T">The class of the named data items.</typeparam>
-    public static TBdoSet<TItem> ToBdoGroupsOf<TItem>(
+    public static BdoSet<TItem> ToBdoGroupsOf<TItem>(
         this IEnumerable<TItem> enumerable)
         where TItem : IReferenced, IGrouped
     {

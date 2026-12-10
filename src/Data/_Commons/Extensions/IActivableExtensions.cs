@@ -11,7 +11,6 @@ public static class IActivableExtensions
     /// </summary>
     /// <param name="obj">The obj parameter.</param>
     /// <param name="active">The active parameter.</param>
-    /// <param name="date"></param>
     /// <returns></returns>
     public static T AsActive<T>(
         this T obj,

@@ -44,7 +44,7 @@ public static class SchemaSetDbConverter
             Name = dbItem.Name,
             Identifier = dbItem.Identifier
         };
-        TBdoSetExtensions.AddItems(poco, dbItem.Items?.Select(q => q.ToPoco()).ToArray());
+        BdoSetExtensions.AddItems(poco, dbItem.Items?.Select(q => q.ToPoco()).ToArray());
 
         return poco;
     }

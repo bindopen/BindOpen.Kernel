@@ -69,7 +69,7 @@ public static class DefinitionDbConverter
             UsedItemIds = dbItem.UsedItemIds?.Select(q => q).ToList()
         };
 
-        TBdoSetExtensions.AddItems(poco
+        BdoSetExtensions.AddItems(poco
             .WithTitle(dbItem.Title.ToPoco<string>())
             .WithDescription(dbItem.Description.ToPoco<string>()), [.. dbItem.Items.Select(q => q.ToPoco())]);
 

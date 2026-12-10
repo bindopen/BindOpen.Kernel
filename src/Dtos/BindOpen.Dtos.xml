@@ -773,14 +773,14 @@
             This class represents a IO converter of dictionaries.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.StringDictionaryIOConverter.ToDto``1(BindOpen.Data.Objects.ITBdoDictionary{``0})">
+        <member name="M:BindOpen.Data.StringDictionaryIOConverter.ToDto``1(BindOpen.Data.Objects.IBdoDictionary{``0})">
             <summary>
             Converts an assembly reference poco into a DTO one.
             </summary>
             <param name="poco">The poco to consider.</param>
             <returns>The DTO object.</returns>
         </member>
-        <member name="M:BindOpen.Data.StringDictionaryIOConverter.UpdateFromPoco``1(BindOpen.Data.StringDictionaryDto,BindOpen.Data.Objects.ITBdoDictionary{``0})">
+        <member name="M:BindOpen.Data.StringDictionaryIOConverter.UpdateFromPoco``1(BindOpen.Data.StringDictionaryDto,BindOpen.Data.Objects.IBdoDictionary{``0})">
             <summary>
             
             </summary>
@@ -795,7 +795,7 @@
             <param name="dto">The DTO to consider.</param>
             <returns>The poco object.</returns>
         </member>
-        <member name="M:BindOpen.Data.StringDictionaryIOConverter.UpdateFromDto``1(BindOpen.Data.Objects.ITBdoDictionary{``0},BindOpen.Data.StringDictionaryDto)">
+        <member name="M:BindOpen.Data.StringDictionaryIOConverter.UpdateFromDto``1(BindOpen.Data.Objects.IBdoDictionary{``0},BindOpen.Data.StringDictionaryDto)">
             <summary>
             
             </summary>
@@ -1857,6 +1857,42 @@
             Instantiates a new instance of the BdoTaskDictionaryDto class.
             </summary>
         </member>
+        <member name="T:BindOpen.Scoping.BdoExtensionDictionaryDto`1">
+            <summary>
+            This class represents a BindOpen extension dico.
+            </summary>
+            <typeparam name="T">The class of extension item definition to consider.</typeparam>
+        </member>
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.Identifier">
+            <summary>
+            The expression of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.CreationDate">
+            <summary>
+            Creation date of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.LastModificationDate">
+            <summary>
+            Last modification date of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.LibraryId">
+            <summary>
+            ID of the library of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.LibraryName">
+            <summary>
+            Name of the library of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.BdoExtensionDictionaryDto`1.#ctor">
+            <summary>
+            Instantiates a new instance of the TBdoExtensionDictionaryDto class.
+            </summary>
+        </member>
         <member name="T:BindOpen.Scoping.ExtensionDefinitionDto">
             <summary>
             This class represents the definition of BindOpen extension item.
@@ -1985,42 +2021,6 @@
         <member name="M:BindOpen.Scoping.PackageDefinitionDto.#ctor">
             <summary>
             Instantiates a new instance of BdoPackageDefinitionDto class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Scoping.TBdoExtensionDictionaryDto`1">
-            <summary>
-            This class represents a BindOpen extension dico.
-            </summary>
-            <typeparam name="T">The class of extension item definition to consider.</typeparam>
-        </member>
-        <member name="P:BindOpen.Scoping.TBdoExtensionDictionaryDto`1.Identifier">
-            <summary>
-            The expression of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.TBdoExtensionDictionaryDto`1.CreationDate">
-            <summary>
-            Creation date of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.TBdoExtensionDictionaryDto`1.LastModificationDate">
-            <summary>
-            Last modification date of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.TBdoExtensionDictionaryDto`1.LibraryId">
-            <summary>
-            ID of the library of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.TBdoExtensionDictionaryDto`1.LibraryName">
-            <summary>
-            Name of the library of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Scoping.TBdoExtensionDictionaryDto`1.#ctor">
-            <summary>
-            Instantiates a new instance of the TBdoExtensionDictionaryDto class.
             </summary>
         </member>
     </members>

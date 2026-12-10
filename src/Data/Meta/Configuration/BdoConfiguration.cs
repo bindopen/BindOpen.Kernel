@@ -170,11 +170,11 @@ public class BdoConfiguration : BdoMetaSet, IBdoConfiguration
         }
         else if (item is IBdoSet<IBdoMetaData> set)
         {
-            TBdoSetExtensions.Update(this, set, updateModes, areas, log);
+            BdoSetExtensions.Update(this, set, updateModes, areas, log);
         }
         else if (item is IBdoMetaData setItem)
         {
-            TBdoSetExtensions.Update(this, setItem, updateModes, areas, log);
+            BdoSetExtensions.Update(this, setItem, updateModes, areas, log);
         }
     }
 }

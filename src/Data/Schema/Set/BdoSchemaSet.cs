@@ -6,7 +6,7 @@ namespace BindOpen.Data.Schema;
 /// <summary>
 /// This class represents a catalog el that is an el whose els are entities.
 /// </summary>
-public partial class BdoSchemaSet : TBdoSet<IBdoSchema>, IBdoSchemaSet
+public partial class BdoSchemaSet : BdoSet<IBdoSchema>, IBdoSchemaSet
 {
     /// <summary>
     /// Converts from data element array.

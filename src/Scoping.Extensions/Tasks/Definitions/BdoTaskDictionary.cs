@@ -3,7 +3,7 @@
 /// <summary>
 /// This class represents a DTO task dico.
 /// </summary>
-public class BdoTaskDictionary : TBdoExtensionDictionary<IBdoTaskDefinition>, IBdoTaskDictionary
+public class BdoTaskDictionary : BdoExtensionDictionary<IBdoTaskDefinition>, IBdoTaskDictionary
 {
     // ------------------------------------------
     // CONSTRUCTORS

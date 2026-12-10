@@ -25,7 +25,7 @@ public interface IEntityFake
     [BdoProperty(Description = "This is a boolean property")]
     [BdoProperty(RequirementLevels.Optional, @"$eq($this(""stringValue""), ""AA"")")]
     [BdoProperty(SpecificationLevels.Configuration, SpecificationLevels.Definition)]
-    ITBdoMetaScalar<bool?> BoolValue { get; set; }
+    IBdoMetaScalar<bool?> BoolValue { get; set; }
 
     /// <summary>
     /// The string value of this instance.

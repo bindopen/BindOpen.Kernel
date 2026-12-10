@@ -7,7 +7,7 @@ using NUnit.Framework;
 namespace BindOpen.Data;
 
 /// <summary>
-/// Contains unit tests for <see cref="TBdoDictionary{T}"/>, focusing on specialized string key access.
+/// Contains unit tests for <see cref="BdoDictionary{T}"/>, focusing on specialized string key access.
 /// </summary>
 /// <remarks>
 /// These tests verify advanced dictionary features such as wildcard keys (<c>"*"</c>),
@@ -19,9 +19,9 @@ public class BdoStringDictionaryTests
     private dynamic _valueSet;
 
     /// <summary>
-    /// Gets or sets the <see cref="TBdoDictionary{T}"/> string instance currently under test.
+    /// Gets or sets the <see cref="BdoDictionary{T}"/> string instance currently under test.
     /// </summary>
-    public TBdoDictionary<string> _dico = null;
+    public BdoDictionary<string> _dico = null;
 
     /// <summary>
     /// Initializes randomized string values for dictionary testing before any tests in this fixture are executed.

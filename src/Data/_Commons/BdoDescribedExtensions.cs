@@ -31,9 +31,8 @@ public static class BdoDescribedExtensions
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
     /// </summary>
-    /// <param name="st">The st parameter.</param>
-    /// <param name="obj">The obj parameter.</param>
-    /// <param name="values">The values to consider.</param>
+    /// <param name="obj">The described object.</param>
+    /// <param name="st">The description text to set.</param>
     public static T WithDescription<T>(
         this T obj,
         string st)
@@ -48,9 +47,8 @@ public static class BdoDescribedExtensions
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
     /// </summary>
-    /// <param name="obj">The obj parameter.</param>
-    /// <param name="pairs">The pairs parameter.</param>
-    /// <param name="values">The values to consider.</param>
+    /// <param name="obj">The described object.</param>
+    /// <param name="pairs">The description entries to set.</param>
     public static T WithDescription<T>(
         this T obj,
         params KeyValuePair<string, string>[] pairs)
@@ -65,9 +63,8 @@ public static class BdoDescribedExtensions
     /// <summary>
     /// Instantiates a new instance of the DictionaryDataItem class specifying the values.
     /// </summary>
-    /// <param name="pairs">The pairs parameter.</param>
-    /// <param name="obj">The obj parameter.</param>
-    /// <param name="values">The values to consider.</param>
+    /// <param name="obj">The described object.</param>
+    /// <param name="pairs">The description entries to set.</param>
     public static T WithDescription<T>(
         this T obj,
         params (string Key, string Value)[] pairs)

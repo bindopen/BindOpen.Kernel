@@ -9,7 +9,7 @@ namespace BindOpen.Scoping.Connectors;
 [XmlType("ConnectorDictionary", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "connector.dico", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class ConnectorDictionaryDto
-    : TBdoExtensionDictionaryDto<ConnectorDefinitionDto>
+    : BdoExtensionDictionaryDto<ConnectorDefinitionDto>
 {
     // ------------------------------------------
     // PROPERTIES

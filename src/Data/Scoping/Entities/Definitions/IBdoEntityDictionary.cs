@@ -7,6 +7,6 @@
 /// This dictionary acts as the central repository for <see cref="IBdoEntityDefinition"/> objects,
 /// enabling the system to manage business data schemas and their associated runtime types.
 /// </remarks>
-public interface IBdoEntityDictionary : ITBdoExtensionDictionary<IBdoEntityDefinition>
+public interface IBdoEntityDictionary : IBdoExtensionDictionary<IBdoEntityDefinition>
 {
 }
