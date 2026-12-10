@@ -80,11 +80,16 @@ public static partial class BdoData
     /// <param name="name">The name to consider.</param>
     /// <param name="items">The items to consider.</param>
     private static IBdoMetaData NewMeta(
-        string name,
-        Type type,
-        DataValueTypes valueType,
-        object data = null)
+            string name,
+            Type type,
+            DataValueTypes valueType,
+            object data = null)
     {
+        if (data is IBdoMetaData existingMeta)
+        {
+            return name != null ? existingMeta.WithName(name) : existingMeta;
+        }
+
         type ??= data?.GetType();
 
         if (type != null)

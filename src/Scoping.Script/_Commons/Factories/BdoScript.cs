@@ -29,9 +29,9 @@ public static partial class BdoScript
             .WithChild(word?.Child)
             .WithParent(word?.Parent as IBdoScriptword);
 
-        if (word != null)
+        if (word?.Detail != null)
         {
-            foreach (var param in word)
+            foreach (var param in word.Detail)
             {
                 toWord.Add(param);
             }
@@ -62,11 +62,11 @@ public static partial class BdoScript
     /// <summary>
     /// Creates a new strongly-typed script word from a meta object.
     /// </summary>
-    public static ITBdoScriptword<T> NewWord<T>(IBdoMetaObject meta)
+    public static ITBdoScriptword<T> NewWord<T>(IBdoMetaSet meta)
     {
         var word = new TBdoScriptword<T>();
         word.WithDataType(BdoExtensionKinds.Scriptword, meta?.DataType?.DefinitionUniqueName)
-            .AddItems(meta?.Items?.ToArray());
+            .AddItems(meta?.ToArray());
         return word;
     }
 
@@ -83,11 +83,11 @@ public static partial class BdoScript
     /// <summary>
     /// Creates a new script word from a meta object.
     /// </summary>
-    public static IBdoScriptword NewWord(IBdoMetaObject meta)
+    public static IBdoScriptword NewWord(IBdoMetaSet meta)
     {
         var word = new BdoScriptword();
         word.WithDataType(BdoExtensionKinds.Scriptword, meta?.DataType?.DefinitionUniqueName)
-            .AddItems(meta?.Items?.ToArray());
+            .AddItems(meta?.ToArray());
         return word;
     }
 

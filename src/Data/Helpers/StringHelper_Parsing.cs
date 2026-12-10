@@ -101,7 +101,7 @@ public static partial class StringHelper
 
     /// <summary>
     /// Searches backward from <paramref name="startIndex"/> for the last occurrence of <paramref name="stv"/>,
-    /// skipping quoted and bracketed sections.
+    /// skipping quoted and nested bracketed sections.
     /// </summary>
     public static int IndexOfLastString(this string st, string stv, int startIndex)
     {
@@ -133,20 +133,49 @@ public static partial class StringHelper
                 continue;
             }
 
-            // Handle simple bracket/parenthesis backward search
+            // Handle nested parenthesis backward search
             if (c == ')' && stv == "(")
             {
-                int prev = st.LastIndexOf('(', index - 1);
-                if (prev < 0) return -1;
-                index = prev - 1;
+                int depth = 1;
+                index--;
+                while (index >= 0 && depth > 0)
+                {
+                    char inner = span[index];
+                    if (inner == '"' || inner == '\'')
+                    {
+                        int prevQuote = st.LastIndexOf(inner, index - 1);
+                        if (prevQuote < 0) return -1;
+                        index = prevQuote - 1;
+                        continue;
+                    }
+                    if (inner == ')') depth++;
+                    else if (inner == '(') depth--;
+                    index--;
+                }
+                if (depth > 0) return -1;
                 continue;
             }
 
+            // Handle nested braces backward search
             if (c == '}' && stv == "{")
             {
-                int prev = st.LastIndexOf('{', index - 1);
-                if (prev < 0) return -1;
-                index = prev - 1;
+                int depth = 1;
+                index--;
+                while (index >= 0 && depth > 0)
+                {
+                    char inner = span[index];
+                    if (inner == '"' || inner == '\'')
+                    {
+                        int prevQuote = st.LastIndexOf(inner, index - 1);
+                        if (prevQuote < 0) return -1;
+                        index = prevQuote - 1;
+                        continue;
+                    }
+                    if (inner == '}') depth++;
+                    else if (inner == '{') depth--;
+                    index--;
+                }
+                if (depth > 0) return -1;
                 continue;
             }
 
@@ -172,14 +201,7 @@ public static partial class StringHelper
 
     /// <summary>
     /// Searches forward from <paramref name="startIndex"/> for the next occurrence of <paramref name="stv"/>,
-    /// skipping quoted and bracketed sections, and updates <paramref name="startIndex"/> with the found position.
-    /// </summary>
-    public static void IndexOfNextString(this string st, string stv, ref int startIndex)
-        => startIndex = st.IndexOfNextString(stv, startIndex);
-
-    /// <summary>
-    /// Searches forward from <paramref name="startIndex"/> for the next occurrence of <paramref name="stv"/>,
-    /// skipping quoted and bracketed sections.
+    /// skipping quoted and nested bracketed sections.
     /// </summary>
     public static int IndexOfNextString(
         this string st,
@@ -203,7 +225,6 @@ public static partial class StringHelper
             // Handle quoted sections
             if (quote != '\0' && c == quote && target[0] != quote)
             {
-                // Handle doubled quotes ""
                 if (index + 1 < stLen && span[index + 1] == quote)
                 {
                     index += 2;
@@ -216,28 +237,96 @@ public static partial class StringHelper
                 continue;
             }
 
-            // Parenthesis and braces handling
+            // Nested parenthesis handling
             if (c == '(' && stv == ")")
             {
-                int next = st.IndexOf(')', index + 1);
-                if (next == -1) return -1;
-                index = next + 1;
+                int depth = 1;
+                index++;
+                while (index < stLen && depth > 0)
+                {
+                    char inner = span[index];
+                    if (quote != '\0' && inner == quote)
+                    {
+                        if (index + 1 < stLen && span[index + 1] == quote)
+                        {
+                            index += 2;
+                            continue;
+                        }
+                        int nextQuote = st.IndexOf(quote, index + 1);
+                        if (nextQuote == -1) return -1;
+                        index = nextQuote + 1;
+                        continue;
+                    }
+                    if (inner == '(') depth++;
+                    else if (inner == ')') depth--;
+                    index++;
+                }
+                if (depth > 0) return -1;
                 continue;
             }
 
+            // Nested double-braces handling {{ ... }}
             if (stv == "}}" && index + 1 < stLen && span[index] == '{' && span[index + 1] == '{')
             {
-                int next = st.IndexOf("}}", index + 2, StringComparison.Ordinal);
-                if (next == -1) return -1;
-                index = next + 2;
+                int depth = 1;
+                index += 2;
+                while (index < stLen && depth > 0)
+                {
+                    if (quote != '\0' && span[index] == quote)
+                    {
+                        if (index + 1 < stLen && span[index + 1] == quote)
+                        {
+                            index += 2;
+                            continue;
+                        }
+                        int nextQuote = st.IndexOf(quote, index + 1);
+                        if (nextQuote == -1) return -1;
+                        index = nextQuote + 1;
+                        continue;
+                    }
+                    if (index + 1 < stLen && span[index] == '{' && span[index + 1] == '{')
+                    {
+                        depth++;
+                        index += 2;
+                        continue;
+                    }
+                    if (index + 1 < stLen && span[index] == '}' && span[index + 1] == '}')
+                    {
+                        depth--;
+                        index += 2;
+                        continue;
+                    }
+                    index++;
+                }
+                if (depth > 0) return -1;
                 continue;
             }
 
+            // Nested single-braces handling { ... }
             if (stv == "}" && c == '{')
             {
-                int next = st.IndexOf('}', index + 1);
-                if (next == -1) return -1;
-                index = next + 1;
+                int depth = 1;
+                index++;
+                while (index < stLen && depth > 0)
+                {
+                    char inner = span[index];
+                    if (quote != '\0' && inner == quote)
+                    {
+                        if (index + 1 < stLen && span[index + 1] == quote)
+                        {
+                            index += 2;
+                            continue;
+                        }
+                        int nextQuote = st.IndexOf(quote, index + 1);
+                        if (nextQuote == -1) return -1;
+                        index = nextQuote + 1;
+                        continue;
+                    }
+                    if (inner == '{') depth++;
+                    else if (inner == '}') depth--;
+                    index++;
+                }
+                if (depth > 0) return -1;
                 continue;
             }
 

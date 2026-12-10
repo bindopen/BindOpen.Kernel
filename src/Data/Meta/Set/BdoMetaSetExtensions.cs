@@ -366,40 +366,46 @@ public static partial class BdoMetaSetExtensions
     /// <returns>The formated string.</returns>
     public static string FormatFromTokens(this string pattern, IBdoMetaSet metaSet, char quote = '\'')
     {
-        if (string.IsNullOrEmpty(pattern)) return pattern;
+        if (string.IsNullOrEmpty(pattern) || metaSet == null || metaSet.Count == 0)
+            return pattern;
 
-        var st = pattern;
-        if (metaSet?.Count > 0)
+        var sb = new System.Text.StringBuilder(pattern.Length);
+        int cursor = 0;
+
+        while (cursor < pattern.Length)
         {
-            int i = 0;
-            string tokenName;
-
-            while (i > -1)
+            int i = pattern.IndexOfNextString("{{", cursor);
+            if (i < 0)
             {
-                i = st.IndexOfNextString("{{", i);
-
-                if (i > -1)
-                {
-                    int j = st.IndexOfNextString("}}", i + 2, quote: quote);
-
-                    if (j > -1)
-                    {
-                        tokenName = st.ToSubstring(i + 2, j - 1);
-
-                        var meta = metaSet[tokenName];
-                        if (meta != null)
-                        {
-                            var newSt = meta.GetData<string>();
-                            st = st[0..i] + newSt + st[(j + 2)..^0];
-                            j -= (tokenName.Length - (newSt?.Length ?? 0) + 3);
-                        }
-                    }
-                    i = j + 1;
-                }
+                sb.Append(pattern, cursor, pattern.Length - cursor);
+                break;
             }
+
+            int j = pattern.IndexOfNextString("}}", i + 2, quote: quote);
+            if (j < 0)
+            {
+                sb.Append(pattern, cursor, pattern.Length - cursor);
+                break;
+            }
+
+            sb.Append(pattern, cursor, i - cursor);
+
+            string tokenName = pattern.ToSubstring(i + 2, j - 1);
+            var meta = metaSet[tokenName];
+
+            if (meta != null)
+            {
+                sb.Append(meta.GetData<string>());
+            }
+            else
+            {
+                sb.Append(pattern, i, j + 2 - i);
+            }
+
+            cursor = j + 2;
         }
 
-        return st;
+        return sb.ToString();
     }
 
 }

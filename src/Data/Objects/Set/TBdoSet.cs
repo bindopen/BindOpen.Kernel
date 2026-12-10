@@ -270,11 +270,12 @@ public partial class TBdoSet<T> : BdoObject, IBdoSet<T>
     /// 
     /// </summary>
     public virtual TChild Descendant<TChild>(
-        params object[] tokens)
-        where TChild : IReferenced
+            params object[] tokens)
+            where TChild : IReferenced
     {
-        var token = tokens?.FirstOrDefault();
+        if (tokens == null || tokens.Length == 0) return default;
 
+        var token = tokens[0];
         object child = default;
 
         if (token is string key)
@@ -286,15 +287,20 @@ public partial class TBdoSet<T> : BdoObject, IBdoSet<T>
             child = this[index];
         }
 
-        if (tokens?.Length == 1) return child.As<TChild>();
+        if (tokens.Length == 1) return child.As<TChild>();
+
+        var remainingTokens = tokens.Skip(1).ToArray();
 
         if (child is IBdoSet childSet)
         {
-            tokens = tokens?.Skip(1).ToArray();
-            return childSet.Descendant<TChild>(tokens);
+            return childSet.Descendant<TChild>(remainingTokens);
         }
-        else
-            return default;
+        else if (child is IBdoDetailed detailed && detailed.Detail != null)
+        {
+            return detailed.Detail.Descendant<TChild>(remainingTokens);
+        }
+
+        return default;
     }
 
     /// <summary>

@@ -115,7 +115,12 @@ public class BdoConfiguration : BdoMetaSet, IBdoConfiguration
         var child = BdoData.NewConfig<Q>();
         updater?.Invoke(child);
 
-        child.WithParent<IBdoConfiguration, IBdoConfiguration>(this);
+        if (child != null)
+        {
+            child.WithParent<IBdoConfiguration, IBdoConfiguration>(this);
+            _children ??= BdoData.NewItemSet<IBdoConfiguration>();
+            _children.Insert(child);
+        }
 
         return child;
     }
@@ -127,7 +132,17 @@ public class BdoConfiguration : BdoMetaSet, IBdoConfiguration
     /// <param name="isRecursive">Specifies whether to remove the children recursively.</param>
     public void RemoveChildren(Predicate<IBdoConfiguration> filter = null, bool isRecursive = false)
     {
-        _children?.Remove(filter);
+        if (_children == null) return;
+
+        _children.Remove(filter);
+
+        if (isRecursive)
+        {
+            foreach (var child in _children)
+            {
+                child?.RemoveChildren(filter, true);
+            }
+        }
     }
 
     /// <summary>

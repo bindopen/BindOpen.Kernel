@@ -54,8 +54,8 @@ public class BdoScriptwordTests_Fluid
         var interpreter = ScopingTestData.Scope.Interpreter;
 
         // 2. Set up a node set (parent) containing two children (toto and titi)
-        var set = BdoData.NewObject().Add(("toto", 123), ("titi", 125));
-        var meta = set[0]; // 'this' will be 'toto'
+        var obj = BdoData.NewObject().Add(("toto", 123), ("titi", 125));
+        var meta = obj.Detail[0]; // 'this' will be 'toto'
 
         var metaSet = BdoData.NewSet((BdoData.__VarName_This, meta));
 
@@ -79,9 +79,8 @@ public class BdoScriptwordTests_Fluid
         var interpreter = ScopingTestData.Scope.Interpreter;
 
         // 2. Valid hierarchy test
-        var set = BdoData.NewObject()
-            .Add(("toto", 123), ("titi", 125));
-        var meta = set[0];
+        var obj = BdoData.NewObject().Add(("toto", 123), ("titi", 125));
+        var meta = obj.Detail[0];
 
         var varSet = BdoData.NewSet((BdoData.__VarName_This, meta));
 

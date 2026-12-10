@@ -89,11 +89,15 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
     public Q InsertChild<Q>(Action<Q> updater) where Q : IBdoCondition, new()
     {
         var child = BdoData.New(updater);
-        child.WithParent<IBdoCondition, IBdoCompositeCondition>(this);
+        if (child != null)
+        {
+            child.WithParent<IBdoCondition, IBdoCompositeCondition>(this);
+            _children ??= new TBdoSet<IBdoCondition>();
+            _children.Insert(child);
+        }
 
         return child;
     }
-
     /// <summary>
     /// Removes the children of this composite condition.
     /// </summary>
@@ -101,6 +105,19 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
     /// <param name="isRecursive">Whether to remove the children recursively.</param>
     public void RemoveChildren(Predicate<IBdoCondition> filter = null, bool isRecursive = false)
     {
-        _children?.Remove(filter);
+        if (_children == null) return;
+
+        _children.Remove(filter);
+
+        if (isRecursive)
+        {
+            foreach (var child in _children)
+            {
+                if (child is IBdoCompositeCondition compositeChild)
+                {
+                    compositeChild.RemoveChildren(filter, true);
+                }
+            }
+        }
     }
 }

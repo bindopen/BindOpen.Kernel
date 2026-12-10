@@ -69,7 +69,7 @@ var config = BdoData.NewConfig(
         "test-config",
         BdoData.NewScalar("comment", DataValueTypes.Text, "Sunny day"),
         BdoData.NewScalar("temperature", DataValueTypes.Integer, 25, 26, 26),
-        BdoData.NewScalar("date", DataValueTypes.Date, DateTime.Now),
+        BdoData.NewScalar("date", DataValueTypes.Date, DateTime.UTCNow),
         BdoData.NewNode(
             "subscriber"
             BdoData.NewScalar("name", DataValueTypes.Text, "Ernest E."),

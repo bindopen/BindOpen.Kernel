@@ -62,18 +62,36 @@ public static partial class BdoEntityExtensions
     /// Creates the instance of the specified definition.
     /// </summary>
     /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="log">The log to consider.</param>
+    /// <param name="config">The configuration to consider.</param>
     /// <param name="varSet">The variable element set to use.</param>
-    /// <typeparam name="T">The connector class to return.</typeparam>
+    /// <param name="log">The log to consider.</param>
     /// <returns>Returns the created connector.</returns>
     public static IBdoEntity CreateEntity(
         this IBdoScope scope,
-        IBdoMetaSet meta,
+        IBdoConfiguration config,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var entity = scope.CreateEntity(meta?.DataType, meta, varSet, log);
+        var entity = scope.CreateEntity(config?.DataType, config, varSet, log);
+
+        return entity;
+    }
+
+    /// <summary>
+    /// Creates the instance of the specified definition.
+    /// </summary>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="meta">The meta object to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <returns>Returns the created connector.</returns>
+    public static IBdoEntity CreateEntity(
+        this IBdoScope scope,
+        IBdoMetaObject meta,
+        IBdoMetaSet varSet = null,
+        IBdoLog log = null)
+    {
+        var entity = scope.CreateEntity(meta?.DataType, meta?.Detail, varSet, log);
 
         return entity;
     }

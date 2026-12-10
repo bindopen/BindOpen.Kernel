@@ -8,7 +8,7 @@ namespace BindOpen.Data.Assemblies;
 /// <summary>
 /// This class represents a data element schema.
 /// </summary>
-public class BdoDataType : BdoClassReference, IBdoDataType
+public class BdoDataType : BdoClassReference, IBdoDataType, IEquatable<BdoDataType>
 {
     /// <summary>
     /// The value type of this instance.
@@ -56,7 +56,7 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     /// Indicates whether this data type has been specified.
     /// </summary>
     /// <returns>True if this data type has been specified; otherwise, false.</returns>
-    public override bool IsSpecified() => base.IsSpecified() || DefinitionUniqueName !=null;
+    public override bool IsSpecified() => base.IsSpecified() || DefinitionUniqueName != null;
 
     /// <summary>
     /// Resolves and returns the actual .NET type of this data type.
@@ -79,9 +79,7 @@ public class BdoDataType : BdoClassReference, IBdoDataType
         }
         else
         {
-            var type = base.GetRuntimeType(scope);
-
-            return type;
+            return base.GetRuntimeType(scope, log);
         }
 
         return null;
@@ -107,7 +105,7 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     /// <returns>The value type of the specified data type.</returns>
     public static explicit operator DataValueTypes(BdoDataType dataType)
     {
-        return dataType.ValueType;
+        return dataType?.ValueType ?? DataValueTypes.Any;
     }
 
     /// <summary>
@@ -121,37 +119,39 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     }
 
     /// <summary>
-    /// Determines whether two data types are equal.
+    /// Determines whether two data types are structurally equal.
     /// </summary>
     /// <param name="left">The first data type.</param>
     /// <param name="right">The second data type.</param>
     /// <returns>True if the data types are equal; otherwise, false.</returns>
     public static bool operator ==(BdoDataType left, BdoDataType right)
     {
-        var leftValueType = left?.ValueType ?? DataValueTypes.Any;
-        var rightValueType = right?.ValueType ?? DataValueTypes.Any;
+        if (left is null || right is null)
+        {
+            return ReferenceEquals(left, right);
+        }
 
-        return
-            left is not null && right is not null
-            && (
-                leftValueType == DataValueTypes.Any
-                || rightValueType == DataValueTypes.Any
-                || leftValueType == DataValueTypes.Entity
-                || leftValueType == DataValueTypes.Object
-                || leftValueType == right.ValueType
-            )
-            && (
-                (
-                    left?.DefinitionUniqueName != null
-                    && left.DefinitionUniqueName?.BdoKeyEquals(right.DefinitionUniqueName) == true
-                    && left.AssemblyVersion == right.AssemblyVersion
-                )
-                ||
-                (
-                    left?.DefinitionUniqueName == null
-                    && (BdoClassReference)left == (BdoClassReference)right
-                )
-            );
+        if (ReferenceEquals(left, right))
+        {
+            return true;
+        }
+
+        if (left.ValueType != right.ValueType)
+        {
+            return false;
+        }
+
+        bool hasLeftDef = left.DefinitionUniqueName != null;
+        bool hasRightDef = right.DefinitionUniqueName != null;
+
+        if (hasLeftDef || hasRightDef)
+        {
+            return hasLeftDef && hasRightDef
+                && left.DefinitionUniqueName.BdoKeyEquals(right.DefinitionUniqueName)
+                && Equals(left.AssemblyVersion, right.AssemblyVersion);
+        }
+
+        return (BdoClassReference)left == (BdoClassReference)right;
     }
 
     /// <summary>
@@ -166,48 +166,25 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     }
 
     /// <summary>
-    /// Determines whether a data type is equal to a value type.
+    /// Determines whether a data type has the specified fundamental value type.
     /// </summary>
     /// <param name="left">The data type.</param>
     /// <param name="valueType">The value type.</param>
-    /// <returns>True if the data type is equal to the value type; otherwise, false.</returns>
+    /// <returns>True if the data type matches the value type; otherwise, false.</returns>
     public static bool operator ==(BdoDataType left, DataValueTypes valueType)
     {
-        return left.ValueType == DataValueTypes.Any
-            || left.ValueType == valueType;
+        return left is not null && left.ValueType == valueType;
     }
 
     /// <summary>
-    /// Determines whether a data type is not equal to a value type.
+    /// Determines whether a data type does not have the specified fundamental value type.
     /// </summary>
     /// <param name="left">The data type.</param>
     /// <param name="valueType">The value type.</param>
-    /// <returns>True if the data type is not equal to the value type; otherwise, false.</returns>
+    /// <returns>True if the data type does not match the value type; otherwise, false.</returns>
     public static bool operator !=(BdoDataType left, DataValueTypes valueType)
     {
         return !(left == valueType);
-    }
-
-    /// <summary>
-    /// Determines whether a data type is equal to a runtime type.
-    /// </summary>
-    /// <param name="left">The data type.</param>
-    /// <param name="type">The runtime type.</param>
-    /// <returns>True if the data type is equal to the runtime type; otherwise, false.</returns>
-    public static bool operator ==(BdoDataType left, Type type)
-    {
-        return left == BdoData.NewDataType(type);
-    }
-
-    /// <summary>
-    /// Determines whether a data type is not equal to a runtime type.
-    /// </summary>
-    /// <param name="left">The data type.</param>
-    /// <param name="type">The runtime type.</param>
-    /// <returns>True if the data type is not equal to the runtime type; otherwise, false.</returns>
-    public static bool operator !=(BdoDataType left, Type type)
-    {
-        return !(left == type);
     }
 
     /// <summary>
@@ -218,7 +195,7 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     /// <returns>True if the data types are compatible; otherwise, false.</returns>
     public static bool operator >=(BdoDataType left, BdoDataType right)
     {
-        return left.IsCompatibleWithType(right);
+        return left is not null && left.IsCompatibleWithType(right);
     }
 
     /// <summary>
@@ -229,7 +206,7 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     /// <returns>True if the data types are compatible; otherwise, false.</returns>
     public static bool operator <=(BdoDataType left, BdoDataType right)
     {
-        return right.IsCompatibleWithType(left);
+        return right is not null && right.IsCompatibleWithType(left);
     }
 
     /// <summary>
@@ -240,7 +217,7 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     /// <returns>True if the types are compatible; otherwise, false.</returns>
     public static bool operator <=(BdoDataType left, Type right)
     {
-        return left <= BdoData.NewDataType(right);
+        return right != null && left <= BdoData.NewDataType(right);
     }
 
     /// <summary>
@@ -251,7 +228,7 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     /// <returns>True if the types are compatible; otherwise, false.</returns>
     public static bool operator >=(BdoDataType left, Type right)
     {
-        return left >= BdoData.NewDataType(right);
+        return left is not null && right != null && left >= BdoData.NewDataType(right);
     }
 
     /// <summary>
@@ -307,6 +284,16 @@ public class BdoDataType : BdoClassReference, IBdoDataType
     }
 
     /// <summary>
+    /// Determines whether this data type is equal to another <see cref="BdoDataType"/>.
+    /// </summary>
+    /// <param name="other">The data type to compare with.</param>
+    /// <returns>True if the data types are equal; otherwise, false.</returns>
+    public bool Equals(BdoDataType other)
+    {
+        return this == other;
+    }
+
+    /// <summary>
     /// Determines whether this data type is equal to the specified object.
     /// </summary>
     /// <param name="obj">The object to compare to.</param>
@@ -323,18 +310,30 @@ public class BdoDataType : BdoClassReference, IBdoDataType
         }
         else if (obj is Type type)
         {
-            return this == type;
+            return this == BdoData.NewDataType(type);
         }
 
         return false;
     }
 
     /// <summary>
-    /// Returns the hash code for this data type.
+    /// Returns the hash code for this data type, consistent with structural equality.
     /// </summary>
     /// <returns>A 32-bit signed integer hash code.</returns>
     public override int GetHashCode()
     {
-        return (ValueType + "_" + ToString())?.GetHashCode() ?? 0;
+        if (DefinitionUniqueName != null)
+        {
+            return HashCode.Combine(
+                ValueType,
+                DefinitionUniqueName.ToUpperInvariant(),
+                AssemblyVersion);
+        }
+
+        return HashCode.Combine(
+            ValueType,
+            AssemblyName?.ToUpperInvariant(),
+            AssemblyVersion,
+            ClassName?.ToUpperInvariant());
     }
 }

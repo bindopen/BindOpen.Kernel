@@ -66,20 +66,22 @@ public abstract class TBdoMetaWrapper<TDetail> : BdoObject, ITBdoMetaWrapper<TDe
         return Detail?.GetData(name, Scope);
     }
 
-    /// <summary>
-    /// Gets the specified value.
-    /// </summary>
-    /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
-    /// <param name="detail">The detail parameter.</param>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="propertyName">The calling property name to consider.</param>
     public void UpdateDetail(
-        IBdoMetaSet detail = null,
-        bool onlyMetaAttributes = true)
+            IBdoMetaSet detail = null,
+            bool onlyMetaAttributes = true)
     {
         Detail ??= new TDetail();
 
-        detail ??= BdoData.NewSet(this.ToMeta(null, onlyMetaAttributes, false)?.ToArray());
+        if (detail == null)
+        {
+            var meta = this.ToMeta(null, onlyMetaAttributes, false);
+            var items = meta is IBdoMetaObject metaObj
+                ? metaObj.Detail?.ToArray()
+                : meta?.ToArray();
+
+            detail = BdoData.NewSet(items);
+        }
+
         Detail.Update(detail);
     }
 

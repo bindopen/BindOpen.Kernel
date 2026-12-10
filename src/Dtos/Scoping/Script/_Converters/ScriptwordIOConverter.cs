@@ -47,7 +47,7 @@ public static class ScriptwordIOConverter
         dto.DefinitionUniqueName = poco?.DataType?.DefinitionUniqueName;
         dto.Index = poco.Index;
         dto.Identifier = poco.Identifier;
-        dto.MetaItems = poco.Items?.Select(q => q.ToDto()).ToList();
+        dto.MetaItems = poco.Detail?.Select(q => q.ToDto()).ToList();
         dto.Name = poco.Name;
         dto.Reference = poco.Reference.ToDto();
         dto.Schema = poco.Schema.ToDto();
@@ -67,7 +67,7 @@ public static class ScriptwordIOConverter
     {
         if (dto == null) return null;
 
-        BdoScriptword poco = [];
+        BdoScriptword poco = new();
         poco.UpdateFromDto(dto);
 
         return poco;

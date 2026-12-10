@@ -98,7 +98,7 @@ public static class BdoFunctionExtensions
         else
         {
             var parentDataType = word?.Parent == null ? null : BdoData.NewDataType(word?.Parent?.GetData()?.GetType());
-            definition = scope.GetFunctionDefinition(word?.Name, word, parentDataType, log);
+            definition = scope.GetFunctionDefinition(word?.Name, word.Detail, parentDataType, log);
         }
 
         object result = null;
@@ -114,7 +114,7 @@ public static class BdoFunctionExtensions
         }
         else
         {
-            result = scope.CallFunction(definition, word, varSet, log);
+            result = scope.CallFunction(definition, word.Detail, varSet, log);
         }
 
         return result;

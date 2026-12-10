@@ -1,7 +1,9 @@
 ﻿using BindOpen.Data.Helpers;
 using BindOpen.Data.Objects;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+
 namespace BindOpen.Data;
 
 /// <summary>
@@ -10,19 +12,19 @@ namespace BindOpen.Data;
 public class BdoMerger : BdoObject, IBdoMerger
 {
     /// <summary>
-    /// Instantiates a new instance of the StringSet class.
+    /// Instantiates a new instance of the <see cref="BdoMerger"/> class.
     /// </summary>
     public BdoMerger()
     {
     }
 
     /// <summary>
-    /// 
+    /// Gets the key identifying this instance.
     /// </summary>
     public string Key() => Identifier;
 
     /// <summary>
-    /// 
+    /// Gets or sets the unique identifier of this instance.
     /// </summary>
     public string Identifier { get; set; }
 
@@ -41,7 +43,6 @@ public class BdoMerger : BdoObject, IBdoMerger
     /// <summary>
     /// Gets the values allowed by this instance.
     /// </summary>
-    /// <param name="allValues">All the values to consider.</param>
     /// <returns>Returns all the values allowed by this instance.</returns>
     public IList<string> ToList()
     {
@@ -49,9 +50,8 @@ public class BdoMerger : BdoObject, IBdoMerger
     }
 
     /// <summary>
-    /// Gets the values allowed by this instance.
+    /// Gets the values allowed by this instance as an array.
     /// </summary>
-    /// <param name="allValues">All the values to consider.</param>
     /// <returns>Returns all the values allowed by this instance.</returns>
     public string[] ToArray()
     {
@@ -62,22 +62,27 @@ public class BdoMerger : BdoObject, IBdoMerger
     /// Indicates whether the value is allowed by this instance.
     /// </summary>
     /// <param name="value">The value to validate.</param>
-    /// <param name="allValues">All the values to consider.</param>
-    /// <returns>Returns True if the specified is validated by this instance.</returns>
+    /// <returns>Returns <see langword="true"/> if the specified value is allowed by this instance; otherwise, <see langword="false"/>.</returns>
     public bool Contains(string value)
     {
         return new List<string>().Contains(value, this);
     }
 
     /// <summary>
-    /// Repairs this instance.
+    /// Repairs and deduplicates this instance against a reference list of values.
     /// </summary>
     /// <param name="allValues">All the values to consider.</param>
     public void UpdateFromAll(List<string> allValues = null)
     {
-        AddedValues = AddedValues?.Where(p => !allValues.Any(q => p.BdoKeyEquals(q)))?.Distinct().ToList();
+        AddedValues = AddedValues?
+            .Where(p => allValues?.Any(q => p.BdoKeyEquals(q)) != true)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
 
-        RemovedValues = RemovedValues?.Where(p => !allValues.Any(q => p.BdoKeyEquals(q)))?.Distinct().ToList();
+        RemovedValues = RemovedValues?
+            .Where(p => allValues?.Any(q => p.BdoKeyEquals(q)) != true)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
     }
 
     /// <summary>
@@ -88,8 +93,9 @@ public class BdoMerger : BdoObject, IBdoMerger
     {
         var obj = new BdoMerger()
         {
-            AddedValues = [.. AddedValues],
-            RemovedValues = [.. RemovedValues],
+            Identifier = Identifier,
+            AddedValues = AddedValues != null ? [.. AddedValues] : null,
+            RemovedValues = RemovedValues != null ? [.. RemovedValues] : null,
         };
 
         return obj;

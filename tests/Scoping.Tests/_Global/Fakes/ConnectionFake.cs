@@ -80,7 +80,7 @@ public class ConnectionFake : BdoConnection, ITBdoConnection<EntityFake>
             .Select(q =>
             {
                 // Use the faker to generate a meta-object
-                var meta = BdoEntityFaker.NewMetaObject()
+                var meta = BdoEntityFaker.NewConfig()
                     .WithGroupId(paramSet?.GetData<string>(nameof(BdoSchema.GroupId)));
 
                 // Instantiate the typed entity via the Scope

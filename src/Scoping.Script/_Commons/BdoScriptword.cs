@@ -98,10 +98,15 @@ public class BdoScriptword : BdoMetaObject, IBdoScriptword
     /// <returns>Returns the new item that has been added.
     /// Returns null if the new item is null or else its name is null.</returns>
     /// <remarks>The new item must have a name.</remarks>
-    public override IBdoMetaData Insert(IBdoMetaData item)
+    public IBdoMetaData Insert(IBdoMetaData item)
     {
-        _propertySet ??= BdoData.NewSet();
-        _propertySet.Insert(item);
+        Detail ??= BdoData.NewSet();
+        Detail.Insert(item);
+
+        if (item != null)
+        {
+            item.Parent = this;
+        }
 
         return item;
     }
@@ -159,7 +164,7 @@ public class BdoScriptword : BdoMetaObject, IBdoScriptword
         switch (TokenKind)
         {
             case ScriptTokenKinds.Function:
-                var args = string.Join(", ", this.Select(p =>
+                var args = Detail == null ? "" : string.Join(", ", Detail.Select(p =>
                 {
                     if (p is BdoScriptword sw) return sw.ToString(false, null);
                     var val = p?.GetData()?.ToString() ?? string.Empty;

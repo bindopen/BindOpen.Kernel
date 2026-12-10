@@ -80,25 +80,27 @@ public static class FileHelper
     /// <returns>Returns the path.</returns>
     public static string GetAppRootFolderPath()
     {
-        string currentFolderPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+        string baseDir = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        string currentFolderPath = baseDir;
         string rootFolderPath = null;
 
         while (string.IsNullOrEmpty(rootFolderPath) && !string.IsNullOrEmpty(currentFolderPath))
         {
-            currentFolderPath = Path.GetDirectoryName(currentFolderPath);
             if (string.Equals(Path.GetFileName(currentFolderPath), "bin", StringComparison.OrdinalIgnoreCase))
             {
-                rootFolderPath = currentFolderPath = Path.GetDirectoryName(currentFolderPath);
+                rootFolderPath = Path.GetDirectoryName(currentFolderPath);
+                break;
             }
+            currentFolderPath = Path.GetDirectoryName(currentFolderPath);
         }
+
         if (string.IsNullOrEmpty(rootFolderPath))
         {
-            rootFolderPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            rootFolderPath = baseDir;
         }
 
         return rootFolderPath?.EndingWith(Path.DirectorySeparatorChar.ToString()).ToPath();
     }
-
 
     /// <summary>
     /// Delete the files that are older than the specified day number.
@@ -131,7 +133,7 @@ public static class FileHelper
         try
         {
             string[] files = Directory.GetFiles(folderPath, fileFormat);
-            var threshold = DateTime.Now.AddDays(-expirationDayNumber);
+            var threshold = DateTime.UtcNow.AddDays(-expirationDayNumber);
             foreach (string file in files)
             {
                 try
@@ -140,7 +142,7 @@ public static class FileHelper
                     if (!fileInfo.Exists)
                         continue;
 
-                    if (fileInfo.LastAccessTime < threshold)
+                    if (fileInfo.LastWriteTimeUtc < threshold)
                     {
                         fileInfo.Delete();
                         deleted++;

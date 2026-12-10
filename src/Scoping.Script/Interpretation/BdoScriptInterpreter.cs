@@ -184,9 +184,9 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
             }
 
             // 3. Parameter Evaluation
-            if (currentWord.TokenKind == ScriptTokenKinds.Function)
+            if (currentWord.TokenKind == ScriptTokenKinds.Function && currentWord.Detail != null)
             {
-                foreach (var paramValue in currentWord)
+                foreach (var paramValue in currentWord.Detail)
                 {
                     if (paramValue is IBdoScriptword wordParam)
                     {

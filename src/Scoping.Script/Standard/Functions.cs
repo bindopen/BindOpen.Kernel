@@ -1,4 +1,5 @@
-﻿using BindOpen.Data.Meta;
+﻿using BindOpen.Data;
+using BindOpen.Data.Meta;
 
 namespace BindOpen.Scoping.Script.Standard;
 
@@ -29,11 +30,15 @@ public static class Functions
     /// <param name="tokens">The path tokens (names or indexes) identifying the descendant.</param>
     /// <returns>Returns the found <see cref="IBdoMetaData"/>; otherwise, null.</returns>
     [BdoFunction("descendant")]
-    public static IBdoMetaData BdoDescendant(
-        this IBdoMetaSet set,
+    public static IBdoMetaData Descendant(
+        this IBdoMetaData meta,
         params object[] tokens)
     {
-        return set?.Descendant<IBdoMetaData>(tokens);
+        if (meta is IBdoMetaSet metaSet)
+            return metaSet.Descendant<IBdoMetaData>(tokens);
+        if (meta is IBdoMetaObject metaObject)
+            return metaObject.Descendant<IBdoMetaData>(tokens);
+        return null;
     }
 
     /// <summary>
@@ -43,11 +48,14 @@ public static class Functions
     /// <param name="tokens">The path tokens identifying the potential descendant.</param>
     /// <returns>Returns <c>true</c> if the descendant exists; otherwise, <c>false</c>.</returns>
     [BdoFunction("has")]
-    public static bool BdoHas(
-        this IBdoMetaSet set,
-        params object[] tokens)
+    public static bool Has(
+        this IBdoMetaData meta,
+        string key = null)
     {
-        // Existence check by attempting to find the descendant
-        return set?.Descendant<IBdoMetaData>(tokens) != null;
+        if (meta is IBdoMetaSet metaSet)
+            return metaSet.Has(key);
+        if (meta is IBdoMetaObject metaObject)
+            return metaObject.Has(key);
+        return false;
     }
 }

@@ -43,7 +43,7 @@
     var config = NewConfig("test-config",
         ("comment", "Sunny day"),
         ("temperature", new[] { 25, 26, 26 }), // Array = Multi-scalar
-        ("date", DateTime.Now),
+        ("date", DateTime.UTCNow),
         NewNode("subscriber",
             ("name", "Ernest E."),
             ("code", 1560)
@@ -55,7 +55,7 @@
     var config = NewConfig("test-config", new {
         comment = "Sunny day",
         temperature = new[] { 25, 26, 26 },
-        date = DateTime.Now,
+        date = DateTime.UTCNow,
         subscriber = NewNode(new {
             name = "Ernest E.",
             code = 1560
@@ -66,7 +66,7 @@
     ```csharp
     var config = NewConfig("test-config")
         .With("comment:Sunny day", "temperature:25,26,26")
-        .With("date:" + DateTime.Now)
+        .With("date:" + DateTime.UTCNow)
         .WithNode("subscriber", "name:Ernest E.", "code:1560");
     ```
 

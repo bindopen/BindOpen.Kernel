@@ -1,16 +1,30 @@
 ﻿using BindOpen.Data.Helpers;
 using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
+using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Reflection;
+
 namespace BindOpen.Data.Meta.Reflection;
 
 /// <summary>
-/// 
+/// Provides reflection-based extension methods for building and updating metadata trees from CLR objects.
 /// </summary>
 public static partial class BdoMetaDataExtensions
 {
+    private sealed record TreePropertyInfo(
+        string PropertyName,
+        Type PropertyType,
+        bool HasMetaAttribute,
+        bool HasSchemaChanges,
+        BdoSchema SchemaTemplate,
+        Func<object, object> Getter);
+
+    private static readonly ConcurrentDictionary<Type, TreePropertyInfo[]> TreePropertiesCache = new();
+
     /// <summary>
     /// Updates the meta data tree of all the items of the specified set.
     /// </summary>
@@ -53,17 +67,14 @@ public static partial class BdoMetaDataExtensions
     }
 
     /// <summary>
-    /// 
+    /// Populates or updates the child metadata tree of <paramref name="meta"/> from its underlying CLR object.
     /// </summary>
-    /// <returns></returns>
     public static T UpdateTree<T>(
         this T meta,
         bool onlyMetaAttributes = false,
         bool includeNullValues = true)
         where T : IBdoMetaData
     {
-        List<IBdoMetaData> list;
-
         var obj = meta?.Reference == null ? meta.GetData() : null;
 
         if (obj != null)
@@ -72,75 +83,116 @@ public static partial class BdoMetaDataExtensions
 
             if (meta is IBdoMetaObject metaObject)
             {
-                list = [];
+                var list = new List<IBdoMetaData>();
 
                 if (!type.IsScalar() && !type.IsList()
-                    && !type.IsAssignableFrom(typeof(IBdoObjectNotMetable)))
+                    && !typeof(IBdoObjectNotMetable).IsAssignableFrom(type))
                 {
-                    foreach (var propInfo in type.GetProperties())
+                    var properties = GetTreeProperties(type);
+
+                    foreach (var prop in properties)
                     {
-                        var hasMetaAttribute = propInfo.GetCustomAttributes<BdoPropertyAttribute>().Any();
-                        if (hasMetaAttribute || !onlyMetaAttributes)
+                        if (onlyMetaAttributes && !prop.HasMetaAttribute)
+                            continue;
+
+                        object propValue = prop.Getter(obj);
+
+                        IBdoMetaData subMeta = metaObject[prop.PropertyName];
+                        if (subMeta != null)
                         {
-                            var schema = BdoData.NewSchema();
-                            var change = schema.UpdateFrom<BdoPropertyAttribute>(propInfo);
-
-                            var propName = schema.Name ?? propInfo.Name;
-                            schema.Name = null;
-                            object propValue = propInfo.GetValue(obj);
-
-                            IBdoMetaData subMeta = metaObject[propName];
-                            if (subMeta != null)
+                            subMeta.WithData(propValue);
+                            subMeta.UpdateTree(onlyMetaAttributes, includeNullValues);
+                        }
+                        else
+                        {
+                            subMeta = propValue.ToMeta(prop.PropertyType, prop.PropertyName, onlyMetaAttributes, includeNullValues);
+                            if (prop.HasSchemaChanges && subMeta != null)
                             {
-                                subMeta.WithData(propValue);
-                                subMeta.UpdateTree(onlyMetaAttributes, includeNullValues);
+                                subMeta.WithSchema(prop.SchemaTemplate.Clone<BdoSchema>());
                             }
-                            else
-                            {
-                                subMeta = propValue.ToMeta(propInfo.PropertyType, propName, onlyMetaAttributes, includeNullValues);
-                                if (change)
-                                {
-                                    subMeta?.WithSchema(schema);
-                                }
-                            }
+                        }
 
+                        if (subMeta != null)
+                        {
                             list.Add(subMeta);
                         }
                     }
                 }
 
-                metaObject.AddItems(list?.ToArray());
+                metaObject.AddItems([.. list]);
             }
             else if (type.IsList() && meta is IBdoMetaSet metaSet)
             {
-                list = [];
-
+                var list = new List<IBdoMetaData>();
                 var objList = obj.ToObjectList();
 
                 int i = 0;
                 foreach (var subObj in objList)
                 {
-                    var propName = metaSet?[i]?.Name;
-
-                    IBdoMetaData subMeta = metaSet?[i];
-                    if (subMeta != null)
+                    var existing = metaSet?[i];
+                    if (existing != null)
                     {
-                        subMeta.WithData(subObj);
-                        subMeta.UpdateTree(onlyMetaAttributes, includeNullValues);
+                        existing.WithData(subObj);
+                        existing.UpdateTree(onlyMetaAttributes, includeNullValues);
+                        list.Add(existing);
                     }
                     else
                     {
-                        subMeta = subObj.ToMeta(propName, onlyMetaAttributes, includeNullValues);
+                        var subMeta = subObj.ToMeta(null, onlyMetaAttributes, includeNullValues);
+                        if (subMeta != null)
+                        {
+                            list.Add(subMeta);
+                        }
                     }
 
-                    list.Add(subMeta);
                     i++;
                 }
 
-                metaSet.AddItems(list?.ToArray());
+                metaSet.AddItems([.. list]);
             }
         }
 
         return meta;
+    }
+
+    private static TreePropertyInfo[] GetTreeProperties(Type targetType)
+        => TreePropertiesCache.GetOrAdd(targetType, static type =>
+        {
+            var props = type.GetProperties(BindingFlags.Instance | BindingFlags.Public);
+            var list = new List<TreePropertyInfo>(props.Length);
+
+            foreach (var propInfo in props)
+            {
+                if (!propInfo.CanRead || propInfo.GetIndexParameters().Length > 0)
+                    continue;
+
+                var hasMetaAttribute = propInfo.GetCustomAttributes<BdoPropertyAttribute>(inherit: true).Any();
+
+                var schema = BdoData.NewSchema();
+                var hasSchemaChanges = schema.UpdateFrom<BdoPropertyAttribute>(propInfo);
+
+                var propName = schema.Name ?? propInfo.Name;
+                schema.Name = null;
+
+                list.Add(new TreePropertyInfo(
+                    PropertyName: propName,
+                    PropertyType: propInfo.PropertyType,
+                    HasMetaAttribute: hasMetaAttribute,
+                    HasSchemaChanges: hasSchemaChanges,
+                    SchemaTemplate: hasSchemaChanges ? schema : null,
+                    Getter: CompileGetter(type, propInfo)));
+            }
+
+            return [.. list];
+        });
+
+    private static Func<object, object> CompileGetter(Type targetType, PropertyInfo propInfo)
+    {
+        var instanceParam = Expression.Parameter(typeof(object), "instance");
+        var typedInstance = Expression.Convert(instanceParam, targetType);
+        var propertyAccess = Expression.Property(typedInstance, propInfo);
+        var boxedResult = Expression.Convert(propertyAccess, typeof(object));
+
+        return Expression.Lambda<Func<object, object>>(boxedResult, instanceParam).Compile();
     }
 }

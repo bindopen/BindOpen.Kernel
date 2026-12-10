@@ -55,34 +55,35 @@ public static class IBdoConditionExtensions
     /// <param name="metaSet">The variable element set used to evaluate.</param>
     /// <returns>True if this instance is true.</returns>
     private static bool Evaluate(
-        this IBdoScriptInterpreter interpreter,
-        IBdoCompositeCondition condition,
-        IBdoMetaSet varSet = null,
-        IBdoLog log = null)
+            this IBdoScriptInterpreter interpreter,
+            IBdoCompositeCondition condition,
+            IBdoMetaSet varSet = null,
+            IBdoLog log = null)
     {
-        if (condition == null) return false;
+        if (condition?._Children == null) return false;
 
-        var b = true;
-        foreach (var subCondition in condition._Children)
+        switch (condition.CompositionKind)
         {
-            var value = interpreter.Evaluate(subCondition, varSet, log);
+            case BdoCompositeConditionKind.And:
+                foreach (var subCondition in condition._Children)
+                {
+                    if (!interpreter.Evaluate(subCondition, varSet, log))
+                        return false;
+                }
+                return true;
 
-            switch (condition.CompositionKind)
-            {
-                case BdoCompositeConditionKind.And:
-                    b &= value;
-                    break;
-                case BdoCompositeConditionKind.Or:
-                    b |= value;
-                    break;
-                default:
-                    break;
-            }
+            case BdoCompositeConditionKind.Or:
+                foreach (var subCondition in condition._Children)
+                {
+                    if (interpreter.Evaluate(subCondition, varSet, log))
+                        return true;
+                }
+                return false;
+
+            default:
+                return false;
         }
-
-        return b;
     }
-
     /// <summary>
     /// Evaluates this instance.
     /// </summary>

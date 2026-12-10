@@ -1,32 +1,35 @@
 ﻿using BindOpen.Data.Assemblies;
-using BindOpen.Data.Helpers;
-using BindOpen.Data.Meta;
 using BindOpen.Data.Meta.Reflection;
-using BindOpen.Data.Objects;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
+using BindOpen.Logging;
+
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// This class represents a catalog el that is an el whose els are carriers.
+/// Represents a BindOpen metadata object encapsulating a typed CLR instance
+/// and a set of property metadata elements.
 /// </summary>
-public partial class BdoMetaObject : BdoMetaData, IBdoMetaObject
+public class BdoMetaObject : BdoMetaData, IBdoMetaObject
 {
+    private bool _isDisposed;
+
     /// <summary>
-    /// Initializes a new instance of the BdoMetaObject class.
+    /// Gets or sets the metadata set representing the properties of this object.
+    /// </summary>
+    public IBdoMetaSet Detail { get; set; } = BdoData.NewSet();
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="BdoMetaObject"/> class.
     /// </summary>
     public BdoMetaObject() : this(null)
     {
     }
 
     /// <summary>
-    /// Initializes a new instance of the BdoMetaObject class.
+    /// Initializes a new instance of the <see cref="BdoMetaObject"/> class.
     /// </summary>
-    /// <param name="namePreffix">The namePreffix parameter.</param>
-    /// <param name="name">The name to consider.</param>
-    /// <param name="id">The ID to consider.</param>
+    /// <param name="name">The name of the metadata object.</param>
+    /// <param name="namePreffix">The prefix used when generating a default name.</param>
+    /// <param name="id">The unique identifier of the metadata object.</param>
     public BdoMetaObject(
         string name = null,
         string namePreffix = "object_",
@@ -37,319 +40,142 @@ public partial class BdoMetaObject : BdoMetaData, IBdoMetaObject
     }
 
     /// <summary>
-    /// Synchronizes the underlying CLR object data with the metadata object's child items.
+    /// Gets or sets the property metadata with the specified key.
     /// </summary>
-    /// <remarks>
-    /// If underlying object data is present, its properties are projected into the meta-object's items.
-    /// Otherwise, if a valid <see cref="BindOpen.Data.Assemblies.IBdoDataTyped.DataType"/> class reference is defined, a new CLR
-    /// instance is instantiated and hydrated from the existing meta items.
-    /// </remarks>
+    /// <param name="key">The key of the property metadata.</param>
+    /// <returns>The matching metadata element, or <see langword="null"/> if not found.</returns>
+    public IBdoMetaData this[string key]
+    {
+        get => Detail?[key];
+        set
+        {
+            if (value == null)
+            {
+                Detail?.Remove(key);
+                return;
+            }
+
+            Detail ??= BdoData.NewSet();
+            value.Parent = this;
+            Detail.Insert(value.WithName(key));
+        }
+    }
+
+    /// <summary>
+    /// Synchronizes the underlying CLR object data with the metadata object's property items.
+    /// </summary>
+    /// <returns><see langword="true"/> if the object instance was created and hydrated; otherwise, <see langword="false"/>.</returns>
     public bool UpdateObjectData()
     {
         if (DataType?.IsSpecified() == true)
         {
-            var dataType = DataType.GetRuntimeType();
+            var dataType = DataType.GetRuntimeType(Scope);
 
             var obj = AssemblyHelper.CreateInstance(dataType);
             if (obj != null)
             {
-                obj.UpdateFromMeta(this);
+                obj.UpdateFromMeta(Detail, scope: Scope);
                 SetData(obj);
+                return true;
             }
-
-            return true;
         }
 
         return false;
     }
 
     /// <summary>
-    /// Returns the element with the specified name.
+    /// Updates this instance and its <see cref="Detail"/> set from the specified item.
     /// </summary>
-    IReferenced IBdoSet.this[string key] => Get(key);
-
-    /// <summary>
-    /// The items of this instance.
-    /// </summary>
-    protected IBdoMetaSet _propertySet;
-
-    // Items ----------------------------
-
-    /// <summary>
-    /// Returns a text node representing this instance.
-    /// </summary>
-    /// <returns></returns>
-    public override string ToString()
+    public override void Update(
+        object item,
+        string[] areas = null,
+        UpdateModes[] updateModes = null,
+        IBdoLog log = null)
     {
-        return "";
+        base.Update(item, areas, updateModes, log);
+
+        if (item is IBdoMetaObject metaObj && metaObj.Detail != null)
+        {
+            Detail ??= BdoData.NewSet();
+            Detail.Update(metaObj.Detail, areas, updateModes, log);
+        }
+        else if (item is IBdoMetaSet metaSet)
+        {
+            Detail ??= BdoData.NewSet();
+            Detail.Update(metaSet, areas, updateModes, log);
+        }
+
+        if (Detail != null)
+        {
+            foreach (var prop in Detail)
+            {
+                if (prop != null)
+                {
+                    prop.Parent = this;
+                }
+            }
+        }
     }
 
     /// <summary>
-    /// Clones this instance and its property set.
+    /// Returns a string representation of this instance.
     /// </summary>
-    /// <remarks>
-    /// The underlying property set is deep-cloned so that the resulting clone is
-    /// fully independent of this instance.
-    /// </remarks>
-    /// <returns>Returns a cloned instance.</returns>
+    /// <returns>An empty string.</returns>
+    public override string ToString() => string.Empty;
+
+    /// <summary>
+    /// Creates a deep copy of this instance and its <see cref="Detail"/> set.
+    /// </summary>
+    /// <returns>A cloned <see cref="BdoMetaObject"/> instance.</returns>
     public override object Clone()
     {
         var el = base.Clone() as BdoMetaObject;
 
         if (el != null)
         {
-            el._propertySet = _propertySet?.Clone() as IBdoMetaSet;
+            el.Detail = Detail?.Clone() as IBdoMetaSet;
+            if (el.Detail != null)
+            {
+                foreach (var prop in el.Detail)
+                {
+                    if (prop != null)
+                    {
+                        prop.Parent = el;
+                    }
+                }
+            }
         }
 
         return el;
     }
 
     /// <summary>
-    /// Returns the number of items.
-    /// </summary>
-    public List<IBdoMetaData> Items
-        => _propertySet?.Items;
-
-    /// <summary>
-    /// Returns the el with the specified indexed.
-    /// </summary>
-    public IBdoMetaData this[int index]
-        => _propertySet?.Get(index);
-
-    /// <summary>
-    /// Returns the element with the specified name.
-    /// </summary>
-    IReferenced IBdoSet.this[int index] => Get(index);
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="key"></param>
-    /// <returns></returns>
-    public IBdoMetaData this[string key]
-        => _propertySet?.Get(key);
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="alternateName">The alternateName parameter.</param>
-    /// <param name="key"></param>
-    /// <returns></returns>
-    public IBdoMetaData this[string key, string alternateName]
-        => _propertySet?.Get(key, alternateName);
-
-    /// <summary>
-    /// Returns the number of items.
-    /// </summary>
-    public int Count
-        => _propertySet?.Count ?? 0;
-
-    /// <summary>
-    /// Inserts the specified item into this instance.
-    /// </summary>
-    /// <param name="item">The item to insert.</param>
-    /// <returns>Returns the inserted item.</returns>
-    public virtual IBdoMetaData Insert(IBdoMetaData item)
-    {
-        _propertySet ??= BdoData.NewSet();
-        _propertySet.Insert(item);
-
-        item?.Parent = this;
-
-        return item;
-    }
-
-    /// <summary>
-    /// Removes all the items of this instance.
+    /// Clears the data, reference, and all property metadata items of this instance.
     /// </summary>
     public override void Clear()
     {
-        //base.Clear();
-        _propertySet ??= BdoData.NewSet();
-        _propertySet.Clear();
+        base.Clear();
+        Detail?.Clear();
     }
 
     /// <summary>
-    /// Adds the specified items to this instance.
+    /// Releases the managed resources used by this instance.
     /// </summary>
-    /// <param name="items">The items to add.</param>
-    /// <returns>Returns this instance.</returns>
-    public IBdoMetaSet Add(
-        params IBdoMetaData[] items)
+    /// <param name="isDisposing"><see langword="true"/> when called from <see cref="System.IDisposable.Dispose"/>.</param>
+    protected override void Dispose(bool isDisposing)
     {
-        (this as IBdoSet<IBdoMetaData>).AddItems(items);
-        return this;
-    }
-
-    /// <summary>
-    /// Removes the item with the specified name.
-    /// </summary>
-    /// <param name="keys">The keys of the item to remove.</param>
-    public int Remove(params string[] keys)
-    {
-        return _propertySet?.Remove(keys) ?? 0;
-    }
-
-    /// <summary>
-    /// Removes the items of this instance matching the specified filter.
-    /// </summary>
-    /// <param name="filter">The filter used to select the items to remove.</param>
-    /// <returns>Returns the number of items removed.</returns>
-    public int Remove(Predicate<IBdoMetaData> filter)
-    {
-        return _propertySet?.Remove(filter) ?? 0;
-    }
-
-    /// <summary>
-    /// Specifies whether this instance contains the item with the specified key.
-    /// </summary>
-    /// <param name="key">The key to consider.</param>
-    /// <returns>Returns true if the item is found, otherwise false.</returns>
-    public bool Has(string key = null)
-        => _propertySet?.Has(key) ?? false;
-
-    /// <summary>
-    /// Returns the specified item of this instance.
-    /// </summary>
-    /// <param name="key">The key to consider.</param>
-    /// <returns>Returns the item of this instance.</returns>
-    public virtual IBdoMetaData Get(string key)
-        => _propertySet?.Get(key);
-
-    /// <summary>
-    /// Returns the specified item of this instance.
-    /// </summary>
-    /// <param name="alternateName">The alternateName parameter.</param>
-    /// <param name="key">The key to consider.</param>
-    /// <returns>Returns the item of this instance.</returns>
-    public virtual IBdoMetaData Get(string key, string alternateName = null)
-        => _propertySet?.Get(key, alternateName);
-
-    /// <summary>
-    /// Returns the specified item of this instance.
-    /// </summary>
-    /// <param name="index">The index parameter.</param>
-    /// <param name="key">The key to consider.</param>
-    /// <returns>Returns the item of this instance.</returns>
-    public IBdoMetaData Get(int index = 0)
-        => _propertySet?.Get(index);
-
-    /// <summary>
-    /// Returns the specified item of this instance.
-    /// </summary>
-    /// <param name="key">The key to consider.</param>
-    /// <returns>Returns the item of this instance.</returns>
-    public virtual Q Get<Q>(string key)
-        where Q : IBdoMetaData
-    {
-        if (_propertySet != null)
+        if (_isDisposed)
         {
-            return _propertySet.Get<Q>(key);
+            return;
         }
 
-        return default;
+        if (isDisposing)
+        {
+            Detail?.Dispose();
+            Detail = null;
+        }
+
+        _isDisposed = true;
+        base.Dispose(isDisposing);
     }
-
-    /// <summary>
-    /// Returns the specified item of this instance.
-    /// </summary>
-    /// <param name="alternateName">The alternateName parameter.</param>
-    /// <param name="key">The key to consider.</param>
-    /// <returns>Returns the item of this instance.</returns>
-    public virtual Q Get<Q>(string key, string alternateName = null)
-        where Q : IBdoMetaData
-    {
-        if (_propertySet != null)
-        {
-            return _propertySet.Get<Q>(key, alternateName);
-        }
-
-        return default;
-    }
-
-    /// <summary>
-    /// Returns the specified item of this instance.
-    /// </summary>
-    /// <param name="index">The index to consider.</param>
-    /// <returns>Returns the item of this instance.</returns>
-    public virtual Q Get<Q>(int index = 0)
-        where Q : IBdoMetaData
-    {
-        if (_propertySet != null)
-        {
-            return _propertySet.Get<Q>(index);
-        }
-
-        return default;
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <returns></returns>
-    public IBdoMetaData[] ToArray()
-        => _propertySet?.ToArray();
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <returns></returns>
-    public IList<IBdoMetaData> ToList()
-        => _propertySet?.ToList();
-
-    /// <summary>
-    /// 
-    /// </summary>        
-    public virtual TChild Descendant<TChild>(
-        params object[] tokens)
-        where TChild : IReferenced
-    {
-        var token = tokens?.FirstOrDefault();
-
-        object child = default;
-
-        if (token is string key)
-        {
-            if (key?.StartsWith(':') == true)
-            {
-                object tokenInt = key.ToSubstring(1).ToObject(DataValueTypes.Integer);
-                if (tokenInt is int index)
-                {
-                    child = this[index];
-                }
-            }
-            else
-            {
-                child = this[key];
-            }
-        }
-        else if (token is int index)
-        {
-            child = this[index];
-        }
-
-        if (tokens?.Length == 1) return child.As<TChild>();
-
-        if (child is IBdoSet childSet)
-        {
-            tokens = tokens?.Skip(1).ToArray();
-            return childSet.Descendant<TChild>(tokens);
-        }
-        else
-            return default;
-    }
-
-    /// <summary>
-    /// Indicates the enumerator of this instance.
-    /// </summary>
-    /// <returns>Returns the enumerator of this instance.</returns>
-    public IEnumerator<IBdoMetaData> GetEnumerator()
-        => _propertySet?.GetEnumerator() ?? Enumerable.Empty<IBdoMetaData>().GetEnumerator();
-
-    /// <summary>
-    /// Indicates the enumerator of this instance.
-    /// </summary>
-    /// <returns>Returns the enumerator of this instance.</returns>
-    IEnumerator IEnumerable.GetEnumerator()
-        => _propertySet?.GetEnumerator() ?? Enumerable.Empty<IBdoMetaData>().GetEnumerator();
 }

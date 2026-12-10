@@ -21,7 +21,7 @@ public static class ScriptWordDefinitionFake
     public static object Fun_Func1(IBdoScriptDomain domain)
     {
         // Accessing the first argument (index 0) from the scriptword itself
-        return domain?.Scriptword?.GetData<string>(0);
+        return domain?.Scriptword?.Detail?.GetData<string>(0);
     }
 
     /// <summary>
@@ -50,8 +50,8 @@ public static class ScriptWordDefinitionFake
         CreationDate = "2022-06-24")]
     public static object Fun_Func2b(IBdoScriptDomain domain)
     {
-        string value1 = domain?.Scriptword?.GetData<string>(0);
-        string value2 = domain?.Scriptword?.GetData<string>(1);
+        string value1 = domain?.Scriptword?.Detail?.GetData<string>(0);
+        string value2 = domain?.Scriptword?.Detail?.GetData<string>(1);
 
         return value1?.Equals(value2, StringComparison.OrdinalIgnoreCase) ?? false;
     }
@@ -75,7 +75,7 @@ public static class ScriptWordDefinitionFake
     [BdoFunction]
     public static object Fun_Func4(IBdoScriptDomain domain)
     {
-        string value = domain?.Scriptword?.GetData<string>(0);
+        string value = domain?.Scriptword?.Detail?.GetData<string>(0);
         // Accesses the result or data of the word this function is attached to
         string parentValue = domain?.Scriptword?.Parent?.GetData<string>();
 

@@ -2,13 +2,14 @@
 using BindOpen.Logging;
 using BindOpen.Scoping;
 using System.Linq;
+
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// This class represents a scalar meta that is an meta whose items are scalars.
+/// This class represents a scalar meta that is a meta whose items are scalars.
 /// </summary>
 /// <remarks>
-/// Initializes a new instance of the ScalarElement class.
+/// Initializes a new instance of the <see cref="BdoMetaScalar"/> class.
 /// </remarks>
 /// <param name="name">The name to consider.</param>
 /// <param name="id">The ID to consider.</param>
@@ -16,7 +17,7 @@ public class BdoMetaScalar(string name = null, string id = null) : BdoMetaData(n
     IBdoMetaScalar
 {
     /// <summary>
-    /// Initializes a new instance of the ScalarElement class.
+    /// Initializes a new instance of the <see cref="BdoMetaScalar"/> class.
     /// </summary>
     public BdoMetaScalar() : this(null)
     {
@@ -25,12 +26,12 @@ public class BdoMetaScalar(string name = null, string id = null) : BdoMetaData(n
     // Items ----------------------------
 
     /// <summary>
-    /// Returns a text node representing this instance.
+    /// Returns a text representation of this instance.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>The formatted string value, or empty if no data is set.</returns>
     public override string ToString()
     {
-        return _data.ToBdoString(DataType.ValueType);
+        return _data.ToBdoString(DataType?.ValueType ?? DataValueTypes.Any) ?? string.Empty;
     }
 
     // Data ----------------------------
@@ -48,17 +49,16 @@ public class BdoMetaScalar(string name = null, string id = null) : BdoMetaData(n
         IBdoLog log = null)
     {
         var list = GetDataList(scope, varSet, log);
-        return list.Count;
+        return list?.Count ?? 0;
     }
 
     /// <summary>
-    /// Returns the item TItem of this instance.
+    /// Returns the item of type <typeparamref name="Q"/> of this instance.
     /// </summary>
+    /// <param name="scope">The scope to consider.</param>
     /// <param name="varSet">The variable set used for rule evaluation.</param>
     /// <param name="log">The log to populate.</param>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="metaSet">The variable meta set to use.</param>
-    /// <returns>Returns the items of this instance.</returns>
+    /// <returns>Returns the first item of this instance.</returns>
     public override Q GetData<Q>(
         IBdoScope scope = null,
         IBdoMetaSet varSet = null,
@@ -87,12 +87,11 @@ public class BdoMetaScalar(string name = null, string id = null) : BdoMetaData(n
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var obj = GetData<object>(index, scope, varSet, log); ;
-        return obj;
+        return GetData<object>(index, scope, varSet, log);
     }
 
     /// <summary>
-    /// Returns the item Q of this instance at the specified index.
+    /// Returns the item of type <typeparamref name="Q"/> of this instance at the specified index.
     /// </summary>
     /// <param name="index">The index to consider.</param>
     /// <param name="scope">The scope to consider.</param>
@@ -105,8 +104,7 @@ public class BdoMetaScalar(string name = null, string id = null) : BdoMetaData(n
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var list = GetDataList<Q>(scope, varSet, log); ;
-        var obj = list.GetAt(index);
-        return obj;
+        var list = GetDataList<Q>(scope, varSet, log);
+        return list.GetAt(index);
     }
 }

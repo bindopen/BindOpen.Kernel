@@ -190,7 +190,7 @@ public class BdoScriptwordTests_Evaluation
         Assert.Multiple(() =>
         {
             Assert.That(scriptword.Name, Is.EqualTo(_scriptwordA.Name).IgnoreCase, "Parser failed to find the correct root function name.");
-            Assert.That(scriptword.Count, Is.EqualTo(_scriptwordA.Count), "Parser found an incorrect number of arguments.");
+            Assert.That(scriptword.Detail.Count, Is.EqualTo(_scriptwordA.Detail.Count), "Parser found an incorrect number of arguments.");
         });
     }
 }

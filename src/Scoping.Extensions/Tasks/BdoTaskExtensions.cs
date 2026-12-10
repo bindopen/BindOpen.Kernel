@@ -64,18 +64,36 @@ public static partial class BdoTaskExtensions
     /// Creates the instance of the specified definition.
     /// </summary>
     /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
+    /// <param name="config">The configuration to consider.</param>
     /// <param name="log">The log to consider.</param>
     /// <param name="varSet">The variable element set to use.</param>
-    /// <typeparam name="T">The connector class to return.</typeparam>
     /// <returns>Returns the created connector.</returns>
     public static IBdoTask CreateTask(
         this IBdoScope scope,
-        IBdoMetaSet meta,
+        IBdoConfiguration config,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var task = scope.CreateTask(meta?.DataType, meta, varSet, log);
+        var task = scope.CreateTask(config?.DataType, config, varSet, log);
+
+        return task;
+    }
+
+    /// <summary>
+    /// Creates the instance of the specified definition.
+    /// </summary>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="meta">The meta object to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
+    /// <returns>Returns the created connector.</returns>
+    public static IBdoTask CreateTask(
+        this IBdoScope scope,
+        IBdoMetaObject meta,
+        IBdoMetaSet varSet = null,
+        IBdoLog log = null)
+    {
+        var task = scope.CreateTask(meta?.DataType, meta?.Detail, varSet, log);
 
         return task;
     }

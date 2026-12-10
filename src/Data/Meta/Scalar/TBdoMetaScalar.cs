@@ -1,14 +1,14 @@
-﻿using BindOpen.Data.Meta;
-using BindOpen.Data.Helpers;
+﻿using BindOpen.Data.Helpers;
 using BindOpen.Logging;
 using BindOpen.Scoping;
+
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// This class represents a scalar meta that is an meta whose items are scalars.
+/// This class represents a strongly-typed scalar metadata element.
 /// </summary>
 /// <remarks>
-/// Initializes a new instance of the TBdoMetaScalar class.
+/// Initializes a new instance of the <see cref="TBdoMetaScalar{TItem}"/> class.
 /// </remarks>
 /// <param name="name">The name to consider.</param>
 /// <param name="id">The ID to consider.</param>
@@ -16,7 +16,7 @@ public class TBdoMetaScalar<TItem>(string name = null, string id = null) : BdoMe
     ITBdoMetaScalar<TItem>
 {
     /// <summary>
-    /// Initializes a new instance of the TBdoMetaScalar class.
+    /// Initializes a new instance of the <see cref="TBdoMetaScalar{TItem}"/> class.
     /// </summary>
     public TBdoMetaScalar() : this(null)
     {
@@ -25,12 +25,12 @@ public class TBdoMetaScalar<TItem>(string name = null, string id = null) : BdoMe
     // Items ----------------------------
 
     /// <summary>
-    /// Returns a text node representing this instance.
+    /// Returns a text representation of this instance.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>The formatted string value.</returns>
     public override string ToString()
     {
-        return _data.ToBdoString(DataType.ValueType);
+        return _data.ToBdoString(DataType?.ValueType ?? DataValueTypes.Any) ?? string.Empty;
     }
 
     // Data ----------------------------
@@ -45,7 +45,7 @@ public class TBdoMetaScalar<TItem>(string name = null, string id = null) : BdoMe
     }
 
     /// <summary>
-    /// Returns the item TItem of this instance.
+    /// Returns the item of type <typeparamref name="TItem"/> of this instance.
     /// </summary>
     /// <param name="scope">The scope to consider.</param>
     /// <param name="varSet">The variable element set to use.</param>
@@ -60,7 +60,7 @@ public class TBdoMetaScalar<TItem>(string name = null, string id = null) : BdoMe
     }
 
     /// <summary>
-    /// Returns the item TItem at the specified index of this instance.
+    /// Returns the item of type <typeparamref name="TItem"/> at the specified index of this instance.
     /// </summary>
     /// <param name="index">The index to consider.</param>
     /// <param name="scope">The scope to consider.</param>
@@ -82,7 +82,6 @@ public class TBdoMetaScalar<TItem>(string name = null, string id = null) : BdoMe
     /// <returns>Returns a cloned instance.</returns>
     public override object Clone()
     {
-        var scalarElement = base.Clone().As<BdoMetaScalar>();
-        return scalarElement;
+        return base.Clone().As<TBdoMetaScalar<TItem>>();
     }
 }

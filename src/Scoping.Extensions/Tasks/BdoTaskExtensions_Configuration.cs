@@ -117,7 +117,7 @@ public static class BdoTaskExtensions_Configuration
     public static T WithProperties<T>(
         this T obj,
         params IBdoMetaData[] props)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         if (obj != null)
         {
@@ -135,7 +135,7 @@ public static class BdoTaskExtensions_Configuration
     public static T WithProperties<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.WithProperties(pairs?.Select(q => BdoData.NewMeta(q.Key, q.Value)).ToArray());
 
@@ -150,7 +150,7 @@ public static class BdoTaskExtensions_Configuration
     public static T WithProperties<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.WithProperties(pairs?.Select(q => BdoData.NewMeta(q.Name, q.Value)).ToArray());
 
@@ -165,7 +165,7 @@ public static class BdoTaskExtensions_Configuration
     public static T WithProperties<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.WithProperties(pairs?.Select(q => BdoData.NewMeta(q.Name, q.ValueType, q.Value)).ToArray());
 
@@ -182,7 +182,7 @@ public static class BdoTaskExtensions_Configuration
     public static T AddProperties<T>(
         this T obj,
         params IBdoMetaData[] props)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         if (obj != null)
         {
@@ -201,7 +201,7 @@ public static class BdoTaskExtensions_Configuration
     public static T AddProperties<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.AddProperties(pairs?.Select(q => BdoData.NewMeta(q.Key, q.Value)).ToArray());
 
@@ -216,7 +216,7 @@ public static class BdoTaskExtensions_Configuration
     public static T AddProperties<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.AddProperties(pairs?.Select(q => BdoData.NewMeta(q.Name, q.Value)).ToArray());
 
@@ -231,7 +231,7 @@ public static class BdoTaskExtensions_Configuration
     public static T AddProperties<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.AddProperties(pairs?.Select(q => BdoData.NewMeta(q.Name, q.ValueType, q.Value)).ToArray());
 
@@ -250,7 +250,7 @@ public static class BdoTaskExtensions_Configuration
     public static T WithInputs<T>(
         this T obj,
         params IBdoMetaData[] inputs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         if (obj != null)
         {
@@ -268,7 +268,7 @@ public static class BdoTaskExtensions_Configuration
     public static T WithInputs<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.WithInputs(pairs?.Select(q => BdoData.NewMeta(q.Key, q.Value)).ToArray());
 
@@ -283,7 +283,7 @@ public static class BdoTaskExtensions_Configuration
     public static T WithInputs<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.WithInputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.Value)).ToArray());
 
@@ -298,7 +298,7 @@ public static class BdoTaskExtensions_Configuration
     public static T WithInputs<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.WithInputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.ValueType, q.Value)).ToArray());
 
@@ -315,7 +315,7 @@ public static class BdoTaskExtensions_Configuration
     public static T AddInputs<T>(
         this T obj,
         params IBdoMetaData[] inputs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         if (obj != null)
         {
@@ -334,7 +334,7 @@ public static class BdoTaskExtensions_Configuration
     public static T AddInputs<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.AddInputs(pairs?.Select(q => BdoData.NewMeta(q.Key, q.Value)).ToArray());
 
@@ -349,7 +349,7 @@ public static class BdoTaskExtensions_Configuration
     public static T AddInputs<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.AddInputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.Value)).ToArray());
 
@@ -364,7 +364,7 @@ public static class BdoTaskExtensions_Configuration
     public static T AddInputs<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.AddInputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.ValueType, q.Value)).ToArray());
 
@@ -383,7 +383,7 @@ public static class BdoTaskExtensions_Configuration
     public static T WithOutputs<T>(
         this T obj,
         params IBdoMetaData[] outputs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         if (obj != null)
         {
@@ -401,7 +401,7 @@ public static class BdoTaskExtensions_Configuration
     public static T WithOutputs<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.WithOutputs(pairs?.Select(q => BdoData.NewMeta(q.Key, q.Value)).ToArray());
 
@@ -416,7 +416,7 @@ public static class BdoTaskExtensions_Configuration
     public static T WithOutputs<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.WithOutputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.Value)).ToArray());
 
@@ -431,7 +431,7 @@ public static class BdoTaskExtensions_Configuration
     public static T WithOutputs<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.WithOutputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.ValueType, q.Value)).ToArray());
 
@@ -448,7 +448,7 @@ public static class BdoTaskExtensions_Configuration
     public static T AddOutputs<T>(
         this T obj,
         params IBdoMetaData[] outputs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         if (obj != null)
         {
@@ -466,7 +466,7 @@ public static class BdoTaskExtensions_Configuration
     public static T AddOutputs<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.AddOutputs(pairs?.Select(q => BdoData.NewMeta(q.Key, q.Value)).ToArray());
 
@@ -481,7 +481,7 @@ public static class BdoTaskExtensions_Configuration
     public static T AddOutputs<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.AddOutputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.Value)).ToArray());
 
@@ -496,7 +496,7 @@ public static class BdoTaskExtensions_Configuration
     public static T AddOutputs<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         obj?.AddOutputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.ValueType, q.Value)).ToArray());
 

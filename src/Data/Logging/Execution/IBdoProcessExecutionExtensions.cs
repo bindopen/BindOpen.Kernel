@@ -208,7 +208,7 @@ public static class IBdoProcessExecutionExtensions
         where T : IBdoProcessExecution
     {
         execution
-            .WithStartDate(DateTime.Now)
+            .WithStartDate(DateTime.UtcNow)
             .WithRestartDate(null)
             .WithEndDate(null)
             .WithState(ProcessExecutionState.Pending)
@@ -224,7 +224,7 @@ public static class IBdoProcessExecutionExtensions
         where T : IBdoProcessExecution
     {
         execution
-            .WithRestartDate(DateTime.Now)
+            .WithRestartDate(DateTime.UtcNow)
             .WithEndDate(null)
             .WithState(ProcessExecutionState.Pending)
             .WithStatus(ProcessExecutionStatus.Processing)
@@ -274,7 +274,7 @@ public static class IBdoProcessExecutionExtensions
         if (!ProcessExecutionState.Ended.ToStatuses().Contains(status)) return;
 
         execution
-            .WithEndDate(DateTime.Now)
+            .WithEndDate(DateTime.UtcNow)
             .WithState(ProcessExecutionState.Ended)
             .WithStatus(status);
     }

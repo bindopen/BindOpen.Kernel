@@ -60,7 +60,7 @@ public static partial class BdoData
         bool asClone = false)
     {
         return string.IsNullOrEmpty(name) ?
-            (namePreffix ?? string.Empty) + DateTime.Now.Ticks.ToString() :
+            (namePreffix ?? string.Empty) + DateTime.UtcNow.Ticks.ToString() :
             (asClone ? "copy_" : "") + name;
     }
 

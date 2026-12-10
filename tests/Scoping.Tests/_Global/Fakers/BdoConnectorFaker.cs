@@ -29,22 +29,21 @@ public static class BdoConnectorFaker
     }
 
     /// <summary>
-    /// Creates a new BdoMetaObject initialized with connector data.
+    /// Creates a new configuration.
     /// </summary>
     /// <param name="data">The dynamic data to use. If null, new data is generated.</param>
     /// <returns>An IBdoMetaObject configured for a test connector.</returns>
-    public static IBdoMetaObject NewMetaObject(dynamic data = null)
+    public static IBdoConfiguration NewConfig(dynamic data = null)
     {
         data ??= NewData();
 
         // Create the meta-object and assign the connector extension ID
-        var config = BdoMetaSetExtensions.Add(
-BdoData.NewObject()
-            .WithDataType(BdoExtensionKinds.Connector, "scoping.tests$testConnector")
-, BdoData.NewScalar("host", data.host as string),
+        var set = BdoData.NewConfig(
+            BdoData.NewScalar("host", data.host as string),
                 BdoData.NewScalar("port", data.port as int?),
-                BdoData.NewScalar("isSslEnabled", data.isSslEnabled as bool?));
+                BdoData.NewScalar("isSslEnabled", data.isSslEnabled as bool?))
+            .WithDataType(BdoExtensionKinds.Connector, "scoping.tests$testConnector");
 
-        return config;
+        return set;
     }
 }

@@ -29,7 +29,7 @@ public class BdoDatasourceTests
         var f = new Faker();
 
         // Simulate a connector configuration (e.g., SMTP or Database)
-        _metaSet = BdoMetaSetExtensions.Add(
+        _metaSet = BdoData.NewSet(
             BdoData.NewObject("testA")
                 .WithId()
                 .WithDataType(BdoExtensionKinds.Connector, "bindopen.tests$testConnector"),

@@ -134,11 +134,11 @@ public class BdoScopingMetaWrapperTests
         obj.UpdateDetail(
             BdoData.NewConfig(
                 BdoData.NewScalar("testList", "monthA"),
-                BdoMetaSetExtensions.Add(
-                    BdoData.NewObject("entityFake"),
-                    BdoData.NewScalar("stringValue", "_string"),
-                    BdoData.NewScalar("intValue", 1500),
-                    BdoData.NewScalar("enumValue", AccessibilityLevels.Restricted)
+                BdoData.NewObject("entityFake")
+                    .AddItems(
+                        BdoData.NewScalar("stringValue", "_string"),
+                        BdoData.NewScalar("intValue", 1500),
+                        BdoData.NewScalar("enumValue", AccessibilityLevels.Restricted)
                 )));
 
         obj.UpdateProperties();
@@ -159,12 +159,12 @@ public class BdoScopingMetaWrapperTests
         obj.UpdateDetail(
             BdoData.NewConfig(
                 BdoData.NewScalar("testListA", "monthA"),
-                BdoMetaSetExtensions.Add(
-                    BdoData.NewObject("entityFake"),
-                    BdoData.NewScalar("stringValue", "_string"),
-                    BdoData.NewScalar("intValue", 1500),
-                    BdoData.NewScalar("enumValue", AccessibilityLevels.Restricted)
-                )));
+                BdoData.NewObject("entityFake")
+                    .Add(
+                        BdoData.NewScalar("stringValue", "_string"),
+                        BdoData.NewScalar("intValue", 1500),
+                        BdoData.NewScalar("enumValue", AccessibilityLevels.Restricted)
+                    )));
 
         obj.UpdateProperties();
         Assert.That(obj?.SubEnumValue, Is.EqualTo(AccessibilityLevels.Restricted));

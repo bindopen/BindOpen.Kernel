@@ -63,18 +63,36 @@ public static partial class BdoConnectorExtensions
     /// Creates the instance of the specified definition.
     /// </summary>
     /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="log">The log to consider.</param>
+    /// <param name="config">The configuration to consider.</param>
     /// <param name="varSet">The variable element set to use.</param>
-    /// <typeparam name="T">The connector class to return.</typeparam>
+    /// <param name="log">The log to consider.</param>
     /// <returns>Returns the created connector.</returns>
     public static IBdoConnector CreateConnector(
         this IBdoScope scope,
-        IBdoMetaSet meta,
+        IBdoConfiguration config,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var connector = scope.CreateConnector(meta?.DataType, meta, varSet, log);
+        var connector = scope.CreateConnector(config?.DataType, config, varSet, log);
+
+        return connector;
+    }
+
+    /// <summary>
+    /// Creates the instance of the specified definition.
+    /// </summary>
+    /// <param name="scope">The scope to consider.</param>
+    /// <param name="meta">The meta object to consider.</param>
+    /// <param name="varSet">The variable element set to use.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <returns>Returns the created connector.</returns>
+    public static IBdoConnector CreateConnector(
+        this IBdoScope scope,
+        IBdoMetaObject meta,
+        IBdoMetaSet varSet = null,
+        IBdoLog log = null)
+    {
+        var connector = scope.CreateConnector(meta?.DataType, meta?.Detail, varSet, log);
 
         return connector;
     }
@@ -173,7 +191,7 @@ public static partial class BdoConnectorExtensions
     /// <returns>Returns True if the connector has been opened. False otherwise.</returns>
     public static T Open<T>(
         this IBdoScope scope,
-        IBdoMetaSet meta,
+        IBdoMetaObject meta,
         IBdoLog log = null)
         where T : class, IBdoConnection
     {

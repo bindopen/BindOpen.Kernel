@@ -74,8 +74,8 @@ public class BdoConnectorTests
     [Test]
     public void CreateConnectorTest_FromMetaSet()
     {
-        IBdoMetaObject meta = BdoConnectorFaker.NewMetaObject(_testData);
-        _connector1 = ScopingTestData.Scope.CreateConnector<ConnectorFake>(meta);
+        IBdoMetaSet set = BdoConnectorFaker.NewConfig(_testData);
+        _connector1 = ScopingTestData.Scope.CreateConnector<ConnectorFake>(set);
 
         AssertFake(_connector1);
     }
@@ -87,8 +87,8 @@ public class BdoConnectorTests
     [Test]
     public void CreateConnectorTest_FromConfig()
     {
-        IBdoMetaObject meta = BdoConnectorFaker.NewMetaObject(_testData);
-        _connector2 = ScopingTestData.Scope.CreateConnector(meta) as ConnectorFake;
+        IBdoConfiguration config = BdoConnectorFaker.NewConfig(_testData);
+        _connector2 = ScopingTestData.Scope.CreateConnector(config) as ConnectorFake;
 
         AssertFake(_connector2);
     }
