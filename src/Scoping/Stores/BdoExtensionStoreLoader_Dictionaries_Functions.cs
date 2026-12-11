@@ -1,16 +1,18 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Schema;
 using BindOpen.Logging;
 using BindOpen.Scoping.Functions;
 using BindOpen.Scoping.Script;
+using BindOpen.Scoping.Stores;
 using System;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Stores;
 
 /// <summary>
 /// This partial class handles the discovery and delegate creation for script functions within assemblies.

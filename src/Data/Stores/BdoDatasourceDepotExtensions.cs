@@ -1,4 +1,4 @@
-﻿using BindOpen.Data.Objects;
+﻿using BindOpen.Data.Fluent;
 using BindOpen.Logging;
 using BindOpen.Scoping;
 using System;

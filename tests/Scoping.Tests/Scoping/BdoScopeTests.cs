@@ -1,5 +1,7 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Meta;
 using BindOpen.Data.Stores;
+using BindOpen.Scoping.Stores;
 using NUnit.Framework;
 
 namespace BindOpen.Scoping;
@@ -58,8 +60,8 @@ public class BdoScopeTests
 
         // 1. Add host references to the DataStore.
         // The store should handle duplicates gracefully if the key and object match.
-        _scope.DataStore.Add(("$host", this));
-        _scope.DataStore.Add("$host", this);
+        _scope.DataStore.AddItems(("$host", this));
+        _scope.DataStore.AddItems("$host", this);
 
         Assert.That(_scope.DataStore.Count, Is.EqualTo(1), "DataStore failed to handle duplicate host entries correctly.");
     }

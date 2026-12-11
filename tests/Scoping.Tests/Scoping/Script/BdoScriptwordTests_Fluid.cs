@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Scoping.Script;
 using NUnit.Framework;
@@ -89,7 +90,7 @@ public class BdoScriptwordTests_Fluid
 
         // 3. Broken hierarchy test (Parent is null)
         BdoMetaData meta1 = ("toto", 123); // No parent assigned
-        varSet.Add(BdoData.__VarName_This, meta1);
+        varSet.AddItems(BdoData.__VarName_This, meta1);
 
         result = interpreter.Evaluate<int?>(exp, varSet);
 

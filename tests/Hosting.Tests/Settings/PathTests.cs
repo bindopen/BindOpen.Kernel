@@ -1,4 +1,4 @@
-﻿using BindOpen.Data.Helpers;
+﻿using BindOpen.Data.Objects;
 using BindOpen.Logging;
 using NUnit.Framework;
 using System.IO;

@@ -1,6 +1,8 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Meta;
+using BindOpen.Data.Schema;
 using BindOpen.Scoping.Entities;
+using BindOpen.Scoping.Functions;
 using System;
 using System.ComponentModel;
 

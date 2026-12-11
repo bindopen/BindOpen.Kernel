@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Assemblies;
+using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;

@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
+using BindOpen.Scoping.Functions;
 using System;
 using System.Linq;
 using System.Reflection;
@@ -159,7 +160,7 @@ public static partial class BdoSchemaExtensions
 
                 schema.SetFlagValue(
                     BdoSchemaProperties.IsScriptParameter,
-                    info.GetCustomAttributes<BdoScriptParameterAttribute>().Any());
+                    info.GetCustomAttributes<BdoFunctionParameterAttribute>().Any());
             }
 
             schema.Name ??= info.Name;

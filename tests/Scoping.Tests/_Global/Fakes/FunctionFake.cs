@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Meta;
+using BindOpen.Scoping.Functions;
 
 namespace BindOpen.Scoping.Tests;
 

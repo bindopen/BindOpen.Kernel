@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using BindOpen.Data.Objects;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
+
 namespace BindOpen.Data.Meta;
 
 /// <summary>

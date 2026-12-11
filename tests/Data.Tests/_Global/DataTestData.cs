@@ -1,4 +1,4 @@
-﻿using BindOpen.Data.Helpers;
+﻿using BindOpen.Data.Objects;
 
 namespace BindOpen;
 

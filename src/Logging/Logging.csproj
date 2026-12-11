@@ -43,4 +43,8 @@
     <ProjectReference Include="..\Data\Data.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Using Include="BindOpen.Logging.Fluent" />
+  </ItemGroup>
+
 </Project>

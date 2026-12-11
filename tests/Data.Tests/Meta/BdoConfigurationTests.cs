@@ -1,4 +1,5 @@
-﻿using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta;
 using Bogus;
 using FluentAssertions;
 using NUnit.Framework;
@@ -60,13 +61,13 @@ public class BdoConfigurationTests
             .WithTitle("myConfiguration")
             .WithDescription(("en", "Sample of description"))
             .WithChildren(_config10a)
-            .Add(
+            .AddItems(
                 ("float1", f.Random.Float()),
                 ("text1", f.Lorem.Words(10)),
                 ("integer1", Enumerable.Range(0, 10).Select(p => f.Random.Int(5000))),
                 ("byteArray1", Enumerable.Range(1, 2).Select(p => f.Random.Bytes(5000)).ToArray()),
                 NewSet("$node1")
-                    .Add(
+                    .AddItems(
                         ("textB1", f.Lorem.Words(10)),
                         (object)("textB2", f.Random.Int(5000)))
             );

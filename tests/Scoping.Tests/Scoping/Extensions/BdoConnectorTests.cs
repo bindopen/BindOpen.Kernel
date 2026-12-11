@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Schema;
+using BindOpen.Scoping.Connectors;
 using BindOpen.Scoping.Tests;
 using NUnit.Framework;
 using System.Linq;

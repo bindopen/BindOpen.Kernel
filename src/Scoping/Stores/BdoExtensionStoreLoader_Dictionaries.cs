@@ -9,7 +9,7 @@ using System.IO;
 using System.Reflection;
 using System.Xml.Serialization;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Stores;
 
 /// <summary>
 /// This partial class handles the extraction and loading of extension dictionaries from assemblies.

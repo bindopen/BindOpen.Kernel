@@ -1,6 +1,7 @@
-﻿using BindOpen.Data;
+﻿using BindOpen.Data.Stores;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
+
 namespace BindOpen.Scoping.Connectors;
 
 /// <summary>

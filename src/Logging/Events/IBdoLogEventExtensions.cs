@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BindOpen.Logging.Logs;
+using System;
 namespace BindOpen.Logging.Events;
 
 /// <summary>
@@ -7,99 +8,6 @@ namespace BindOpen.Logging.Events;
 /// <seealso cref="IBdoLogEvent"/>
 public static class IBdoLogEventExtensions
 {
-    /// <summary>
-    /// Sets the log of the specified event.
-    /// </summary>
-    /// <typeparam name="T">The type of the log event.</typeparam>
-    /// <param name="ev">The event to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <returns>Returns the specified object.</returns>
-    public static T WithLog<T>(
-        this T ev,
-        IBdoLog log)
-        where T : IBdoLogEvent
-    {
-        ArgumentNullException.ThrowIfNull(ev);
-        ev.Log = log as IBdoCompleteLog;
-
-        return ev;
-    }
-
-    /// <summary>
-    /// Sets the parent of the specified event.
-    /// </summary>
-    /// <typeparam name="T">The type of the log event.</typeparam>
-    /// <param name="ev">The event to consider.</param>
-    /// <param name="parent">The parent log to consider.</param>
-    /// <returns>Returns the specified object.</returns>
-    public static T WithParent<T>(
-        this T ev,
-        IBdoCompleteLog parent)
-        where T : IBdoLogEvent
-    {
-        ArgumentNullException.ThrowIfNull(ev);
-        ev.Parent = parent;
-
-        return ev;
-    }
-
-
-    /// <summary>
-    /// Sets the result code of the specified event.
-    /// </summary>
-    /// <typeparam name="T">The type of the log event.</typeparam>
-    /// <param name="ev">The event to consider.</param>
-    /// <param name="resultCode">The result code to consider.</param>
-    /// <returns>Returns the specified object.</returns>
-    public static T WithResultCode<T>(
-        this T ev,
-        string resultCode)
-        where T : IBdoLogEvent
-    {
-        ArgumentNullException.ThrowIfNull(ev);
-        ev.ResultCode = resultCode;
-
-        return ev;
-    }
-
-
-    /// <summary>
-    /// Sets the source of the specified object.
-    /// </summary>
-    /// <typeparam name="T">The type of the log event.</typeparam>
-    /// <param name="ev">The event to consider.</param>
-    /// <param name="source">The source to consider.</param>
-    /// <returns>Returns the specified object.</returns>
-    public static T WithSource<T>(
-        this T ev,
-        string source)
-        where T : IBdoLogEvent
-    {
-        ArgumentNullException.ThrowIfNull(ev);
-        ev.Source = source;
-
-        return ev;
-    }
-
-
-    /// <summary>
-    /// Sets the stack traces of the specified event.
-    /// </summary>
-    /// <typeparam name="T">The type of the log event.</typeparam>
-    /// <param name="ev">The event to consider.</param>
-    /// <param name="stackTraces">The stack traces to consider.</param>
-    /// <returns>Returns the specified object.</returns>
-    public static T WithStackTraces<T>(
-        this T ev,
-        params IBdoLogEventStackTrace[] stackTraces)
-        where T : IBdoLogEvent
-    {
-        ArgumentNullException.ThrowIfNull(ev);
-        ev.StackTraces = stackTraces;
-
-        return ev;
-    }
-
     /// <summary>
     /// Gets the maximum event kind of the specified event.
     /// </summary>

@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data;
 using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using Microsoft.Extensions.Logging;
 
 namespace BindOpen.Logging.Loggers;

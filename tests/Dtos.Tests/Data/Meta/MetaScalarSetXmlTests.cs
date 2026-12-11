@@ -1,4 +1,5 @@
-﻿using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Tests;
 using Bogus;

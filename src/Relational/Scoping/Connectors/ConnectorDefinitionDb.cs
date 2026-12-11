@@ -1,4 +1,5 @@
-﻿using BindOpen.Data;
+﻿using BindOpen.Data.Stores;
+
 namespace BindOpen.Scoping.Connectors;
 
 /// <summary>

@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using Bogus;
 using NUnit.Framework;

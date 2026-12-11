@@ -1,12 +1,14 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
+using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using BindOpen.Logging;
 using BindOpen.Scoping.Connectors;
 using System.Linq;
 using System.Reflection;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Stores;
 
 /// <summary>
 /// This partial class handles the discovery and registration of connector definitions from assemblies.

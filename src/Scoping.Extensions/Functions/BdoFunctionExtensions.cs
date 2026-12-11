@@ -1,11 +1,13 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Assemblies;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Schema;
 using BindOpen.Logging;
 using BindOpen.Scoping.Functions;
 using BindOpen.Scoping.Script;
+using BindOpen.Scoping.Stores;
 using System;
 using System.Collections.Generic;
 using System.Linq;

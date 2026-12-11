@@ -1,4 +1,6 @@
-﻿using BindOpen.Tests;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta;
+using BindOpen.Tests;
 using NUnit.Framework;
 
 namespace BindOpen.Data.Meta;
@@ -101,7 +103,7 @@ public class BdoScopingMetaWrapperTests
         var obj = ScopingTestData.Scope.NewMetaWrapper<MetaWrapperFake>(
             BdoData.NewConfig(
                 BdoData.NewSet("testDico")
-                    .Add(
+                    .AddItems(
                         BdoData.NewScalar("day", 120),
                         BdoData.NewScalar("month", 130))));
 

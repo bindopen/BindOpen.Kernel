@@ -1,12 +1,15 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
+using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using BindOpen.Logging;
 using BindOpen.Scoping.Entities;
+using BindOpen.Scoping.Stores;
 using System.Linq;
 using System.Reflection;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Stores;
 
 /// <summary>
 /// This partial class provides methods to load entity definitions from assemblies.

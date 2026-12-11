@@ -1,4 +1,6 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
+using BindOpen.Scoping;
 using BindOpen.Scoping.Script;
 using BindOpen.Scoping.Tests;
 using NUnit.Framework;

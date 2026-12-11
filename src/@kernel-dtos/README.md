@@ -2,7 +2,7 @@
 
 ![BindOpen logo](https://storage.bindopen.org/img/logos/logo_bindopen.png)
 
-![Github release version](https://img.shields.io/nuget/v/BindOpen.Kernel.Abstractions.svg?style=plastic)
+![Github release version](https://img.shields.io/nuget/v/BindOpen.Data.Abstractions.svg?style=plastic)
 
 
 BindOpen is a framework that enables the development of highly extensible applications. It allows you to enhance your .NET projects with custom script functions, connectors, entities, and tasks.

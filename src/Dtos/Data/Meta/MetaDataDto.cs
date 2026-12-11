@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Assemblies;
 using BindOpen.Data.Schema;
+using BindOpen.Data.Objects;
 using BindOpen.Scoping.Script;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;

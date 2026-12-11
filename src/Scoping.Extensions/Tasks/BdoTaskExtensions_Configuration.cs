@@ -1,6 +1,7 @@
-﻿using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
-using BindOpen.Scoping;
+using BindOpen.Scoping.Tasks;
 using System;
 using System.Collections.Generic;
 using System.Linq;

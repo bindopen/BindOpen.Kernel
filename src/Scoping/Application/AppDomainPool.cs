@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Application;
 
 /// <summary>
 /// This class represents a pool of application domains, allowing for centralized 

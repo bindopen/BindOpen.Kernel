@@ -2,7 +2,7 @@
 using System;
 using System.Reflection;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Application;
 
 /// <summary>
 /// This class provides routines to resolve assembly loading failures.

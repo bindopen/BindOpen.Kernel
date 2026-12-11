@@ -87,7 +87,7 @@
         <member name="M:BindOpen.Hosting.DatasourcesTests.CreateDatasourceTest">
             <summary>
             Verifies that a <see cref="T:BindOpen.Data.Stores.BdoDatasource"/> wrapper can be instantiated from an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/>
-            and properly exposes its connection string and <see cref="T:BindOpen.Data.DatasourceKind"/>.
+            and properly exposes its connection string and <see cref="T:BindOpen.Data.Stores.DatasourceKind"/>.
             </summary>
         </member>
         <member name="M:BindOpen.Hosting.DatasourcesTests.AddFromConnectionStringsTest">
@@ -145,7 +145,7 @@
         </member>
         <member name="M:BindOpen.Hosting.Settings.PathTests.DefaultRootFolderTest">
             <summary>
-            Verifies that relative root paths resolve against <see cref="M:BindOpen.Data.Helpers.FileHelper.GetAppRootFolderPath"/>
+            Verifies that relative root paths resolve against <see cref="M:BindOpen.Data.Objects.FileHelper.GetAppRootFolderPath"/>
             and that omitting <c>SetRootFolder</c> defaults directly to the application's root directory.
             </summary>
         </member>

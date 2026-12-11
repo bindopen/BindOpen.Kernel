@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using BindOpen.Data.Objects;
+using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 
 namespace BindOpen.Data.Conditions;

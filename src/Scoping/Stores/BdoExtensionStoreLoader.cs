@@ -1,14 +1,18 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Assemblies;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
+using BindOpen.Data.Objects;
+using BindOpen.Data.Stores;
 using BindOpen.Logging;
+using BindOpen.Scoping.Application;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Stores;
 
 /// <summary>
 /// This class represents a specialized loader for the BindOpen extension store.

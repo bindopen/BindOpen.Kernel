@@ -5,6 +5,7 @@ using BindOpen.Data.Meta.Reflection;
 using BindOpen.Data.Stores;
 using BindOpen.Logging;
 using BindOpen.Scoping.Connectors;
+using BindOpen.Scoping.Fluent;
 using System;
 
 namespace BindOpen.Scoping;
@@ -225,7 +226,7 @@ public static partial class BdoConnectorExtensions
         string connectionString)
         where T : IBdoMetaSet
     {
-        metaSet?.Add(("connectionString", connectionString));
+        metaSet?.AddItems(("connectionString", connectionString));
         return metaSet;
     }
 

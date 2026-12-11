@@ -1,4 +1,5 @@
-﻿using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta;
 using BindOpen.Hosting.Settings;
 using Microsoft.Extensions.Configuration;
 using System.Linq;
@@ -65,7 +66,7 @@ public static class BdoDatasourceDepotExtensions
             {
                 foreach (var childMeta in subConfig)
                 {
-                    var set = BdoData.NewSet().Add(childMeta?.ToArray());
+                    var set = BdoData.NewSet().AddItems(childMeta?.ToArray());
 
                     var source = depot.Scope.NewMetaWrapper<BdoDatasource>(set);
                     source.WithName(childMeta.Name);

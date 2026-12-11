@@ -1,4 +1,6 @@
-﻿using NUnit.Framework;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Scoping;
+using NUnit.Framework;
 
 namespace BindOpen.Data.Stores;
 

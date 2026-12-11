@@ -1,9 +1,11 @@
 ﻿using BindOpen.Data.Assemblies;
 using BindOpen.Data.Conditions;
 using BindOpen.Data.Helpers;
+using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using BindOpen.Logging;
 using BindOpen.Scoping;
+using BindOpen.Scoping.Script;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -314,7 +316,7 @@ public abstract class BdoMetaData : BdoObject, IBdoMetaData
         if (Schema != null)
         {
             var localVarSet = BdoData.NewSet(varSet?.ToArray());
-            localVarSet.Add(BdoData.__VarName_This, this);
+            localVarSet.AddItems(BdoData.__VarName_This, this);
 
             var rule = Schema?.GetRule(groupId, ruleKind, scope, localVarSet, log);
 
@@ -409,7 +411,7 @@ public abstract class BdoMetaData : BdoObject, IBdoMetaData
         if (Condition != null)
         {
             var localVarSet = BdoData.NewSet(varSet?.ToArray());
-            localVarSet.Add(BdoData.__VarName_This, this);
+            localVarSet.AddItems(BdoData.__VarName_This, this);
 
             var b = scope?.Interpreter?.Evaluate(Condition, localVarSet, log) == true;
 

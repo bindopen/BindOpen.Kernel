@@ -1,7 +1,7 @@
 ﻿using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Execution;
 
 /// <summary>
 /// This class represents a job.

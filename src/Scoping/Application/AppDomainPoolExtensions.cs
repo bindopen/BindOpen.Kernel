@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Application;
 
 /// <summary>
 /// This static class provides extension methods for <see cref="AppDomain"/> 

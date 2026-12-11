@@ -50,8 +50,8 @@ public class BdoConditionalEvent : BdoEvent, IBdoConditionalEvent
     {
         if (Condition != null)
         {
-            var localVarSet = BdoData.NewSet().Add(BdoData.__VarName_This, this);
-            localVarSet.Add(varSet?.ToArray());
+            var localVarSet = BdoData.NewSet().AddItems(BdoData.__VarName_This, this);
+            localVarSet.AddItems(varSet?.ToArray());
 
             var b = scope?.Interpreter?.Evaluate(Condition, localVarSet, log) == true;
 

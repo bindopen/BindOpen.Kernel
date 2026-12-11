@@ -4,7 +4,7 @@ using BindOpen.Logging.Loggers;
 using System;
 using System.Collections.Generic;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Logs;
 
 /// <summary>
 /// 

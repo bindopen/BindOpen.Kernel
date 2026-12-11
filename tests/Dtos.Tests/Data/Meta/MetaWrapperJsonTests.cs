@@ -1,4 +1,5 @@
-﻿using BindOpen.Scoping;
+﻿using BindOpen.Data.Meta;
+using BindOpen.Scoping;
 using BindOpen.Tests;
 using NUnit.Framework;
 using System.IO;

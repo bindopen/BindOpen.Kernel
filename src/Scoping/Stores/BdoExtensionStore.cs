@@ -2,12 +2,13 @@
 using BindOpen.Scoping.Connectors;
 using BindOpen.Scoping.Entities;
 using BindOpen.Scoping.Functions;
+using BindOpen.Scoping.Stores;
 using BindOpen.Scoping.Tasks;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Stores;
 
 /// <summary>
 /// This class represents a BindOpen extension store, managing specialized dictionaries 

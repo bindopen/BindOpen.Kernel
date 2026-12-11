@@ -1,14 +1,16 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Loggers;
+using BindOpen.Logging.Logs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Logs;
 
 /// <summary>
 /// This class represents a logger of tasks.

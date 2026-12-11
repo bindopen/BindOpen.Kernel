@@ -5,30 +5,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Logs;
 
 /// <summary>
 /// 
 /// </summary>
 public static partial class IBdoCompleteLogExtensions
 {
-    public static T WithDetail<T>(this T log, IBdoMetaSet detail)
-        where T : IBdoLog
-    {
-        if (log != null)
-        {
-            log.Detail = detail;
-
-            if (log is IBdoCompleteLog dynamicLog)
-            {
-                dynamicLog.Loggers?
-                    .ForEach(q => q?.UpdateDetail(dynamicLog));
-            }
-        }
-
-        return log;
-    }
-
     public static IEnumerable<IBdoLog> Children<T>(
         this T log, Predicate<IBdoLog> filter = null, bool isRecursive = false)
         where T : IBdoLog
@@ -90,50 +73,6 @@ public static partial class IBdoCompleteLogExtensions
 
         return false;
     }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="execution"></param>
-    /// <returns></returns>
-    public static T WithEventFilter<T>(
-        this T log,
-        Predicate<IBdoLogEvent> filter)
-        where T : IBdoLog
-    {
-        if (log is IBdoCompleteLog dynamicLog)
-        {
-            dynamicLog.EventFilter = filter;
-        }
-
-        return log;
-    }
-
-    // Events
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="execution"></param>
-    /// <returns></returns>
-    public static T WithEvents<T>(
-        this T log,
-        params IBdoLogEvent[] events)
-        where T : IBdoLog
-    {
-        if (log is IBdoCompleteLog dynamicLog && events != null)
-        {
-            dynamicLog.RemoveEvents();
-
-            foreach (var ev in events)
-            {
-                dynamicLog.AddEvent(ev);
-            }
-        }
-
-        return log;
-    }
-
 
     public static BdoEventKinds GetMaxEventKind<T>(
         this T log,
@@ -267,88 +206,4 @@ public static partial class IBdoCompleteLogExtensions
         params BdoEventKinds[] kinds)
         where T : IBdoLog
         => log.HasEvent(q => kinds.Has(q.Kind), isRecursive);
-
-    // Execution
-
-    public static IBdoCompleteLog WithExecution(this IBdoCompleteLog log, IBdoProcessExecution execution)
-    {
-        if (log != null)
-        {
-            log.Execution = execution;
-
-            log.Loggers?
-                .ForEach(q => q?.UpdateExecution(log));
-        }
-
-        return log;
-    }
-
-    public static void WithExecutionAsStarted(this IBdoCompleteLog log)
-    {
-        if (log == null) return;
-
-        log.InitExecution();
-
-        log.Execution.SetAsStarted();
-
-        log.WithExecution(log.Execution);
-    }
-
-    /// <summary>
-    /// Restarts this instance.
-    /// </summary>
-    public static void WithExecutionAsRestarted(this IBdoCompleteLog log)
-    {
-        if (log == null) return;
-
-        log.InitExecution();
-
-        log.Execution.SetAsRestarted();
-
-        log.WithExecution(log.Execution);
-    }
-
-    /// <summary>
-    /// Resumes this instance.
-    /// </summary>
-    public static void WithExecutionAsResumed(this IBdoCompleteLog log)
-    {
-        if (log == null) return;
-
-        log.InitExecution();
-
-        log.Execution.SetAsResumed();
-
-        log.WithExecution(log.Execution);
-    }
-
-    /// <summary>
-    /// Resumes this instance.
-    /// </summary>
-    public static void WithExecutionAsPaused(this IBdoCompleteLog log)
-    {
-        if (log == null) return;
-
-        log.InitExecution();
-
-        log.Execution.SetAsPaused();
-
-        log.WithExecution(log.Execution);
-    }
-
-    public static void WithExecutionAsEnded(
-        this IBdoCompleteLog log,
-        ProcessExecutionStatus status = ProcessExecutionStatus.Completed,
-        float? progressIndex = null)
-    {
-        if (log == null) return;
-
-        log.InitExecution();
-
-        log.Execution.SetAsEnded(status);
-
-        if (progressIndex != null) log?.Execution.WithProgressIndex(progressIndex.Value);
-
-        log.WithExecution(log.Execution);
-    }
 }

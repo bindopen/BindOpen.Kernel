@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data.Assemblies;
 using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
+using BindOpen.Data.Objects;
 using BindOpen.Scoping.Script;
 using System.Collections.Generic;
 using System.ComponentModel;

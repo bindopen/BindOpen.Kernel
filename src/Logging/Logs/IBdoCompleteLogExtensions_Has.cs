@@ -1,4 +1,4 @@
-﻿namespace BindOpen.Logging;
+﻿namespace BindOpen.Logging.Logs;
 
 /// <summary>
 /// 

@@ -1,5 +1,6 @@
 ﻿using BindOpen.Logging;
 using BindOpen.Scoping;
+using BindOpen.Scoping.Fluent;
 using System;
 using System.Collections.Generic;
 namespace BindOpen.Data.Stores;

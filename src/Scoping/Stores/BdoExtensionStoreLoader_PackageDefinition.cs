@@ -1,14 +1,14 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Assemblies;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
-using BindOpen.Data.Objects;
 using BindOpen.Logging;
 using System;
 using System.Linq;
 using System.Reflection;
 using System.Xml.Serialization;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Stores;
 
 /// <summary>
 /// This partial class handles the extraction of package definitions from assembly manifest resources.

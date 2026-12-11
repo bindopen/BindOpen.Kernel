@@ -1,7 +1,7 @@
 ﻿using BindOpen.Logging.Events;
 using System;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Logs;
 
 /// <summary>
 /// 

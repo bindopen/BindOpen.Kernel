@@ -2,6 +2,7 @@
 using BindOpen.Data.Meta;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+
 namespace BindOpen.Scoping.Entities;
 
 /// <summary>

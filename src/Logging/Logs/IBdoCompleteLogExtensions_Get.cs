@@ -1,9 +1,8 @@
 ﻿using BindOpen.Logging.Events;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Logs;
 
 /// <summary>
 /// 

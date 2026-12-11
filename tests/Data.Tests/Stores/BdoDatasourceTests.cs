@@ -1,4 +1,6 @@
-﻿using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta;
+using BindOpen.Data.Stores;
 using BindOpen.Scoping;
 using Bogus;
 using NUnit.Framework;
