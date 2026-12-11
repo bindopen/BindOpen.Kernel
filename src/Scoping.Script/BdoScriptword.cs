@@ -1,8 +1,8 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Fluent;
-using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace BindOpen.Scoping.Script;
@@ -150,11 +150,18 @@ public class BdoScriptword : BdoMetaObject, IBdoScriptword
     /// <param name="fromRoot">If true, climbs to the root. Set to false for internal recursion.</param>
     public string ToString(bool fromRoot) => ToString(fromRoot, endWord: null);
 
-    private string ToString(bool fromRoot, IBdoScriptword endWord)
+    private string ToString(bool fromRoot, IBdoScriptword endWord, HashSet<IBdoScriptword> visited = null)
     {
-        if (fromRoot && Parent is BdoScriptword rootCandidate)
+        visited ??= new HashSet<IBdoScriptword>(ReferenceEqualityComparer.Instance);
+
+        if (fromRoot && Parent is BdoScriptword rootCandidate && !visited.Contains(Parent))
         {
-            return rootCandidate.ToString(true, endWord);
+            return rootCandidate.ToString(true, endWord, visited);
+        }
+
+        if (!visited.Add(this))
+        {
+            return string.Empty;
         }
 
         string script;
@@ -167,7 +174,7 @@ public class BdoScriptword : BdoMetaObject, IBdoScriptword
             case ScriptTokenKinds.Function:
                 var args = Detail == null ? "" : string.Join(", ", Detail.Select(p =>
                 {
-                    if (p is BdoScriptword sw) return sw.ToString(false, null);
+                    if (p is BdoScriptword sw) return sw.ToString(fromRoot: true, endWord: sw);
                     var val = p?.GetData()?.ToString() ?? string.Empty;
                     return $"'{val.Replace("'", "''")}'";
                 }));
@@ -193,12 +200,11 @@ public class BdoScriptword : BdoMetaObject, IBdoScriptword
 
         if (this != endWord && Child is BdoScriptword childWord)
         {
-            script += "." + childWord.ToString(false, endWord);
+            script += "." + childWord.ToString(fromRoot: false, endWord: endWord, visited: visited);
         }
 
         return script;
     }
-
     #endregion
 
     // --------------------------------------------------

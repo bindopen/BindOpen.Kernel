@@ -284,7 +284,7 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         if (Schema != null)
         {
             var localVarSet = BdoData.NewSet(varSet?.ToArray());
-            localVarSet.AddItems(BdoData.__VarName_This, this);
+            localVarSet.AddItems(BdoData.NewObject(BdoData.__VarName_This, this));
 
             return Schema?.GetRule(groupId, ruleKind, scope, localVarSet, log);
         }

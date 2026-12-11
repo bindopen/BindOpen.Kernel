@@ -10,7 +10,7 @@ using System.Runtime.CompilerServices;
 namespace BindOpen.Data.Meta.Reflection;
 
 /// <summary>
-/// This class represents a meta data.
+/// Provides reflection-based extension methods for converting CLR objects and tuples into metadata.
 /// </summary>
 public static partial class BdoMetaReflectionExtension
 {
@@ -19,13 +19,13 @@ public static partial class BdoMetaReflectionExtension
     /// <summary>
     /// Creates a meta data of the specified object.
     /// </summary>
-    /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
-    /// <param name="includeNullValues">The includeNullValues parameter.</param>
-    /// <param name="type">The type parameter.</param>
-    /// <param name="obj">The obj parameter.</param>
+    /// <param name="obj">The object to consider.</param>
     /// <param name="scope">The scope of this instance.</param>
+    /// <param name="type">The type of the meta data to create.</param>
     /// <param name="name">The name to consider.</param>
-    /// <param name="items">The items to consider.</param>
+    /// <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+    /// <param name="includeNullValues">Specifies whether to include null values.</param>
+    /// <returns>Returns a meta data of the specified object.</returns>
     public static IBdoMetaData ToMeta(
         this object obj,
         IBdoScope scope,
@@ -34,15 +34,16 @@ public static partial class BdoMetaReflectionExtension
         bool onlyMetaAttributes = false,
         bool includeNullValues = true)
     {
-        IBdoMetaData meta;
-
         if (obj == null && !includeNullValues) return null;
 
-        if (type != null && typeof(IBdoMetaData).IsAssignableFrom(type) == true && obj != null)
+        IBdoMetaData meta;
+        if (type != null && typeof(IBdoMetaData).IsAssignableFrom(type) && obj != null)
         {
             meta = obj as IBdoMetaData;
-
-            meta?.Name = name;
+            if (meta != null && name != null)
+            {
+                meta.Name = name;
+            }
         }
         else
         {
@@ -76,21 +77,19 @@ public static partial class BdoMetaReflectionExtension
     /// <summary>
     /// Creates a meta data of the specified object.
     /// </summary>
-    /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
+    /// <param name="obj">The object to consider.</param>
     /// <param name="scope">The scope of this instance.</param>
-    /// <param name="obj">The obj parameter.</param>
-    /// <param name="includeNullValues">The includeNullValues parameter.</param>
     /// <param name="name">The name to consider.</param>
-    /// <param name="items">The items to consider.</param>
+    /// <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+    /// <param name="includeNullValues">Specifies whether to include null values.</param>
+    /// <returns>Returns a meta data of the specified object.</returns>
     public static IBdoMetaData ToMeta(
         this object obj,
         IBdoScope scope,
         string name = null,
         bool onlyMetaAttributes = false,
         bool includeNullValues = true)
-    {
-        return obj.ToMeta(scope, null, name, onlyMetaAttributes, includeNullValues);
-    }
+        => obj.ToMeta(scope, null, name, onlyMetaAttributes, includeNullValues);
 
     /// <summary>
     /// Creates a meta data of the specified object.
@@ -110,12 +109,13 @@ public static partial class BdoMetaReflectionExtension
     /// <summary>
     /// Creates a meta data of the specified object.
     /// </summary>
-    /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
-    /// <param name="includeNullValues">The includeNullValues parameter.</param>
-    /// <param name="obj">The obj parameter.</param>
+    /// <param name="obj">The object to consider.</param>
     /// <param name="scope">The scope of this instance.</param>
     /// <param name="name">The name to consider.</param>
-    /// <param name="items">The items to consider.</param>
+    /// <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
+    /// <param name="includeNullValues">Specifies whether to include null values.</param>
+    /// <typeparam name="T">The expected type of the meta data.</typeparam>
+    /// <returns>Returns a meta data of the specified object.</returns>
     public static T ToMeta<T>(
         this object obj,
         IBdoScope scope,
@@ -168,17 +168,16 @@ public static partial class BdoMetaReflectionExtension
             // --- Création selon le mode identifié ---
             switch (prefix)
             {
-                case '$': // Mode NODE
+                case '$': // Mode NODE (Set)
                     var node = BdoData.NewSet(cleanName);
-                    // Si le tuple a plus de 2 éléments, on traite le reste comme des enfants
                     if (tuple.Length > 2)
                     {
                         for (int i = 1; i < tuple.Length; i++)
                             node.AddItems(ConvertToMeta(tuple[i]));
                     }
-                    else if (IsTupleEnumerable(value))
+                    else if (IsTupleEnumerable(value, out var tupleItems))
                     {
-                        node.AddItems((value as IEnumerable<object>).Select(ConvertToMeta).ToArray());
+                        node.AddItems(tupleItems.Select(ConvertToMeta).ToArray());
                     }
                     else
                     {
@@ -186,19 +185,13 @@ public static partial class BdoMetaReflectionExtension
                     }
                     return node;
 
-                //case '@': // Mode REFERENCE
-                //    return BdoData.NewReference(value?.ToString()).WithId(cleanName);
-
                 case '#': // Mode OBJECT
                     return BdoData.NewObject(cleanName).WithData(value);
 
-                default: // Mode SCALAR (ou nom spécial comme "#")
-                         // Si la valeur est un tableau de tuples sans préfixe $, 
-                         // on peut soit créer un Node auto, soit rester sur un Scalar Multi-Value.
-                         // Ici, on suit ta logique : Enumerable de tuples = Node.
-                    if (IsTupleEnumerable(value))
+                default: // Mode SCALAR (ou Set automatique si énumérable de tuples)
+                    if (IsTupleEnumerable(value, out var items))
                     {
-                        return BdoData.NewSet(cleanName).WithData(value as object[]);
+                        return BdoData.NewSet(cleanName).AddItems(items.Select(ConvertToMeta).ToArray());
                     }
                     return BdoData.NewScalar(cleanName, value);
             }
@@ -207,24 +200,18 @@ public static partial class BdoMetaReflectionExtension
         return null;
     }
 
-    private static bool IsTupleEnumerable(object value)
+    private static bool IsTupleEnumerable(object value, out IEnumerable<object> items)
     {
-        if (value == null) return false;
+        items = null;
+        if (value == null || value is string) return false;
 
-        // Gestion des listes génériques et tableaux
-        if (value is IEnumerable<object> enumerable)
+        if (value is IEnumerable enumerable)
         {
-            var first = enumerable.FirstOrDefault();
-            return first != null && IsSingleTuple(first);
-        }
-
-        var type = value.GetType();
-        if (type.IsGenericType && typeof(IEnumerable).IsAssignableFrom(type))
-        {
-            var itemType = type.GetGenericArguments().FirstOrDefault();
-            if (itemType != null)
+            var list = enumerable.Cast<object>().ToList();
+            if (list.Count > 0 && IsSingleTuple(list[0]))
             {
-                return itemType.Name.StartsWith("ValueTuple`2") || itemType.Name.StartsWith("Tuple`2");
+                items = list;
+                return true;
             }
         }
 
@@ -233,9 +220,6 @@ public static partial class BdoMetaReflectionExtension
 
     private static bool IsSingleTuple(object item)
     {
-        // On utilise ITuple pour être universel (ValueTuple et Tuple)
         return item is ITuple tuple && tuple.Length >= 2 && tuple[0] is string;
     }
-
-
 }

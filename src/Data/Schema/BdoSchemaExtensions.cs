@@ -14,12 +14,8 @@ public static partial class BdoSchemaExtensions
     // Specification
 
     /// <summary>
-    /// Creates a meta data of the specified object.
+    /// Creates a schema specification of the specified type.
     /// </summary>
-    /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
-    /// <param name="type">The type parameter.</param>
-    /// <param name="name">The name to consider.</param>
-    /// <param name="items">The items to consider.</param>
     public static T ToSpec<T>(
         this Type type,
         string name = null,
@@ -28,18 +24,14 @@ public static partial class BdoSchemaExtensions
     {
         var obj = AssemblyHelper.CreateInstance(type);
 
-        var schema = obj.ToMeta(name, onlyMetaAttributes).ToSpec<T>();
+        var schema = obj.ToMeta(name, onlyMetaAttributes).ToSpec<T>(name, onlyMetaAttributes);
 
         return schema;
     }
 
     /// <summary>
-    /// Creates a meta data of the specified object.
+    /// Creates a schema specification of the specified type.
     /// </summary>
-    /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
-    /// <param name="type">The type parameter.</param>
-    /// <param name="name">The name to consider.</param>
-    /// <param name="items">The items to consider.</param>
     public static IBdoSchema ToSpec(
         this Type type,
         string name = null,
@@ -71,11 +63,12 @@ public static partial class BdoSchemaExtensions
                 schema.Name ??= meta.Name;
                 schema.DataType = meta.DataType;
 
-                if (meta is IBdoMetaSet metaComposite)
+                var subItems = (meta as IBdoMetaSet) ?? (meta as IBdoMetaObject)?.Detail;
+                if (subItems != null)
                 {
-                    foreach (var subMeta in metaComposite)
+                    foreach (var subMeta in subItems)
                     {
-                        var subSpec = subMeta.ToSpec<T>(null, onlyMetaAttributes);
+                        var subSpec = subMeta.ToSpec<BdoSchema>(null, onlyMetaAttributes);
                         schema.AddChildren(subSpec);
                     }
                 }

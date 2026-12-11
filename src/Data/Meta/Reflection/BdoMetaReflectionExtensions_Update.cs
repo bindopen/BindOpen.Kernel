@@ -9,6 +9,7 @@ using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 
@@ -132,13 +133,17 @@ public static partial class BdoMetaReflectionExtension
                             value = ObjectHelper.ConvertValue(value, mapping.TargetScalarType, CultureInfo.InvariantCulture);
                         }
                     }
-                    else if (mapping.TargetScalarType == null && meta is IBdoMetaObject metaObject)
+                    else if (mapping.TargetScalarType == null)
                     {
-                        var metaObj = AssemblyHelper.CreateInstance(mapping.PropertyType, log);
-                        metaObj?.UpdateFromMeta(metaObject.Detail, onlyMetaAttributes, groupId, scope, varSet, log);
-                        meta.WithData(metaObj);
+                        var childSet = (meta as IBdoMetaObject)?.Detail ?? (meta as IBdoMetaSet);
+                        if (childSet != null)
+                        {
+                            var metaObj = AssemblyHelper.CreateInstance(mapping.PropertyType, log);
+                            metaObj?.UpdateFromMeta<T>(childSet, onlyMetaAttributes, groupId, scope, varSet, log);
+                            meta.WithData(metaObj);
 
-                        value = metaObj;
+                            value = metaObj;
+                        }
                     }
                 }
 
@@ -167,7 +172,7 @@ public static partial class BdoMetaReflectionExtension
                 var schema = BdoData.NewSchema();
                 schema.UpdateFrom(propInfo, key.AttributeType);
 
-                var mappedName = schema?.Name ?? propInfo.Name;
+                var mappedName = string.IsNullOrEmpty(schema?.Name) ? propInfo.Name : schema.Name;
                 var propType = propInfo.PropertyType;
                 var underlyingType = Nullable.GetUnderlyingType(propType) ?? propType;
                 var isGeneric = underlyingType.IsGenericType;
@@ -240,11 +245,22 @@ public static partial class BdoMetaReflectionExtension
         }
         else if (typeof(IBdoMetaSet).IsAssignableFrom(metaType))
         {
-            var subSet = meta as IBdoMetaSet;
-            metaValue = BdoData.NewSet(name).AddItems(subSet?.Items?.ToArray());
+            var subSet = (meta as IBdoMetaSet) ?? (meta as IBdoMetaObject)?.Detail;
+            var newSet = BdoData.NewSet(name);
+            if (subSet?.Items != null)
+            {
+                newSet.AddItems(subSet.Items.ToArray());
+            }
+            metaValue = newSet;
         }
 
         metaValue?.Update((object)meta);
+
+        if (metaValue is IBdoConfiguration targetConfig && meta is IBdoConfiguration sourceConfig && sourceConfig._Children != null)
+        {
+            targetConfig.AddChildren(sourceConfig._Children.ToArray());
+        }
+
         return metaValue;
     }
 

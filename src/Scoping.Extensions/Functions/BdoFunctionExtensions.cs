@@ -15,11 +15,11 @@ using System.Linq;
 namespace BindOpen.Scoping;
 
 /// <summary>
-/// This class represents an application 
+/// Provides extension methods for resolving and invoking BindOpen script functions within a scope.
 /// </summary>
 public static class BdoFunctionExtensions
 {
-    // Call function
+    // --- Call function ----------------------------------
 
     /// <summary>
     /// Calls the function with the specified name using the provided parameters.
@@ -50,7 +50,7 @@ public static class BdoFunctionExtensions
         }
         else
         {
-            result = scope.CallFunction(definition, paramSet, varSet);
+            result = scope.InvokeFunction(definition, paramSet, null, varSet, log);
         }
 
         return result;
@@ -91,7 +91,7 @@ public static class BdoFunctionExtensions
     {
         IBdoFunctionDefinition definition;
 
-        var definitionUniqueName = word.DataType?.DefinitionUniqueName;
+        var definitionUniqueName = word?.DataType?.DefinitionUniqueName;
 
         if (!string.IsNullOrEmpty(definitionUniqueName))
         {
@@ -99,8 +99,8 @@ public static class BdoFunctionExtensions
         }
         else
         {
-            var parentDataType = word?.Parent == null ? null : BdoData.NewDataType(word?.Parent?.GetData()?.GetType());
-            definition = scope.GetFunctionDefinition(word?.Name, word.Detail, parentDataType, log);
+            var parentDataType = word?.Parent == null ? null : BdoData.NewDataType(word.Parent.GetData(scope, varSet, log)?.GetType());
+            definition = scope.GetFunctionDefinition(word?.Name, word?.Detail, parentDataType, log);
         }
 
         object result = null;
@@ -116,7 +116,7 @@ public static class BdoFunctionExtensions
         }
         else
         {
-            result = scope.CallFunction(definition, word.Detail, varSet, log);
+            result = scope.InvokeFunction(definition, word?.Detail, word, varSet, log);
         }
 
         return result;
@@ -141,10 +141,11 @@ public static class BdoFunctionExtensions
         return result.As<T>();
     }
 
-    private static object CallFunction(
+    private static object InvokeFunction(
         this IBdoScope scope,
         IBdoFunctionDefinition definition,
         IBdoMetaSet paramSet = null,
+        IBdoScriptword scriptword = null,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
@@ -160,32 +161,26 @@ public static class BdoFunctionExtensions
                 }
                 else if (definition.RuntimeScopedFunction != null)
                 {
-                    IBdoScriptDomain domain = scope.NewScriptDomain(varSet, log: log);
-                    if (paramSet is IBdoScriptword word)
-                    {
-                        domain.Scriptword = word;
-                    }
+                    IBdoScriptDomain domain = scope.NewScriptDomain(varSet, scriptword, log);
                     result = definition.RuntimeScopedFunction.DynamicInvoke(domain);
                 }
                 else
                 {
-                    var objs = paramSet?.Select(q => q.GetData()).ToList();
-
-                    // if function is static
+                    var objs = paramSet?.Select(q => q.GetData(scope, varSet, log)).ToList() ?? [];
 
                     if (definition.AdditionalSchemas != null)
                     {
-                        foreach (var schema in definition.AdditionalSchemas)
+                        foreach (var schema in definition.AdditionalSchemas.OrderBy(q => q?.Index ?? 0))
                         {
                             object obj = null;
                             if (schema.GetFlagValue(BdoSchemaProperties.IsStatic))
-                                obj = (paramSet as IBdoScriptword)?.Parent?.GetData();
+                                obj = scriptword?.Parent?.GetData(scope, varSet, log);
                             else if (schema.IsCompatibleWithType(typeof(IBdoScope)))
                                 obj = scope;
                             else if (schema.IsCompatibleWithType(typeof(IBdoScriptDomain)))
-                                obj = scope.NewScriptDomain(varSet, paramSet as IBdoScriptword, log);
+                                obj = scope.NewScriptDomain(varSet, scriptword, log);
                             else if (schema.IsCompatibleWithType(typeof(IBdoScriptword)))
-                                obj = paramSet as IBdoScriptword;
+                                obj = scriptword;
                             else if (schema.IsCompatibleWithType(typeof(IBdoMetaSet)))
                                 obj = varSet;
                             else if (schema.IsCompatibleWithType(typeof(IBdoLog)))
@@ -197,7 +192,7 @@ public static class BdoFunctionExtensions
 
                     var method = definition.RuntimeFunction.Method;
                     var lastParam = method.GetParameters().LastOrDefault();
-                    if (lastParam?.GetCustomAttributes(typeof(ParamArrayAttribute), false).Length != 0 == true)
+                    if (lastParam?.GetCustomAttributes(typeof(ParamArrayAttribute), false).Length > 0)
                     {
                         var parameters = method.GetParameters();
 
@@ -206,7 +201,7 @@ public static class BdoFunctionExtensions
                         {
                             var list = objs.GetRange(i, objs.Count - i);
                             objs.RemoveRange(i, objs.Count - i);
-                            objs.Add(list?.ToArray());
+                            objs.Add(list.ToArray());
                         }
                     }
 
@@ -243,7 +238,6 @@ public static class BdoFunctionExtensions
         {
             var validator = scope.CreateValidator();
 
-            // we try to find the corresponding defined function
             var functionDefinitions = scope.GetFunctionDefinitionsWithName(functionName, true);
 
             if (functionDefinitions?.Any() == true)
@@ -269,11 +263,12 @@ public static class BdoFunctionExtensions
     }
 
     /// <summary>
-    /// Returns the word definitions with the specified name.
+    /// Returns the function definitions matching the specified name.
     /// </summary>
-    /// <param name="name">The name of the script words to return.</param>
-    /// <param name="parentDefinition">The parent definition.</param>
-    /// <returns>The script words with the specified name.</returns>
+    /// <param name="scope">The scope containing the extension store.</param>
+    /// <param name="name">The name of the function to search for.</param>
+    /// <param name="isExact">Indicates whether the match must be exact.</param>
+    /// <returns>The matching function definitions.</returns>
     public static IEnumerable<IBdoFunctionDefinition> GetFunctionDefinitionsWithName(
         this IBdoScope scope,
         string name,
@@ -286,7 +281,7 @@ public static class BdoFunctionExtensions
             if (isExact)
                 return definitions.Where(p => p?.Name.BdoKeyEquals(name) == true);
             else
-                return definitions.Where(p => p?.Name.IndexOf(name, StringComparison.OrdinalIgnoreCase) > 0);
+                return definitions.Where(p => p?.Name.IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0);
         }
 
         return [];

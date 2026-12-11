@@ -1,6 +1,5 @@
 ﻿using BindOpen.Data.Assemblies;
 using BindOpen.Data.Helpers;
-using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using BindOpen.Logging;
@@ -13,18 +12,19 @@ using System.Linq;
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// This class represents a meta data.
+/// Provides extension methods for manipulating, querying, and evaluating <see cref="IBdoMetaData"/> elements.
 /// </summary>
 public static partial class BdoMetaDataExtensions
 {
     /// <summary>
-    /// Updates the specified meta data from the specified reference item.
+    /// Updates the specified metadata element from a reference item.
     /// </summary>
-    /// <param name="meta">The meta data to update.</param>
-    /// <param name="refItem">The reference item to update from.</param>
-    /// <param name="areas">The areas to consider.</param>
-    /// <param name="updateModes">The update modes to consider.</param>
-    /// <param name="log">The log to populate.</param>
+    /// <typeparam name="T">The type of metadata element.</typeparam>
+    /// <param name="meta">The metadata element to update.</param>
+    /// <param name="refItem">The source metadata element to update from.</param>
+    /// <param name="areas">The areas to consider during the update.</param>
+    /// <param name="updateModes">The update modes governing the synchronization.</param>
+    /// <param name="log">Optional log used for tracking.</param>
     public static void Update<T>(
         this T meta,
         IBdoMetaData refItem,
@@ -33,7 +33,7 @@ public static partial class BdoMetaDataExtensions
         IBdoLog log = null)
         where T : IBdoMetaData
     {
-        if (meta != null)
+        if (meta != null && refItem != null)
         {
             updateModes ??= [UpdateModes.Incremental_AddMissingInTarget, UpdateModes.Incremental_UpdateCommon];
 
@@ -47,24 +47,28 @@ public static partial class BdoMetaDataExtensions
     }
 
     /// <summary>
-    /// 
+    /// Assigns the specified group identifier to the metadata element's schema.
     /// </summary>
+    /// <typeparam name="T">The type of metadata element.</typeparam>
+    /// <param name="meta">The metadata element to update.</param>
+    /// <param name="groupId">The group identifier to assign.</param>
+    /// <returns>The updated metadata element for fluent chaining.</returns>
     public static T WithGroupId<T>(
         this T meta,
         string groupId)
         where T : IBdoMetaData
     {
         meta?.GetOrAddSpec()
-                .WithGroupId(groupId);
+            .WithGroupId(groupId);
 
         return meta;
     }
 
     /// <summary>
-    /// Returns or adds the schema of the specified meta data.
+    /// Returns the schema of the specified metadata element, creating a new one if none exists.
     /// </summary>
-    /// <param name="meta">The meta data to consider.</param>
-    /// <returns>Returns the schema of the specified meta data.</returns>
+    /// <param name="meta">The metadata element to inspect.</param>
+    /// <returns>The existing or newly created <see cref="IBdoSchema"/>, or <see langword="null"/> if <paramref name="meta"/> is <see langword="null"/>.</returns>
     public static IBdoSchema GetOrAddSpec(this IBdoMetaData meta)
     {
         if (meta != null)
@@ -77,8 +81,12 @@ public static partial class BdoMetaDataExtensions
     }
 
     /// <summary>
-    /// 
+    /// Assigns a display label template or text to the metadata element's schema.
     /// </summary>
+    /// <typeparam name="T">The type of metadata element.</typeparam>
+    /// <param name="meta">The metadata element to update.</param>
+    /// <param name="label">The label string or script expression to assign.</param>
+    /// <returns>The updated metadata element for fluent chaining.</returns>
     public static T WithLabel<T>(
         this T meta,
         string label)
@@ -90,8 +98,13 @@ public static partial class BdoMetaDataExtensions
     }
 
     /// <summary>
-    /// 
+    /// Evaluates and returns the formatted display label of the specified metadata element.
     /// </summary>
+    /// <param name="meta">The metadata element whose label is evaluated.</param>
+    /// <param name="scope">The scope used for script evaluation.</param>
+    /// <param name="varSet">Optional set of variables available during evaluation.</param>
+    /// <param name="log">Optional log used for tracking.</param>
+    /// <returns>The evaluated label string, or <see langword="null"/> if unavailable.</returns>
     public static string GetLabel(
         this IBdoMetaData meta,
         IBdoScope scope = null,
@@ -100,11 +113,11 @@ public static partial class BdoMetaDataExtensions
     {
         if (meta != null)
         {
-            varSet ??= BdoData.NewSet();
-            varSet.AddItems((BdoData.__VarName_This, meta));
+            var localVarSet = BdoData.NewSet(varSet?.ToArray());
+            localVarSet.Insert(BdoData.NewObject(BdoData.__VarName_This, meta));
 
             var exp = meta.GetOrAddSpec().Label.ToExpression();
-            var label = scope?.Interpreter?.Evaluate<string>(exp, varSet, log);
+            var label = scope?.Interpreter?.Evaluate<string>(exp, localVarSet, log);
             return label;
         }
 
@@ -112,29 +125,28 @@ public static partial class BdoMetaDataExtensions
     }
 
     /// <summary>
-    /// Creates a meta data of the specified object.
+    /// Casts the specified metadata element to <see cref="IBdoMetaSet"/> if applicable.
     /// </summary>
-    /// <param name="meta">The meta data.</param>
-    /// <param name="name">The name to consider.</param>
-    /// <param name="items">The items to consider.</param>
+    /// <param name="meta">The metadata element to cast.</param>
+    /// <returns>The metadata element as <see cref="IBdoMetaSet"/>, or <see langword="null"/>.</returns>
     public static IBdoMetaSet AsMetaSet(
         this IBdoMetaData meta)
         => meta as IBdoMetaSet;
 
     /// <summary>
-    /// Creates a data element list from a dynamic object.
+    /// Returns the child metadata elements as an array when <paramref name="meta"/> is an <see cref="IBdoMetaSet"/>.
     /// </summary>
-    /// <param name="meta">The meta data.</param>
-    /// <param name="obj">The objet to consider.</param>
+    /// <param name="meta">The metadata element to convert.</param>
+    /// <returns>An array of child metadata elements, or <see langword="null"/> if not a set.</returns>
     public static IBdoMetaData[] ToArray(
         this IBdoMetaData meta)
         => meta.ToList()?.ToArray();
 
     /// <summary>
-    /// Creates a data element list from a dynamic object.
+    /// Returns the child metadata elements as a list when <paramref name="meta"/> is an <see cref="IBdoMetaSet"/>.
     /// </summary>
-    /// <param name="meta">The meta data.</param>
-    /// <param name="obj">The objet to consider.</param>
+    /// <param name="meta">The metadata element to convert.</param>
+    /// <returns>A list of child metadata elements, or <see langword="null"/> if not a set.</returns>
     public static IList<IBdoMetaData> ToList(
         this IBdoMetaData meta)
     {
@@ -147,14 +159,14 @@ public static partial class BdoMetaDataExtensions
     }
 
     /// <summary>
-    /// Finds the first child schema of the specified parent whose condition is met by the specified meta data.
+    /// Finds the first child schema of the specified parent whose condition is satisfied by the given metadata element.
     /// </summary>
-    /// <param name="meta">The meta data to consider.</param>
-    /// <param name="parent">The parent schema to search.</param>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="varSet">The variable set used for rule evaluation.</param>
-    /// <param name="log">The log to populate.</param>
-    /// <returns>Returns the matching child schema, or the default child if no condition matches.</returns>
+    /// <param name="meta">The metadata element used as <c>$this</c> during condition evaluation.</param>
+    /// <param name="parent">The parent schema containing candidate child schemas.</param>
+    /// <param name="scope">The scope used for condition evaluation.</param>
+    /// <param name="varSet">Optional variable set used for evaluation.</param>
+    /// <param name="log">Optional log used for tracking.</param>
+    /// <returns>The first matching child schema, the default unconditional child schema if any, or <see langword="null"/>.</returns>
     public static IBdoSchema FindChildSpec(
         this IBdoMetaData meta,
         IBdoSchema parent,
@@ -162,39 +174,35 @@ public static partial class BdoMetaDataExtensions
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
+        if (parent?._Children != null)
         {
-            if (parent?._Children != null)
+            var localVarSet = BdoData.NewSet(varSet?.ToArray());
+            localVarSet.Insert(BdoData.NewObject(BdoData.__VarName_This, meta));
+
+            foreach (var child in parent._Children)
             {
-                var localVarSet = BdoData.NewSet(varSet?.ToArray());
-                localVarSet.AddItems(BdoData.__VarName_This, meta);
-
-                foreach (var child in parent._Children)
+                if (child?.Condition != null && child.GetConditionValue(scope, localVarSet, log))
                 {
-                    if (child?.Condition != null && child.GetConditionValue(scope, localVarSet, log))
-                    {
-                        return child;
-                    }
+                    return child;
                 }
-
-                // otherwise we return the default child
-
-                return parent._Children.FirstOrDefault(q => q.Condition == null);
             }
 
-            return null;
+            return parent._Children.FirstOrDefault(q => q.Condition == null);
         }
+
+        return null;
     }
 
     /// <summary>
-    /// Finds the first child schema of the specified parent whose condition is met by the specified meta data.
+    /// Finds the first child schema of the specified parent whose condition is satisfied by the given metadata element, cast to <typeparamref name="T"/>.
     /// </summary>
-    /// <param name="meta">The meta data to consider.</param>
-    /// <param name="parent">The parent schema to search.</param>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="varSet">The variable set used for rule evaluation.</param>
-    /// <param name="log">The log to populate.</param>
     /// <typeparam name="T">The expected type of the child schema.</typeparam>
-    /// <returns>Returns the matching child schema, or the default child if no condition matches.</returns>
+    /// <param name="meta">The metadata element used as <c>$this</c> during condition evaluation.</param>
+    /// <param name="parent">The parent schema containing candidate child schemas.</param>
+    /// <param name="scope">The scope used for condition evaluation.</param>
+    /// <param name="varSet">Optional variable set used for evaluation.</param>
+    /// <param name="log">Optional log used for tracking.</param>
+    /// <returns>The matching child schema cast to <typeparamref name="T"/>, or <see langword="default"/>.</returns>
     public static T FindChildSpec<T>(
         this IBdoMetaData meta,
         IBdoSchema parent,
@@ -211,14 +219,14 @@ public static partial class BdoMetaDataExtensions
     }
 
     /// <summary>
-    /// Creates a dictionary of the items of the specified set.
+    /// Converts the elements of the specified metadata set into a typed <see cref="IBdoDictionary{TItem}"/>.
     /// </summary>
-    /// <param name="set">The set of items to consider.</param>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="varSet">The variable set used for rule evaluation.</param>
-    /// <param name="log">The log to populate.</param>
-    /// <typeparam name="TItem">The item type of the resulting dictionary.</typeparam>
-    /// <returns>Returns a dictionary of the items of the specified set.</returns>
+    /// <typeparam name="TItem">The type of values stored in the resulting dictionary.</typeparam>
+    /// <param name="set">The metadata set to convert.</param>
+    /// <param name="scope">The scope used for data resolution.</param>
+    /// <param name="varSet">Optional variable set used for resolution.</param>
+    /// <param name="log">Optional log used for tracking.</param>
+    /// <returns>A dictionary mapping element names to their resolved values, or <see langword="null"/> if <paramref name="set"/> is <see langword="null"/>.</returns>
     public static IBdoDictionary<TItem> ToDictionary<TItem>(
         this IBdoMetaSet set,
         IBdoScope scope = null,
@@ -239,12 +247,12 @@ public static partial class BdoMetaDataExtensions
     }
 
     /// <summary>
-    /// Adds the specified children to the specified parent configuration.
+    /// Adds the specified child configurations to the parent configuration.
     /// </summary>
-    /// <param name="parent">The parent configuration to configure.</param>
-    /// <param name="children">The children to add.</param>
     /// <typeparam name="T">The type of the parent configuration.</typeparam>
-    /// <returns>Returns the specified parent configuration.</returns>
+    /// <param name="parent">The parent configuration to update.</param>
+    /// <param name="children">The child configurations to add.</param>
+    /// <returns>The updated parent configuration for fluent chaining.</returns>
     public static T AddChildren<T>(this T parent, params IBdoConfiguration[] children) where T : IBdoConfiguration
     {
         return parent.AddChildren<T, IBdoConfiguration>(children);
@@ -255,6 +263,10 @@ public static partial class BdoMetaDataExtensions
     /// <summary>
     /// Adds the specified property items to the metadata object's <see cref="IBdoDetailed.Detail"/> set.
     /// </summary>
+    /// <typeparam name="T">The type of the metadata object.</typeparam>
+    /// <param name="metaObject">The target metadata object.</param>
+    /// <param name="items">The items to convert and add.</param>
+    /// <returns>The updated metadata object for fluent chaining.</returns>
     public static T Add<T>(this T metaObject, params object[] items)
         where T : class, IBdoMetaObject
     {
@@ -278,6 +290,11 @@ public static partial class BdoMetaDataExtensions
     /// <summary>
     /// Adds a property item with the specified key and value to the metadata object.
     /// </summary>
+    /// <typeparam name="T">The type of the metadata object.</typeparam>
+    /// <param name="metaObject">The target metadata object.</param>
+    /// <param name="key">The key of the property item.</param>
+    /// <param name="value">The value of the property item.</param>
+    /// <returns>The updated metadata object for fluent chaining.</returns>
     public static T Add<T>(this T metaObject, string key, object value)
         where T : class, IBdoMetaObject
     {
@@ -297,6 +314,10 @@ public static partial class BdoMetaDataExtensions
     /// <summary>
     /// Adds the specified key-value pairs to the metadata object's <see cref="IBdoDetailed.Detail"/> set.
     /// </summary>
+    /// <typeparam name="T">The type of the metadata object.</typeparam>
+    /// <param name="metaObject">The target metadata object.</param>
+    /// <param name="pairs">The key-value pairs to add.</param>
+    /// <returns>The updated metadata object for fluent chaining.</returns>
     public static T Add<T>(this T metaObject, params KeyValuePair<string, object>[] pairs)
         where T : class, IBdoMetaObject
     {
@@ -313,8 +334,12 @@ public static partial class BdoMetaDataExtensions
     }
 
     /// <summary>
-    /// Adds the specified tuples to the metadata object's <see cref="IBdoDetailed.Detail"/> set.
+    /// Adds the specified name-value tuples to the metadata object's <see cref="IBdoDetailed.Detail"/> set.
     /// </summary>
+    /// <typeparam name="T">The type of the metadata object.</typeparam>
+    /// <param name="metaObject">The target metadata object.</param>
+    /// <param name="pairs">The name-value tuples to add.</param>
+    /// <returns>The updated metadata object for fluent chaining.</returns>
     public static T Add<T>(this T metaObject, params (string Name, object Value)[] pairs)
         where T : class, IBdoMetaObject
     {
@@ -333,6 +358,10 @@ public static partial class BdoMetaDataExtensions
     /// <summary>
     /// Adds the specified typed tuples to the metadata object's <see cref="IBdoDetailed.Detail"/> set.
     /// </summary>
+    /// <typeparam name="T">The type of the metadata object.</typeparam>
+    /// <param name="metaObject">The target metadata object.</param>
+    /// <param name="pairs">The typed name-value triplets to add.</param>
+    /// <returns>The updated metadata object for fluent chaining.</returns>
     public static T Add<T>(this T metaObject, params (string Name, DataValueTypes ValueType, object Value)[] pairs)
         where T : class, IBdoMetaObject
     {
@@ -357,6 +386,10 @@ public static partial class BdoMetaDataExtensions
     /// <summary>
     /// Adds the specified metadata items to the metadata object's <see cref="IBdoDetailed.Detail"/> set.
     /// </summary>
+    /// <typeparam name="T">The type of the metadata object.</typeparam>
+    /// <param name="metaObject">The target metadata object.</param>
+    /// <param name="items">The metadata items to add.</param>
+    /// <returns>The updated metadata object for fluent chaining.</returns>
     public static T AddItems<T>(this T metaObject, params IBdoMetaData[] items)
         where T : class, IBdoMetaObject
     {
@@ -373,7 +406,7 @@ public static partial class BdoMetaDataExtensions
             }
         }
 
-        metaObject.Detail.AddItems(items);
+        BdoSetExtensions.AddItems(metaObject.Detail, items);
 
         return metaObject;
     }
@@ -395,19 +428,21 @@ public static partial class BdoMetaDataExtensions
         var meta = obj as IBdoMetaData ?? BdoData.NewMeta(obj);
         if (meta == null) return target;
 
-        meta.Parent = target;
-
         if (target is IBdoMetaSet metaSet)
         {
-            metaSet.AddItems(meta);
+            BdoSetExtensions.AddItems(metaSet, meta);
         }
         else if (target is IBdoMetaObject metaObject)
         {
+            if (target is not IBdoScriptword)
+            {
+                meta.Parent = target;
+            }
+
             metaObject.Detail ??= BdoData.NewSet();
-            metaObject.Detail.AddItems(meta);
+            BdoSetExtensions.AddItems(metaObject.Detail, meta);
         }
 
         return target;
     }
-
 }

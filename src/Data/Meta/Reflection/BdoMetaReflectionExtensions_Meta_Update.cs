@@ -2,6 +2,7 @@
 using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using System;
+using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
@@ -56,12 +57,15 @@ public static partial class BdoMetaReflectionExtension
         bool onlyMetaAttributes = false,
         bool includeNullValues = true)
     {
+        if (config == null) return;
+
         ((IBdoMetaSet)config).UpdateTrees(onlyMetaAttributes, includeNullValues);
-        if (config?._Children != null)
+
+        if (config._Children != null)
         {
             foreach (var child in config._Children)
             {
-                child.UpdateTrees(onlyMetaAttributes, includeNullValues);
+                child?.UpdateTrees(onlyMetaAttributes, includeNullValues);
             }
         }
     }
@@ -75,11 +79,30 @@ public static partial class BdoMetaReflectionExtension
         bool includeNullValues = true)
         where T : IBdoMetaData
     {
-        var obj = meta?.Reference == null ? meta.GetData() : null;
+        var visited = new HashSet<object>(ReferenceEqualityComparer.Instance);
+        return UpdateTree(meta, onlyMetaAttributes, includeNullValues, visited);
+    }
+
+    private static T UpdateTree<T>(
+        this T meta,
+        bool onlyMetaAttributes,
+        bool includeNullValues,
+        HashSet<object> visited)
+        where T : IBdoMetaData
+    {
+        if (meta == null) return meta;
+
+        var obj = meta.Reference == null ? meta.GetData() : null;
 
         if (obj != null)
         {
             var type = obj.GetType();
+
+            // Prevent infinite recursion on circular object graphs
+            if (!type.IsValueType && !visited.Add(obj))
+            {
+                return meta;
+            }
 
             if (meta is IBdoMetaObject metaObject)
             {
@@ -101,11 +124,11 @@ public static partial class BdoMetaReflectionExtension
                         if (subMeta != null)
                         {
                             subMeta.WithData(propValue);
-                            subMeta.UpdateTree(onlyMetaAttributes, includeNullValues);
+                            subMeta.UpdateTree(onlyMetaAttributes, includeNullValues, visited);
                         }
                         else
                         {
-                            subMeta = propValue.ToMeta(prop.PropertyType, prop.PropertyName, onlyMetaAttributes, includeNullValues);
+                            subMeta = CreateChildMeta(propValue, prop.PropertyType, prop.PropertyName, onlyMetaAttributes, includeNullValues, visited);
                             if (subMeta != null)
                             {
                                 if (prop.HasSchemaChanges)
@@ -120,7 +143,24 @@ public static partial class BdoMetaReflectionExtension
 
                 if (newItems.Count > 0)
                 {
-                    metaObject.AddItems([.. newItems]);
+                    if (metaObject is IBdoConfiguration config)
+                    {
+                        var childConfigs = newItems.OfType<IBdoConfiguration>().ToArray();
+                        var otherItems = newItems.Where(x => x is not IBdoConfiguration).ToArray();
+
+                        if (childConfigs.Length > 0)
+                        {
+                            config.AddChildren(childConfigs);
+                        }
+                        if (otherItems.Length > 0)
+                        {
+                            metaObject.AddItems(otherItems);
+                        }
+                    }
+                    else
+                    {
+                        metaObject.AddItems([.. newItems]);
+                    }
                 }
             }
             else if (type.IsList() && meta is IBdoMetaSet metaSet)
@@ -135,12 +175,12 @@ public static partial class BdoMetaReflectionExtension
                     if (existing != null)
                     {
                         existing.WithData(subObj);
-                        existing.UpdateTree(onlyMetaAttributes, includeNullValues);
+                        existing.UpdateTree(onlyMetaAttributes, includeNullValues, visited);
                         rebuiltItems.Add(existing);
                     }
                     else
                     {
-                        var subMeta = subObj.ToMeta(null, onlyMetaAttributes, includeNullValues);
+                        var subMeta = CreateChildMeta(subObj, null, null, onlyMetaAttributes, includeNullValues, visited);
                         if (subMeta != null)
                         {
                             rebuiltItems.Add(subMeta);
@@ -159,6 +199,30 @@ public static partial class BdoMetaReflectionExtension
         }
 
         return meta;
+    }
+
+    private static IBdoMetaData CreateChildMeta(
+        object obj,
+        Type type,
+        string name,
+        bool onlyMetaAttributes,
+        bool includeNullValues,
+        HashSet<object> visited)
+    {
+        if (obj == null && !includeNullValues) return null;
+
+        IBdoMetaData meta;
+        if (type != null && typeof(IBdoMetaData).IsAssignableFrom(type) && obj != null)
+        {
+            meta = obj as IBdoMetaData;
+            if (meta != null) meta.Name = name;
+        }
+        else
+        {
+            meta = BdoData.NewMeta(name, type, obj);
+        }
+
+        return meta?.UpdateTree(onlyMetaAttributes, includeNullValues, visited);
     }
 
     private static TreePropertyInfo[] GetTreeProperties(Type targetType)

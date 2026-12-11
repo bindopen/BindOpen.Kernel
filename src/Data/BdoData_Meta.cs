@@ -79,11 +79,6 @@ public static partial class BdoData
             DataValueTypes valueType,
             object data = null)
     {
-        if (data is IBdoMetaData existingMeta)
-        {
-            return name != null ? existingMeta.WithName(name) : existingMeta;
-        }
-
         type ??= data?.GetType();
 
         if (type != null)

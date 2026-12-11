@@ -12,7 +12,7 @@ namespace BindOpen.Scoping.Script;
 
 /// <summary>
 /// This class represents a script interpreter. A script interpreter allows to interpret a script
-/// using script dictionnaries and data context, providing a log for the interpretation task.
+/// using script dictionaries and data context, providing a log for the interpretation task.
 /// </summary>
 public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
 {
@@ -42,7 +42,7 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
     /// <summary>
     /// Instantiates a new instance of the BdoScriptInterpreter class.
     /// </summary>
-    /// <param name="scope">The application scope used to interprete.</param>
+    /// <param name="scope">The application scope used to interpret.</param>
     public BdoScriptInterpreter(IBdoScope scope)
     {
         _scope = scope;
@@ -56,15 +56,13 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
 
     #region Evaluation
 
-    // Expression
-
     /// <summary>
-    /// Evaluates the specified data reference.
+    /// Evaluates the specified expression.
     /// </summary>
-    /// <param name="exp">The data exp to consider.</param>
-    /// <param name="metaSet">The variable element set to consider.</param>
+    /// <param name="exp">The expression to consider.</param>
+    /// <param name="varSet">The variable element set to consider.</param>
     /// <param name="log">The log to consider.</param>
-    /// <returns>Literal or script value according to the specified default mode.</returns>
+    /// <returns>Literal or script value according to the specified expression kind.</returns>
     public object Evaluate(
         IBdoExpression exp,
         IBdoMetaSet varSet = null,
@@ -149,8 +147,6 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
         IBdoMetaSet varSet = null,
         IBdoLog log = null,
         bool root = true)
-        // Redirects to the private recursive method, 
-        // initializing 'child' to true and 'parent' to null.
         => Evaluate(word, varSet, log, root, true, null);
 
     private object Evaluate(
@@ -164,15 +160,11 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
         if (word == null) return null;
 
         // 1. Navigation Logic
-        // Only climb to the root on the very first call. 
-        // This prevents infinite recursion when processing children or parameters.
         IBdoScriptword currentWord = root ? (word.Root() as IBdoScriptword) : word;
 
         if (currentWord != null)
         {
             // 2. Execution Context (Cloning)
-            // We create a runtime instance. The 'parent' here is the evaluation 
-            // result of the previous word in a fluent chain.
             var cloned = BdoScript.NewWord(currentWord.TokenKind, currentWord.Name)
                 .WithDataType(BdoExtensionKinds.Scriptword, currentWord.DataType?.DefinitionUniqueName);
 
@@ -192,9 +184,8 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                 {
                     if (paramValue is IBdoScriptword wordParam)
                     {
-                        // Evaluate the parameter script. 
-                        // root: false because we want to start exactly at this wordParam.
-                        // child: true to ensure the entire nested chain is evaluated.
+                        // root: true so a fluent chain passed as argument (e.g. $this.descendant('title').value())
+                        // starts from its own root ($this), stopping at wordParam via child: true.
                         var evaluatedParam = Evaluate(
                             wordParam,
                             varSet,
@@ -207,22 +198,28 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                     }
                     else
                     {
-                        // Literal values (strings, numbers, etc.)
                         cloned.InsertData(paramValue);
                     }
                 }
             }
 
             // 4. Word Resolution
-            // EvaluateScriptword is the actual engine call (e.g., executing the C# method).
             var data = EvaluateScriptword(cloned, varSet, log);
             cloned.SetData(data);
 
             // 5. Fluent Chain Continuation ($obj.func())
-            if (child && currentWord.Child != null)
+            if (child && currentWord.Child != null && currentWord != word)
             {
-                // IMPORTANT: We pass 'cloned' as the parent for the next evaluation.
-                // This allows the next word to access the current 'data' via $this.
+                return Evaluate(
+                    currentWord.Child,
+                    varSet,
+                    log,
+                    root: false,
+                    child: child,
+                    parent: cloned);
+            }
+            else if (child && currentWord.Child != null && !root)
+            {
                 return Evaluate(
                     currentWord.Child,
                     varSet,
@@ -250,26 +247,16 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        // Check the kind of reference to determine the resolution strategy
         switch (reference?.Kind)
         {
-            // The reference is a script or an auto-expression
             case BdoReferenceKind.Expression:
                 return Evaluate(reference?.Expression, varSet, log);
 
-            // The reference is a direct identifier (variable name)
             case BdoReferenceKind.Identifier:
                 return varSet?[reference?.Identifier];
 
-            // The reference points to a meta-data object that needs extraction
             case BdoReferenceKind.MetaData:
                 return reference?.MetaData?.GetData(_scope, varSet, log);
-            case BdoReferenceKind.Any:
-                break;
-            case BdoReferenceKind.None:
-                break;
-            case null:
-                break;
         }
 
         return null;
@@ -323,20 +310,12 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
         IBdoLog log = null)
     {
         var index = 0;
-        // Initializes the recursive parsing process starting at index 0.
         return FindNextWord(script, null, ref index, 0, null, log);
     }
 
     /// <summary>
     /// Finds the next script words at the specified index.
     /// </summary>
-    /// <param name="script">The script to consider.</param>
-    /// <param name="parentScriptword">The parent script word to consider.</param>
-    /// <param name="index">The index to consider.</param>
-    /// <param name="offsetIndex">The offset index to consider.</param>
-    /// <param name="metaSet">The variable element set to consider.</param>
-    /// <param name="log">The BindOpen log used for tracking.</param>
-    /// <returns></returns>
     private IBdoScriptword FindNextWord(
         string script,
         IBdoScriptword parentScriptword,
@@ -349,24 +328,19 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
 
         IBdoScriptword scriptword = null;
 
-        // we retrieve the type of the next script word
         ScriptTokenKinds scriptElementKind = ScriptTokenKinds.None;
         int nextIndex = -1;
 
         script = script.Trim();
-        // if the script word begins and ends with a quote then it is a constant
         if (script.StartsWith('\'') && script.Trim().EndsWith('\''))
         {
             index = script.Length;
         }
-        // else if the next word is a sub variable
         else if (parentScriptword != null && script.ToSubstring(index, index + 1) == ".(")
         {
             index += 2;
-
             scriptElementKind = ScriptTokenKinds.Variable;
         }
-        // else if the next word is a sub function
         else if (parentScriptword != null && script.ToSubstring(index, index) == ".")
         {
             index++;
@@ -376,7 +350,6 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
         {
             int nextFuncIndex = script.IndexOf(BdoScriptHelper.Symbol_Fun, index);
 
-            // if a potential function or variable was found
             if (nextFuncIndex > -1)
             {
                 if (nextFuncIndex < script.Length - 1 &&
@@ -397,13 +370,11 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
             }
         }
 
-        // if a next script word has been found then
         if (scriptElementKind != ScriptTokenKinds.None)
         {
             switch (scriptElementKind)
             {
                 case ScriptTokenKinds.Function:
-                    // we look for the next "(" character.
                     nextIndex = script.IndexOfScript("(", index);
                     if (nextIndex >= script.Length)
                     {
@@ -416,19 +387,15 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                         return null;
                     }
 
-                    // we instantiate the script word
                     scriptword = BdoScript.NewWord(
                         ScriptTokenKinds.Function,
                         script.ToSubstring(index, nextIndex - 1).Trim());
                     index = nextIndex;
 
-                    // we retrieve the function parameters
-                    int scriptwordParameterCount = 0;
                     while (nextIndex < script.Length && script.Substring(nextIndex, 1) != ")")
                     {
                         nextIndex = script.IndexOfScript(",", nextIndex + 1);
 
-                        // if the next index is out of range
                         if (nextIndex >= script.Length)
                         {
                             log?.AddEvent(BdoEventKinds.Error,
@@ -441,7 +408,6 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                         }
                         else
                         {
-                            // else we get the parameter value and we interprete it
                             string subScript = script.Substring(index + 1, nextIndex - index - 1).Trim();
                             if (!string.IsNullOrEmpty(subScript))
                             {
@@ -453,9 +419,6 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
 
                                 if (word != null)
                                 {
-                                    var obj = Evaluate(word, varSet, log);
-                                    word.WithData(obj);
-
                                     scriptword.InsertData(word);
                                 }
                                 else
@@ -471,15 +434,12 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                                         scriptword.InsertData(value);
                                     }
                                 }
-
-                                scriptwordParameterCount++;
                             }
                             index = nextIndex;
                         }
                     }
                     break;
                 case ScriptTokenKinds.Variable:
-                    // we look for the next ")" character.
                     nextIndex = script.IndexOfScript(")", index);
                     if (nextIndex >= script.Length)
                     {
@@ -502,7 +462,6 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                         varName = varName.ToUnquoted();
                     }
 
-                    // we instantiate the script word
                     scriptword = BdoScript.NewWord(ScriptTokenKinds.Variable, varName);
                     index = nextIndex;
                     break;
@@ -512,15 +471,8 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
             {
                 scriptword.WithParent(parentScriptword);
 
-                // if the script word is a variable then we retrieve the sub script word
                 if (script.ToSubstring(nextIndex + 1, nextIndex + 1) == ".")
                 {
-                    //scriptword.WithParent(parentScriptword);
-                    var obj = Evaluate(scriptword, varSet, log, false);
-                    scriptword.WithData(obj);
-
-                    //parentScriptword = scriptword;
-
                     nextIndex++;
                     scriptword = FindNextWord(
                         script,
@@ -529,8 +481,6 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                         offsetIndex,
                         varSet,
                         log);
-
-                    //scriptword.WithParent(parentScriptword);
 
                     if (scriptword != null) index = nextIndex;
                 }
@@ -573,24 +523,17 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
     /// </summary>
     /// <param name="isDisposing">True to release both managed and unmanaged resources; 
     /// false to release only unmanaged resources.</param>
-    /// <remarks>
-    /// This method follows the standard .NET disposal pattern to ensure that the 
-    /// associated scope is properly cleaned up and to prevent memory leaks.
-    /// </remarks>
     protected override void Dispose(bool isDisposing)
     {
-        // Prevent multiple disposals
         if (_isDisposed) return;
 
         if (isDisposing)
         {
-            // Dispose of the managed scope as it may hold references to extensions or external resources
             _scope?.Dispose();
         }
 
         _isDisposed = true;
 
-        // Call the base class implementation to complete the disposal chain
         base.Dispose(isDisposing);
     }
 

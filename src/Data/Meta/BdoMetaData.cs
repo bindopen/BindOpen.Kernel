@@ -316,7 +316,7 @@ public abstract class BdoMetaData : BdoObject, IBdoMetaData
         if (Schema != null)
         {
             var localVarSet = BdoData.NewSet(varSet?.ToArray());
-            localVarSet.AddItems(BdoData.__VarName_This, this);
+            localVarSet.AddItems(BdoData.NewObject(BdoData.__VarName_This, this));
 
             var rule = Schema?.GetRule(groupId, ruleKind, scope, localVarSet, log);
 
