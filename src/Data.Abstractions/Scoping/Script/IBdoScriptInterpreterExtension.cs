@@ -1,4 +1,4 @@
-﻿using BindOpen.Data.Helpers;
+﻿using BindOpen.Data;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Logging;
@@ -11,15 +11,13 @@ namespace BindOpen.Scoping.Script;
 public static partial class IBdoScriptInterpreterExtension
 {
     /// <summary>
-    /// Evaluates the specified script word using the defined script words of this instance
-    /// of the specified libraries.
+    /// Evaluates the specified expression using the defined script words of the interpreter.
     /// </summary>
-    /// <param name="exp">The exp parameter.</param>
-    /// <param name="interpreter">The interpreter parameter.</param>
-    /// <param name="scriptword">The script word to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
+    /// <param name="interpreter">The interpreter to use.</param>
+    /// <param name="exp">The expression to evaluate.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
     /// <param name="log">The log to consider.</param>
-    /// <returns>The log of the interpretation task.</returns>
+    /// <returns>The resulting value of the evaluation.</returns>
     public static T Evaluate<T>(
         this IBdoScriptInterpreter interpreter,
         IBdoExpression exp,
@@ -32,15 +30,13 @@ public static partial class IBdoScriptInterpreterExtension
     }
 
     /// <summary>
-    /// Evaluates the specified script word using the defined script words of this instance
-    /// of the specified libraries.
+    /// Evaluates the specified script word using the defined script words of the interpreter.
     /// </summary>
-    /// <param name="interpreter">The interpreter parameter.</param>
-    /// <param name="word">The word parameter.</param>
-    /// <param name="scriptword">The script word to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
+    /// <param name="interpreter">The interpreter to use.</param>
+    /// <param name="word">The script word to evaluate.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
     /// <param name="log">The log to consider.</param>
-    /// <returns>The log of the interpretation task.</returns>
+    /// <returns>The resulting value of the evaluation.</returns>
     public static T Evaluate<T>(
         this IBdoScriptInterpreter interpreter,
         IBdoScriptword word,
@@ -53,15 +49,13 @@ public static partial class IBdoScriptInterpreterExtension
     }
 
     /// <summary>
-    /// Evaluates the specified script word using the defined script words of this instance
-    /// of the specified libraries.
+    /// Evaluates the specified reference using the defined script words of the interpreter.
     /// </summary>
-    /// <param name="reference">The reference parameter.</param>
-    /// <param name="interpreter">The interpreter parameter.</param>
-    /// <param name="scriptword">The script word to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
+    /// <param name="interpreter">The interpreter to use.</param>
+    /// <param name="reference">The reference to evaluate.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
     /// <param name="log">The log to consider.</param>
-    /// <returns>The log of the interpretation task.</returns>
+    /// <returns>The resulting value of the evaluation.</returns>
     public static T Evaluate<T>(
         this IBdoScriptInterpreter interpreter,
         IBdoReference reference,

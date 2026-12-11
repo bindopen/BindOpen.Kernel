@@ -41,7 +41,7 @@ public static partial class StringHelper
     /// <summary>
     /// Gets the number of non-overlapping occurrences of a specified substring in the specified string.
     /// </summary>
-    public static int CountOccurences(this string st, string subString)
+    public static int CountOccurrences(this string st, string subString)
     {
         ArgumentNullException.ThrowIfNull(st);
         if (string.IsNullOrEmpty(subString))
@@ -96,14 +96,6 @@ public static partial class StringHelper
     public static string Sanitize(this string st)
     {
         return st?.Replace("\r", string.Empty).Replace("\n", string.Empty);
-    }
-
-    /// <summary>
-    /// Generates a new lowercase GUID string.
-    /// </summary>
-    public static string NewGuid()
-    {
-        return Guid.NewGuid().ToString("D", CultureInfo.InvariantCulture);
     }
 
     /// <summary>

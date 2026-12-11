@@ -1,5 +1,4 @@
-﻿using BindOpen.Data.Helpers;
-using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using System;
 using System.Collections.Generic;
@@ -52,7 +51,7 @@ public static class ObjectsFluentExtensions
         TItem item)
         where T : IBdoDictionary<TItem>
     {
-        dico?.Add(StringHelper.__Star, item);
+        dico?.Add(StringTokens.__Star, item);
 
         return dico;
     }

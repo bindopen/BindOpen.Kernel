@@ -18,7 +18,7 @@ public static partial class StringHelper
     /// <param name="date">The date to format.</param>
     /// <returns>The formatted date string.</returns>
     public static string ToString(this DateTime date)
-        => date.ToString(__DateTimeFormat, CultureInfo.InvariantCulture);
+        => date.ToString(StringTokens.__DateTimeFormat, CultureInfo.InvariantCulture);
 
     /// <summary>
     /// Formats the nullable date using the invariant ISO 8601 format.
@@ -26,7 +26,7 @@ public static partial class StringHelper
     /// <param name="date">The nullable date to format.</param>
     /// <returns>The formatted date string, or null if <paramref name="date"/> is null.</returns>
     public static string ToString(this DateTime? date)
-        => date?.ToString(__DateTimeFormat, CultureInfo.InvariantCulture);
+        => date?.ToString(StringTokens.__DateTimeFormat, CultureInfo.InvariantCulture);
 
     /// <summary>
     /// Truncates the string to <paramref name="charNumber"/> characters, appending <paramref name="addedString"/> if truncated.
@@ -86,9 +86,9 @@ public static partial class StringHelper
                     return aul;
                 if (double.TryParse(st, NumberStyles.Any, CultureInfo.InvariantCulture, out var ad))
                     return ad;
-                if (DateTime.TryParseExact(st, [__DateTimeFormat, __DateTimeFormatShort], CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
+                if (DateTime.TryParseExact(st, [StringTokens.__DateTimeFormat, StringTokens.__DateTimeFormatShort], CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
                     return dt;
-                if (TimeSpan.TryParseExact(st, __TimeFormat, CultureInfo.InvariantCulture, out var ts))
+                if (TimeSpan.TryParseExact(st, StringTokens.__TimeFormat, CultureInfo.InvariantCulture, out var ts))
                     return ts;
                 if (bool.TryParse(st, out var ab))
                     return ab;
@@ -96,14 +96,14 @@ public static partial class StringHelper
 
             case DataValueTypes.Date:
                 textFormat = string.IsNullOrEmpty(textFormat)
-                    ? (st.Trim().Length == 10 ? __DateTimeFormatShort : __DateTimeFormat)
+                    ? (st.Trim().Length == 10 ? StringTokens.__DateTimeFormatShort : StringTokens.__DateTimeFormat)
                     : textFormat;
                 return DateTime.TryParseExact(st, textFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dateTime)
                     ? dateTime
                     : null;
 
             case DataValueTypes.Time:
-                textFormat = string.IsNullOrEmpty(textFormat) ? __TimeFormat : textFormat;
+                textFormat = string.IsNullOrEmpty(textFormat) ? StringTokens.__TimeFormat : textFormat;
                 return TimeSpan.TryParseExact(st, textFormat, CultureInfo.InvariantCulture, out var timeSpan)
                     ? timeSpan
                     : null;

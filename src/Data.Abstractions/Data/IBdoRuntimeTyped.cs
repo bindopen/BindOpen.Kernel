@@ -2,7 +2,7 @@
 namespace BindOpen.Data;
 
 /// <summary>
-/// This interface defines an object that defines a runtimee type.
+/// This interface defines an object that defines a runtime type.
 /// </summary>
 public interface IBdoRuntimeTyped
 {

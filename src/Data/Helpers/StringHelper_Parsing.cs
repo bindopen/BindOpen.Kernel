@@ -8,45 +8,6 @@ namespace BindOpen.Data.Helpers;
 public static partial class StringHelper
 {
     /// <summary>
-    /// Indicates whether the specified string starts and ends with the given quote character.
-    /// </summary>
-    /// <param name="st">The string to evaluate.</param>
-    /// <param name="quote">The quote character to check.</param>
-    /// <returns>True if the string is enclosed in the specified quote character; otherwise, false.</returns>
-    public static bool IsQuoted(this string st, char quote = '\'')
-        => !string.IsNullOrEmpty(st) && st.Length >= 2 && st[0] == quote && st[^1] == quote;
-
-    /// <summary>
-    /// Encloses the specified string in the given quote character, escaping internal occurrences by doubling them.
-    /// </summary>
-    /// <param name="st">The string to quote.</param>
-    /// <param name="quote">The quote character to use.</param>
-    /// <returns>The quoted string.</returns>
-    public static string ToQuoted(this string st, char quote = '\'')
-    {
-        string qStr = quote.ToString();
-        string escaped = (st ?? string.Empty).Replace(qStr, string.Concat(qStr, qStr), StringComparison.Ordinal);
-        return string.Concat(qStr, escaped, qStr);
-    }
-
-    /// <summary>
-    /// Removes enclosing quote characters from the specified string and unescapes doubled internal quotes.
-    /// </summary>
-    /// <param name="st">The string to unquote.</param>
-    /// <param name="quote">The quote character to remove.</param>
-    /// <returns>The unquoted string, or the original string if not quoted.</returns>
-    public static string ToUnquoted(this string st, char quote = '\'')
-    {
-        if (st == null || !st.IsQuoted(quote)) return st;
-
-        var inner = st.AsSpan(1, st.Length - 2);
-        if (inner.IsEmpty) return string.Empty;
-
-        string qStr = quote.ToString();
-        return inner.ToString().Replace(string.Concat(qStr, qStr), qStr, StringComparison.Ordinal);
-    }
-
-    /// <summary>
     /// Extracts a substring using inclusive start and end indices.
     /// </summary>
     /// <param name="st">The source string.</param>

@@ -73,7 +73,7 @@ public static class ScopingFluentExtensions
     /// <summary>
     /// Sets the package definition of this instance.
     /// </summary>
-    /// <param name="obj">The obj parameter.</param>
+    /// <param name="obj">The extension definition to configure.</param>
     /// <param name="definition">The package definition to set.</param>
     public static T WithPackage<T>(
         this T obj,
@@ -88,7 +88,7 @@ public static class ScopingFluentExtensions
     /// <summary>
     /// Sets the image URI of this instance.
     /// </summary>
-    /// <param name="obj">The obj parameter.</param>
+    /// <param name="obj">The extension definition to configure.</param>
     /// <param name="imageUri">The image URI to set.</param>
     public static T WithImageUri<T>(
         this T obj,
@@ -103,7 +103,7 @@ public static class ScopingFluentExtensions
     /// <summary>
     /// Sets whether this instance is editable.
     /// </summary>
-    /// <param name="obj">The obj parameter.</param>
+    /// <param name="obj">The extension definition to configure.</param>
     /// <param name="isEditable">Indicates whether the extension is editable.</param>
     public static T AsEditable<T>(
         this T obj,
@@ -118,7 +118,7 @@ public static class ScopingFluentExtensions
     /// <summary>
     /// Sets whether this instance is indexed.
     /// </summary>
-    /// <param name="obj">The obj parameter.</param>
+    /// <param name="obj">The extension definition to configure.</param>
     /// <param name="isIndexed">Indicates whether the extension should be indexed.</param>
     public static T AsIndexed<T>(
         this T obj,
@@ -133,7 +133,7 @@ public static class ScopingFluentExtensions
     /// <summary>
     /// Sets the library ID of this instance.
     /// </summary>
-    /// <param name="obj">The obj parameter.</param>
+    /// <param name="obj">The extension definition to configure.</param>
     /// <param name="libraryId">The library ID to set.</param>
     public static T WithLibraryId<T>(
         this T obj,
@@ -148,7 +148,7 @@ public static class ScopingFluentExtensions
     /// <summary>
     /// Sets the groups of the specified dictionary, replacing any existing ones.
     /// </summary>
-    /// <param name="obj">The obj parameter.</param>
+    /// <param name="obj">The extension dictionary to configure.</param>
     /// <param name="groups">The extension groups to set.</param>
     public static T WithGroups<T>(
         this T obj,
@@ -163,7 +163,7 @@ public static class ScopingFluentExtensions
     /// <summary>
     /// Sets the library name for the specified dictionary.
     /// </summary>
-    /// <param name="obj">The obj parameter.</param>
+    /// <param name="obj">The extension dictionary to configure.</param>
     /// <param name="libraryName">The library name to set.</param>
     public static T WithLibraryName<T>(
         this T obj,
@@ -194,8 +194,12 @@ public static class ScopingFluentExtensions
     }
 
     /// <summary>
-    /// 
+    /// Sets the variable set of the specified script domain.
     /// </summary>
+    /// <typeparam name="T">The type of the script domain.</typeparam>
+    /// <param name="function">The script domain to configure.</param>
+    /// <param name="variableSet">The variable set to set.</param>
+    /// <returns>Returns the specified script domain for fluent chaining.</returns>
     public static T WithVariableSet<T>(
         this T function,
         IBdoMetaSet variableSet)
@@ -208,8 +212,12 @@ public static class ScopingFluentExtensions
     }
 
     /// <summary>
-    /// 
+    /// Sets the log of the specified script domain.
     /// </summary>
+    /// <typeparam name="T">The type of the script domain.</typeparam>
+    /// <param name="function">The script domain to configure.</param>
+    /// <param name="log">The log to set.</param>
+    /// <returns>Returns the specified script domain for fluent chaining.</returns>
     public static T WithLog<T>(
         this T function,
         IBdoLog log)
@@ -222,8 +230,12 @@ public static class ScopingFluentExtensions
     }
 
     /// <summary>
-    /// 
+    /// Sets the scriptword of the specified script domain.
     /// </summary>
+    /// <typeparam name="T">The type of the script domain.</typeparam>
+    /// <param name="function">The script domain to configure.</param>
+    /// <param name="word">The scriptword to set.</param>
+    /// <returns>Returns the specified script domain for fluent chaining.</returns>
     public static T WithScriptword<T>(
         this T function,
         IBdoScriptword word)
@@ -238,7 +250,7 @@ public static class ScopingFluentExtensions
     /// <summary>
     /// Adds the specified groups to the dictionary's existing groups.
     /// </summary>
-    /// <param name="obj">The obj parameter.</param>
+    /// <param name="obj">The extension dictionary to configure.</param>
     /// <param name="groups">The extension groups to add.</param>
     public static T AddGroups<T>(
         this T obj,

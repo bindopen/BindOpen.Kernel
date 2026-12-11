@@ -1,9 +1,6 @@
-﻿using BindOpen.Data.Helpers;
-using BindOpen.Data.Meta;
-using BindOpen.Data.Meta.Reflection;
+﻿using BindOpen.Data.Meta;
+using BindOpen.Data.Schema;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace BindOpen.Data.Fluent;
 

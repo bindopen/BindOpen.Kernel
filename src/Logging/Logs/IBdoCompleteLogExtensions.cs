@@ -1,4 +1,5 @@
-﻿using BindOpen.Data.Helpers;
+﻿using BindOpen.Data;
+using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Logging.Events;
 using System;

@@ -33,7 +33,7 @@ public partial interface IBdoScope : IDisposable
     IBdoMetaSet DataStore { get; }
 
     /// <summary>
-    /// The data context.
+    /// The script interpreter.
     /// </summary>
     IBdoScriptInterpreter Interpreter { get; }
 
@@ -55,12 +55,12 @@ public partial interface IBdoScope : IDisposable
     void Clear();
 
     /// <summary>
-    /// 
+    /// Checks the integrity of this scope.
     /// </summary>
-    /// <param name="checkExtensionStore"></param>
-    /// <param name="checkDataStore"></param>
-    /// <param name="log"></param>
-    /// <returns></returns>
+    /// <param name="checkExtensionStore">Indicates whether to check the extension store.</param>
+    /// <param name="checkDataStore">Indicates whether to check the data store.</param>
+    /// <param name="log">The log object to consider, if any.</param>
+    /// <returns>True if the scope is valid; otherwise, false.</returns>
     bool Check(
         bool checkExtensionStore = false,
         bool checkDataStore = false,

@@ -1,7 +1,7 @@
-﻿namespace BindOpen.Data.Objects;
+﻿namespace BindOpen.Data;
 
 /// <summary>
-/// This enumerates the possible the kinds of text formats.
+/// This enumerates the possible kinds of text formats.
 /// </summary>
 public enum TextFormatKind
 {

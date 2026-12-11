@@ -70,7 +70,7 @@ internal partial class BdoExtensionStoreLoader : IBdoExtensionStoreLoader
 
         definition.AssemblyName ??= assembly.GetName().Name;
         definition.FileName ??= definition.AssemblyName + ".dll";
-        definition.Identifier ??= StringHelper.NewGuid();
+        definition.Identifier ??= GlobalHelpers.NewGuid();
         definition.Name ??= resourceFullName ?? definition.AssemblyName;
         definition.RootNamespace ??= resourceFullName ?? definition.AssemblyName;
 

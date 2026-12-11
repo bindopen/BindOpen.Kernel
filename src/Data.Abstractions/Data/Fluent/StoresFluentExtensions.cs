@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Stores;
 using System;
+
 namespace BindOpen.Data.Fluent;
 
 /// <summary>

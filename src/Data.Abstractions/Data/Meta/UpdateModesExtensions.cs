@@ -11,9 +11,9 @@ public static class UpdateModesExtensions
     /// <summary>
     /// Indicates whether the specified update mode list contains the specified update mode.
     /// </summary>
-    /// <param name="modes">The modes parameter.</param>
-    /// <param name="updateMode">The specified update mode to consider.</param>
-    /// <returns></returns>
+    /// <param name="updateModes">The update modes to consider.</param>
+    /// <param name="modes">The specified update modes to consider.</param>
+    /// <returns>True if the list contains all the specified update modes.</returns>
     public static bool Has(
         this UpdateModes[] updateModes,
         params UpdateModes[] modes)
@@ -31,7 +31,7 @@ public static class UpdateModesExtensions
     /// </summary>
     /// <param name="updateModes">The update modes to consider.</param>
     /// <param name="excludingUpdateModes">The excluding update modes to consider.</param>
-    /// <returns></returns>
+    /// <returns>The updated modes.</returns>
     public static UpdateModes[] Excluding(
         this UpdateModes[] updateModes,
         params UpdateModes[] excludingUpdateModes)
@@ -42,11 +42,11 @@ public static class UpdateModesExtensions
     }
 
     /// <summary>
-    /// Gets the specified list excluding the secong specified list.
+    /// Gets the specified list excluding the second specified list.
     /// </summary>
     /// <param name="updateMode">The update mode to consider.</param>
     /// <param name="excludingUpdateModes">The excluding update modes to consider.</param>
-    /// <returns></returns>
+    /// <returns>The updated modes.</returns>
     public static UpdateModes[] Excluding(
         this UpdateModes updateMode,
         params UpdateModes[] excludingUpdateModes)

@@ -1,4 +1,5 @@
-﻿using BindOpen.Data.Meta.Reflection;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta.Reflection;
 using BindOpen.Data.Objects;
 using BindOpen.Scoping.Tests;
 using Bogus;

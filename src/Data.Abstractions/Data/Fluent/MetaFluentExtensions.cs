@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data.Meta;
 
-namespace BindOpen.Data;
+namespace BindOpen.Data.Fluent;
 
 /// <summary>
 /// This class provides extension methods for IBdoMetaData to facilitate 

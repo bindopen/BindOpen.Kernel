@@ -1,5 +1,4 @@
-﻿using BindOpen.Data.Helpers;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace BindOpen.Data.Objects;
 
@@ -42,7 +41,7 @@ public interface IBdoDictionary<T> :
     /// <param name="key">The key of the item to get.</param>
     /// <param name="alternateName">The alternate name to check if the key is not found.</param>
     /// <returns>The found item.</returns>
-    T Get(string key = StringHelper.__Star, string alternateName = null);
+    T Get(string key = StringTokens.__Star, string alternateName = null);
 
     /// <summary>
     /// Determines whether the specified dictionary is equal to the current one.

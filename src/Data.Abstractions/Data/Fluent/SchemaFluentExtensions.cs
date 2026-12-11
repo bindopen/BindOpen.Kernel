@@ -1,15 +1,15 @@
-﻿using BindOpen.Data.Helpers;
-using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using System;
+
 namespace BindOpen.Data.Fluent;
 
 /// <summary>
 /// Provides extension methods for IBdoSchemaRule to facilitate fluent configuration 
 /// of validation logic and reporting.
 /// </summary>
-public static partial class SchemaFiuentExtensions
+public static partial class SchemaFluentExtensions
 {
     /// <summary>
     /// Sets the result code of the specified schema rule.

@@ -45,7 +45,7 @@ public static class ProcessExecutionDbConverter
 
         if (poco == null) return dbItem;
 
-        poco.Identifier ??= StringHelper.NewGuid();
+        poco.Identifier ??= GlobalHelpers.NewGuid();
 
         dbItem.CustomStatus = poco.CustomStatus;
         dbItem.EndDate = poco.EndDate;

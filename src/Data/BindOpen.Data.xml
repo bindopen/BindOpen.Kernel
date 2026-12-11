@@ -1680,13 +1680,13 @@
             The sentinel string returned when an instance or value is not found.
             </summary>
         </member>
-        <member name="F:BindOpen.Data.Helpers.StringHelper.__DateTimeFormat">
+        <member name="F:BindOpen.Data.Helpers.StringTokens.__DateTimeFormat">
             <summary>
             The default DateTime format used for serialization.
             Uses the round-trip "o" format (ISO 8601) to ensure an invariant, lossless representation.
             </summary>
         </member>
-        <member name="F:BindOpen.Data.Helpers.StringHelper.__DateTimeFormatShort">
+        <member name="F:BindOpen.Data.Helpers.StringTokens.__DateTimeFormatShort">
             <summary>
             The short DateTime format (ISO 8601 date-only).
             </summary>
@@ -1696,7 +1696,7 @@
             The default invariant TimeSpan format ("c").
             </summary>
         </member>
-        <member name="F:BindOpen.Data.Helpers.StringHelper.__Star">
+        <member name="F:BindOpen.Data.Helpers.StringTokens.__Star">
             <summary>
             The wildcard string representing all items.
             </summary>

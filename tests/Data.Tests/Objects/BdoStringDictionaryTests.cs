@@ -82,14 +82,14 @@ public class BdoStringDictionaryTests
     }
 
     /// <summary>
-    /// Verifies implicit conversion from a single <see cref="string"/> into a dictionary containing a wildcard (<see cref="StringHelper.__Star"/>) entry.
+    /// Verifies implicit conversion from a single <see cref="string"/> into a dictionary containing a wildcard (<see cref="StringTokens.__Star"/>) entry.
     /// </summary>
     [Test]
     public void Create3Test()
     {
         _dico = _valueSet.valueStar as string;
 
-        _dico[StringHelper.__Star].Should().Be((string)_valueSet.valueStar);
+        _dico[StringTokens.__Star].Should().Be((string)_valueSet.valueStar);
         _dico.Get().Should().Be((string)_valueSet.valueStar);
     }
 
@@ -109,19 +109,19 @@ public class BdoStringDictionaryTests
 
     /// <summary>
     /// Verifies multi-key fallback resolution, missing key handling (<see langword="null"/> return),
-    /// and wildcard (<see cref="StringHelper.__Star"/>) fallback behavior.
+    /// and wildcard (<see cref="StringTokens.__Star"/>) fallback behavior.
     /// </summary>
     [Test]
     public void Create5Test()
     {
         _dico = new[] {
-            (StringHelper.__Star, _valueSet.valueStar as string),
+            (StringTokens.__Star, _valueSet.valueStar as string),
             ("value1", _valueSet.value1 as string),
             ("value2", _valueSet.value2 as string),
             ("value3", _valueSet.value3 as string) };
 
         // Test wildcard access
-        _dico[StringHelper.__Star].Should().Be((string)_valueSet.valueStar);
+        _dico[StringTokens.__Star].Should().Be((string)_valueSet.valueStar);
 
         // Test direct access
         _dico["value1"].Should().Be((string)_valueSet.value1);
@@ -133,6 +133,6 @@ public class BdoStringDictionaryTests
         _dico["value4"].Should().BeNull();
 
         // Test wildcard fallback: if 'value5' is missing, use the star value
-        _dico["value5", StringHelper.__Star].Should().Be((string)_valueSet.valueStar);
+        _dico["value5", StringTokens.__Star].Should().Be((string)_valueSet.valueStar);
     }
 }

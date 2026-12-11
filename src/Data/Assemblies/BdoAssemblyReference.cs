@@ -58,8 +58,8 @@ public class BdoAssemblyReference : BdoObject, IBdoAssemblyReference
     /// </summary>
     /// <returns>The assembly key, or the wildcard key if the name matches all assemblies.</returns>
     public virtual string Key()
-        => AssemblyName == StringHelper.__Star ?
-        StringHelper.__Star :
+        => AssemblyName == StringTokens.__Star ?
+        StringTokens.__Star :
         AssemblyName + (AssemblyVersion == null ? null : ", Version=" + AssemblyVersion);
 
     /// <summary>

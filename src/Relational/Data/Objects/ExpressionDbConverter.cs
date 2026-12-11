@@ -43,7 +43,7 @@ public static class ExpressionDbConverter
 
         if (poco == null) return dbItem;
 
-        poco.Identifier ??= StringHelper.NewGuid();
+        poco.Identifier ??= GlobalHelpers.NewGuid();
 
         dbItem.ExpressionKind = poco.ExpressionKind;
         dbItem.Identifier = poco.Identifier;

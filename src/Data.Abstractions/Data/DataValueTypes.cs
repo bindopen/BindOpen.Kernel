@@ -6,7 +6,6 @@ namespace BindOpen.Data;
 /// <summary>
 /// This enumerates the possible data value types.
 /// </summary>
-[Flags]
 [XmlType("DataValueTypes", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum DataValueTypes
 {

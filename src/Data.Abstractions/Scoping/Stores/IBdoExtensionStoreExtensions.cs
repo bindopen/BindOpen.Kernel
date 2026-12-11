@@ -1,4 +1,4 @@
-﻿using BindOpen.Data.Helpers;
+﻿using BindOpen.Data;
 using System.Collections.Generic;
 using System.Linq;
 

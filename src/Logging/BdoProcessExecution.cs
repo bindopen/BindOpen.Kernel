@@ -138,7 +138,7 @@ public class BdoProcessExecution : BdoObject, IBdoProcessExecution
         {
             if (!string.IsNullOrEmpty(Identifier))
             {
-                clone.Identifier = StringHelper.NewGuid();
+                clone.Identifier = GlobalHelpers.NewGuid();
             }
 
             clone.Detail = Detail?.Clone() as IBdoMetaSet;

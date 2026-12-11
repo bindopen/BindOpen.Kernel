@@ -1,6 +1,6 @@
 using BindOpen.Data.Meta;
+using BindOpen.Scoping.Script;
 using System;
-using System.Globalization;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
@@ -8,7 +8,6 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Text;
-using BindOpen.Scoping.Script;
 
 namespace BindOpen.Data.Helpers;
 
@@ -17,83 +16,6 @@ namespace BindOpen.Data.Helpers;
 /// </summary>
 public static partial class ObjectHelper
 {
-    /// <summary>
-    /// Returns a normalized key for the object. 
-    /// </summary>
-    public static string ToBdoKey(this object obj)
-    {
-        if (obj == null || obj is DBNull) return string.Empty;
-
-        if (obj is string s) return s;
-
-        if (obj is IReferenced referenced)
-        {
-            var key = referenced.Key();
-            // Si la clé est nulle, on tente de creuser dans le MetaObject
-            if (key == null && obj is IBdoMetaObject meta)
-            {
-                key = (meta.GetData() as IReferenced)?.Key();
-            }
-            return key ?? string.Empty;
-        }
-
-        // Handle generic KeyValuePair<,> where the Key can be a string
-        var objType = obj.GetType();
-        if (objType.IsGenericType && objType.GetGenericTypeDefinition() == typeof(KeyValuePair<,>))
-        {
-            var keyProp = objType.GetProperty("Key");
-            if (keyProp != null)
-            {
-                var keyVal = keyProp.GetValue(obj);
-                if (keyVal != null)
-                    return keyVal.ToString() ?? string.Empty;
-            }
-        }
-
-        if (obj is KeyValuePair<string, string> kvp) return kvp.Key;
-
-        // Par défaut, on retourne le ToString
-        return obj.ToString() ?? string.Empty;
-    }
-
-    /// <summary>
-    /// Checks if the BDO keys representing the specified objects are equal.
-    /// This comparison is case-insensitive.
-    /// </summary>
-    /// <param name="object1">The first object to consider.</param>
-    /// <param name="object2">The second object to compare with.</param>
-    /// <returns>Returns True if the keys of the considered objects are equal.</returns>
-    public static bool BdoKeyEquals(this object object1, object object2)
-    {
-        // 1. Performance optimization: check for same reference or both null
-        if (ReferenceEquals(object1, object2)) return true;
-
-        // 2. If one is null and the other isn't, they are not equal
-        if (object1 == null || object2 == null) return false;
-
-        // 3. Compare the generated keys using a case-insensitive ordinal comparison
-        return string.Equals(
-            object1.ToBdoKey(),
-            object2.ToBdoKey(),
-            StringComparison.OrdinalIgnoreCase);
-    }
-
-    /// <summary>
-    /// Safely casts the specified object to the specified type.
-    /// </summary>
-    /// <typeparam name="Q">The target type for the cast.</typeparam>
-    /// <param name="obj">The object to consider.</param>
-    /// <returns>Returns the casted object if the cast is successful; otherwise, returns the default value of the target type.</returns>
-    public static Q As<Q>(this object obj)
-    {
-        if (obj is Q q)
-        {
-            return q;
-        }
-
-        return default;
-    }
-
     /// <summary>
     /// Converts the specified object to a string based on the provided value type.
     /// </summary>
@@ -147,7 +69,7 @@ public static partial class ObjectHelper
 
             case DataValueTypes.Date:
                 if (obj is DateTime dateTime)
-                    stringValue = dateTime.ToString(StringHelper.__DateTimeFormat, System.Globalization.CultureInfo.InvariantCulture);
+                    stringValue = dateTime.ToString(StringTokens.__DateTimeFormat, System.Globalization.CultureInfo.InvariantCulture);
                 if (isScriptMode && stringValue != null) stringValue = stringValue.ToQuoted();
                 break;
 
@@ -161,7 +83,7 @@ public static partial class ObjectHelper
 
             case DataValueTypes.Time:
                 if (obj is TimeSpan timeSpan)
-                    stringValue = timeSpan.ToString(StringHelper.__TimeFormat, System.Globalization.CultureInfo.InvariantCulture);
+                    stringValue = timeSpan.ToString(StringTokens.__TimeFormat, System.Globalization.CultureInfo.InvariantCulture);
                 if (isScriptMode && stringValue != null) stringValue = stringValue.ToQuoted();
                 break;
 

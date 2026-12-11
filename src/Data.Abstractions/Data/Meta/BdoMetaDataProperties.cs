@@ -1,6 +1,4 @@
-﻿using BindOpen.Data.Helpers;
-
-namespace BindOpen.Data.Meta;
+﻿namespace BindOpen.Data.Meta;
 
 /// <summary>
 /// Provides a set of standard script tokens for accessing metadata properties.

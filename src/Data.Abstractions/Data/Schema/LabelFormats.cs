@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Xml.Serialization;
 
-namespace BindOpen.Data.Helpers;
+namespace BindOpen.Data.Schema;
 
 /// <summary>
 /// This enumerates the possible label formats.
 /// </summary>
-[Flags]
 [XmlType("LabelFormats", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public enum LabelFormats
 {

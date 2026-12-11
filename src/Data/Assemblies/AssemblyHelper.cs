@@ -48,7 +48,7 @@ public static class AssemblyHelper
         this AppDomain appDomain,
         params IBdoAssemblyReference[] references)
     {
-        if (references?.Any(q => q.BdoKeyEquals(StringHelper.__Star)) == true)
+        if (references?.Any(q => q.BdoKeyEquals(StringTokens.__Star)) == true)
         {
             return appDomain.GetAssemblies().ToReferences();
         }

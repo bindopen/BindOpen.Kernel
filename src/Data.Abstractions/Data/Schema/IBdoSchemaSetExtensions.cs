@@ -1,5 +1,4 @@
-﻿using BindOpen.Data.Helpers;
-using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Meta;
 using BindOpen.Logging;
 using BindOpen.Scoping;
 using System.Linq;
@@ -7,7 +6,7 @@ using System.Linq;
 namespace BindOpen.Data.Schema;
 
 /// <summary>
-/// 
+/// This static class provides extension methods to handle schema sets.
 /// </summary>
 public static partial class IBdoSchemaSetExtensions
 {

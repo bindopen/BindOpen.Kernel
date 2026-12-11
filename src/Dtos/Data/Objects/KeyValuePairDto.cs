@@ -23,8 +23,8 @@ public class KeyValuePairDto
     /// </summary>
     [JsonPropertyName("key")]
     [XmlAttribute("key")]
-    [DefaultValue(StringHelper.__Star)]
-    public string Key { get; set; } = StringHelper.__Star;
+    [DefaultValue(StringTokens.__Star)]
+    public string Key { get; set; } = StringTokens.__Star;
 
     /// <summary>
     /// The value of this instance.

@@ -3,7 +3,7 @@ using System.Xml.Serialization;
 namespace BindOpen.Data;
 
 /// <summary>
-/// This interface defines a conditional object.
+/// This class represents a result item.
 /// </summary>
 public class ResultItem : IResultItem
 {
@@ -22,7 +22,7 @@ public class ResultItem : IResultItem
     public ResourceStatus Status { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of the BdoResultItem class.
+    /// Initializes a new instance of the ResultItem class.
     /// </summary>
     public ResultItem()
     {

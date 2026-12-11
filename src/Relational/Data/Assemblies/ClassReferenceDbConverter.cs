@@ -38,7 +38,7 @@ public static class ClassReferenceDbConverter
 
         if (poco == null) return dbItem;
 
-        poco.Identifier ??= StringHelper.NewGuid();
+        poco.Identifier ??= GlobalHelpers.NewGuid();
 
         dbItem.Alias = poco.Alias;
         dbItem.AssemblyFileName = poco.AssemblyFileName;

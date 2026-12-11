@@ -3,7 +3,7 @@ using BindOpen.Logging;
 using System;
 using System.IO;
 
-namespace BindOpen.Data.Objects;
+namespace BindOpen.Data.Helpers;
 
 /// <summary>
 /// Provides helper methods for common file system and path operations.

@@ -43,7 +43,7 @@ public static class ReferenceDbConverter
 
         if (poco == null) return dbItem;
 
-        poco.Identifier ??= StringHelper.NewGuid();
+        poco.Identifier ??= GlobalHelpers.NewGuid();
 
         dbItem.Identifier = poco.Identifier;
         dbItem.Kind = poco.Kind;

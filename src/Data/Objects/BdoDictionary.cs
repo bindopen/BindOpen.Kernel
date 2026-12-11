@@ -35,7 +35,7 @@ public class BdoDictionary<TItem> : Dictionary<string, TItem>, IBdoDictionary<TI
     public static implicit operator BdoDictionary<TItem>(TItem item)
     {
         var dico = BdoData.NewDictionary<TItem>();
-        dico.With(StringHelper.__Star, item);
+        dico.With(StringTokens.__Star, item);
 
         return dico;
     }
@@ -116,7 +116,7 @@ public class BdoDictionary<TItem> : Dictionary<string, TItem>, IBdoDictionary<TI
     /// <param name="key"></param>
     /// <param name="alternateName"></param>
     /// <returns></returns>
-    public TItem Get(string key = StringHelper.__Star, string alternateName = null)
+    public TItem Get(string key = StringTokens.__Star, string alternateName = null)
     {
         if (key == null) return default;
 
@@ -164,7 +164,7 @@ public class BdoDictionary<TItem> : Dictionary<string, TItem>, IBdoDictionary<TI
     /// <param name="alternateName">The alternate key to used if the key is not found.</param>
     /// <returns>Returns the text corresponding to the specified user interface language ID.
     /// Returns empty if there is none.</returns>
-    private TItem GetValue(string key = StringHelper.__Star, string alternateName = null)
+    private TItem GetValue(string key = StringTokens.__Star, string alternateName = null)
     {
         TryGetValue(key, out TItem item);
         if (item != null)

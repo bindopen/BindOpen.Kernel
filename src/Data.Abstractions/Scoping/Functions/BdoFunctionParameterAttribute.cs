@@ -12,7 +12,7 @@ namespace BindOpen.Scoping.Functions;
 public class BdoFunctionParameterAttribute : BdoParameterAttribute
 {
     /// <summary>
-    /// Initializes a new instance of the BdoScriptParameterAttribute class.
+    /// Initializes a new instance of the BdoFunctionParameterAttribute class.
     /// </summary>
     public BdoFunctionParameterAttribute() : base()
     {

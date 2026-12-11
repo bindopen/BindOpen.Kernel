@@ -38,7 +38,7 @@ public static class MergerDbConverter
 
         if (poco == null) return dbItem;
 
-        poco.Identifier ??= StringHelper.NewGuid();
+        poco.Identifier ??= GlobalHelpers.NewGuid();
 
         dbItem.Identifier = poco.Identifier;
         dbItem.AddedValues = poco.AddedValues == null ? null : [.. poco.AddedValues];

@@ -218,7 +218,7 @@ public partial class BdoSchema : BdoObject, IBdoSchema
 
         if (!string.IsNullOrEmpty(Identifier))
         {
-            obj.Identifier = StringHelper.NewGuid();
+            obj.Identifier = GlobalHelpers.NewGuid();
         }
 
         obj._children = _children == null ? null : BdoData.NewItemSet(_children?.Select(q => q.Clone<IBdoSchema>()).ToArray());

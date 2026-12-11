@@ -17,7 +17,7 @@ public class KeyValuePairDb
     /// <summary>
     /// The key of this instance.
     /// </summary>
-    public string Key { get; set; } = StringHelper.__Star;
+    public string Key { get; set; } = StringTokens.__Star;
 
     /// <summary>
     /// The identifier of the associated string dictionary entity.

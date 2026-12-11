@@ -59,7 +59,7 @@ public static partial class BdoData
     /// </summary>
     /// <returns>Returns a assembly reference that represents all the references.</returns>
     public static BdoAssemblyReference AssemblyAsAll()
-        => new(StringHelper.__Star);
+        => new(StringTokens.__Star);
 
     /// <summary>
     /// Gets the distinct list of the specified library reference list.

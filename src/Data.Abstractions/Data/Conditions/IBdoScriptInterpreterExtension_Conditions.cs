@@ -12,15 +12,13 @@ namespace BindOpen.Data;
 public static class IBdoConditionExtensions
 {
     /// <summary>
-    /// Evaluates this instance.
+    /// Evaluates the specified condition.
     /// </summary>
-    /// <param name="log">The log to record events.</param>
-    /// <param name="varSet">The variable set used for rule evaluation.</param>
-    /// <param name="interpreter">The interpreter parameter.</param>
+    /// <param name="interpreter">The interpreter to use.</param>
     /// <param name="condition">The condition to consider.</param>
-    /// <param name="scriptInterpreter">Script interpreter.</param>
-    /// <param name="metaSet">The variable element set used to evaluate.</param>
-    /// <returns>True if this instance is true.</returns>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to record events.</param>
+    /// <returns>True if the condition evaluates to true.</returns>
     public static bool Evaluate(
         this IBdoScriptInterpreter interpreter,
         IBdoCondition condition,
@@ -44,15 +42,13 @@ public static class IBdoConditionExtensions
     }
 
     /// <summary>
-    /// Evaluates this instance.
+    /// Evaluates the specified composite condition.
     /// </summary>
-    /// <param name="interpreter">The interpreter parameter.</param>
+    /// <param name="interpreter">The interpreter to use.</param>
+    /// <param name="condition">The composite condition to consider.</param>
     /// <param name="varSet">The variable set used for rule evaluation.</param>
     /// <param name="log">The log to record events.</param>
-    /// <param name="condition">The condition to consider.</param>
-    /// <param name="scriptInterpreter">Script interpreter.</param>
-    /// <param name="metaSet">The variable element set used to evaluate.</param>
-    /// <returns>True if this instance is true.</returns>
+    /// <returns>True if the condition evaluates to true.</returns>
     private static bool Evaluate(
             this IBdoScriptInterpreter interpreter,
             IBdoCompositeCondition condition,
@@ -84,12 +80,10 @@ public static class IBdoConditionExtensions
         }
     }
     /// <summary>
-    /// Evaluates this instance.
+    /// Evaluates the specified basic condition.
     /// </summary>
-    /// <param name="condition">The condition to consider.</param>
-    /// <param name="scriptInterpreter">Script interpreter.</param>
-    /// <param name="metaSet">The variable element set used to evaluate.</param>
-    /// <returns>True if this instance is true.</returns>
+    /// <param name="condition">The basic condition to consider.</param>
+    /// <returns>True if the condition evaluates to true.</returns>
     private static bool Evaluate(IBdoBasicCondition condition)
     {
         if (condition == null) return false;
@@ -124,15 +118,13 @@ public static class IBdoConditionExtensions
     }
 
     /// <summary>
-    /// Evaluates this instance.
+    /// Evaluates the specified expression condition.
     /// </summary>
-    /// <param name="log">The log to record events.</param>
+    /// <param name="interpreter">The interpreter to use.</param>
+    /// <param name="condition">The expression condition to consider.</param>
     /// <param name="varSet">The variable set used for rule evaluation.</param>
-    /// <param name="interpreter">The interpreter parameter.</param>
-    /// <param name="condition">The condition to consider.</param>
-    /// <param name="scriptInterpreter">Script interpreter.</param>
-    /// <param name="metaSet">The variable element set used to evaluate.</param>
-    /// <returns>True if the business script value is the true value.</returns>
+    /// <param name="log">The log to record events.</param>
+    /// <returns>True if the expression evaluates to true.</returns>
     private static bool Evaluate(
         this IBdoScriptInterpreter interpreter,
         IBdoExpressionCondition condition,

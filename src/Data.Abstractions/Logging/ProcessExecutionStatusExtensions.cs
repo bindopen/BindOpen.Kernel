@@ -4,11 +4,11 @@ using System.Collections.Generic;
 namespace BindOpen.Logging;
 
 /// <summary>
-/// This static class provides extension methods for <see cref="ProcessExecutionStatus"/>.
+/// Provides extension methods for <see cref="ProcessExecutionStatus"/> and <see cref="ProcessExecutionState"/>.
 /// </summary>
 /// <remarks>
-/// These extensions facilitate the conversion between high-level states and detailed statuses,
-/// enabling dynamic UI filtering and default state initialization.
+/// These extensions facilitate conversion between high-level execution states and detailed statuses,
+/// enabling consistent state checks, UI filtering, and default status initialization.
 /// </remarks>
 public static class ProcessExecutionStatusExtensions
 {
@@ -16,23 +16,19 @@ public static class ProcessExecutionStatusExtensions
     /// Converts a string representation to a <see cref="ProcessExecutionStatus"/>.
     /// </summary>
     /// <param name="st">The execution status string.</param>
-    /// <returns>Returns the corresponding status, or <see cref="ProcessExecutionStatus.None"/> if invalid.</returns>
+    /// <returns>The corresponding <see cref="ProcessExecutionStatus"/>, or <see cref="ProcessExecutionStatus.None"/> if invalid.</returns>
     public static ProcessExecutionStatus ToStatus(this string st)
     {
-        if (!Enum.TryParse(st, true, out ProcessExecutionStatus status))
-            status = ProcessExecutionStatus.None;
-
-        return status;
+        return Enum.TryParse(st, ignoreCase: true, out ProcessExecutionStatus status)
+            ? status
+            : ProcessExecutionStatus.None;
     }
 
     /// <summary>
-    /// Returns all possible detailed statuses associated with a specific high-level state.
+    /// Returns all detailed statuses associated with a specific high-level execution state.
     /// </summary>
-    /// <param name="state">The state to expand.</param>
-    /// <returns>Returns a list of <see cref="ProcessExecutionStatus"/> corresponding to the state.</returns>
-    /// <remarks>
-    /// This is particularly useful for building search filters in monitoring dashboards.
-    /// </remarks>
+    /// <param name="state">The execution state to expand.</param>
+    /// <returns>A list of <see cref="ProcessExecutionStatus"/> values corresponding to the specified state.</returns>
     public static List<ProcessExecutionStatus> ToStatuses(this ProcessExecutionState state)
     {
         return state switch
@@ -50,17 +46,18 @@ public static class ProcessExecutionStatusExtensions
                 [
                     ProcessExecutionStatus.Processing,
                     ProcessExecutionStatus.Queueing,
-                    ProcessExecutionStatus.Waiting
+                    ProcessExecutionStatus.Waiting,
+                    ProcessExecutionStatus.Paused
                 ],
             _ => [],
         };
     }
 
     /// <summary>
-    /// Gets the most logical default status when switching to a given state.
+    /// Gets the default status when transitioning to a given execution state.
     /// </summary>
-    /// <param name="state">The state to consider.</param>
-    /// <returns>Returns the default <see cref="ProcessExecutionStatus"/> for that state.</returns>
+    /// <param name="state">The target execution state.</param>
+    /// <returns>The default <see cref="ProcessExecutionStatus"/> for that state.</returns>
     public static ProcessExecutionStatus ToDefaultStatus(this ProcessExecutionState state)
     {
         return state switch

@@ -4,7 +4,7 @@ using System.Xml.Serialization;
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// This enumerates the possible the specification levels.
+/// This enumerates the possible specification levels.
 /// </summary>
 [Flags]
 [XmlType("SpecificationLevels", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]

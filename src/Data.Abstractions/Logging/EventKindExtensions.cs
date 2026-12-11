@@ -4,64 +4,83 @@ using System.Linq;
 namespace BindOpen.Logging;
 
 /// <summary>
-/// This class represents a event level extension.
+/// Provides extension methods for <see cref="BdoEventKinds"/>.
 /// </summary>
-public static class EventLevelExtensions
+public static class EventKindExtensions
 {
-
-    // Gets -------------------------
-
     /// <summary>
-    /// Gets the maximum kind of events of the specified event levels.
+    /// Gets the highest severity event kind among the specified event kinds.
     /// </summary>
-    /// <param name="eventLevels">The event levels to consider.</param>
-    /// <returns>True if this instance has the specified events. False otherwise.</returns>
-    public static BdoEventKinds Max(this IEnumerable<BdoEventKinds> eventLevels)
+    /// <param name="eventKinds">The collection of event kinds to evaluate.</param>
+    /// <returns>The highest severity <see cref="BdoEventKinds"/> found, or <see cref="BdoEventKinds.None"/> if empty or <see langword="null"/>.</returns>
+    public static BdoEventKinds Max(this IEnumerable<BdoEventKinds> eventKinds)
     {
-        BdoEventKinds eventLevel = BdoEventKinds.None;
-        if (eventLevels != null)
+        var maxKind = BdoEventKinds.None;
+        if (eventKinds != null)
         {
-            foreach (BdoEventKinds currentEventLevel in eventLevels)
+            foreach (var currentKind in eventKinds)
             {
-                eventLevel = currentEventLevel.Max(eventLevel);
+                maxKind = currentKind.Max(maxKind);
             }
         }
 
-        return eventLevel;
+        return maxKind;
     }
 
     /// <summary>
-    /// Gets the maximum kind of events of the specified event levels.
+    /// Determines whether the collection contains the specified event kind.
     /// </summary>
-    /// <param name="kind">The kind parameter.</param>
-    /// <param name="eventLevels">The event levels to consider.</param>
-    /// <returns>True if this instance has the specified events. False otherwise.</returns>
-    public static bool Has(this IEnumerable<BdoEventKinds> eventLevels, BdoEventKinds kind)
+    /// <param name="eventKinds">The collection of event kinds to inspect.</param>
+    /// <param name="kind">The event kind to look for.</param>
+    /// <returns><see langword="true"/> if the collection is not <see langword="null"/> and contains a matching event kind; otherwise, <see langword="false"/>.</returns>
+    public static bool Has(this IEnumerable<BdoEventKinds> eventKinds, BdoEventKinds kind)
     {
+        if (eventKinds == null)
+            return false;
+
         return kind == BdoEventKinds.Any
-            || eventLevels.Any(q => q == BdoEventKinds.Any || q == kind);
+            ? eventKinds.Any()
+            : eventKinds.Any(q => q == BdoEventKinds.Any || q.HasFlag(kind));
     }
 
     /// <summary>
-    /// Gets the maximum between the two specified event levels.
+    /// Returns the higher severity event kind between two specified event kinds.
     /// </summary>
-    /// <param name="eventLevel1">The first event level to consider.</param>
-    /// <param name="eventLevel2">The second event level to consider.</param>
-    /// <returns>True if the first event level is greater than the second one.</returns>
-    public static BdoEventKinds Max(this BdoEventKinds eventLevel1, BdoEventKinds eventLevel2)
+    /// <param name="eventKind1">The first event kind to compare.</param>
+    /// <param name="eventKind2">The second event kind to compare.</param>
+    /// <returns>The <see cref="BdoEventKinds"/> with the higher severity.</returns>
+    public static BdoEventKinds Max(this BdoEventKinds eventKind1, BdoEventKinds eventKind2)
     {
-        return eventLevel2 == BdoEventKinds.Any ? eventLevel1 : eventLevel1 > eventLevel2 ? eventLevel1 : eventLevel2;
+        if (eventKind2 == BdoEventKinds.Any) return eventKind1;
+        if (eventKind1 == BdoEventKinds.Any) return eventKind2;
+
+        return GetSeverityRank(eventKind1) >= GetSeverityRank(eventKind2)
+            ? eventKind1
+            : eventKind2;
     }
 
     /// <summary>
-    /// Indicates whether the first event level is greater than the second one.
+    /// Determines whether the first event kind has a strictly higher severity than the second one.
     /// </summary>
-    /// <param name="eventLevel1">The first event level to consider.</param>
-    /// <param name="eventLevel2">The second event level to consider.</param>
-    /// <returns>True if the first event level is greater than the second one.</returns>
-    public static bool IsGreaterThan(this BdoEventKinds eventLevel1, BdoEventKinds eventLevel2)
+    /// <param name="eventKind1">The first event kind to compare.</param>
+    /// <param name="eventKind2">The second event kind to compare.</param>
+    /// <returns><see langword="true"/> if <paramref name="eventKind1"/> is more severe than <paramref name="eventKind2"/>; otherwise, <see langword="false"/>.</returns>
+    public static bool IsGreaterThan(this BdoEventKinds eventKind1, BdoEventKinds eventKind2)
     {
-        return eventLevel1 > eventLevel2;
+        return GetSeverityRank(eventKind1) > GetSeverityRank(eventKind2);
     }
 
+    private static int GetSeverityRank(BdoEventKinds kind)
+    {
+        return kind switch
+        {
+            BdoEventKinds.Exception => 6,
+            BdoEventKinds.Error => 5,
+            BdoEventKinds.Warning => 4,
+            BdoEventKinds.Checkpoint => 3,
+            BdoEventKinds.Message => 2,
+            BdoEventKinds.Other => 1,
+            _ => 0
+        };
+    }
 }

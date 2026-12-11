@@ -52,7 +52,7 @@ public static class LogDbConverter
 
         if (poco == null) return dbItem;
 
-        poco.Identifier ??= StringHelper.NewGuid();
+        poco.Identifier ??= GlobalHelpers.NewGuid();
 
         dbItem.Description = poco.Description;
         dbItem.Identifier = poco.Identifier;

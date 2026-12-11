@@ -46,7 +46,7 @@ public static class StringDictionaryDbConverter
 
         if (poco == null) return dbItem;
 
-        poco.Identifier ??= StringHelper.NewGuid();
+        poco.Identifier ??= GlobalHelpers.NewGuid();
 
         dbItem.Identifier = poco.Identifier;
 

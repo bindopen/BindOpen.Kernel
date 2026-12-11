@@ -145,7 +145,7 @@
         </member>
         <member name="M:BindOpen.Hosting.Settings.PathTests.DefaultRootFolderTest">
             <summary>
-            Verifies that relative root paths resolve against <see cref="M:BindOpen.Data.Objects.FileHelper.GetAppRootFolderPath"/>
+            Verifies that relative root paths resolve against <see cref="M:BindOpen.Data.Helpers.FileHelper.GetAppRootFolderPath"/>
             and that omitting <c>SetRootFolder</c> defaults directly to the application's root directory.
             </summary>
         </member>

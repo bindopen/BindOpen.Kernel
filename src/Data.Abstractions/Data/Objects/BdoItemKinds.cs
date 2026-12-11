@@ -19,7 +19,7 @@ public enum BdoItemKinds
     Any = Dictionary | Expression | Merger | Reference,
 
     /// <summary>
-    /// Requirement.
+    /// Dictionary.
     /// </summary>
     Dictionary = 1,
 

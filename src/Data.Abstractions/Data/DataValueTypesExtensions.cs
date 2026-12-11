@@ -11,7 +11,7 @@ using System.Collections;
 namespace BindOpen.Data;
 
 /// <summary>
-/// This class extends data vlue types.
+/// This static class provides extension methods to handle data value types.
 /// </summary>
 public static class DataValueTypesExtensions
 {
@@ -65,11 +65,11 @@ public static class DataValueTypesExtensions
     }
 
     /// <summary>
-    /// Returns the value type of the specified object.
+    /// Indicates whether the specified value type is compatible with the reference value type.
     /// </summary>
     /// <param name="valueType">The value type to consider.</param>
-    /// <param name="refValueType">The value type to consider.</param>
-    /// <returns>The result object.</returns>
+    /// <param name="refValueType">The reference value type to compare against.</param>
+    /// <returns>True if the specified value type is compatible with the reference value type.</returns>
     public static bool IsCompatibleWith(this DataValueTypes valueType, DataValueTypes refValueType)
     {
         if (valueType == refValueType)
@@ -87,10 +87,10 @@ public static class DataValueTypesExtensions
     }
 
     /// <summary>
-    /// 
+    /// Returns the value type of the specified extension kind.
     /// </summary>
-    /// <param name="extensionKind">The extensionKind parameter.</param>
-    /// <returns></returns>
+    /// <param name="extensionKind">The extension kind to consider.</param>
+    /// <returns>The corresponding value type.</returns>
     public static DataValueTypes GetValueType(
         this BdoExtensionKinds extensionKind)
     {

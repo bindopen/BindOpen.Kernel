@@ -10,28 +10,25 @@ namespace BindOpen.Scoping.Script;
 public interface IBdoScriptInterpreter : IBdoObject
 {
     /// <summary>
-    /// 
+    /// Evaluates the specified expression.
     /// </summary>
+    /// <param name="exp">The expression to evaluate.</param>
     /// <param name="varSet">The variable set used for rule evaluation.</param>
-    /// <param name="exp"></param>
-    /// <param name="metaSet">The variable element set to consider.</param>
     /// <param name="log">The BindOpen log used for tracking.</param>
-    /// <returns></returns>
+    /// <returns>The resulting value of the evaluation.</returns>
     object Evaluate(
         IBdoExpression exp,
         IBdoMetaSet varSet = null,
         IBdoLog log = null);
 
     /// <summary>
-    /// 
+    /// Evaluates the specified script word.
     /// </summary>
+    /// <param name="word">The script word to evaluate.</param>
     /// <param name="varSet">The variable set used for rule evaluation.</param>
-    /// <param name="word">The word parameter.</param>
-    /// <param name="root">The root parameter.</param>
-    /// <param name="exp"></param>
-    /// <param name="metaSet">The variable element set to consider.</param>
     /// <param name="log">The BindOpen log used for tracking.</param>
-    /// <returns></returns>
+    /// <param name="root">Whether the word is the root of the script.</param>
+    /// <returns>The resulting value of the evaluation.</returns>
     object Evaluate(
         IBdoScriptword word,
         IBdoMetaSet varSet = null,
@@ -39,30 +36,23 @@ public interface IBdoScriptInterpreter : IBdoObject
         bool root = true);
 
     /// <summary>
-    /// 
+    /// Evaluates the specified reference.
     /// </summary>
+    /// <param name="reference">The reference to evaluate.</param>
     /// <param name="varSet">The variable set used for rule evaluation.</param>
-    /// <param name="reference">The reference parameter.</param>
-    /// <param name="exp"></param>
-    /// <param name="metaSet">The variable element set to consider.</param>
     /// <param name="log">The BindOpen log used for tracking.</param>
-    /// <returns></returns>
+    /// <returns>The resulting value of the evaluation.</returns>
     object Evaluate(
         IBdoReference reference,
         IBdoMetaSet varSet = null,
         IBdoLog log = null);
 
     /// <summary>
-    /// 
+    /// Finds the next script word of the specified script.
     /// </summary>
-    /// <param name="script"></param>
-    /// <param name="parentScriptword"></param>
-    /// <param name="index"></param>
-    /// <param name="offsetIndex"></param>
-    /// <param name="metaSet">The variable element set to consider.</param>
-    /// <param name="isSimulationModeOn"></param>
+    /// <param name="script">The script to parse.</param>
     /// <param name="log">The BindOpen log used for tracking.</param>
-    /// <returns></returns>
+    /// <returns>The next script word found.</returns>
     IBdoScriptword FindNextWord(
         string script,
         IBdoLog log = null);

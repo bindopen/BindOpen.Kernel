@@ -1,4 +1,4 @@
-﻿namespace BindOpen.Data;
+﻿namespace BindOpen.Data.Conditions;
 
 /// <summary>
 /// This enumerates the possible kinds of composite conditions.

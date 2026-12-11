@@ -45,7 +45,7 @@ public static class MetaSetDbConverter
 
         if (poco == null) return dbItem;
 
-        poco.Identifier ??= StringHelper.NewGuid();
+        poco.Identifier ??= GlobalHelpers.NewGuid();
         poco.UpdateTrees();
 
         dbItem.Identifier = poco.Identifier;

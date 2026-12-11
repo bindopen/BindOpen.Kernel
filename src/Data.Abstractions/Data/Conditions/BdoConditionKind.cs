@@ -1,4 +1,4 @@
-﻿namespace BindOpen.Data;
+﻿namespace BindOpen.Data.Conditions;
 
 /// <summary>
 /// Enumerates the possible kinds of conditions within the BindOpen framework.

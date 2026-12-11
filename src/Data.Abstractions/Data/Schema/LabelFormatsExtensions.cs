@@ -1,9 +1,9 @@
 ﻿using BindOpen.Data.Meta;
 
-namespace BindOpen.Data.Helpers;
+namespace BindOpen.Data.Schema;
 
 /// <summary>
-/// This class represents an extension of the DataValueType enumeration.
+/// This static class provides extension methods to handle label formats.
 /// </summary>
 public static class LabelFormatsExtensions
 {

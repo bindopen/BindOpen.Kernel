@@ -337,7 +337,7 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
 
         if (!string.IsNullOrEmpty(Identifier))
         {
-            obj.Identifier = StringHelper.NewGuid();
+            obj.Identifier = GlobalHelpers.NewGuid();
         }
         obj._items = _items?.Select(p =>
         {

@@ -1,5 +1,4 @@
-﻿using BindOpen.Data.Helpers;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -89,7 +88,7 @@ public static class IBdoMetaSetExtensions
     public static bool Has(
         this IBdoMetaSet set,
         string key,
-        string groupId = StringHelper.__Star)
+        string groupId = StringTokens.__Star)
     {
         return set?.Any(p =>
             p.OfGroup(groupId)

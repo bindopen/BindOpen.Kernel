@@ -1,9 +1,9 @@
-﻿namespace BindOpen.Data.Helpers;
+﻿namespace BindOpen.Data;
 
 /// <summary>
 /// Defines string constants used across BindOpen helpers and serialization.
 /// </summary>
-public static partial class StringHelper
+public static class StringTokens
 {
     /// <summary>
     /// The unique separator token.

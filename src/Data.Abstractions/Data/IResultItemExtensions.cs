@@ -2,7 +2,7 @@
 namespace BindOpen.Data;
 
 /// <summary>
-/// This static class provides methods to handle conditions.
+/// This static class provides extension methods to handle result items.
 /// </summary>
 public static class IResultItemExtensions
 {

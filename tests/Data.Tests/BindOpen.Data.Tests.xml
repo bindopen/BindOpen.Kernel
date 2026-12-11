@@ -599,7 +599,7 @@
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.Create3Test">
             <summary>
-            Verifies implicit conversion from a single <see cref="T:System.String"/> into a dictionary containing a wildcard (<see cref="F:BindOpen.Data.Helpers.StringHelper.__Star"/>) entry.
+            Verifies implicit conversion from a single <see cref="T:System.String"/> into a dictionary containing a wildcard (<see cref="F:BindOpen.Data.Helpers.StringTokens.__Star"/>) entry.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.EqualsTest">
@@ -610,7 +610,7 @@
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.Create5Test">
             <summary>
             Verifies multi-key fallback resolution, missing key handling (<see langword="null"/> return),
-            and wildcard (<see cref="F:BindOpen.Data.Helpers.StringHelper.__Star"/>) fallback behavior.
+            and wildcard (<see cref="F:BindOpen.Data.Helpers.StringTokens.__Star"/>) fallback behavior.
             </summary>
         </member>
         <member name="T:BindOpen.Data.BdoStringTokensTests">

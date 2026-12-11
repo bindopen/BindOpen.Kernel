@@ -1,7 +1,7 @@
 ﻿namespace BindOpen.Data.Objects;
 
 /// <summary>
-/// This interface defines a configurable data.
+/// This interface defines a referenced object.
 /// </summary>
 public interface IBdoReferenced
 {

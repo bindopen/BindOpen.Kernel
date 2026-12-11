@@ -1,6 +1,4 @@
-﻿using BindOpen.Data.Helpers;
-
-namespace BindOpen.Data;
+﻿namespace BindOpen.Data;
 
 /// <summary>
 /// This static class provides extension methods for the IChild interface.

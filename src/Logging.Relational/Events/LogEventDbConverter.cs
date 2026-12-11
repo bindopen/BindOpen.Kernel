@@ -1,4 +1,5 @@
-﻿using BindOpen.Data.Fluent;
+﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Logging.Events;
@@ -47,7 +48,7 @@ public static class LogEventDbConverter
 
         if (poco == null) return dbItem;
 
-        poco.Identifier ??= StringHelper.NewGuid();
+        poco.Identifier ??= GlobalHelpers.NewGuid();
 
         dbItem.CreationDate = poco.CreationDate;
         dbItem.Criticality = poco.Criticality;

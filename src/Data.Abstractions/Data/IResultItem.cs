@@ -1,7 +1,7 @@
 ﻿namespace BindOpen.Data;
 
 /// <summary>
-/// This interface defines a conditional object.
+/// This interface defines a result item.
 /// </summary>
 public interface IResultItem
 {

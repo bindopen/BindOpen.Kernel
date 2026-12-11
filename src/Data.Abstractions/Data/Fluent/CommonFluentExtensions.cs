@@ -1,5 +1,4 @@
 ﻿using BindOpen.Data.Conditions;
-using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using System;
@@ -151,7 +150,7 @@ public static class CommonFluentExtensions
         return
             obj != null &&
             (reference == obj.Reference?.Identifier
-                    || reference == StringHelper.__Star
+                    || reference == StringTokens.__Star
                     || reference.BdoKeyEquals(obj.Reference?.Identifier));
     }
 
@@ -357,7 +356,7 @@ public static class CommonFluentExtensions
         return
             obj != null &&
             (groupId == obj.GroupId
-                || groupId == StringHelper.__Star
+                || groupId == StringTokens.__Star
                 || groupId.BdoKeyEquals(obj?.GroupId));
     }
 
@@ -374,7 +373,7 @@ public static class CommonFluentExtensions
         where T : IIdentified
     {
         ArgumentNullException.ThrowIfNull(obj);
-        obj.Identifier = id ?? StringHelper.NewGuid();
+        obj.Identifier = id ?? GlobalHelpers.NewGuid();
 
         return obj;
     }

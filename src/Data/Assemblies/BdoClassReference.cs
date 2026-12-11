@@ -42,8 +42,8 @@ public class BdoClassReference : BdoAssemblyReference, IBdoClassReference, IEqua
     /// </summary>
     /// <returns>The class key, or the wildcard key if the assembly name matches all assemblies.</returns>
     public override string Key()
-        => AssemblyName == StringHelper.__Star ?
-        StringHelper.__Star :
+        => AssemblyName == StringTokens.__Star ?
+        StringTokens.__Star :
         (ClassName == null ? null : (ClassName + ", " + base.Key()));
 
     /// <summary>

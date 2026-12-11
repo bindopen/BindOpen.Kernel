@@ -362,7 +362,7 @@ public abstract class BdoMetaData : BdoObject, IBdoMetaData
 
         if (!string.IsNullOrEmpty(Identifier))
         {
-            obj.Identifier = StringHelper.NewGuid();
+            obj.Identifier = GlobalHelpers.NewGuid();
         }
 
         obj.Reference = Reference?.Clone<BdoReference>();

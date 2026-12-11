@@ -1,7 +1,7 @@
 ﻿namespace BindOpen.Data;
 
 /// <summary>
-/// 
+/// This interface defines a child that can be cloned with a parent.
 /// </summary>
 public interface IChildClonable<TChild, TParent>
 {
