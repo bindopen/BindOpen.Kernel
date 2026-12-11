@@ -1,4 +1,6 @@
-﻿namespace BindOpen.Data.Conditions;
+﻿using BindOpen.Data.Objects;
+
+namespace BindOpen.Data.Conditions;
 
 /// <summary>
 /// This class represents a condition.

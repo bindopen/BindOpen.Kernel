@@ -1,6 +1,4 @@
-﻿using BindOpen.Data.Fluent;
-using BindOpen.Data.Helpers;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 

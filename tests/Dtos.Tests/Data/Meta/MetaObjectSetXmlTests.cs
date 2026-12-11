@@ -52,9 +52,9 @@ public class MetaObjectSetXmlTests
 
         Assert.Multiple(() =>
         {
-            Assert.That(obj1.IsDeepEqual(_obj1), Is.True, "The 'object1' entry does not match the original faked object.");
-            Assert.That(obj2.IsDeepEqual(_obj2), Is.True, "The 'object2' entry does not match the original faked object.");
-            Assert.That(obj3.IsDeepEqual(_obj3), Is.True, "The 'object3' entry does not match the original faked object.");
+            obj1.ShouldDeepEqual(_obj1);
+            obj2.ShouldDeepEqual(_obj2);
+            obj3.ShouldDeepEqual(_obj3);
             Assert.That(metaSet?.Count, Is.EqualTo(3), "Metadata set item count mismatch.");
         });
     }

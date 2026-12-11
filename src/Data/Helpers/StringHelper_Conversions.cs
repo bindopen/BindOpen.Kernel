@@ -86,7 +86,7 @@ public static partial class StringHelper
                     return aul;
                 if (double.TryParse(st, NumberStyles.Any, CultureInfo.InvariantCulture, out var ad))
                     return ad;
-                if (DateTime.TryParseExact(st, [StringTokens.__DateTimeFormat, StringTokens.__DateTimeFormatShort], CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
+                if (DateTime.TryParseExact(st, [StringTokens.__DateTimeFormat, StringTokens.__DateTimeFormatShort], CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var dt))
                     return dt;
                 if (TimeSpan.TryParseExact(st, StringTokens.__TimeFormat, CultureInfo.InvariantCulture, out var ts))
                     return ts;
@@ -98,7 +98,7 @@ public static partial class StringHelper
                 textFormat = string.IsNullOrEmpty(textFormat)
                     ? (st.Trim().Length == 10 ? StringTokens.__DateTimeFormatShort : StringTokens.__DateTimeFormat)
                     : textFormat;
-                return DateTime.TryParseExact(st, textFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dateTime)
+                return DateTime.TryParseExact(st, textFormat, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var dateTime)
                     ? dateTime
                     : null;
 

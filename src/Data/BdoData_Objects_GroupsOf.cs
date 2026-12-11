@@ -5,17 +5,17 @@ using System.Linq;
 namespace BindOpen.Data;
 
 /// <summary>
-/// This class represents a data item factory.
+/// Provides factory and conversion methods for <see cref="IBdoGroupsOf{T}"/> collections.
 /// </summary>
-/// <example>Titles, Descriptions.</example>
 public static partial class BdoData
 {
     /// <summary>
-    /// Instantiates a new instance of the DataList class.
+    /// Instantiates a new <typeparamref name="TSet"/> populated with the specified grouped items.
     /// </summary>
-    /// <param name="items">The items to consider.</param>
-    /// <typeparam name="Q">The data item set type to consider.</typeparam>
-    /// <typeparam name="T">The identified data item to consider.</typeparam>
+    /// <typeparam name="TSet">The type of grouped collection to create.</typeparam>
+    /// <typeparam name="TItem">The type of grouped and referenced items.</typeparam>
+    /// <param name="items">The items to add to the collection.</param>
+    /// <returns>The created <typeparamref name="TSet"/> instance.</returns>
     public static TSet NewGroupsOf<TSet, TItem>(params TItem[] items)
         where TSet : IBdoGroupsOf<TItem>, new()
         where TItem : IReferenced, IGrouped
@@ -26,10 +26,11 @@ public static partial class BdoData
     }
 
     /// <summary>
-    /// Instantiates a new instance of the DataList class.
+    /// Instantiates a new <see cref="BdoGroupsOf{TItem}"/> populated with the specified grouped items.
     /// </summary>
-    /// <param name="items">The items to consider.</param>
-    /// <typeparam name="T">The class of the named data items.</typeparam>
+    /// <typeparam name="TItem">The type of grouped and referenced items.</typeparam>
+    /// <param name="items">The items to add to the collection.</param>
+    /// <returns>The created <see cref="BdoGroupsOf{TItem}"/> instance.</returns>
     public static BdoGroupsOf<TItem> NewGroupsOf<TItem>(params TItem[] items)
         where TItem : IReferenced, IGrouped
     {
@@ -37,12 +38,12 @@ public static partial class BdoData
     }
 
     /// <summary>
-    /// Instantiates a new instance of the DataList class.
+    /// Converts the specified sequence into a new <typeparamref name="TSet"/> instance.
     /// </summary>
-    /// <param name="enumerable">The enumerable parameter.</param>
-    /// <param name="items">The items to consider.</param>
-    /// <typeparam name="Q">The data item set type to consider.</typeparam>
-    /// <typeparam name="T">The identified data item to consider.</typeparam>
+    /// <typeparam name="TSet">The type of grouped collection to create.</typeparam>
+    /// <typeparam name="TItem">The type of grouped and referenced items.</typeparam>
+    /// <param name="enumerable">The source sequence of items.</param>
+    /// <returns>The created <typeparamref name="TSet"/> instance.</returns>
     public static TSet ToBdoGroupsOf<TSet, TItem>(
         this IEnumerable<TItem> enumerable)
         where TSet : class, IBdoGroupsOf<TItem>, new()
@@ -53,12 +54,12 @@ public static partial class BdoData
     }
 
     /// <summary>
-    /// Instantiates a new instance of the DataList class.
+    /// Converts the specified sequence into a new <see cref="BdoGroupsOf{TItem}"/> instance.
     /// </summary>
-    /// <param name="enumerable">The enumerable parameter.</param>
-    /// <param name="items">The items to consider.</param>
-    /// <typeparam name="T">The class of the named data items.</typeparam>
-    public static BdoSet<TItem> ToBdoGroupsOf<TItem>(
+    /// <typeparam name="TItem">The type of grouped and referenced items.</typeparam>
+    /// <param name="enumerable">The source sequence of items.</param>
+    /// <returns>The created <see cref="BdoGroupsOf{TItem}"/> instance.</returns>
+    public static BdoGroupsOf<TItem> ToBdoGroupsOf<TItem>(
         this IEnumerable<TItem> enumerable)
         where TItem : IReferenced, IGrouped
     {

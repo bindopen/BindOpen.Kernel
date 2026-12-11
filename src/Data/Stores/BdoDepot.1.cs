@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Assemblies;
+using BindOpen.Data.Objects;
 using BindOpen.Logging;
 using BindOpen.Scoping;
 using System;

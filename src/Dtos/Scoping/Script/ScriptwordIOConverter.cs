@@ -54,6 +54,7 @@ public static class ScriptwordIOConverter
         dto.Schema = poco.Schema.ToDto();
         dto.ValueType = DataValueTypes.Any;
         dto.Text = poco.Text;
+        dto.TokenKind = poco.TokenKind;
 
         return dto;
     }
@@ -100,6 +101,7 @@ public static class ScriptwordIOConverter
         poco.Reference = dto.Reference.ToPoco();
         poco.Schema = dto.Schema.ToPoco();
         poco.Text = dto.Text;
+        poco.TokenKind = dto.TokenKind;
         poco.WithChild(dto.Child.ToPoco());
         poco.AddItems(dto.MetaItems?.Select(q => q.ToPoco()).ToArray());
 

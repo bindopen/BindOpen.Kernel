@@ -2,20 +2,24 @@
 using BindOpen.Data.Meta.Reflection;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// 
+/// Provides extension methods for <see cref="IBdoMetaSet"/> manipulation and token formatting.
 /// </summary>
 public static partial class BdoMetaSetExtensions
 {
+    // --- Add & Insert -----------------------------------
+
     /// <summary>
-    /// Sets the specified single item of this instance.
+    /// Converts and adds the specified items to the metadata set.
     /// </summary>
-    /// <param name="set">The set parameter.</param>
-    /// <param name="items">The items to apply to this instance.</param>
-    /// <remarks>Items of this instance must be allowed and must not be forbidden. Otherwise, the values will be the default ones..</remarks>
+    /// <typeparam name="T">The type of the metadata set.</typeparam>
+    /// <param name="set">The target metadata set.</param>
+    /// <param name="items">The items (metadata elements or tuples) to convert and add.</param>
+    /// <returns>The updated metadata set for fluent chaining.</returns>
     public static T AddItems<T>(
         this T set,
         params object[] items)
@@ -26,103 +30,118 @@ public static partial class BdoMetaSetExtensions
             foreach (var item in items)
             {
                 var meta = BdoMetaReflectionExtension.ConvertToMeta(item);
-                set.AddItems(meta);
+                if (meta != null)
+                {
+                    set.Insert(meta);
+                }
             }
         }
+
         return set;
     }
 
     /// <summary>
-    /// Adds the specified item.
+    /// Adds a metadata item with the specified key and value to the metadata set.
     /// </summary>
-    /// <param name="value">The value.</param>
-    /// <param name="key">The key parameter.</param>
-    /// <param name="set">The set parameter.</param>
-    /// <param name="items">The items of the item to add.</param>
-    /// <returns>Returns the new item that has been added.
-    /// Returns null if the new item is null or else its name is null.</returns>
-    /// <remarks>The new item must have a name.</remarks>
+    /// <typeparam name="T">The type of the metadata set.</typeparam>
+    /// <param name="set">The target metadata set.</param>
+    /// <param name="key">The key of the metadata item.</param>
+    /// <param name="value">The value of the metadata item.</param>
+    /// <returns>The updated metadata set for fluent chaining.</returns>
     public static T AddItems<T>(
-       this T set,
-       string key,
-       object value)
-       where T : IBdoMetaSet
+        this T set,
+        string key,
+        object value)
+        where T : IBdoMetaSet
     {
-        set.AddItems((key, value));
+        set?.AddItems((key, value));
 
         return set;
     }
 
     /// <summary>
-    /// Adds a new value to this instance.
+    /// Adds the specified key-value pairs to the metadata set.
     /// </summary>
-    /// <param name="list">The list parameter.</param>
-    /// <param name="pairs">The value to add.</param>
+    /// <typeparam name="T">The type of the metadata set.</typeparam>
+    /// <param name="set">The target metadata set.</param>
+    /// <param name="pairs">The key-value pairs to add.</param>
+    /// <returns>The updated metadata set for fluent chaining.</returns>
     public static T AddItems<T>(
-        this T list,
+        this T set,
         params KeyValuePair<string, object>[] pairs)
         where T : IBdoMetaSet
     {
-        list.AddItems(pairs.Select(q => (q.Key, q.Value)).ToArray());
+        if (set != null && pairs != null)
+        {
+            set.AddItems(pairs.Select(q => (q.Key, q.Value)).ToArray());
+        }
 
-        return list;
+        return set;
     }
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Adds the specified name-value tuples to the metadata set.
     /// </summary>
-    /// <param name="pairs">The pairs parameter.</param>
-    /// <param name="list">The list parameter.</param>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set.</typeparam>
+    /// <param name="set">The target metadata set.</param>
+    /// <param name="pairs">The name-value pairs to add.</param>
+    /// <returns>The updated metadata set for fluent chaining.</returns>
     public static T AddItems<T>(
-        this T list,
+        this T set,
         params (string Name, object Value)[] pairs)
         where T : IBdoMetaSet
     {
-        if (list != null)
+        if (set != null && pairs != null)
         {
-            foreach (var (Name, Value) in pairs)
+            foreach (var (name, value) in pairs)
             {
-                list.AddItems(BdoData.NewMeta(Name, Value));
+                var meta = BdoData.NewMeta(name, value);
+                if (meta != null)
+                {
+                    set.Insert(meta);
+                }
             }
         }
 
-        return list;
+        return set;
     }
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Adds the specified typed name-value tuples to the metadata set.
     /// </summary>
-    /// <param name="pairs">The pairs parameter.</param>
-    /// <param name="list">The list parameter.</param>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set.</typeparam>
+    /// <param name="set">The target metadata set.</param>
+    /// <param name="pairs">The typed name-value triplets to add.</param>
+    /// <returns>The updated metadata set for fluent chaining.</returns>
     public static T AddItems<T>(
-        this T list,
+        this T set,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
         where T : IBdoMetaSet
     {
-        if (list != null)
+        if (set != null && pairs != null)
         {
-            foreach (var (Name, ValueType, Value) in pairs)
+            foreach (var (name, valueType, value) in pairs)
             {
-                list.AddItems(BdoData.NewMeta(Name, ValueType, Value));
+                var meta = BdoData.NewMeta(name, valueType, value);
+                if (meta != null)
+                {
+                    set.Insert(meta);
+                }
             }
         }
 
-        return list;
+        return set;
     }
 
-    // Tokens
+    // --- Tokens -----------------------------------------
 
     /// <summary>
-    /// Gets the quoted string.
+    /// Extracts token values from <paramref name="st"/> matching the placeholders defined in <paramref name="pattern"/>.
     /// </summary>
-    /// <param name="quote">The quote parameter.</param>
-    /// <param name="pattern">The pattern parameter.</param>
-    /// <param name="st">The string to normalize.</param>
-    /// <returns>Returns the quoted string.</returns>
+    /// <param name="st">The input string to parse.</param>
+    /// <param name="pattern">The template pattern containing <c>{{token}}</c> placeholders.</param>
+    /// <param name="quote">The quote character used to delimit literal segments.</param>
+    /// <returns>A metadata set containing the extracted token values, or <see langword="null"/> if the string does not match the pattern.</returns>
     public static IBdoMetaSet ExtractTokenMetas(this string st, string pattern, char quote = '\'')
     {
         if (st == null || pattern == null) return null;
@@ -130,7 +149,7 @@ public static partial class BdoMetaSetExtensions
         var set = BdoData.NewSet();
         int tokenCount = 0;
 
-        if (!string.IsNullOrEmpty(st) && pattern != null)
+        if (!string.IsNullOrEmpty(st))
         {
             int i = 0;
             int ii = -1;
@@ -179,12 +198,11 @@ public static partial class BdoMetaSetExtensions
     }
 
     /// <summary>
-    /// Gets the quoted string.
+    /// Extracts the names of all <c>{{token}}</c> placeholders present in <paramref name="pattern"/>.
     /// </summary>
-    /// <param name="quote">The quote parameter.</param>
-    /// <param name="pattern">The pattern parameter.</param>
-    /// <param name="st">The string to normalize.</param>
-    /// <returns>Returns the quoted string.</returns>
+    /// <param name="pattern">The template pattern to inspect.</param>
+    /// <param name="quote">The quote character used to skip quoted segments.</param>
+    /// <returns>An enumeration of extracted token names.</returns>
     public static IEnumerable<string> ExtractTokens(this string pattern, char quote = '\'')
     {
         var set = new List<string>();
@@ -222,23 +240,18 @@ public static partial class BdoMetaSetExtensions
     }
 
     /// <summary>
-    /// Formats the specified string replacing the specified index by the specified string.
+    /// Replaces <c>{{token}}</c> placeholders in <paramref name="pattern"/> with the corresponding values from <paramref name="metaSet"/>.
     /// </summary>
-    /// <param name="quote">The quote parameter.</param>
-    /// <param name="metaSet">The metaSet parameter.</param>
-    /// <param name="pattern">The pattern parameter.</param>
-    /// <param name="st">The string to consider.</param>
-    /// <param name="index">The index to consider.</param>
-    /// <param name="replaceString">The replacement string to consider.</param>
-    /// <param name="wholeReplaceString">The whole replacement string to consider.</param>
-    /// <example>The string should be formated this way: {0} {1} or { .. {0} .. } { .. {1} .. } and so on.</example>
-    /// <returns>The formated string.</returns>
+    /// <param name="pattern">The template pattern containing placeholders.</param>
+    /// <param name="metaSet">The metadata set providing replacement values.</param>
+    /// <param name="quote">The quote character used to skip quoted segments.</param>
+    /// <returns>The formatted string with resolved tokens.</returns>
     public static string FormatFromTokens(this string pattern, IBdoMetaSet metaSet, char quote = '\'')
     {
         if (string.IsNullOrEmpty(pattern) || metaSet == null || metaSet.Count == 0)
             return pattern;
 
-        var sb = new System.Text.StringBuilder(pattern.Length);
+        var sb = new StringBuilder(pattern.Length);
         int cursor = 0;
 
         while (cursor < pattern.Length)
@@ -276,5 +289,4 @@ public static partial class BdoMetaSetExtensions
 
         return sb.ToString();
     }
-
 }

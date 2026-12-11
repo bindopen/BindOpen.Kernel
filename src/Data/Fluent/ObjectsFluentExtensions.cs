@@ -5,7 +5,7 @@ namespace BindOpen.Data.Fluent;
 /// <summary>
 /// This class represents a data exp that can contain a literal and script texts.
 /// </summary>
-public static class ObjectsFluentExtension
+public static class ObjectsFluentExtensions
 {
     /// <summary>
     /// Adds the specified strings.

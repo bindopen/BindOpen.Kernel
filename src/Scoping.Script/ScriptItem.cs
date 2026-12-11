@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Objects;
 
 namespace BindOpen.Scoping.Script;
 

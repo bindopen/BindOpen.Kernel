@@ -433,7 +433,7 @@ where T : IBdoSchema
             BdoData.NewConstraint(
                 BdoMetaDataProperties.Value,
                 null,
-                BdoData.NewCondition(@"$inEnum($(this).value(), '" + typeof(RequirementLevels).AssemblyQualifiedName + @"'"))
+                BdoData.NewCondition($"$inEnum($(this).value(), '{typeof(T).AssemblyQualifiedName}')"))
         );
 
         return schema;

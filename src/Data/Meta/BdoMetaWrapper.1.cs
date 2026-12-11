@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta.Reflection;
+using BindOpen.Data.Objects;
 using BindOpen.Scoping;
 namespace BindOpen.Data.Meta;
 

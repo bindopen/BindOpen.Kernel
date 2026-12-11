@@ -30,7 +30,10 @@ public static partial class BdoMetaReflectionExtension
         Type[] GenericArguments,
         bool IsMetaData,
         bool IsEnum,
+        Type EnumType,
         bool IsDictionary,
+        bool IsArray,
+        Type ArrayElementType,
         bool IsList,
         Type TargetScalarType);
 
@@ -102,18 +105,27 @@ public static partial class BdoMetaReflectionExtension
                     {
                         if (mapping.IsEnum)
                         {
-                            if (!value.GetType().IsEnum && Enum.IsDefined(mapping.PropertyType, value))
+                            if (!value.GetType().IsEnum)
                             {
-                                value = Enum.Parse(mapping.PropertyType, value as string);
+                                var enumText = value.ToString();
+                                if (!string.IsNullOrEmpty(enumText)
+                                    && Enum.TryParse(mapping.EnumType, enumText, ignoreCase: true, out var parsedEnum))
+                                {
+                                    value = parsedEnum;
+                                }
                             }
                         }
                         else if (mapping.IsDictionary)
                         {
-                            value = PopulateDictionary(mapping, meta, scope, varSet, log);
+                            value = PopulateDictionary(mapping, meta, onlyMetaAttributes, groupId, scope, varSet, log);
+                        }
+                        else if (mapping.IsArray)
+                        {
+                            value = PopulateArray(mapping, meta, value, onlyMetaAttributes, groupId, scope, varSet, log);
                         }
                         else if (mapping.IsList)
                         {
-                            value = PopulateList(mapping, value, scope, varSet, log);
+                            value = PopulateList(mapping, meta, value, onlyMetaAttributes, groupId, scope, varSet, log);
                         }
                         else if (mapping.TargetScalarType != null && value.GetType() != mapping.TargetScalarType)
                         {
@@ -157,23 +169,25 @@ public static partial class BdoMetaReflectionExtension
 
                 var mappedName = schema?.Name ?? propInfo.Name;
                 var propType = propInfo.PropertyType;
-                var isGeneric = propType.IsGenericType;
-                var genericDef = isGeneric ? propType.GetGenericTypeDefinition() : propType;
-                var genericArgs = isGeneric ? propType.GetGenericArguments() : [];
+                var underlyingType = Nullable.GetUnderlyingType(propType) ?? propType;
+                var isGeneric = underlyingType.IsGenericType;
+                var genericDef = isGeneric ? underlyingType.GetGenericTypeDefinition() : underlyingType;
+                var genericArgs = isGeneric ? underlyingType.GetGenericArguments() : [];
 
-                bool isMetaData = typeof(IBdoMetaData).IsAssignableFrom(propType);
-                bool isEnum = !isMetaData && propType.IsEnum;
+                bool isMetaData = typeof(IBdoMetaData).IsAssignableFrom(underlyingType);
+                bool isEnum = !isMetaData && underlyingType.IsEnum;
                 bool isDictionary = !isMetaData && isGeneric && (
                     typeof(IBdoDictionary<>).IsAssignableFrom(genericDef)
                     || typeof(BdoDictionary<>).IsAssignableFrom(genericDef)
                     || typeof(IDictionary<,>).IsAssignableFrom(genericDef)
                     || typeof(Dictionary<,>).IsAssignableFrom(genericDef));
-                bool isList = !isMetaData && !isDictionary && isGeneric && (
+                bool isArray = !isMetaData && underlyingType.IsArray;
+                Type arrayElementType = isArray ? underlyingType.GetElementType() : null;
+                bool isList = !isMetaData && !isDictionary && !isArray && isGeneric && (
                     typeof(IList<>).IsAssignableFrom(genericDef)
                     || typeof(List<>).IsAssignableFrom(genericDef));
 
-                var underlyingType = Nullable.GetUnderlyingType(propType) ?? propType;
-                Type targetScalarType = (!isMetaData && !isEnum && !isDictionary && !isList && underlyingType.IsScalar())
+                Type targetScalarType = (!isMetaData && !isEnum && !isDictionary && !isArray && !isList && underlyingType.IsScalar())
                     ? underlyingType
                     : null;
 
@@ -188,7 +202,10 @@ public static partial class BdoMetaReflectionExtension
                     GenericArguments: genericArgs,
                     IsMetaData: isMetaData,
                     IsEnum: isEnum,
+                    EnumType: isEnum ? underlyingType : null,
                     IsDictionary: isDictionary,
+                    IsArray: isArray,
+                    ArrayElementType: arrayElementType,
                     IsList: isList,
                     TargetScalarType: targetScalarType));
             }
@@ -234,6 +251,8 @@ public static partial class BdoMetaReflectionExtension
     private static object PopulateDictionary(
         PropertyMappingInfo mapping,
         IBdoMetaData meta,
+        bool onlyMetaAttributes,
+        string groupId,
         IBdoScope scope,
         IBdoMetaSet varSet,
         IBdoLog log)
@@ -250,15 +269,14 @@ public static partial class BdoMetaReflectionExtension
         var dictionary = GetOrCreateActivator(dictionaryType)();
         var addDelegate = GetOrCreateDictionaryAdd(dictionaryType, itemType);
 
-        if (meta is IBdoMetaSet metaSet && addDelegate != null)
+        var childSet = meta as IBdoMetaSet ?? (meta as IBdoDetailed)?.Detail;
+        if (childSet != null && addDelegate != null)
         {
             var targetItemType = Nullable.GetUnderlyingType(itemType) ?? itemType;
-            foreach (var child in metaSet)
+            foreach (var child in childSet)
             {
-                var childValue = child?.GetData(scope, varSet, log);
-                var convertedChildValue = childValue != null && childValue.GetType() != targetItemType
-                    ? ObjectHelper.ConvertValue(childValue, targetItemType, CultureInfo.InvariantCulture)
-                    : childValue;
+                var convertedChildValue = ResolveAndConvertChild(
+                    child, targetItemType, onlyMetaAttributes, groupId, scope, varSet, log);
 
                 addDelegate(dictionary, child?.Name, convertedChildValue);
             }
@@ -267,9 +285,51 @@ public static partial class BdoMetaReflectionExtension
         return dictionary;
     }
 
+    private static Array PopulateArray(
+        PropertyMappingInfo mapping,
+        IBdoMetaData meta,
+        object value,
+        bool onlyMetaAttributes,
+        string groupId,
+        IBdoScope scope,
+        IBdoMetaSet varSet,
+        IBdoLog log)
+    {
+        var elementType = mapping.ArrayElementType;
+        var targetItemType = Nullable.GetUnderlyingType(elementType) ?? elementType;
+        var items = new List<object>();
+
+        if (meta is IBdoMetaSet metaSet)
+        {
+            foreach (var child in metaSet)
+            {
+                items.Add(ResolveAndConvertChild(
+                    child, targetItemType, onlyMetaAttributes, groupId, scope, varSet, log));
+            }
+        }
+        else if (value is IEnumerable enumerable)
+        {
+            foreach (var item in enumerable)
+            {
+                items.Add(ConvertElement(item, targetItemType));
+            }
+        }
+
+        var array = Array.CreateInstance(elementType, items.Count);
+        for (int i = 0; i < items.Count; i++)
+        {
+            array.SetValue(items[i], i);
+        }
+
+        return array;
+    }
+
     private static object PopulateList(
         PropertyMappingInfo mapping,
+        IBdoMetaData meta,
         object value,
+        bool onlyMetaAttributes,
+        string groupId,
         IBdoScope scope,
         IBdoMetaSet varSet,
         IBdoLog log)
@@ -282,20 +342,67 @@ public static partial class BdoMetaReflectionExtension
         var list = GetOrCreateActivator(listType)();
         var addDelegate = GetOrCreateListAdd(listType, itemType);
 
-        if (value is IEnumerable enumerable && addDelegate != null)
+        if (addDelegate != null)
         {
             var targetItemType = Nullable.GetUnderlyingType(itemType) ?? itemType;
-            foreach (var item in enumerable)
-            {
-                var convertedItem = item != null && item.GetType() != targetItemType
-                    ? ObjectHelper.ConvertValue(item, targetItemType, CultureInfo.InvariantCulture)
-                    : item;
 
-                addDelegate(list, convertedItem);
+            if (meta is IBdoMetaSet metaSet)
+            {
+                foreach (var child in metaSet)
+                {
+                    var convertedItem = ResolveAndConvertChild(
+                        child, targetItemType, onlyMetaAttributes, groupId, scope, varSet, log);
+                    addDelegate(list, convertedItem);
+                }
+            }
+            else if (value is IEnumerable enumerable)
+            {
+                foreach (var item in enumerable)
+                {
+                    addDelegate(list, ConvertElement(item, targetItemType));
+                }
             }
         }
 
         return list;
+    }
+
+    private static object ResolveAndConvertChild(
+        IBdoMetaData child,
+        Type targetItemType,
+        bool onlyMetaAttributes,
+        string groupId,
+        IBdoScope scope,
+        IBdoMetaSet varSet,
+        IBdoLog log)
+    {
+        if (child == null) return null;
+
+        var childValue = child.GetData(scope, varSet, log);
+        if (childValue == null && child is IBdoMetaObject childMetaObj)
+        {
+            if (!childMetaObj.UpdateObjectData() && !targetItemType.IsAbstract && !targetItemType.IsInterface)
+            {
+                var instance = AssemblyHelper.CreateInstance(targetItemType, log);
+                instance?.UpdateFromMeta(childMetaObj.Detail, onlyMetaAttributes, groupId, scope, varSet, log);
+                childMetaObj.WithData(instance);
+            }
+
+            childValue = childMetaObj.GetData(scope, varSet, log);
+        }
+
+        return ConvertElement(childValue, targetItemType);
+    }
+
+    private static object ConvertElement(object item, Type targetItemType)
+    {
+        if (item == null || targetItemType.IsAssignableFrom(item.GetType()))
+            return item;
+
+        if (targetItemType.IsEnum && Enum.TryParse(targetItemType, item.ToString(), ignoreCase: true, out var parsedEnum))
+            return parsedEnum;
+
+        return ObjectHelper.ConvertValue(item, targetItemType, CultureInfo.InvariantCulture);
     }
 
     private static Func<object> GetOrCreateActivator(Type type)

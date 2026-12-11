@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Objects;
 using BindOpen.Scoping.Connectors;
 using BindOpen.Scoping.Entities;
 using BindOpen.Scoping.Functions;

@@ -7,8 +7,8 @@ namespace BindOpen.Data.Objects;
 /// <summary>
 /// This class represents an expression database entity.
 /// </summary>
-[XmlType("Expression", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "expression", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("Expression", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "expression", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class ExpressionDb : IBdoDb
 {
     // ------------------------------------------

@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
+using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using BindOpen.Logging;
 using BindOpen.Scoping.Functions;

@@ -1,10 +1,10 @@
 ﻿using BindOpen.Data.Helpers;
-using BindOpen.Data.Objects;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-namespace BindOpen.Data;
+
+namespace BindOpen.Data.Objects;
 
 /// <summary>
 /// This class represents a data item set.

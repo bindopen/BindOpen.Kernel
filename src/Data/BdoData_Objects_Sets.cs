@@ -11,11 +11,11 @@ namespace BindOpen.Data;
 public static partial class BdoData
 {
     /// <summary>
-    /// Instantiates a new instance of the DataList class.
+    /// Instantiates a new instance of a data item set.
     /// </summary>
-    /// <param name="items">The items to consider.</param>
-    /// <typeparam name="Q">The data item set type to consider.</typeparam>
-    /// <typeparam name="T">The identified data item to consider.</typeparam>
+    /// <typeparam name="TSet">The type of the set to create.</typeparam>
+    /// <typeparam name="TItem">The type of the items to consider.</typeparam>
+    /// <param name="items">The items to add to the set.</param>
     public static TSet NewItemSet<TSet, TItem>(params TItem[] items)
         where TSet : IBdoSet<TItem>, new()
         where TItem : IReferenced
@@ -26,10 +26,10 @@ public static partial class BdoData
     }
 
     /// <summary>
-    /// Instantiates a new instance of the DataList class.
+    /// Instantiates a new instance of a data item set.
     /// </summary>
-    /// <param name="items">The items to consider.</param>
-    /// <typeparam name="T">The class of the named data items.</typeparam>
+    /// <typeparam name="TItem">The type of the items to consider.</typeparam>
+    /// <param name="items">The items to add to the set.</param>
     public static BdoSet<TItem> NewItemSet<TItem>(params TItem[] items)
         where TItem : IReferenced
     {
@@ -37,12 +37,11 @@ public static partial class BdoData
     }
 
     /// <summary>
-    /// Instantiates a new instance of the DataList class.
+    /// Converts the current enumerable to a data item set.
     /// </summary>
-    /// <param name="enumerable">The enumerable parameter.</param>
-    /// <param name="items">The items to consider.</param>
-    /// <typeparam name="Q">The data item set type to consider.</typeparam>
-    /// <typeparam name="T">The identified data item to consider.</typeparam>
+    /// <typeparam name="TSet">The type of the set to create.</typeparam>
+    /// <typeparam name="TItem">The type of the items to consider.</typeparam>
+    /// <param name="enumerable">The items to add to the set.</param>
     public static TSet ToBdoItemSet<TSet, TItem>(
         this IEnumerable<TItem> enumerable)
         where TSet : class, IBdoSet<TItem>, new()
@@ -53,11 +52,10 @@ public static partial class BdoData
     }
 
     /// <summary>
-    /// Instantiates a new instance of the DataList class.
+    /// Converts the current enumerable to a data item set.
     /// </summary>
-    /// <param name="enumerable">The enumerable parameter.</param>
-    /// <param name="items">The items to consider.</param>
-    /// <typeparam name="T">The class of the named data items.</typeparam>
+    /// <typeparam name="TItem">The type of the items to consider.</typeparam>
+    /// <param name="enumerable">The items to add to the set.</param>
     public static BdoSet<TItem> ToBdoItemSet<TItem>(
         this IEnumerable<TItem> enumerable)
         where TItem : IReferenced

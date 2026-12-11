@@ -155,11 +155,10 @@ public static partial class BdoData
     }
 
     /// <summary>
-    /// 
+    /// Creates a data type reference of the specified definition.
     /// </summary>
-    /// <param name="definitionExtensionKind">The definitionExtensionKind parameter.</param>
-    /// <param name="definitionUniqueName">The definitionUniqueName parameter.</param>
-    /// <param name="detail"></param>
+    /// <param name="definitionExtensionKind">The extension kind of the definition.</param>
+    /// <param name="definitionUniqueName">The unique name of the definition.</param>
     public static BdoDataType NewDataType(
         BdoExtensionKinds definitionExtensionKind,
         string definitionUniqueName = null)

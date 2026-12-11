@@ -1,16 +1,16 @@
 ﻿using BindOpen.Logging;
 using BindOpen.Scoping;
+
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// This class represents a catalog el that is an el whose els are carriers.
+/// Represents a strongly-typed BindOpen metadata object encapsulating a CLR instance
+/// of type <typeparamref name="TItem"/> and its property metadata elements.
 /// </summary>
-/// <remarks>
-/// Initializes a new instance of the CollectionElement class.
-/// </remarks>
-/// <param name="namePreffix">The namePreffix parameter.</param>
-/// <param name="name">The name to consider.</param>
-/// <param name="id">The ID to consider.</param>
+/// <typeparam name="TItem">The type of the CLR object mapped by this metadata object.</typeparam>
+/// <param name="name">The name of the metadata object.</param>
+/// <param name="namePreffix">The prefix used when generating a default name.</param>
+/// <param name="id">The unique identifier of the metadata object.</param>
 public partial class BdoMetaObject<TItem>(
     string name = null,
     string namePreffix = "object_",
@@ -19,31 +19,31 @@ public partial class BdoMetaObject<TItem>(
     IBdoMetaObject<TItem>
 {
     /// <summary>
-    /// Initializes a new instance of the CollectionElement class.
+    /// Initializes a new instance of the <see cref="BdoMetaObject{TItem}"/> class.
     /// </summary>
     public BdoMetaObject() : this(null)
     {
     }
 
     /// <summary>
-    /// Sets the data of this instance.
+    /// Sets the underlying CLR object data for this metadata instance.
     /// </summary>
-    /// <param name="obj">The item to set as the data of this instance.</param>
+    /// <param name="obj">The strongly-typed object to store.</param>
     public void SetData(TItem obj)
     {
         base.SetData(obj);
     }
 
     /// <summary>
-    /// Returns the item of this instance.
+    /// Retrieves the strongly-typed CLR object represented by this metadata instance.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="varSet">The variable set used for rule evaluation.</param>
-    /// <param name="log">The log to populate.</param>
-    /// <returns>Returns the item of this instance.</returns>
+    /// <param name="scope">The scope used for resolution.</param>
+    /// <param name="varSet">The set of variables available for resolution.</param>
+    /// <param name="log">Optional log used for tracking.</param>
+    /// <returns>The resolved object of type <typeparamref name="TItem"/>.</returns>
     public new TItem GetData(
-        IBdoScope scope,
-        IBdoMetaSet varSet,
+        IBdoScope scope = null,
+        IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
         return base.GetData<TItem>(scope, varSet, log);

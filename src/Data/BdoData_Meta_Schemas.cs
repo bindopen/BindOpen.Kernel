@@ -28,18 +28,17 @@ public static partial class BdoData
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="name"></param>
-    /// <param name="type"></param>
-    /// <returns></returns>
+    /// <param name="name">The name of the schema, if any.</param>
+    /// <param name="type">The type of the data item expected by the schema.</param>
+    /// <returns>Returns the created schema.</returns>
     public static BdoSchema NewSchema(string name, Type type)
         => NewSchema<BdoSchema>(name, type);
 
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="name"></param>
-    /// <param name="type"></param>
-    /// <returns></returns>
+    /// <param name="type">The type of the data item expected by the schema.</param>
+    /// <returns>Returns the created schema.</returns>
     public static BdoSchema NewSchema(Type type)
         => NewSchema<BdoSchema>(null, type);
 
@@ -87,10 +86,10 @@ public static partial class BdoData
     }
 
     /// <summary>
-    /// Creates a data element of the specified kind.
+    /// Creates a schema of the specified type.
     /// </summary>
-    /// <param name="name">The name to consider.</param>
-    /// <param name="type">The value type to consider.</param>
+    /// <typeparam name="T">The type of the schema to create.</typeparam>
+    /// <param name="type">The type of the data item expected by the schema.</param>
     public static T NewSchema<T>(
         Type type)
         where T : IBdoSchema, new()
@@ -212,11 +211,11 @@ public static partial class BdoData
     // AsType
 
     /// <summary>
-    /// Creates a data element of the specified kind.
+    /// Sets the data type of the schema.
     /// </summary>
+    /// <typeparam name="T">The type of the schema.</typeparam>
     /// <param name="schema">The schema to consider.</param>
-    /// <param name="name">The name to consider.</param>
-    /// <param name="type">The value type to consider.</param>
+    /// <param name="type">The type of the data item expected by the schema.</param>
     public static T AsType<T>(
         this T schema,
         Type type)
@@ -235,11 +234,12 @@ public static partial class BdoData
     // From
 
     /// <summary>
-    /// Creates a meta data of the specified object.
+    /// Creates a schema of the specified type.
     /// </summary>
-    /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
-    /// <param name="name">The name to consider.</param>
-    /// <param name="items">The items to consider.</param>
+    /// <typeparam name="T">The type of the data.</typeparam>
+    /// <typeparam name="Q">The type of the schema to create.</typeparam>
+    /// <param name="name">The name of the schema, if any.</param>
+    /// <param name="onlyMetaAttributes">Defines if meta attributes are the only source of data.</param>
     public static Q NewSchemaFrom<T, Q>(
         string name = null,
         bool onlyMetaAttributes = true)
@@ -247,11 +247,11 @@ public static partial class BdoData
         => typeof(T).ToSpec<Q>(name, onlyMetaAttributes);
 
     /// <summary>
-    /// Creates a meta data of the specified object.
+    /// Creates a schema of the specified type.
     /// </summary>
-    /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
-    /// <param name="name">The name to consider.</param>
-    /// <param name="items">The items to consider.</param>
+    /// <typeparam name="T">The type of the data.</typeparam>
+    /// <param name="name">The name of the schema, if any.</param>
+    /// <param name="onlyMetaAttributes">Defines if meta attributes are the only source of data.</param>
     public static IBdoSchema NewSchemaFrom<T>(
         string name = null,
         bool onlyMetaAttributes = true)

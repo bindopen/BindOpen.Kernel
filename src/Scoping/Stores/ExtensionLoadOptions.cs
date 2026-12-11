@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Assemblies;
+using BindOpen.Data.Objects;
 using BindOpen.Data.Stores;
 using System.Collections.Generic;
 using System.Xml.Serialization;

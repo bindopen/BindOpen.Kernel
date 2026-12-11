@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Meta;
+using System.ComponentModel;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 namespace BindOpen.Scoping.Script;
@@ -15,6 +16,14 @@ public class ScriptwordDto : MetaObjectDto
     // ------------------------------------------
 
     #region Properties
+
+    /// <summary>
+    /// The token kind of this instance.
+    /// </summary>
+    [JsonPropertyName("kind")]
+    [XmlAttribute("tokenKind")]
+    [DefaultValue(ScriptTokenKinds.None)]
+    public ScriptTokenKinds TokenKind { get; set; } = ScriptTokenKinds.None;
 
     // Tree ----------------------------------
 

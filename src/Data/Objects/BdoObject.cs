@@ -1,7 +1,6 @@
-﻿using BindOpen.Data.Helpers;
-using BindOpen.Data.Objects;
-using System;
-namespace BindOpen.Data;
+﻿using System;
+
+namespace BindOpen.Data.Objects;
 
 /// <summary>
 /// This class represents a data item.

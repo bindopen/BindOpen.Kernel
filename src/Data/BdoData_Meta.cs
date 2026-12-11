@@ -67,13 +67,12 @@ public static partial class BdoData
     }
 
     /// <summary>
-    /// Creates a data meta with specified items.
+    /// Creates a data meta with the specified items.
     /// </summary>
-    /// <param name="data">The data parameter.</param>
-    /// <param name="valueType">The valueType parameter.</param>
-    /// <param name="type">The type parameter.</param>
-    /// <param name="name">The name to consider.</param>
-    /// <param name="items">The items to consider.</param>
+    /// <param name="name">The name of the meta data.</param>
+    /// <param name="type">The .NET type of the data.</param>
+    /// <param name="valueType">The value type of the data.</param>
+    /// <param name="data">The data value to consider.</param>
     private static IBdoMetaData NewMeta(
             string name,
             Type type,

@@ -12,9 +12,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param name="kind">The kind of exp to consider.</param>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the created exp.</returns>
+    /// <param name="kind">The kind of reference to consider.</param>
+    /// <returns>Returns the created reference.</returns>
     public static BdoReference NewReference(
         BdoReferenceKind kind)
         => new()
@@ -25,10 +24,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param name="exp">The exp parameter.</param>
-    /// <param name="kind">The kind of exp to consider.</param>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the created exp.</returns>
+    /// <param name="exp">The expression to reference.</param>
+    /// <returns>Returns the created reference.</returns>
     public static BdoReference NewReference(
         IBdoExpression exp)
         => new()
@@ -53,9 +50,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param name="identifier">The identifier parameter.</param>
-    /// <param name="word">The word of exp to consider.</param>
-    /// <returns>Returns the created exp.</returns>
+    /// <param name="identifier">The identifier to reference.</param>
+    /// <returns>Returns the created reference.</returns>
     public static BdoReference NewReference(
         string identifier)
         => new()
@@ -67,9 +63,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param name="meta">The meta data.</param>
-    /// <param name="word">The word of exp to consider.</param>
-    /// <returns>Returns the created exp.</returns>
+    /// <param name="meta">The meta data to reference.</param>
+    /// <returns>Returns the created reference.</returns>
     public static BdoReference NewReference(
         IBdoMetaData meta)
         => new()
@@ -83,10 +78,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param name="exp">The exp parameter.</param>
-    /// <param name="kind">The kind of exp to consider.</param>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the created exp.</returns>
+    /// <param name="exp">The expression to reference.</param>
+    /// <returns>Returns the created reference.</returns>
     public static BdoReference NewRef(
         IBdoExpression exp)
         => NewReference(exp);
@@ -103,9 +96,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param name="identifier">The identifier parameter.</param>
-    /// <param name="word">The word of exp to consider.</param>
-    /// <returns>Returns the created exp.</returns>
+    /// <param name="identifier">The identifier to reference.</param>
+    /// <returns>Returns the created reference.</returns>
     public static BdoReference NewRef(
         string identifier)
         => NewReference(identifier);
@@ -113,9 +105,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param name="meta">The meta data.</param>
-    /// <param name="word">The word of exp to consider.</param>
-    /// <returns>Returns the created exp.</returns>
+    /// <param name="meta">The meta data to reference.</param>
+    /// <returns>Returns the created reference.</returns>
     public static BdoReference NewRef(
         IBdoMetaData meta)
         => NewReference(meta);
@@ -123,9 +114,8 @@ public static partial class BdoData
     /// <summary>
     /// Creates the exp.
     /// </summary>
-    /// <param name="kind">The kind of exp to consider.</param>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the created exp.</returns>
+    /// <param name="kind">The kind of reference to consider.</param>
+    /// <returns>Returns the created reference.</returns>
     public static BdoReference NewRef(
         BdoReferenceKind kind)
         => NewReference(kind);

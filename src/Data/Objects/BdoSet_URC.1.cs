@@ -1,7 +1,7 @@
 ﻿using BindOpen.Data.Meta;
-using BindOpen.Data.Objects;
 using BindOpen.Logging;
-namespace BindOpen.Data;
+
+namespace BindOpen.Data.Objects;
 
 /// <summary>
 /// This class represents a data item set.

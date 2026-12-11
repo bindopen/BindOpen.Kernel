@@ -69,8 +69,18 @@ public class BdoMetaObject : BdoMetaData, IBdoMetaObject
     {
         if (DataType?.IsSpecified() == true)
         {
-            var dataType = DataType.GetRuntimeType(Scope);
+            if (Detail != null)
+            {
+                foreach (var prop in Detail)
+                {
+                    if (prop is IBdoMetaObject childMetaObj && childMetaObj.GetData(Scope) == null)
+                    {
+                        childMetaObj.UpdateObjectData();
+                    }
+                }
+            }
 
+            var dataType = DataType.GetRuntimeType(Scope);
             var obj = AssemblyHelper.CreateInstance(dataType);
             if (obj != null)
             {
@@ -86,6 +96,10 @@ public class BdoMetaObject : BdoMetaData, IBdoMetaObject
     /// <summary>
     /// Updates this instance and its <see cref="Detail"/> set from the specified item.
     /// </summary>
+    /// <param name="item">The source item to update from.</param>
+    /// <param name="areas">The areas to consider during the update.</param>
+    /// <param name="updateModes">The update modes governing additions, updates, and removals.</param>
+    /// <param name="log">Optional log used for tracking.</param>
     public override void Update(
         object item,
         string[] areas = null,
