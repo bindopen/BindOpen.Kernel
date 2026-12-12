@@ -19,20 +19,14 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
     /// <summary>
     /// Converts from data element array.
     /// </summary>
-    /// <param name="elems">The elements to consider.</param>
     public static explicit operator BdoMetaSet(IBdoMetaData[] elems)
-    {
-        return BdoData.NewSet(elems);
-    }
+        => BdoData.NewSet(elems);
 
     /// <summary>
     /// Converts to data element array.
     /// </summary>
-    /// <param name="metaSet">The metaSet parameter.</param>
     public static explicit operator IBdoMetaData[](BdoMetaSet metaSet)
-    {
-        return metaSet?.ToArray();
-    }
+        => metaSet?.ToArray();
 
     /// <summary>
     /// The scope of the service.
@@ -52,10 +46,7 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
     public new IBdoMetaData this[string key]
     {
         get => Get(key);
-        set
-        {
-            Insert(value.WithName(key));
-        }
+        set => Insert(value.WithName(key));
     }
 
     /// <summary>
@@ -72,29 +63,16 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
     /// <summary>
     /// Returns the item object at the specified index.
     /// </summary>
-    /// <param name="index">The index parameter.</param>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <param name="log">The log to populate.</param>
-    /// <returns>Returns the item at the specified index.</returns>
     public object GetData(
         int index,
         IBdoScope scope = null,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
-    {
-        return GetData<object>(index, scope, varSet, log);
-    }
+        => GetData<object>(index, scope, varSet, log);
 
     /// <summary>
     /// Returns the typed item at the specified index.
     /// </summary>
-    /// <typeparam name="Q">The type of the item to return.</typeparam>
-    /// <param name="index">The index parameter.</param>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <param name="log">The log to populate.</param>
-    /// <returns>Returns the item at the specified index.</returns>
     public Q GetData<Q>(
         int index,
         IBdoScope scope = null,
@@ -166,12 +144,12 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var meta = this[key];
+        var meta = Get(key);
         if (meta is IBdoMetaObject metaObject)
             return metaObject.GetDataList(scope, varSet, log);
-        else if (meta is IBdoMetaSet metaComposite)
+        if (meta is IBdoMetaSet metaComposite)
             return metaComposite.GetDataList(scope, varSet, log);
-        else if (meta is IBdoMetaScalar metaScalar)
+        if (meta is IBdoMetaScalar metaScalar)
             return metaScalar.GetDataList(scope, varSet, log);
 
         return default;
@@ -186,12 +164,12 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var meta = this[key];
+        var meta = Get(key);
         if (meta is IBdoMetaObject metaObject)
             return metaObject.GetDataList<Q>(scope, varSet, log);
-        else if (meta is IBdoMetaSet metaComposite)
+        if (meta is IBdoMetaSet metaComposite)
             return metaComposite.GetDataList<Q>(scope, varSet, log);
-        else if (meta is IBdoMetaScalar metaScalar)
+        if (meta is IBdoMetaScalar metaScalar)
             return metaScalar.GetDataList<Q>(scope, varSet, log);
 
         return default;
@@ -206,12 +184,12 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var meta = this[key];
+        var meta = Get(key);
         if (meta is IBdoMetaObject metaObject)
             return metaObject.GetData(scope, varSet, log);
-        else if (meta is IBdoMetaSet metaSet)
+        if (meta is IBdoMetaSet metaSet)
             return metaSet.GetData(scope, varSet, log);
-        else if (meta is IBdoMetaScalar metaScalar)
+        if (meta is IBdoMetaScalar metaScalar)
             return metaScalar.GetData(scope, varSet, log);
 
         return default;
@@ -226,12 +204,12 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var meta = this[key];
+        var meta = Get(key);
         if (meta is IBdoMetaObject metaObject)
             return metaObject.GetData<Q>(scope, varSet, log);
-        else if (meta is IBdoMetaSet metaComposite)
+        if (meta is IBdoMetaSet metaComposite)
             return metaComposite.GetData<Q>(scope, varSet, log);
-        else if (meta is IBdoMetaScalar metaScalar)
+        if (meta is IBdoMetaScalar metaScalar)
             return metaScalar.GetData<Q>(scope, varSet, log);
 
         return default;
@@ -263,10 +241,13 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
             return scope.Interpreter.Evaluate<object>(Reference, varSet, log);
         }
 
-        var list = new List<object>();
-        foreach (var item in Items ?? [])
+        if (Items == null || Items.Count == 0)
+            return new List<object>(0);
+
+        var list = new List<object>(Items.Count);
+        for (int i = 0; i < Items.Count; i++)
         {
-            list.Add(item?.GetData(scope, varSet, log));
+            list.Add(Items[i]?.GetData(scope, varSet, log));
         }
         return list;
     }
@@ -283,9 +264,7 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
     {
         if (Schema != null)
         {
-            var localVarSet = BdoData.NewSet(varSet?.ToArray());
-            localVarSet.AddItems(BdoData.NewObject(BdoData.__VarName_This, this));
-
+            var localVarSet = CreateScopedVarSet(varSet, BdoData.NewObject(BdoData.__VarName_This, this));
             return Schema?.GetRule(groupId, ruleKind, scope, localVarSet, log);
         }
 
@@ -303,16 +282,6 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         => GetSchemaRule(Scope, groupId, ruleKind, varSet, log);
 
     /// <summary>
-    /// Inserts the specified metadata item into this set.
-    /// </summary>
-    public override IBdoMetaData Insert(IBdoMetaData item)
-    {
-        base.Insert(item);
-
-        return item;
-    }
-
-    /// <summary>
     /// Updates this instance with the specified reference item.
     /// </summary>
     public virtual void Update(
@@ -323,7 +292,7 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
     {
         if (refItem is IBdoSet<IBdoMetaData> set)
         {
-            BdoSetExtensions.Update(this, set, updateModes, areas, log);
+            base.Update(set, areas, updateModes, log);
         }
     }
 
@@ -335,10 +304,7 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
     public IBdoCondition Condition
     {
         get => Schema?.Condition;
-        set
-        {
-            this.GetOrAddSpec().Condition = value;
-        }
+        set => this.GetOrAddSpec().Condition = value;
     }
 
     /// <summary>
@@ -351,9 +317,7 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
     {
         if (Condition != null)
         {
-            var localVarSet = BdoData.NewSet(varSet?.ToArray());
-            localVarSet.AddItems(BdoData.__VarName_This, this);
-
+            var localVarSet = CreateScopedVarSet(varSet, BdoData.NewObject(BdoData.__VarName_This, this));
             return scope?.Interpreter?.Evaluate(Condition, localVarSet, log) == true;
         }
 
@@ -368,58 +332,35 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         IBdoLog log = null)
         => GetConditionValue(Scope, varSet, log);
 
+    private static IBdoMetaSet CreateScopedVarSet(IBdoMetaSet baseVarSet, IBdoMetaData thisMeta)
+    {
+        var localVarSet = BdoData.NewSet();
+        if (baseVarSet?.Items != null)
+        {
+            for (int i = 0; i < baseVarSet.Items.Count; i++)
+            {
+                localVarSet.Insert(baseVarSet.Items[i]);
+            }
+        }
+        localVarSet.Insert(thisMeta);
+        return localVarSet;
+    }
+
     // Items ----------------------------------------------
 
-    /// <summary>
-    /// Gets or sets the data mode of this instance.
-    /// </summary>
     public DataMode DataMode { get; set; }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether this instance is repeated in a set.
-    /// </summary>
     public bool IsRepeated { get; set; }
-
-    /// <summary>
-    /// Gets or sets the label of this instance.
-    /// </summary>
     public string Label { get; set; }
-
-    /// <summary>
-    /// Gets the metadata kind of this instance.
-    /// </summary>
     public BdoMetaDataKind MetaDataKind => BdoMetaDataKind.Set;
-
-    /// <summary>
-    /// Gets or sets the parent metadata of this instance.
-    /// </summary>
     public IBdoMetaData Parent { get; set; }
-
-    /// <summary>
-    /// Gets or sets the reference of this instance.
-    /// </summary>
     public IBdoReference Reference { get; set; }
-
-    /// <summary>
-    /// Gets or sets the group identifier of this instance.
-    /// </summary>
     public string GroupId { get; set; }
-
-    /// <summary>
-    /// Gets or sets the data type of this instance.
-    /// </summary>
     public IBdoDataType DataType { get; set; }
 
     // Specification --------------------------------------
 
-    /// <summary>
-    /// Gets or sets the schema of this instance.
-    /// </summary>
     public IBdoSchema Schema { get; set; }
 
-    /// <summary>
-    /// Sets the data of this instance.
-    /// </summary>
     public virtual void SetData(object obj)
     {
         if (obj is IBdoReference reference)
@@ -428,43 +369,28 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         }
     }
 
-    /// <summary>
-    /// Returns the resolved data object of this instance using the specified scope.
-    /// </summary>
     public object GetData(
         IBdoScope scope,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
         => DataObject(scope, varSet, log);
 
-    /// <summary>
-    /// Returns the resolved data object of this instance.
-    /// </summary>
     public object GetData(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
         => DataObject(Scope, varSet, log);
 
-    /// <summary>
-    /// Returns the typed data object of this instance using the specified scope.
-    /// </summary>
     public Q GetData<Q>(
         IBdoScope scope,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
         => DataObject(scope, varSet, log).As<Q>();
 
-    /// <summary>
-    /// Returns the typed data object of this instance.
-    /// </summary>
     public Q GetData<Q>(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
         => DataObject(Scope, varSet, log).As<Q>();
 
-    /// <summary>
-    /// Returns the list of data values using the specified scope.
-    /// </summary>
     public IList<object> GetDataList(
         IBdoScope scope,
         IBdoMetaSet varSet = null,
@@ -482,10 +408,13 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
             return obj?.ToList();
         }
 
-        var list = new List<object>();
-        foreach (var item in Items ?? [])
+        if (Items == null || Items.Count == 0)
+            return new List<object>(0);
+
+        var list = new List<object>(Items.Count);
+        for (int i = 0; i < Items.Count; i++)
         {
-            var itemList = item?.GetDataList(scope, varSet, log);
+            var itemList = Items[i]?.GetDataList(scope, varSet, log);
             if (itemList != null)
             {
                 list.AddRange(itemList);
@@ -494,17 +423,11 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         return list;
     }
 
-    /// <summary>
-    /// Returns the list of data values.
-    /// </summary>
     public IList<object> GetDataList(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
         => GetDataList(Scope, varSet, log);
 
-    /// <summary>
-    /// Returns the typed list of data values using the specified scope.
-    /// </summary>
     public IList<Q> GetDataList<Q>(
         IBdoScope scope,
         IBdoMetaSet varSet = null,
@@ -522,10 +445,13 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
             return obj?.ToList();
         }
 
-        var list = new List<Q>();
-        foreach (var item in Items ?? [])
+        if (Items == null || Items.Count == 0)
+            return new List<Q>(0);
+
+        var list = new List<Q>(Items.Count);
+        for (int i = 0; i < Items.Count; i++)
         {
-            var itemList = item?.GetDataList<Q>(scope, varSet, log);
+            var itemList = Items[i]?.GetDataList<Q>(scope, varSet, log);
             if (itemList != null)
             {
                 list.AddRange(itemList);
@@ -534,9 +460,6 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         return list;
     }
 
-    /// <summary>
-    /// Returns the typed list of data values.
-    /// </summary>
     public IList<Q> GetDataList<Q>(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
@@ -544,20 +467,9 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
 
     // Accessors ------------------------------------------
 
-    /// <summary>
-    /// Returns a text representation of this instance.
-    /// </summary>
     public override string ToString()
-    {
-        return string.Empty;
-    }
+        => string.Empty;
 
-    /// <summary>
-    /// Creates a clone of this instance.
-    /// </summary>
     public override object Clone()
-    {
-        var el = base.Clone().As<BdoMetaSet>();
-        return el;
-    }
+        => base.Clone().As<BdoMetaSet>();
 }
