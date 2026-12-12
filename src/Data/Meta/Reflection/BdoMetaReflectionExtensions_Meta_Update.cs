@@ -2,11 +2,8 @@
 using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using System;
-using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
 using System.Reflection;
 
 namespace BindOpen.Data.Meta.Reflection;
@@ -29,29 +26,22 @@ public static partial class BdoMetaReflectionExtension
     /// <summary>
     /// Updates the meta data tree of all the items of the specified set.
     /// </summary>
-    /// <param name="set">The set of items to consider.</param>
-    /// <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
-    /// <param name="includeNullValues">Specifies whether to include null values.</param>
     public static void UpdateTrees(
         this IBdoMetaSet set,
         bool onlyMetaAttributes = false,
         bool includeNullValues = true)
     {
-        if (set != null)
+        if (set == null) return;
+
+        foreach (var meta in set)
         {
-            foreach (var meta in set)
-            {
-                meta?.UpdateTree(onlyMetaAttributes, includeNullValues);
-            }
+            meta?.UpdateTree(onlyMetaAttributes, includeNullValues);
         }
     }
 
     /// <summary>
     /// Updates the meta data tree of the specified configuration and its children.
     /// </summary>
-    /// <param name="config">The configuration to consider.</param>
-    /// <param name="onlyMetaAttributes">Specifies whether to consider only the meta attributes.</param>
-    /// <param name="includeNullValues">Specifies whether to include null values.</param>
     public static void UpdateTrees(
         this IBdoConfiguration config,
         bool onlyMetaAttributes = false,
@@ -98,7 +88,6 @@ public static partial class BdoMetaReflectionExtension
         {
             var type = obj.GetType();
 
-            // Prevent infinite recursion on circular object graphs
             if (!type.IsValueType && !visited.Add(obj))
             {
                 return meta;
@@ -106,12 +95,11 @@ public static partial class BdoMetaReflectionExtension
 
             if (meta is IBdoMetaObject metaObject)
             {
-                var newItems = new List<IBdoMetaData>();
-
                 if (!type.IsScalar() && !type.IsList()
                     && !typeof(IBdoObjectNotMetable).IsAssignableFrom(type))
                 {
                     var properties = GetTreeProperties(type);
+                    var config = metaObject as IBdoConfiguration;
 
                     foreach (var prop in properties)
                     {
@@ -135,31 +123,17 @@ public static partial class BdoMetaReflectionExtension
                                 {
                                     subMeta.WithSchema(prop.SchemaTemplate.Clone<BdoSchema>());
                                 }
-                                newItems.Add(subMeta);
+
+                                if (config != null && subMeta is IBdoConfiguration childConfig)
+                                {
+                                    config.AddChildren(childConfig);
+                                }
+                                else
+                                {
+                                    metaObject.AddItems(subMeta);
+                                }
                             }
                         }
-                    }
-                }
-
-                if (newItems.Count > 0)
-                {
-                    if (metaObject is IBdoConfiguration config)
-                    {
-                        var childConfigs = newItems.OfType<IBdoConfiguration>().ToArray();
-                        var otherItems = newItems.Where(x => x is not IBdoConfiguration).ToArray();
-
-                        if (childConfigs.Length > 0)
-                        {
-                            config.AddChildren(childConfigs);
-                        }
-                        if (otherItems.Length > 0)
-                        {
-                            metaObject.AddItems(otherItems);
-                        }
-                    }
-                    else
-                    {
-                        metaObject.AddItems([.. newItems]);
                     }
                 }
             }
@@ -191,9 +165,9 @@ public static partial class BdoMetaReflectionExtension
                 }
 
                 metaSet.Clear();
-                if (rebuiltItems.Count > 0)
+                foreach (var item in rebuiltItems)
                 {
-                    metaSet.AddItems([.. rebuiltItems]);
+                    metaSet.AddItems(item);
                 }
             }
         }
@@ -215,7 +189,7 @@ public static partial class BdoMetaReflectionExtension
         if (type != null && typeof(IBdoMetaData).IsAssignableFrom(type) && obj != null)
         {
             meta = obj as IBdoMetaData;
-            if (meta != null) meta.Name = name;
+            if (meta != null && name != null) meta.Name = name;
         }
         else
         {
@@ -236,33 +210,34 @@ public static partial class BdoMetaReflectionExtension
                 if (!propInfo.CanRead || propInfo.GetIndexParameters().Length > 0)
                     continue;
 
-                var hasMetaAttribute = propInfo.GetCustomAttributes<BdoPropertyAttribute>(inherit: true).Any();
+                var hasMetaAttribute = propInfo.IsDefined(typeof(BdoPropertyAttribute), inherit: true);
 
-                var schema = BdoData.NewSchema();
-                var hasSchemaChanges = schema.UpdateFrom<BdoPropertyAttribute>(propInfo);
+                string propName = propInfo.Name;
+                bool hasSchemaChanges = false;
+                BdoSchema schemaTemplate = null;
 
-                var propName = schema.Name ?? propInfo.Name;
-                schema.Name = null;
+                if (hasMetaAttribute)
+                {
+                    var schema = BdoData.NewSchema();
+                    hasSchemaChanges = schema.UpdateFrom<BdoPropertyAttribute>(propInfo);
+
+                    if (!string.IsNullOrEmpty(schema.Name))
+                        propName = schema.Name;
+
+                    schema.Name = null;
+                    if (hasSchemaChanges)
+                        schemaTemplate = schema;
+                }
 
                 list.Add(new TreePropertyInfo(
                     PropertyName: propName,
                     PropertyType: propInfo.PropertyType,
                     HasMetaAttribute: hasMetaAttribute,
                     HasSchemaChanges: hasSchemaChanges,
-                    SchemaTemplate: hasSchemaChanges ? schema : null,
-                    Getter: CompileGetter(type, propInfo)));
+                    SchemaTemplate: schemaTemplate,
+                    Getter: ReflectionAccessorCache.GetOrCreateGetter(propInfo)));
             }
 
             return [.. list];
         });
-
-    private static Func<object, object> CompileGetter(Type targetType, PropertyInfo propInfo)
-    {
-        var instanceParam = Expression.Parameter(typeof(object), "instance");
-        var typedInstance = Expression.Convert(instanceParam, targetType);
-        var propertyAccess = Expression.Property(typedInstance, propInfo);
-        var boxedResult = Expression.Convert(propertyAccess, typeof(object));
-
-        return Expression.Lambda<Func<object, object>>(boxedResult, instanceParam).Compile();
-    }
 }

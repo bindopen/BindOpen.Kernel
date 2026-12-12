@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Linq.Expressions;
 using System.Reflection;
 
 namespace BindOpen.Data.Meta.Reflection;
@@ -18,10 +17,6 @@ public static partial class BdoMetaReflectionExtension
     /// Gets the value of the specified property on <paramref name="obj"/>, matching either the schema name
     /// defined by <paramref name="attributeType"/> or the CLR property name.
     /// </summary>
-    /// <param name="obj">The object instance to inspect.</param>
-    /// <param name="propertyName">The property name or schema alias to look up (case-insensitive).</param>
-    /// <param name="attributeType">The attribute type used to resolve custom schema property names.</param>
-    /// <returns>The property value if found; otherwise, <see langword="null"/>.</returns>
     public static object GetPropertyValue(
         this object obj,
         string propertyName,
@@ -40,21 +35,18 @@ public static partial class BdoMetaReflectionExtension
                 if (!prop.CanRead || prop.GetIndexParameters().Length > 0)
                     continue;
 
-                string resolvedName = prop.Name;
+                var getter = ReflectionAccessorCache.GetOrCreateGetter(prop);
+                map.TryAdd(prop.Name, getter);
 
-                if (attrType != null)
+                if (attrType != null && prop.IsDefined(attrType, inherit: true))
                 {
                     var schema = BdoData.NewSchema();
                     schema.UpdateFrom(prop, attrType);
                     if (!string.IsNullOrEmpty(schema.Name))
                     {
-                        resolvedName = schema.Name;
+                        map.TryAdd(schema.Name, getter);
                     }
                 }
-
-                var getter = CompilePropertyGetter(targetType, prop);
-                map.TryAdd(resolvedName, getter);
-                map.TryAdd(prop.Name, getter);
             }
 
             return map;
@@ -63,15 +55,5 @@ public static partial class BdoMetaReflectionExtension
         return getters.TryGetValue(propertyName, out var accessor)
             ? accessor(obj)
             : null;
-    }
-
-    private static Func<object, object> CompilePropertyGetter(Type targetType, PropertyInfo propInfo)
-    {
-        var instanceParam = Expression.Parameter(typeof(object), "instance");
-        var typedInstance = Expression.Convert(instanceParam, targetType);
-        var propertyAccess = Expression.Property(typedInstance, propInfo);
-        var boxedResult = Expression.Convert(propertyAccess, typeof(object));
-
-        return Expression.Lambda<Func<object, object>>(boxedResult, instanceParam).Compile();
     }
 }

@@ -256,4 +256,34 @@ public partial class BdoSchema : BdoObject, IBdoSchema
 
         base.Dispose(isDisposing);
     }
+
+    public void Update(
+        object item,
+        string[] areas = null,
+        UpdateModes[] updateModes = null,
+        IBdoLog log = null)
+    {
+        if (item is IBdoSchema schema)
+        {
+            _children = schema?._Children?.Clone<IBdoSet<IBdoSchema>>();
+            AccessibilityLevel = schema?.AccessibilityLevel ?? AccessibilityLevels.None;
+            Aliases = schema?.Aliases == null ? null : new List<string>(schema?.Aliases);
+            AvailableDataModes = schema?.AvailableDataModes == null ? null : new List<DataMode>(schema?.AvailableDataModes);
+            Condition = schema?.Condition?.Clone<IBdoCondition>();
+            DataType = schema?.DataType ?? new BdoDataType();
+            DefaultData = schema?.DefaultData;
+            Description = schema?.Description?.Clone<BdoDictionary<string>>();
+            Detail = schema?.Detail?.Clone<IBdoMetaSet>();
+            GroupId = schema?.GroupId;
+            Index = schema?.Index;
+            InheritanceLevel = schema?.InheritanceLevel ?? InheritanceLevels.None;
+            ItemSet = schema?.ItemSet?.Clone<BdoSchemaSet>();
+            Label = schema?.Label;
+            MinDataItemNumber = schema?.MinDataItemNumber ?? 0;
+            Name = schema?.Name;
+            Reference = schema?.Reference?.Clone<IBdoReference>();
+            RuleSet = schema?.RuleSet?.Clone<IBdoGroupsOf<IBdoSchemaRule>>();
+            Title = schema?.Title?.Clone<BdoDictionary<string>>();
+        }
+    }
 }

@@ -10,7 +10,6 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Linq.Expressions;
 using System.Reflection;
 
 namespace BindOpen.Data.Meta.Reflection;
@@ -21,7 +20,7 @@ namespace BindOpen.Data.Meta.Reflection;
 public static partial class BdoMetaReflectionExtension
 {
     private sealed record PropertyMappingInfo(
-        PropertyInfo Property,
+        Action<object, object> Setter,
         bool HasMetaAttribute,
         string MappedName,
         BdoReferenceKind? ReferenceKind,
@@ -39,9 +38,6 @@ public static partial class BdoMetaReflectionExtension
         Type TargetScalarType);
 
     private static readonly ConcurrentDictionary<(Type TargetType, Type AttributeType), PropertyMappingInfo[]> PropertyMappingsCache = new();
-    private static readonly ConcurrentDictionary<Type, Func<object>> ActivatorCache = new();
-    private static readonly ConcurrentDictionary<(Type CollectionType, Type ItemType), Action<object, object>> ListAddCache = new();
-    private static readonly ConcurrentDictionary<(Type DictionaryType, Type ValueType), Action<object, string, object>> DictionaryAddCache = new();
 
     /// <summary>
     /// Updates the public properties of the specified object from a metadata set
@@ -147,7 +143,7 @@ public static partial class BdoMetaReflectionExtension
                     }
                 }
 
-                mapping.Property.SetValue(obj, value);
+                mapping.Setter(obj, value);
             }
             catch (Exception ex)
             {
@@ -164,15 +160,27 @@ public static partial class BdoMetaReflectionExtension
 
             foreach (var propInfo in props)
             {
-                if (!propInfo.CanWrite)
+                if (!propInfo.CanWrite || propInfo.GetIndexParameters().Length > 0)
                     continue;
 
-                var hasMetaAttribute = propInfo.GetCustomAttributes(key.AttributeType, inherit: true).Length > 0;
+                var hasMetaAttribute = propInfo.IsDefined(key.AttributeType, inherit: true);
 
-                var schema = BdoData.NewSchema();
-                schema.UpdateFrom(propInfo, key.AttributeType);
+                string mappedName = propInfo.Name;
+                BdoReferenceKind? referenceKind = null;
+                string referenceIdentifier = null;
 
-                var mappedName = string.IsNullOrEmpty(schema?.Name) ? propInfo.Name : schema.Name;
+                if (hasMetaAttribute)
+                {
+                    var schema = BdoData.NewSchema();
+                    schema.UpdateFrom(propInfo, key.AttributeType);
+
+                    if (!string.IsNullOrEmpty(schema.Name))
+                        mappedName = schema.Name;
+
+                    referenceKind = schema.Reference?.Kind;
+                    referenceIdentifier = schema.Reference?.Identifier;
+                }
+
                 var propType = propInfo.PropertyType;
                 var underlyingType = Nullable.GetUnderlyingType(propType) ?? propType;
                 var isGeneric = underlyingType.IsGenericType;
@@ -197,11 +205,11 @@ public static partial class BdoMetaReflectionExtension
                     : null;
 
                 list.Add(new PropertyMappingInfo(
-                    Property: propInfo,
+                    Setter: ReflectionAccessorCache.GetOrCreateSetter(propInfo),
                     HasMetaAttribute: hasMetaAttribute,
                     MappedName: mappedName,
-                    ReferenceKind: schema?.Reference?.Kind,
-                    ReferenceIdentifier: schema?.Reference?.Identifier,
+                    ReferenceKind: referenceKind,
+                    ReferenceIdentifier: referenceIdentifier,
                     PropertyType: propType,
                     GenericTypeDefinition: genericDef,
                     GenericArguments: genericArgs,
@@ -228,7 +236,7 @@ public static partial class BdoMetaReflectionExtension
         if (typeof(IBdoMetaScalar<>).IsAssignableFrom(metaType) && itemType?.IsScalar() == true)
         {
             var concreteType = typeof(BdoMetaScalar<>).MakeGenericType(itemType);
-            metaValue = (GetOrCreateActivator(concreteType)() as BdoMetaScalar)?.WithName(name);
+            metaValue = (ReflectionAccessorCache.GetOrCreateActivator(concreteType)() as BdoMetaScalar)?.WithName(name);
         }
         else if (typeof(IBdoMetaScalar).IsAssignableFrom(metaType))
         {
@@ -237,7 +245,7 @@ public static partial class BdoMetaReflectionExtension
         else if (typeof(IBdoMetaObject<>).IsAssignableFrom(metaType) && itemType != null)
         {
             var concreteType = typeof(BdoMetaObject<>).MakeGenericType(itemType);
-            metaValue = (GetOrCreateActivator(concreteType)() as BdoMetaObject)?.WithName(name);
+            metaValue = (ReflectionAccessorCache.GetOrCreateActivator(concreteType)() as BdoMetaObject)?.WithName(name);
         }
         else if (typeof(IBdoMetaObject).IsAssignableFrom(mapping.PropertyType))
         {
@@ -249,7 +257,10 @@ public static partial class BdoMetaReflectionExtension
             var newSet = BdoData.NewSet(name);
             if (subSet?.Items != null)
             {
-                newSet.AddItems(subSet.Items.ToArray());
+                foreach (var item in subSet.Items)
+                {
+                    newSet.AddItems(item);
+                }
             }
             metaValue = newSet;
         }
@@ -258,7 +269,10 @@ public static partial class BdoMetaReflectionExtension
 
         if (metaValue is IBdoConfiguration targetConfig && meta is IBdoConfiguration sourceConfig && sourceConfig._Children != null)
         {
-            targetConfig.AddChildren(sourceConfig._Children.ToArray());
+            foreach (var child in sourceConfig._Children)
+            {
+                targetConfig.AddChildren(child);
+            }
         }
 
         return metaValue;
@@ -282,8 +296,8 @@ public static partial class BdoMetaReflectionExtension
                 : typeof(BdoDictionary<>).MakeGenericType(itemType))
             : mapping.PropertyType;
 
-        var dictionary = GetOrCreateActivator(dictionaryType)();
-        var addDelegate = GetOrCreateDictionaryAdd(dictionaryType, itemType);
+        var dictionary = ReflectionAccessorCache.GetOrCreateActivator(dictionaryType)();
+        var addDelegate = ReflectionAccessorCache.GetOrCreateDictionaryAdd(dictionaryType, itemType);
 
         var childSet = meta as IBdoMetaSet ?? (meta as IBdoDetailed)?.Detail;
         if (childSet != null && addDelegate != null)
@@ -355,8 +369,8 @@ public static partial class BdoMetaReflectionExtension
             ? typeof(List<>).MakeGenericType(itemType)
             : mapping.PropertyType;
 
-        var list = GetOrCreateActivator(listType)();
-        var addDelegate = GetOrCreateListAdd(listType, itemType);
+        var list = ReflectionAccessorCache.GetOrCreateActivator(listType)();
+        var addDelegate = ReflectionAccessorCache.GetOrCreateListAdd(listType, itemType);
 
         if (addDelegate != null)
         {
@@ -420,52 +434,4 @@ public static partial class BdoMetaReflectionExtension
 
         return ObjectHelper.ConvertValue(item, targetItemType, CultureInfo.InvariantCulture);
     }
-
-    private static Func<object> GetOrCreateActivator(Type type)
-        => ActivatorCache.GetOrAdd(type, static t =>
-        {
-            var ctor = t.GetConstructor(Type.EmptyTypes);
-            if (ctor == null)
-                return () => Activator.CreateInstance(t);
-
-            var newExpr = Expression.New(ctor);
-            var convertExpr = Expression.Convert(newExpr, typeof(object));
-            return Expression.Lambda<Func<object>>(convertExpr).Compile();
-        });
-
-    private static Action<object, object> GetOrCreateListAdd(Type listType, Type itemType)
-        => ListAddCache.GetOrAdd((listType, itemType), static key =>
-        {
-            var addMethod = key.CollectionType.GetMethod("Add", [key.ItemType]);
-            if (addMethod == null) return null;
-
-            var targetParam = Expression.Parameter(typeof(object), "target");
-            var itemParam = Expression.Parameter(typeof(object), "item");
-
-            var call = Expression.Call(
-                Expression.Convert(targetParam, key.CollectionType),
-                addMethod,
-                Expression.Convert(itemParam, key.ItemType));
-
-            return Expression.Lambda<Action<object, object>>(call, targetParam, itemParam).Compile();
-        });
-
-    private static Action<object, string, object> GetOrCreateDictionaryAdd(Type dictionaryType, Type valueType)
-        => DictionaryAddCache.GetOrAdd((dictionaryType, valueType), static key =>
-        {
-            var addMethod = key.DictionaryType.GetMethod("Add", [typeof(string), key.ValueType]);
-            if (addMethod == null) return null;
-
-            var targetParam = Expression.Parameter(typeof(object), "target");
-            var keyParam = Expression.Parameter(typeof(string), "key");
-            var valueParam = Expression.Parameter(typeof(object), "value");
-
-            var call = Expression.Call(
-                Expression.Convert(targetParam, key.DictionaryType),
-                addMethod,
-                keyParam,
-                Expression.Convert(valueParam, key.ValueType));
-
-            return Expression.Lambda<Action<object, string, object>>(call, targetParam, keyParam, valueParam).Compile();
-        });
 }
