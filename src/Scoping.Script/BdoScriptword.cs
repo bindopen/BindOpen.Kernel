@@ -3,7 +3,7 @@ using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using System.Collections.Generic;
-using System.Linq;
+using System.Text;
 
 namespace BindOpen.Scoping.Script;
 
@@ -93,21 +93,14 @@ public class BdoScriptword : BdoMetaObject, IBdoScriptword
     #region IBdoScriptword
 
     /// <summary>
-    /// Adds the specified item.
+    /// Adds the specified item to the script word's argument detail without altering its parent chain.
     /// </summary>
-    /// <param name="item">The item of the item to add.</param>
-    /// <returns>Returns the new item that has been added.
-    /// Returns null if the new item is null or else its name is null.</returns>
-    /// <remarks>The new item must have a name.</remarks>
+    /// <param name="item">The item to add.</param>
+    /// <returns>Returns the item that has been added.</returns>
     public IBdoMetaData Insert(IBdoMetaData item)
     {
         Detail ??= BdoData.NewSet();
         Detail.Insert(item);
-
-        if (item != null)
-        {
-            item.Parent = this;
-        }
 
         return item;
     }
@@ -135,8 +128,12 @@ public class BdoScriptword : BdoMetaObject, IBdoScriptword
     /// <returns>The final <see cref="IBdoScriptword"/> in the chain.</returns>
     public IBdoScriptword Last(int levelMax = 50)
     {
-        if (levelMax <= 0) return null;
-        return Child == null ? this : Child.Last(--levelMax);
+        IBdoScriptword current = this;
+        while (current.Child != null && levelMax-- > 0)
+        {
+            current = current.Child;
+        }
+        return levelMax < 0 ? null : current;
     }
 
     /// <summary>
@@ -150,61 +147,125 @@ public class BdoScriptword : BdoMetaObject, IBdoScriptword
     /// <param name="fromRoot">If true, climbs to the root. Set to false for internal recursion.</param>
     public string ToString(bool fromRoot) => ToString(fromRoot, endWord: null);
 
-    private string ToString(bool fromRoot, IBdoScriptword endWord, HashSet<IBdoScriptword> visited = null)
+    private string ToString(bool fromRoot, IBdoScriptword endWord)
     {
-        visited ??= new HashSet<IBdoScriptword>(ReferenceEqualityComparer.Instance);
-
-        if (fromRoot && Parent is BdoScriptword rootCandidate && !visited.Contains(Parent))
-        {
-            return rootCandidate.ToString(true, endWord, visited);
-        }
-
-        if (!visited.Add(this))
-        {
-            return string.Empty;
-        }
-
-        string script;
-
-        bool isFluentChild = Parent is BdoScriptword pWord && pWord.Child == this;
-        string prefix = !isFluentChild ? BdoScriptHelper.Symbol_Fun : string.Empty;
-
-        switch (TokenKind)
-        {
-            case ScriptTokenKinds.Function:
-                var args = Detail == null ? "" : string.Join(", ", Detail.Select(p =>
-                {
-                    if (p is BdoScriptword sw) return sw.ToString(fromRoot: true, endWord: sw);
-                    var val = p?.GetData()?.ToString() ?? string.Empty;
-                    return $"'{val.Replace("'", "''")}'";
-                }));
-
-                script = $"{prefix}{Name}({args})";
-                break;
-
-            case ScriptTokenKinds.Variable:
-                script = $"{prefix}('{Name?.Replace("'", "''")}')";
-                break;
-
-            case ScriptTokenKinds.Text:
-                script = $"'{Name?.Replace("'", "''")}'";
-                break;
-
-            case ScriptTokenKinds.None:
-                return string.Empty;
-
-            default:
-                script = Name ?? string.Empty;
-                break;
-        }
-
-        if (this != endWord && Child is BdoScriptword childWord)
-        {
-            script += "." + childWord.ToString(fromRoot: false, endWord: endWord, visited: visited);
-        }
-
-        return script;
+        var sb = new StringBuilder(64);
+        AppendTo(sb, fromRoot, endWord, visited: null);
+        return sb.ToString();
     }
+
+    private void AppendTo(
+        StringBuilder sb,
+        bool fromRoot,
+        IBdoScriptword endWord,
+        HashSet<IBdoScriptword> visited)
+    {
+        BdoScriptword start = this;
+
+        if (fromRoot && start.Parent is BdoScriptword)
+        {
+            int steps = 0;
+            while (start.Parent is BdoScriptword parentWord)
+            {
+                if (++steps > 32)
+                {
+                    visited ??= new HashSet<IBdoScriptword>(ReferenceEqualityComparer.Instance);
+                    if (!visited.Add(start)) break;
+                }
+                start = parentWord;
+            }
+        }
+
+        BdoScriptword current = start;
+        int depth = 0;
+
+        while (current != null && current.TokenKind != ScriptTokenKinds.None)
+        {
+            if (++depth > 32)
+            {
+                visited ??= new HashSet<IBdoScriptword>(ReferenceEqualityComparer.Instance);
+                if (!visited.Add(current)) break;
+            }
+
+            bool isFluentChild = current.Parent is BdoScriptword pWord && ReferenceEquals(pWord.Child, current);
+            if (depth > 1)
+            {
+                sb.Append('.');
+            }
+
+            if (!isFluentChild)
+            {
+                sb.Append(BdoScriptHelper.Symbol_Fun);
+            }
+
+            switch (current.TokenKind)
+            {
+                case ScriptTokenKinds.Function:
+                    sb.Append(current.Name);
+                    sb.Append('(');
+                    if (current.Detail != null && current.Detail.Count > 0)
+                    {
+                        bool firstArg = true;
+                        foreach (var p in current.Detail)
+                        {
+                            if (!firstArg) sb.Append(", ");
+                            firstArg = false;
+
+                            if (p is BdoScriptword sw)
+                            {
+                                sw.AppendTo(sb, fromRoot: true, endWord: sw, visited: null);
+                            }
+                            else
+                            {
+                                sb.Append('\'');
+                                AppendEscapedQuotes(sb, p?.GetData()?.ToString());
+                                sb.Append('\'');
+                            }
+                        }
+                    }
+                    sb.Append(')');
+                    break;
+
+                case ScriptTokenKinds.Variable:
+                    sb.Append("('");
+                    AppendEscapedQuotes(sb, current.Name);
+                    sb.Append("')");
+                    break;
+
+                case ScriptTokenKinds.Text:
+                    sb.Append('\'');
+                    AppendEscapedQuotes(sb, current.Name);
+                    sb.Append('\'');
+                    break;
+
+                default:
+                    if (current.Name != null) sb.Append(current.Name);
+                    break;
+            }
+
+            if (ReferenceEquals(current, endWord))
+                break;
+
+            current = current.Child as BdoScriptword;
+        }
+    }
+
+    private static void AppendEscapedQuotes(StringBuilder sb, string value)
+    {
+        if (string.IsNullOrEmpty(value)) return;
+
+        int start = 0;
+        int quoteIndex;
+        while ((quoteIndex = value.IndexOf('\'', start)) >= 0)
+        {
+            sb.Append(value, start, quoteIndex - start);
+            sb.Append("''");
+            start = quoteIndex + 1;
+        }
+
+        sb.Append(value, start, value.Length - start);
+    }
+
     #endregion
 
     // --------------------------------------------------

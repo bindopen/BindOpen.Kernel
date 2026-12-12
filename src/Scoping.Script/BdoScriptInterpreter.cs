@@ -147,7 +147,7 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
         IBdoMetaSet varSet = null,
         IBdoLog log = null,
         bool root = true)
-        => Evaluate(word, varSet, log, root, true, null);
+        => Evaluate(word, varSet, log, root, true, null, null);
 
     private object Evaluate(
         IBdoScriptword word,
@@ -155,16 +155,24 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
         IBdoLog log,
         bool root,
         bool child,
-        IBdoScriptword parent)
+        IBdoScriptword parent,
+        object parentData)
     {
         if (word == null) return null;
 
         // 1. Navigation Logic
         IBdoScriptword currentWord = root ? (word.Root() as IBdoScriptword) : word;
+        if (currentWord == null) return null;
 
-        if (currentWord != null)
+        bool hasParameters = currentWord.TokenKind == ScriptTokenKinds.Function
+            && currentWord.Detail != null
+            && currentWord.Detail.Count > 0;
+
+        bool needsContextWrapper = hasParameters || parent != null;
+
+        IBdoScriptword executionWord = currentWord;
+        if (needsContextWrapper)
         {
-            // 2. Execution Context (Cloning)
             var cloned = BdoScript.NewWord(currentWord.TokenKind, currentWord.Name)
                 .WithDataType(BdoExtensionKinds.Scriptword, currentWord.DataType?.DefinitionUniqueName);
 
@@ -177,22 +185,20 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                 cloned.Parent = currentWord.Parent;
             }
 
-            // 3. Parameter Evaluation
-            if (currentWord.TokenKind == ScriptTokenKinds.Function && currentWord.Detail != null)
+            if (hasParameters)
             {
                 foreach (var paramValue in currentWord.Detail)
                 {
                     if (paramValue is IBdoScriptword wordParam)
                     {
-                        // root: true so a fluent chain passed as argument (e.g. $this.descendant('title').value())
-                        // starts from its own root ($this), stopping at wordParam via child: true.
                         var evaluatedParam = Evaluate(
                             wordParam,
                             varSet,
                             log,
                             root: true,
                             child: true,
-                            parent: null);
+                            parent: null,
+                            parentData: null);
 
                         cloned.InsertData(evaluatedParam);
                     }
@@ -203,36 +209,35 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                 }
             }
 
-            // 4. Word Resolution
-            var data = EvaluateScriptword(cloned, varSet, log);
-            cloned.SetData(data);
-
-            // 5. Fluent Chain Continuation ($obj.func())
-            if (child && currentWord.Child != null && currentWord != word)
-            {
-                return Evaluate(
-                    currentWord.Child,
-                    varSet,
-                    log,
-                    root: false,
-                    child: child,
-                    parent: cloned);
-            }
-            else if (child && currentWord.Child != null && !root)
-            {
-                return Evaluate(
-                    currentWord.Child,
-                    varSet,
-                    log,
-                    root: false,
-                    child: child,
-                    parent: cloned);
-            }
-
-            return data;
+            executionWord = cloned;
         }
 
-        return null;
+        // 2. Word Resolution
+        var data = EvaluateScriptword(executionWord, parentData, varSet, log);
+
+        // 3. Fluent Chain Continuation ($obj.func())
+        if (child && currentWord.Child != null && (currentWord != word || !root))
+        {
+            IBdoScriptword nextParent = executionWord;
+            if (ReferenceEquals(executionWord, currentWord))
+            {
+                // Avoid mutating the cached/shared AST node's Data during concurrent evaluations
+                nextParent = BdoScript.NewWord(currentWord.TokenKind, currentWord.Name)
+                    .WithDataType(BdoExtensionKinds.Scriptword, currentWord.DataType?.DefinitionUniqueName);
+            }
+            nextParent.SetData(data);
+
+            return Evaluate(
+                currentWord.Child,
+                varSet,
+                log,
+                root: false,
+                child: child,
+                parent: nextParent,
+                parentData: data);
+        }
+
+        return data;
     }
 
     /// <summary>
@@ -277,26 +282,36 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        if (!string.IsNullOrEmpty(script))
+        if (string.IsNullOrEmpty(script))
+            return null;
+
+        if (offsetIndex == 0 && index == 0 && BdoScriptAstCache.TryGet(script, out var cachedWord))
         {
-            var scriptword = FindNextWord(script, null, ref index, offsetIndex, varSet, log);
-
-            if (scriptword != null)
-            {
-                return Evaluate(scriptword, varSet, log);
-            }
-            else
-            {
-                script = script.Trim();
-                var textValue = script.ToUnquoted();
-                if (script != textValue) return textValue;
-
-                var value = script.ToObject();
-                return value is string ? null : value;
-            }
+            index = script.Length;
+            return Evaluate(cachedWord, varSet, log);
         }
 
-        return null;
+        var scriptword = FindNextWord(script, null, ref index, offsetIndex, varSet, log);
+
+        if (scriptword != null)
+        {
+            if (offsetIndex == 0 && log?.HasEvent(BdoEventKinds.Error, BdoEventKinds.Exception) != true)
+            {
+                BdoScriptAstCache.Add(script, scriptword);
+            }
+
+            return Evaluate(scriptword, varSet, log);
+        }
+
+        ReadOnlySpan<char> trimmedSpan = script.AsSpan().Trim();
+        if (BdoScriptAstCache.IsSingleQuoted(trimmedSpan))
+        {
+            return BdoScriptAstCache.UnescapeSingleQuotedLiteral(trimmedSpan);
+        }
+
+        var trimmed = trimmedSpan.ToString();
+        var value = trimmed.ToObject();
+        return value is string ? null : value;
     }
 
     /// <summary>
@@ -326,34 +341,43 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
     {
         if (string.IsNullOrEmpty(script)) return null;
 
-        IBdoScriptword scriptword = null;
+        ReadOnlySpan<char> scriptSpan = script.AsSpan().Trim();
+        if (scriptSpan.IsEmpty) return null;
 
+        IBdoScriptword scriptword = null;
         ScriptTokenKinds scriptElementKind = ScriptTokenKinds.None;
         int nextIndex = -1;
 
-        script = script.Trim();
-        if (script.StartsWith('\'') && script.Trim().EndsWith('\''))
+        if (BdoScriptAstCache.IsSingleQuoted(scriptSpan))
         {
-            index = script.Length;
+            index = scriptSpan.Length;
         }
-        else if (parentScriptword != null && script.ToSubstring(index, index + 1) == ".(")
+        else if (parentScriptword != null
+            && index + 1 < scriptSpan.Length
+            && scriptSpan[index] == '.'
+            && scriptSpan[index + 1] == '(')
         {
             index += 2;
             scriptElementKind = ScriptTokenKinds.Variable;
         }
-        else if (parentScriptword != null && script.ToSubstring(index, index) == ".")
+        else if (parentScriptword != null
+            && index < scriptSpan.Length
+            && scriptSpan[index] == '.')
         {
             index++;
             scriptElementKind = ScriptTokenKinds.Function;
         }
         else
         {
-            int nextFuncIndex = script.IndexOf(BdoScriptHelper.Symbol_Fun, index);
+            int nextFuncIndex = index < scriptSpan.Length
+                ? scriptSpan[index..].IndexOf(BdoScriptHelper.Symbol_Fun)
+                : -1;
 
             if (nextFuncIndex > -1)
             {
-                if (nextFuncIndex < script.Length - 1 &&
-                    script.Substring(nextFuncIndex, 2) == BdoScriptHelper.Symbol_Var)
+                nextFuncIndex += index;
+                if (nextFuncIndex < scriptSpan.Length - 1
+                    && scriptSpan.Slice(nextFuncIndex, 2).SequenceEqual(BdoScriptHelper.Symbol_Var.AsSpan()))
                 {
                     index = nextFuncIndex + 2;
                     scriptElementKind = ScriptTokenKinds.Variable;
@@ -366,7 +390,7 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
             }
             else
             {
-                index = script.Length;
+                index = scriptSpan.Length;
             }
         }
 
@@ -376,7 +400,7 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
             {
                 case ScriptTokenKinds.Function:
                     nextIndex = script.IndexOfScript("(", index);
-                    if (nextIndex >= script.Length)
+                    if (nextIndex >= scriptSpan.Length)
                     {
                         log?.AddEvent(BdoEventKinds.Error,
                             "Syntax Error: Required character '(' for functions missing. Position " + (index + offsetIndex),
@@ -387,16 +411,15 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                         return null;
                     }
 
-                    scriptword = BdoScript.NewWord(
-                        ScriptTokenKinds.Function,
-                        script.ToSubstring(index, nextIndex - 1).Trim());
+                    string funcName = scriptSpan[index..nextIndex].Trim().ToString();
+                    scriptword = BdoScript.NewWord(ScriptTokenKinds.Function, funcName);
                     index = nextIndex;
 
-                    while (nextIndex < script.Length && script.Substring(nextIndex, 1) != ")")
+                    while (nextIndex < scriptSpan.Length && scriptSpan[nextIndex] != ')')
                     {
                         nextIndex = script.IndexOfScript(",", nextIndex + 1);
 
-                        if (nextIndex >= script.Length)
+                        if (nextIndex >= scriptSpan.Length)
                         {
                             log?.AddEvent(BdoEventKinds.Error,
                                 "Syntax Error: Character ')' not found for function. Position " + (index + offsetIndex),
@@ -408,9 +431,10 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                         }
                         else
                         {
-                            string subScript = script.Substring(index + 1, nextIndex - index - 1).Trim();
-                            if (!string.IsNullOrEmpty(subScript))
+                            ReadOnlySpan<char> subSpan = scriptSpan[(index + 1)..nextIndex].Trim();
+                            if (!subSpan.IsEmpty)
                             {
+                                string subScript = subSpan.ToString();
                                 int subIndex = 0;
                                 var word = FindNextWord(
                                     subScript, null,
@@ -421,27 +445,24 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                                 {
                                     scriptword.InsertData(word);
                                 }
+                                else if (BdoScriptAstCache.IsSingleQuoted(subSpan))
+                                {
+                                    scriptword.InsertData(BdoScriptAstCache.UnescapeSingleQuotedLiteral(subSpan));
+                                }
                                 else
                                 {
-                                    if (subScript.IsQuoted())
-                                    {
-                                        subScript = subScript.ToUnquoted();
-                                        scriptword.InsertData(subScript);
-                                    }
-                                    else
-                                    {
-                                        var value = subScript.ToObject();
-                                        scriptword.InsertData(value);
-                                    }
+                                    var value = subScript.ToObject();
+                                    scriptword.InsertData(value);
                                 }
                             }
                             index = nextIndex;
                         }
                     }
                     break;
+
                 case ScriptTokenKinds.Variable:
                     nextIndex = script.IndexOfScript(")", index);
-                    if (nextIndex >= script.Length)
+                    if (nextIndex >= scriptSpan.Length)
                     {
                         log?.AddEvent(BdoEventKinds.Error,
                             "Syntax Error: Character ')' needed for function has not been found. Position " + (index + offsetIndex),
@@ -452,14 +473,19 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                         return null;
                     }
 
-                    var varName = script.ToSubstring(index, nextIndex - 1).Trim();
-                    if (varName.Equals("this", StringComparison.OrdinalIgnoreCase))
+                    ReadOnlySpan<char> varSpan = scriptSpan[index..nextIndex].Trim();
+                    string varName;
+                    if (varSpan.Equals("this".AsSpan(), StringComparison.OrdinalIgnoreCase))
                     {
                         varName = BdoData.__VarName_This;
                     }
+                    else if (BdoScriptAstCache.IsSingleQuoted(varSpan))
+                    {
+                        varName = BdoScriptAstCache.UnescapeSingleQuotedLiteral(varSpan);
+                    }
                     else
                     {
-                        varName = varName.ToUnquoted();
+                        varName = varSpan.ToString().ToUnquoted();
                     }
 
                     scriptword = BdoScript.NewWord(ScriptTokenKinds.Variable, varName);
@@ -471,7 +497,7 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
             {
                 scriptword.WithParent(parentScriptword);
 
-                if (script.ToSubstring(nextIndex + 1, nextIndex + 1) == ".")
+                if (nextIndex + 1 < scriptSpan.Length && scriptSpan[nextIndex + 1] == '.')
                 {
                     nextIndex++;
                     scriptword = FindNextWord(
@@ -492,6 +518,7 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
 
     private object EvaluateScriptword(
         IBdoScriptword scriptword,
+        object precomputedParentData,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
@@ -505,7 +532,7 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                 if (scriptword.Parent == null)
                     return varSet?.GetData(scriptword.Name, _scope, varSet, log);
 
-                var parentData = scriptword.Parent.GetData(_scope, varSet, log);
+                var parentData = precomputedParentData ?? scriptword.Parent.GetData(_scope, varSet, log);
                 return parentData?.GetPropertyValue(scriptword.Name, typeof(BdoPropertyAttribute));
         }
 
