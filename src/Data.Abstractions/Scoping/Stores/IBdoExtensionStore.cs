@@ -11,7 +11,7 @@ namespace BindOpen.Scoping.Stores;
 /// The extension store acts as the central registry for all blueprints (Tasks, Connectors, Entities, Functions)
 /// discovered during the application bootstrap.
 /// </remarks>
-public interface IBdoExtensionStore : IIdentified
+public interface IBdoExtensionStore : IIdentified, IDisposable
 {
     /// <summary>
     /// Adds the specified extension definition to the store.

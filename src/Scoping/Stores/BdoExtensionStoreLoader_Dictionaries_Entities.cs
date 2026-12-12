@@ -3,81 +3,60 @@ using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
-using BindOpen.Logging;
 using BindOpen.Scoping.Entities;
-using BindOpen.Scoping.Stores;
-using System.Linq;
+using System;
 using System.Reflection;
 
 namespace BindOpen.Scoping.Stores;
 
 /// <summary>
-/// This partial class provides methods to load entity definitions from assemblies.
+/// This partial class provides methods to build and load entity definitions from assemblies.
 /// </summary>
 internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLoader
 {
     /// <summary>
-    /// Loads the entity dictionary from the specified assembly.
+    /// Builds an entity definition from the specified runtime type and optional XML dictionary metadata.
     /// </summary>
-    /// <param name="assembly">The assembly to scan.</param>
-    /// <param name="packageDefinition">The package definition to associate with discovered entities.</param>
-    /// <param name="log">The log to populate with loading events.</param>
-    /// <returns>Returns the number of entities successfully loaded; -1 if the assembly is null.</returns>
-    private int LoadEntityDictionaryFromAssembly(
-        Assembly assembly,
+    internal static IBdoEntityDefinition BuildEntityDefinition(
+        Type type,
         IBdoPackageDefinition packageDefinition,
-        IBdoLog log = null)
+        IBdoExtensionDictionary<IBdoEntityDefinition> dictionary)
     {
-        if (assembly == null) return -1;
+        if (type == null || type.IsAbstract || type.IsInterface || !typeof(IBdoEntity).IsAssignableFrom(type))
+            return null;
 
-        // 1. Extract the entity dictionary from the assembly resources (XML metadata)
-        var dictionary = ExtractDictionaryFromAssembly<IBdoEntityDefinition>(assembly, log);
-
-        // 2. Fetch concrete entity classes implementing IBdoEntity
-        var entityTypes = assembly.GetTypes()
-            .Where(p => typeof(IBdoEntity).IsAssignableFrom(p) && !p.IsInterface && !p.IsAbstract)
-            .ToList();
-
-        int count = 0;
-
-        foreach (var type in entityTypes)
+        var definition = new BdoEntityDefinition(null, packageDefinition)
         {
-            // 3. Initialize the definition with its runtime context
-            var definition = new BdoEntityDefinition(null, packageDefinition)
-            {
-                LibraryId = packageDefinition?.Identifier,
-                RuntimeType = type
-            };
+            LibraryId = packageDefinition?.Identifier,
+            RuntimeType = type
+        };
 
-            // 4. Extract metadata from class-level attributes
-            definition.UpdateFrom(type);
+        // Extract metadata from class-level attributes
+        definition.UpdateFrom(type);
 
-            // 5. Scan properties for BindOpen schema attributes
-            var propertyInfos = type.GetProperties()
-                .Where(p => p.GetCustomAttributes<BdoPropertyAttribute>().Any());
-
-            foreach (var prop in propertyInfos)
+        // Scan public instance properties for BindOpen schema attributes without allocating attribute arrays
+        var properties = type.GetProperties(BindingFlags.Public | BindingFlags.Instance);
+        for (int i = 0; i < properties.Length; i++)
+        {
+            var prop = properties[i];
+            if (Attribute.IsDefined(prop, typeof(BdoPropertyAttribute), inherit: true))
             {
                 var schema = BdoData.NewSchema();
                 schema.UpdateFrom<BdoPropertyAttribute>(prop);
                 definition.AddItems(schema);
             }
-
-            // 6. Enrich the definition with indexed XML metadata if available
-            if (dictionary != null)
-            {
-                var indexDefinition = dictionary.Get(definition.Name);
-                if (indexDefinition != null)
-                {
-                    definition.Update(indexDefinition);
-                }
-            }
-
-            // 7. Register the entity in the global store
-            _store?.Add(definition);
-            count++;
         }
 
-        return count;
+        // Enrich the definition with indexed XML metadata if available
+        if (dictionary != null && !string.IsNullOrEmpty(definition.Name))
+        {
+            var indexDefinition = dictionary.Get(definition.Name);
+            if (indexDefinition != null)
+            {
+                definition.Update(indexDefinition);
+            }
+        }
+
+        return definition;
     }
 }

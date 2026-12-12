@@ -6,8 +6,8 @@ using BindOpen.Data.Schema;
 using BindOpen.Logging;
 using BindOpen.Scoping.Functions;
 using BindOpen.Scoping.Script;
-using BindOpen.Scoping.Stores;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -21,137 +21,138 @@ namespace BindOpen.Scoping.Stores;
 internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLoader
 {
     /// <summary>
-    /// Loads function definitions from the specified assembly.
+    /// Discovers and builds all script function definitions declared on the specified type.
     /// </summary>
-    /// <param name="assembly">The assembly to scan.</param>
-    /// <param name="packageDefinition">The package definition to associate with functions.</param>
-    /// <param name="log">The log to populate with loading events.</param>
-    /// <returns>Returns the number of functions successfully loaded.</returns>
-    private int LoadFunctionDictionaryFromAssembly(
-        Assembly assembly,
+    internal static List<IBdoFunctionDefinition> BuildFunctionDefinitions(
+        Type type,
         IBdoPackageDefinition packageDefinition,
+        IBdoExtensionDictionary<IBdoFunctionDefinition> dictionary,
         IBdoLog log = null)
     {
-        if (assembly == null) return -1;
-
-        // 1. Extract function metadata from XML resource if available
-        var dictionary = ExtractDictionaryFromAssembly<IBdoFunctionDefinition>(assembly, log);
-
-        int count = 0;
-        var types = assembly.GetTypes();
-
-        foreach (var type in types)
+        if (type == null || type.IsEnum || type.IsInterface || typeof(Delegate).IsAssignableFrom(type)
+            || Attribute.IsDefined(type, typeof(CompilerGeneratedAttribute), inherit: false))
         {
-            // 2. Fetch all public methods (Static and Instance)
-            var methodInfos = type.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.Instance)
-                .Where(m => m.GetCustomAttributes<BdoFunctionAttribute>().Any());
-
-            foreach (var methodInfo in methodInfos)
-            {
-                var definition = new BdoFunctionDefinition(null, packageDefinition)
-                {
-                    RuntimeClassType = type,
-                    LibraryId = packageDefinition?.Identifier,
-                    OutputDataType = BdoData.NewDataType(methodInfo.ReturnType)
-                };
-
-                // Update metadata from [BdoFunction] attribute
-                definition.UpdateFrom(methodInfo);
-
-                var paramInfos = methodInfo.GetParameters();
-
-                // 3. Create the appropriate runtime delegate
-                try
-                {
-                    if (paramInfos.Length == 0)
-                    {
-                        definition.RuntimeBasicFunction = methodInfo.CreateDelegate<BdoFunctionDelegate>() as BdoFunctionDelegate;
-                    }
-                    else if (paramInfos.Length == 1 && typeof(IBdoScriptDomain).IsAssignableFrom(paramInfos[0].ParameterType))
-                    {
-                        definition.RuntimeScopedFunction = methodInfo.CreateDelegate<BdoFunctionDomainedDelegate>() as BdoFunctionDomainedDelegate;
-                    }
-                    else
-                    {
-                        definition.RuntimeFunction = CreateDelegate(methodInfo);
-                    }
-                }
-                catch (ArgumentException)
-                {
-                    log?.AddEvent(BdoEventKinds.Error, $"Function '{definition.Name}' has unexpected parameters for the targeted delegate.");
-                }
-
-                if (definition.RuntimeBasicFunction == null && definition.RuntimeScopedFunction == null && definition.RuntimeFunction == null)
-                {
-                    log?.AddEvent(BdoEventKinds.Error, $"Invalid function: Method not defined for '{definition.UniqueName}'", resultCode: "SCRIPT_DEFINITION");
-                    continue;
-                }
-
-                // 4. Build parameter specifications
-                for (int i = 0; i < paramInfos.Length; i++)
-                {
-                    var paramInfo = paramInfos[i];
-                    var schema = BdoData.NewSchema();
-                    schema.UpdateFrom(paramInfo, typeof(BdoParameterAttribute));
-                    schema.Index = i;
-
-                    bool isStatic = schema.GetFlagValue(BdoSchemaProperties.IsStatic);
-                    bool isScriptParameter = schema.GetFlagValue(BdoSchemaProperties.IsScriptParameter);
-
-                    if (isStatic)
-                    {
-                        definition.ParentDataType = BdoData.NewDataType(paramInfo.ParameterType);
-                    }
-
-                    // Determine if it's a standard parameter or an additional metadata schema
-                    if (isStatic || isScriptParameter || (schema.DataType?.ValueType != DataValueTypes.Any && schema.IsCompatibleWithType(typeof(IBdoScriptDomain))))
-                    {
-                        definition.AdditionalSchemas ??= BdoData.NewItemSet<IBdoSchema>();
-                        definition.AdditionalSchemas.Insert(schema);
-                    }
-                    else
-                    {
-                        definition.Insert(schema);
-                    }
-                }
-
-                // 5. Handle C# Extension Methods specifically
-                if (methodInfo.IsDefined(typeof(ExtensionAttribute), false) && definition.Count > 0)
-                {
-                    var firstParamType = paramInfos[0].ParameterType;
-                    definition.ParentDataType = BdoData.NewDataType(firstParamType);
-
-                    var firstSchema = definition.FirstOrDefault();
-                    firstSchema?.SetFlagValue(BdoSchemaProperties.IsStatic);
-
-                    // Move first schema to additional schemas if it's the static target
-                    if (definition.AdditionalSchemas?.Any(q => q.Index == 0) != true)
-                    {
-                        definition.Remove(firstSchema?.Key());
-                        definition.AdditionalSchemas ??= BdoData.NewItemSet<IBdoSchema>();
-                        definition.AdditionalSchemas.Insert(firstSchema);
-                    }
-                }
-
-                // 6. Merge with XML dictionary metadata
-                if (dictionary != null)
-                {
-                    var indexDef = dictionary.Get(definition.Name);
-                    if (indexDef != null) definition.Update(indexDef);
-                }
-
-                _store?.Add(definition);
-                count++;
-            }
+            return [];
         }
 
-        return count;
+        // DeclaredOnly avoids re-scanning System.Object and base-class methods on every type
+        var methodInfos = type.GetMethods(
+            BindingFlags.Public | BindingFlags.Static | BindingFlags.Instance | BindingFlags.DeclaredOnly);
+
+        if (methodInfos.Length == 0)
+            return [];
+
+        List<IBdoFunctionDefinition> definitions = null;
+
+        for (int m = 0; m < methodInfos.Length; m++)
+        {
+            var methodInfo = methodInfos[m];
+            if (!Attribute.IsDefined(methodInfo, typeof(BdoFunctionAttribute), inherit: false))
+                continue;
+
+            var definition = new BdoFunctionDefinition(null, packageDefinition)
+            {
+                RuntimeClassType = type,
+                LibraryId = packageDefinition?.Identifier,
+                OutputDataType = BdoData.NewDataType(methodInfo.ReturnType)
+            };
+
+            // Update metadata from [BdoFunction] attribute
+            definition.UpdateFrom(methodInfo);
+
+            var paramInfos = methodInfo.GetParameters();
+
+            // Create the appropriate runtime delegate
+            try
+            {
+                if (paramInfos.Length == 0)
+                {
+                    definition.RuntimeBasicFunction = methodInfo.CreateDelegate<BdoFunctionDelegate>();
+                }
+                else if (paramInfos.Length == 1 && typeof(IBdoScriptDomain).IsAssignableFrom(paramInfos[0].ParameterType))
+                {
+                    definition.RuntimeScopedFunction = methodInfo.CreateDelegate<BdoFunctionDomainedDelegate>();
+                }
+                else
+                {
+                    definition.RuntimeFunction = CreateDelegate(methodInfo, paramInfos);
+                }
+            }
+            catch (ArgumentException)
+            {
+                log?.AddEvent(BdoEventKinds.Error, $"Function '{definition.Name}' has unexpected parameters for the targeted delegate.");
+            }
+
+            if (definition.RuntimeBasicFunction == null && definition.RuntimeScopedFunction == null && definition.RuntimeFunction == null)
+            {
+                log?.AddEvent(BdoEventKinds.Error, $"Invalid function: Method not defined for '{definition.UniqueName}'", resultCode: "SCRIPT_DEFINITION");
+                continue;
+            }
+
+            // Build parameter specifications
+            for (int i = 0; i < paramInfos.Length; i++)
+            {
+                var paramInfo = paramInfos[i];
+                var schema = BdoData.NewSchema();
+                schema.UpdateFrom(paramInfo, typeof(BdoParameterAttribute));
+                schema.Index = i;
+
+                bool isStatic = schema.GetFlagValue(BdoSchemaProperties.IsStatic);
+                bool isScriptParameter = schema.GetFlagValue(BdoSchemaProperties.IsScriptParameter);
+
+                if (isStatic)
+                {
+                    definition.ParentDataType = BdoData.NewDataType(paramInfo.ParameterType);
+                }
+
+                // Determine if it's a standard parameter or an additional metadata schema
+                if (isStatic || isScriptParameter || (schema.DataType?.ValueType != DataValueTypes.Any && schema.IsCompatibleWithType(typeof(IBdoScriptDomain))))
+                {
+                    definition.AdditionalSchemas ??= BdoData.NewItemSet<IBdoSchema>();
+                    definition.AdditionalSchemas.Insert(schema);
+                }
+                else
+                {
+                    definition.Insert(schema);
+                }
+            }
+
+            // Handle C# Extension Methods specifically
+            if (Attribute.IsDefined(methodInfo, typeof(ExtensionAttribute), inherit: false) && definition.Count > 0)
+            {
+                var firstParamType = paramInfos[0].ParameterType;
+                definition.ParentDataType = BdoData.NewDataType(firstParamType);
+
+                var firstSchema = definition.FirstOrDefault();
+                firstSchema?.SetFlagValue(BdoSchemaProperties.IsStatic);
+
+                // Move first schema to additional schemas if it's the static target
+                if (definition.AdditionalSchemas?.Any(q => q.Index == 0) != true)
+                {
+                    definition.Remove(firstSchema?.Key());
+                    definition.AdditionalSchemas ??= BdoData.NewItemSet<IBdoSchema>();
+                    definition.AdditionalSchemas.Insert(firstSchema);
+                }
+            }
+
+            // Merge with XML dictionary metadata
+            if (dictionary != null && !string.IsNullOrEmpty(definition.Name))
+            {
+                var indexDef = dictionary.Get(definition.Name);
+                if (indexDef != null) definition.Update(indexDef);
+            }
+
+            definitions ??= [];
+            definitions.Add(definition);
+        }
+
+        return definitions ?? [];
     }
 
     /// <summary>
-    /// Creates a generic delegate for a static method using expression trees.
+    /// Creates a generic delegate for a static method using expression trees without LINQ allocations.
     /// </summary>
-    private static Delegate CreateDelegate(MethodInfo methodInfo)
+    private static Delegate CreateDelegate(MethodInfo methodInfo, ParameterInfo[] paramInfos)
     {
         if (methodInfo == null) return null;
 
@@ -161,10 +162,17 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
         if (methodInfo.IsGenericMethod)
             throw new ArgumentException("The provided method must not be generic.", nameof(methodInfo));
 
-        var parameterTypes = methodInfo.GetParameters().Select(p => p.ParameterType)
-            .Concat([methodInfo.ReturnType])
-            .ToArray();
+        var delegateSignatureTypes = new Type[paramInfos.Length + 1];
+        for (int i = 0; i < paramInfos.Length; i++)
+        {
+            var paramType = paramInfos[i].ParameterType;
+            if (paramType.IsByRef)
+                throw new ArgumentException($"ByRef parameter '{paramInfos[i].Name}' is not supported by generic Expression delegates.", nameof(methodInfo));
 
-        return methodInfo.CreateDelegate(Expression.GetDelegateType(parameterTypes));
+            delegateSignatureTypes[i] = paramType;
+        }
+        delegateSignatureTypes[paramInfos.Length] = methodInfo.ReturnType;
+
+        return methodInfo.CreateDelegate(Expression.GetDelegateType(delegateSignatureTypes));
     }
 }

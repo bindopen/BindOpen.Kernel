@@ -6,6 +6,7 @@ using BindOpen.Scoping.Entities;
 using BindOpen.Scoping.Functions;
 using BindOpen.Scoping.Tasks;
 using System;
+using System.Collections.Concurrent;
 using System.IO;
 using System.Reflection;
 using System.Xml.Serialization;
@@ -13,10 +14,13 @@ using System.Xml.Serialization;
 namespace BindOpen.Scoping.Stores;
 
 /// <summary>
-/// This partial class handles the extraction and loading of extension dictionaries from assemblies.
+/// This partial class handles the extraction and loading of extension dictionaries from assemblies
+/// and explicit runtime types.
 /// </summary>
 internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLoader
 {
+    private static readonly ConcurrentDictionary<Type, XmlSerializer> SerializerCache = new();
+
     // ------------------------------------------
     // PRIVATE METHODS
     // ------------------------------------------
@@ -24,13 +28,9 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
     #region Private Methods
 
     /// <summary>
-    /// Loads the extension dictionary of the specified kind from the given assembly.
+    /// Loads the extension dictionary of the specified kind from the given assembly
+    /// using the single-pass assembly cache.
     /// </summary>
-    /// <param name="assembly">The assembly to scan.</param>
-    /// <param name="kind">The kind of extensions to load (Connector, Entity, etc.).</param>
-    /// <param name="packageDefinition">The package definition associated with the assembly.</param>
-    /// <param name="log">The log to populate with loading events.</param>
-    /// <returns>Returns the number of loaded items; -1 if an error occurred.</returns>
     private int LoadDictionary(
         Assembly assembly,
         BdoExtensionKinds kind,
@@ -39,41 +39,78 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
     {
         if (assembly == null) return -1;
 
-        // Route to the specific loader based on the extension kind
-        return kind switch
-        {
-            BdoExtensionKinds.Connector => LoadConnectorDictionaryFromAssembly(assembly, packageDefinition, log),
-            BdoExtensionKinds.Entity => LoadEntityDictionaryFromAssembly(assembly, packageDefinition, log),
-            BdoExtensionKinds.Function => LoadFunctionDictionaryFromAssembly(assembly, packageDefinition, log),
-            BdoExtensionKinds.Task => LoadTaskDictionaryFromAssembly(assembly, packageDefinition, log),
-            _ => -1
-        };
+        var catalog = BdoExtensionAssemblyCache.GetOrBuild(assembly, log);
+        return catalog.RegisterInto(_store, kind, packageDefinition?.Alias);
     }
 
     /// <summary>
-    /// Extracts a dictionary of the specified type from an assembly's manifest resources.
+    /// Inspects a single runtime type and registers matching extension definitions into the store
+    /// without scanning its enclosing assembly.
     /// </summary>
-    /// <typeparam name="T">The type of extension definition.</typeparam>
-    /// <param name="assembly">The assembly containing the resources.</param>
-    /// <param name="log">The log to populate with diagnostic information.</param>
-    /// <returns>Returns the deserialized dictionary if successful; otherwise, default.</returns>
-    private static IBdoExtensionDictionary<T> ExtractDictionaryFromAssembly<T>(
+    private void RegisterTypeDefinitions(
+        Type type,
+        IBdoPackageDefinition packageDefinition,
+        BdoExtensionKinds[] kindsToLoad,
+        IBdoLog log = null)
+    {
+        if (type == null || _store == null) return;
+
+        if (!type.IsAbstract && !type.IsInterface)
+        {
+            if (ShouldLoadKind(BdoExtensionKinds.Connector, kindsToLoad)
+                && typeof(IBdoConnector).IsAssignableFrom(type))
+            {
+                var def = BuildConnectorDefinition(type, packageDefinition, dictionary: null);
+                if (def != null) _store.Add(def);
+            }
+
+            if (ShouldLoadKind(BdoExtensionKinds.Entity, kindsToLoad)
+                && typeof(IBdoEntity).IsAssignableFrom(type))
+            {
+                var def = BuildEntityDefinition(type, packageDefinition, dictionary: null);
+                if (def != null) _store.Add(def);
+            }
+
+            if (ShouldLoadKind(BdoExtensionKinds.Task, kindsToLoad)
+                && typeof(IBdoTask).IsAssignableFrom(type))
+            {
+                var def = BuildTaskDefinition(type, packageDefinition, dictionary: null);
+                if (def != null) _store.Add(def);
+            }
+        }
+
+        if (ShouldLoadKind(BdoExtensionKinds.Function, kindsToLoad))
+        {
+            var funcDefs = BuildFunctionDefinitions(type, packageDefinition, dictionary: null, log);
+            for (int i = 0; i < funcDefs.Count; i++)
+            {
+                _store.Add(funcDefs[i]);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Extracts a dictionary of the specified type from an assembly's manifest resources
+    /// using cached <see cref="XmlSerializer"/> instances.
+    /// </summary>
+    internal static IBdoExtensionDictionary<T> ExtractDictionaryFromAssembly<T>(
         Assembly assembly,
+        string[] manifestResourceNames = null,
         IBdoLog log = null) where T : IBdoExtensionDefinition
     {
         if (assembly == null) return default;
 
-        IBdoExtensionDictionary<T> dico = default;
         string resourceFileName = GetDictionaryResourceName<T>();
+        if (string.IsNullOrEmpty(resourceFileName)) return default;
 
-        // Find the resource that matches our expected dictionary name
+        manifestResourceNames ??= assembly.GetManifestResourceNames();
+
         string resourceFullName = Array.Find(
-            assembly.GetManifestResourceNames(),
+            manifestResourceNames,
             p => p.EndsWith(resourceFileName, StringComparison.OrdinalIgnoreCase));
 
         if (resourceFullName == null)
         {
-            log?.AddEvent(BdoEventKinds.Warning, $"No dictionary resource named '{resourceFileName}' found in assembly.");
             return default;
         }
 
@@ -83,15 +120,14 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
             if (stream == null)
             {
                 log?.AddEvent(BdoEventKinds.Error, $"Could not open the resource stream '{resourceFullName}'.");
+                return default;
             }
-            else
+
+            Type type = GetDictionaryType<T>();
+            if (type != null)
             {
-                Type type = GetDictionaryType<T>();
-                if (type != null)
-                {
-                    XmlSerializer serializer = new(type);
-                    dico = (BdoExtensionDictionary<T>)serializer.Deserialize(stream);
-                }
+                var serializer = SerializerCache.GetOrAdd(type, static t => new XmlSerializer(t));
+                return (BdoExtensionDictionary<T>)serializer.Deserialize(stream);
             }
         }
         catch (Exception ex)
@@ -99,7 +135,7 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
             log?.AddException(ex);
         }
 
-        return dico;
+        return default;
     }
 
     /// <summary>

@@ -3,9 +3,8 @@ using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
-using BindOpen.Logging;
 using BindOpen.Scoping.Connectors;
-using System.Linq;
+using System;
 using System.Reflection;
 
 namespace BindOpen.Scoping.Stores;
@@ -16,70 +15,48 @@ namespace BindOpen.Scoping.Stores;
 internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLoader
 {
     /// <summary>
-    /// Loads connector definitions from the specified assembly into the store.
+    /// Builds a connector definition from the specified runtime type and optional XML dictionary metadata.
     /// </summary>
-    /// <param name="assembly">The assembly to scan for connector classes.</param>
-    /// <param name="packageDefinition">The package definition to associate with discovered connectors.</param>
-    /// <param name="log">The log to populate with loading events.</param>
-    /// <returns>Returns the number of connectors successfully loaded; -1 if the assembly is null.</returns>
-    private int LoadConnectorDictionaryFromAssembly(
-        Assembly assembly,
+    internal static IBdoConnectorDefinition BuildConnectorDefinition(
+        Type type,
         IBdoPackageDefinition packageDefinition,
-        IBdoLog log = null)
+        IBdoExtensionDictionary<IBdoConnectorDefinition> dictionary)
     {
-        if (assembly == null) return -1;
+        if (type == null || type.IsAbstract || type.IsInterface || !typeof(IBdoConnector).IsAssignableFrom(type))
+            return null;
 
-        // 1. Fetch non-abstract classes that implement IBdoConnector
-        var connectorTypes = assembly.GetTypes()
-            .Where(p => typeof(IBdoConnector).IsAssignableFrom(p) && !p.IsAbstract)
-            .ToList();
-
-        int count = 0;
-
-        if (connectorTypes?.Count > 0)
+        var definition = new BdoConnectorDefinition(null, packageDefinition)
         {
-            // 2. Extract the connector dictionary resource from the assembly (XML metadata)
-            var dictionary = ExtractDictionaryFromAssembly<IBdoConnectorDefinition>(assembly, log);
+            LibraryId = packageDefinition?.Identifier,
+            RuntimeType = type
+        };
 
-            foreach (var type in connectorTypes)
+        // Update metadata from class attributes (e.g., [BdoConnector])
+        definition.UpdateFrom(type);
+
+        // Build schema from property attributes without allocating attribute arrays
+        var properties = type.GetProperties(BindingFlags.Public | BindingFlags.Instance);
+        for (int i = 0; i < properties.Length; i++)
+        {
+            var prop = properties[i];
+            if (Attribute.IsDefined(prop, typeof(BdoPropertyAttribute), inherit: true))
             {
-                // 3. Initialize the runtime definition
-                var definition = new BdoConnectorDefinition(null, packageDefinition)
-                {
-                    LibraryId = packageDefinition?.Identifier,
-                    RuntimeType = type // Ensure the runtime type is tracked
-                };
-
-                // 4. Update metadata from class attributes (e.g., [BdoConnector])
-                definition.UpdateFrom(type);
-
-                // 5. Build schema from property attributes (discovery of configuration parameters)
-                var propertyInfos = type.GetProperties()
-                    .Where(p => p.GetCustomAttributes<BdoPropertyAttribute>().Any());
-
-                foreach (var prop in propertyInfos)
-                {
-                    var schema = BdoData.NewSchema();
-                    schema.UpdateFrom<BdoPropertyAttribute>(prop);
-                    definition.AddItems(schema);
-                }
-
-                // 6. Merge with XML dictionary metadata if available
-                if (dictionary != null)
-                {
-                    var indexDefinition = dictionary.Get(definition.Name);
-                    if (indexDefinition != null)
-                    {
-                        definition.Update(indexDefinition);
-                    }
-                }
-
-                // 7. Register the final definition in the store
-                _store?.Add(definition);
-                count++;
+                var schema = BdoData.NewSchema();
+                schema.UpdateFrom<BdoPropertyAttribute>(prop);
+                definition.AddItems(schema);
             }
         }
 
-        return count;
+        // Merge with XML dictionary metadata if available
+        if (dictionary != null && !string.IsNullOrEmpty(definition.Name))
+        {
+            var indexDefinition = dictionary.Get(definition.Name);
+            if (indexDefinition != null)
+            {
+                definition.Update(indexDefinition);
+            }
+        }
+
+        return definition;
     }
 }

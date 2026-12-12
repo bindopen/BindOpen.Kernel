@@ -76,6 +76,7 @@ public partial class BdoScope : BdoObject, IBdoScope
     {
         DepotStore?.Clear();
         ExtensionStore?.Clear();
+        DataStore?.Clear();
     }
 
     /// <summary>
@@ -122,6 +123,36 @@ public partial class BdoScope : BdoObject, IBdoScope
         IBdoLog log = null)
     {
         return new BdoScriptDomain(this, metaSet, scriptword, log);
+    }
+
+    #endregion
+
+    // ------------------------------------------
+    // IDisposable Implementation
+    // ------------------------------------------
+
+    #region IDisposable
+
+    private bool _isDisposed;
+
+    /// <summary>
+    /// Disposes of the managed resources owned by this scope.
+    /// </summary>
+    /// <param name="isDisposing">True to release both managed and unmanaged resources.</param>
+    protected override void Dispose(bool isDisposing)
+    {
+        if (_isDisposed) return;
+        _isDisposed = true;
+
+        if (isDisposing)
+        {
+            Interpreter?.Dispose();
+            DepotStore?.Dispose();
+            ExtensionStore?.Dispose();
+            DataStore?.Dispose();
+        }
+
+        base.Dispose(isDisposing);
     }
 
     #endregion

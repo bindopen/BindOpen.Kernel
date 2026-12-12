@@ -3,7 +3,7 @@ using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Logging;
 using BindOpen.Scoping;
-using System.Data;
+using System;
 using System.Linq;
 
 namespace BindOpen.Data.Schema;
@@ -21,10 +21,6 @@ public class BdoDataValidator : IBdoDataValidator<IBdoMetaData, IBdoSchema>
     /// <summary>
     /// Checks the schemaified meta data.
     /// </summary>
-    /// <param name="meta">The meta data to check.</param>
-    /// <param name="varSet">The variable set used for rule evaluation.</param>
-    /// <param name="log">The log to record validation events.</param>
-    /// <returns>Returns the check log.</returns>
     public bool Check(
         IBdoMetaData meta,
         IBdoMetaSet varSet = null,
@@ -34,11 +30,6 @@ public class BdoDataValidator : IBdoDataValidator<IBdoMetaData, IBdoSchema>
     /// <summary>
     /// Checks the schemaified meta data corresponding to the meta schema.
     /// </summary>
-    /// <param name="meta">The meta data to check.</param>
-    /// <param name="defaultSchema">The meta schema to consider.</param>
-    /// <param name="varSet">The variable set used for rule evaluation.</param>
-    /// <param name="log">The log to record validation events.</param>
-    /// <returns>Returns the check log.</returns>
     public virtual bool Check(
         IBdoMetaData meta,
         IBdoSchema defaultSchema,
@@ -47,20 +38,23 @@ public class BdoDataValidator : IBdoDataValidator<IBdoMetaData, IBdoSchema>
     {
         bool valid = true;
 
-        var schema = defaultSchema ?? meta.Schema;
+        var schema = defaultSchema ?? meta?.Schema;
 
         // Si meta est null, on vérifie si le schéma par défaut exige sa présence
-        if (meta == null && schema != null)
+        if (meta == null)
         {
-            var requirementLevel = schema.GetRuleValue<RequirementLevels>(
-                BdoMetaDataProperties.RequirementLevel, BdoSchemaRuleKinds.Requirement, Scope, varSet, log);
-
-            if (requirementLevel == RequirementLevels.Required)
+            if (schema != null)
             {
-                log?.AddEvent(BdoEventKinds.Error, "Element missing",
-                    $"The required element '{schema.Name}' is missing",
-                    resultCode: BdoSchemaRuleResultCodes.ElementMissing);
-                return false;
+                var requirementLevel = schema.GetRuleValue<RequirementLevels>(
+                    BdoMetaDataProperties.RequirementLevel, BdoSchemaRuleKinds.Requirement, Scope, varSet, log);
+
+                if (requirementLevel == RequirementLevels.Required)
+                {
+                    log?.AddEvent(BdoEventKinds.Error, "Element missing",
+                        $"The required element '{schema.Name}' is missing",
+                        resultCode: BdoSchemaRuleResultCodes.ElementMissing);
+                    return false;
+                }
             }
 
             return true;
@@ -71,7 +65,7 @@ public class BdoDataValidator : IBdoDataValidator<IBdoMetaData, IBdoSchema>
         var localVarSet = BdoData.NewSet(varSet?.ToArray());
         localVarSet.AddItems(BdoData.__VarName_This, meta);
 
-        var metaSet = meta as BdoMetaSet;
+        var metaSet = meta as IBdoMetaSet;
 
         // 1. Vérification de la compatibilité des types
         var data = meta.GetData(scope, localVarSet, log);
@@ -133,16 +127,22 @@ public class BdoDataValidator : IBdoDataValidator<IBdoMetaData, IBdoSchema>
                     resultCode: BdoSchemaRuleResultCodes.BadItemNumber);
             }
 
-            // 5. Vérification des règles (Requirements & Constraints)
+            // 5. Vérification des règles (Requirements personnalisés & Constraints)
             if (schema.RuleSet != null)
             {
-                // Groupes de conditions (Requirements)
-                var groupIds = schema.RuleSet.Where(q => q.Kind == BdoSchemaRuleKinds.Requirement)
+                // Exclure RequirementLevel et ItemRequirementLevel déjà vérifiés aux étapes 2 et 3
+                var groupIds = schema.RuleSet
+                    .Where(q => q.Kind == BdoSchemaRuleKinds.Requirement
+                        && !string.Equals(q.GroupId, BdoMetaDataProperties.RequirementLevel, StringComparison.OrdinalIgnoreCase)
+                        && !string.Equals(q.GroupId, BdoMetaDataProperties.ItemRequirementLevel, StringComparison.OrdinalIgnoreCase))
                     .OrderBy(q => q.GetIndexValue())
-                    .Select(q => q.GroupId).Distinct();
+                    .Select(q => q.GroupId)
+                    .Distinct();
 
                 foreach (var groupId in groupIds)
                 {
+                    if (string.IsNullOrEmpty(groupId)) continue;
+
                     var rule = meta.GetSchemaRule(scope, groupId, BdoSchemaRuleKinds.Requirement, localVarSet, log);
                     if (rule != null)
                     {
@@ -158,7 +158,6 @@ public class BdoDataValidator : IBdoDataValidator<IBdoMetaData, IBdoSchema>
                 }
 
                 // Constraints
-
                 var constraints = schema.RuleSet.Where(q => q.Kind == BdoSchemaRuleKinds.Constraint);
                 foreach (var constraint in constraints)
                 {
@@ -178,7 +177,7 @@ public class BdoDataValidator : IBdoDataValidator<IBdoMetaData, IBdoSchema>
             }
 
             // 6. Validation récursive des enfants
-            if (schema._Children != null && metaSet!=null)
+            if (schema._Children != null && metaSet != null)
             {
                 foreach (var childSchema in schema._Children)
                 {
@@ -212,7 +211,7 @@ public class BdoDataValidator : IBdoDataValidator<IBdoMetaData, IBdoSchema>
         {
             foreach (var subMeta in metaSet)
             {
-                var subSchema = schema.Child(subMeta?.Name);
+                var subSchema = schema?.Child(subMeta?.Name);
                 valid &= Check(subMeta, subSchema, varSet, log);
             }
         }

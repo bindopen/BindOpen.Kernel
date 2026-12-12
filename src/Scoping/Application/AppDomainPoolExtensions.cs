@@ -1,8 +1,8 @@
 ﻿using BindOpen.Data.Assemblies;
 using BindOpen.Logging;
 using System;
+using System.Collections.Concurrent;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 
 namespace BindOpen.Scoping.Application;
@@ -13,11 +13,21 @@ namespace BindOpen.Scoping.Application;
 /// </summary>
 public static class AppDomainPoolExtensions
 {
+    private static readonly StringComparison PathComparison = OperatingSystem.IsWindows()
+        ? StringComparison.OrdinalIgnoreCase
+        : StringComparison.Ordinal;
+
+    private static readonly StringComparer PathComparer = OperatingSystem.IsWindows()
+        ? StringComparer.OrdinalIgnoreCase
+        : StringComparer.Ordinal;
+
+    private static readonly ConcurrentDictionary<AppDomain, ConcurrentDictionary<string, Assembly>> LoadedFileAssembliesCache = new();
+
     /// <summary>
     /// Loads or retrieves an assembly from the specified file path.
     /// </summary>
     /// <param name="appDomain">The application domain to use for loading.</param>
-    /// <param name="filePath">The full path to the assembly file.</param>
+    /// <param name="filePath">The path to the assembly file.</param>
     /// <param name="log">The log to populate with loading events.</param>
     /// <returns>Returns the loaded <see cref="Assembly"/>; otherwise, null.</returns>
     public static Assembly LoadAssemblyFromFile(
@@ -25,27 +35,64 @@ public static class AppDomainPoolExtensions
         string filePath,
         IBdoLog log = null)
     {
-        if (appDomain == null || string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
+        if (appDomain == null || string.IsNullOrWhiteSpace(filePath))
         {
             return null;
         }
 
+        string fullTargetPath;
+        try
+        {
+            fullTargetPath = Path.GetFullPath(filePath);
+        }
+        catch (Exception ex)
+        {
+            log?.AddEvent(BdoEventKinds.Exception,
+                $"Invalid assembly file path '{filePath}'",
+                ex.ToString());
+            return null;
+        }
+
+        if (!File.Exists(fullTargetPath))
+        {
+            return null;
+        }
+
+        var domainCache = LoadedFileAssembliesCache.GetOrAdd(
+            appDomain,
+            static _ => new ConcurrentDictionary<string, Assembly>(PathComparer));
+
+        if (domainCache.TryGetValue(fullTargetPath, out var cachedAssembly))
+        {
+            return cachedAssembly;
+        }
+
         Assembly assembly = null;
-        string targetPath = filePath.Replace(@"\", "/").ToLower();
 
         // 1. Check if the assembly is already loaded in the AppDomain
-        foreach (var currentAssembly in appDomain.GetAssemblies().Where(q => !q.IsDynamic))
+        var loadedAssemblies = appDomain.GetAssemblies();
+        for (int i = 0; i < loadedAssemblies.Length; i++)
         {
+            var currentAssembly = loadedAssemblies[i];
+            if (currentAssembly.IsDynamic)
+                continue;
+
+            string location;
             try
             {
-                string currentPath = currentAssembly.Location.Replace(@"\", "/").ToLower();
-                if (currentPath.Equals(targetPath, StringComparison.OrdinalIgnoreCase))
-                {
-                    assembly = currentAssembly;
-                    break;
-                }
+                location = currentAssembly.Location;
             }
-            catch { /* Some assemblies may not have a location */ }
+            catch
+            {
+                continue;
+            }
+
+            if (!string.IsNullOrEmpty(location)
+                && string.Equals(Path.GetFullPath(location), fullTargetPath, PathComparison))
+            {
+                assembly = currentAssembly;
+                break;
+            }
         }
 
         // 2. If not found, attempt to load it from the file system
@@ -53,14 +100,19 @@ public static class AppDomainPoolExtensions
         {
             try
             {
-                assembly = Assembly.LoadFrom(filePath);
+                assembly = Assembly.LoadFrom(fullTargetPath);
             }
             catch (Exception ex)
             {
                 log?.AddEvent(BdoEventKinds.Exception,
-                    $"Error while attempting to load assembly from file '{filePath}'",
+                    $"Error while attempting to load assembly from file '{fullTargetPath}'",
                     ex.ToString());
             }
+        }
+
+        if (assembly != null)
+        {
+            domainCache.TryAdd(fullTargetPath, assembly);
         }
 
         return assembly;

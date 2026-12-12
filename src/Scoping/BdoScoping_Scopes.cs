@@ -15,14 +15,12 @@ public static partial class BdoScoping
     /// <returns>Returns a newly initialized <see cref="IBdoScope"/> instance.</returns>
     /// <remarks>
     /// This method automatically loads basic script extensions by scanning 
-    /// the assembly containing <see cref="BdoScriptword"/>.
+    /// the assembly containing <see cref="BdoScriptword"/> (cached after the first load).
     /// </remarks>
     public static IBdoScope NewScope(AppDomain appDomain = null)
     {
-        // Instantiate the scope with the provided AppDomain
         var scope = new BdoScope(appDomain);
 
-        // Automatically load core script extensions to ensure the interpreter is functional
         scope.LoadExtensions(options => options.AddAssemblyFrom<BdoScriptword>());
 
         return scope;

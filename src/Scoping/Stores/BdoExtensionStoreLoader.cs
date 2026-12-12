@@ -18,15 +18,9 @@ namespace BindOpen.Scoping.Stores;
 /// This class represents a specialized loader for the BindOpen extension store.
 /// </summary>
 /// <remarks>
-/// It scans assemblies from various sources (Memory, File System) to discover 
-/// and register extension definitions.
+/// It registers pre-built definitions, inspects explicit runtime types, and scans assemblies
+/// using a single-pass reflection cache to minimize overhead.
 /// </remarks>
-/// <remarks>
-/// Initializes a new instance of the <see cref="BdoExtensionStoreLoader"/> class.
-/// </remarks>
-/// <param name="appDomain">The application domain to use for loading.</param>
-/// <param name="store">The destination extension store.</param>
-/// <param name="loadOptions">The options guiding the loading process.</param>
 internal partial class BdoExtensionStoreLoader(
     AppDomain appDomain,
     IBdoExtensionStore store,
@@ -35,6 +29,7 @@ internal partial class BdoExtensionStoreLoader(
     private readonly AppDomain _appDomain = appDomain ?? AppDomain.CurrentDomain;
     private readonly IBdoExtensionStore _store = store;
     private readonly IExtensionLoadOptions _loadOptions = loadOptions ?? new ExtensionLoadOptions();
+    private readonly bool _ownsLoadOptions = loadOptions == null;
 
     // ------------------------------------------
     // PUBLIC METHODS
@@ -52,39 +47,60 @@ internal partial class BdoExtensionStoreLoader(
         var childLog = log?.NewLog();
         bool loaded = true;
 
-        // Ensure we have at least a default source
-        _loadOptions.Sources ??= [];
-        if (!(_loadOptions.Sources.Count > 0))
-        {
-            _loadOptions.AddSource(DatasourceKind.Memory);
-        }
+        var kindsToLoad = GetEffectiveExtensionKinds();
 
-        // Resolve assembly references based on the current AppDomain
-        _loadOptions.References = _appDomain.GetAssemblyReferences(_loadOptions.References?.ToArray())?.ToList();
-
-        if (!(_loadOptions.References?.Count>0))
+        // 1. Register pre-built definitions directly (zero reflection)
+        if (_loadOptions is ExtensionLoadOptions extOptions)
         {
-            childLog?.AddEvent(BdoEventKinds.Message, "No extension references found to load.");
-        }
-        else
-        {
-            var loadedAssemblyNames = new List<string>();
-
-            foreach (var reference in _loadOptions.References)
+            if (extOptions.Definitions?.Count > 0)
             {
-                if (reference == null) continue;
-
-                loaded &= LoadAll(reference, loadedAssemblyNames, childLog);
-
-                // Report progress to the parent log
-                string assemblyName = reference.AssemblyName ?? "?";
-                if (childLog?.HasEvent(BdoEventKinds.Error, BdoEventKinds.Exception) == true)
+                for (int i = 0; i < extOptions.Definitions.Count; i++)
                 {
-                    log?.AddChild(childLog, title: $"Issues encountered while loading extension '{assemblyName}'");
+                    var def = extOptions.Definitions[i];
+                    if (def != null && ShouldLoadKind(def.GetExtensionKind(), kindsToLoad))
+                    {
+                        _store.Add(def);
+                    }
                 }
-                else
+            }
+
+            // 2. Inspect explicit runtime types without scanning their entire assemblies
+            if (extOptions.Types?.Count > 0)
+            {
+                loaded &= LoadExplicitTypes(extOptions.Types, kindsToLoad, childLog);
+            }
+        }
+
+        // 3. Scan configured assembly references (only if References were provided)
+        if (_loadOptions.References?.Count > 0)
+        {
+            _loadOptions.Sources ??= [];
+            if (_loadOptions.Sources.Count == 0)
+            {
+                _loadOptions.AddSource(DatasourceKind.Memory);
+            }
+
+            var resolvedReferences = _appDomain.GetAssemblyReferences(_loadOptions.References.ToArray());
+            if (resolvedReferences != null)
+            {
+                var loadedAssemblyKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+                foreach (var reference in resolvedReferences)
                 {
-                    log?.AddEvent(BdoEventKinds.Message, $"Extension '{assemblyName}' loaded successfully.");
+                    if (reference == null) continue;
+
+                    var refLog = childLog?.NewLog();
+                    loaded &= LoadFromReference(reference, kindsToLoad, loadedAssemblyKeys, refLog);
+
+                    string assemblyName = reference.AssemblyName ?? "?";
+                    if (refLog?.HasEvent(BdoEventKinds.Error, BdoEventKinds.Exception) == true)
+                    {
+                        log?.AddChild(refLog, title: $"Issues encountered while loading extension '{assemblyName}'");
+                    }
+                    else
+                    {
+                        log?.AddEvent(BdoEventKinds.Message, $"Extension '{assemblyName}' loaded successfully.");
+                    }
                 }
             }
         }
@@ -96,94 +112,128 @@ internal partial class BdoExtensionStoreLoader(
     // PRIVATE METHODS
     // ------------------------------------------
 
+    private BdoExtensionKinds[] GetEffectiveExtensionKinds()
+    {
+        if (_loadOptions.ExtensionKinds?.Count > 0)
+        {
+            return [.. _loadOptions.ExtensionKinds];
+        }
+
+        return
+        [
+            BdoExtensionKinds.Connector,
+            BdoExtensionKinds.Entity,
+            BdoExtensionKinds.Function,
+            BdoExtensionKinds.Task
+        ];
+    }
+
+    private static bool ShouldLoadKind(BdoExtensionKinds kind, BdoExtensionKinds[] allowedKinds)
+    {
+        if (kind == BdoExtensionKinds.None || allowedKinds == null || allowedKinds.Length == 0)
+            return false;
+
+        for (int i = 0; i < allowedKinds.Length; i++)
+        {
+            if (allowedKinds[i] == BdoExtensionKinds.Any || allowedKinds[i] == kind)
+                return true;
+        }
+
+        return false;
+    }
+
     /// <summary>
-    /// Loads extensions from a specific assembly reference and its dependencies.
+    /// Loads definitions directly from explicit runtime types without scanning their enclosing assemblies.
     /// </summary>
-    private bool LoadAll(
+    private bool LoadExplicitTypes(
+        IList<Type> types,
+        BdoExtensionKinds[] kindsToLoad,
+        IBdoLog log = null)
+    {
+        bool success = true;
+        var packageCache = new Dictionary<Assembly, IBdoPackageDefinition>();
+
+        for (int i = 0; i < types.Count; i++)
+        {
+            var type = types[i];
+            if (type == null) continue;
+
+            try
+            {
+                var assembly = type.Assembly;
+                if (!packageCache.TryGetValue(assembly, out var packageDefinition))
+                {
+                    packageDefinition = BdoExtensionAssemblyCache.GetOrBuild(assembly, log).PackageDefinition;
+                    packageCache[assembly] = packageDefinition;
+                }
+
+                RegisterTypeDefinitions(type, packageDefinition, kindsToLoad, log);
+            }
+            catch (Exception ex)
+            {
+                log?.AddException(ex);
+                success = false;
+            }
+        }
+
+        return success;
+    }
+
+    /// <summary>
+    /// Loads extensions from a specific assembly reference and its dependencies using the single-pass assembly cache.
+    /// </summary>
+    private bool LoadFromReference(
         IBdoAssemblyReference reference,
-        List<string> loadedAssemblyNames,
+        BdoExtensionKinds[] kindsToLoad,
+        HashSet<string> loadedAssemblyKeys,
         IBdoLog log = null)
     {
         if (reference == null || _loadOptions?.Sources == null) return false;
 
         string referenceKey = reference.Key();
-        if (loadedAssemblyNames.Any(q => referenceKey.BdoKeyEquals(q))) return true;
+        if (!string.IsNullOrEmpty(referenceKey) && !loadedAssemblyKeys.Add(referenceKey))
+            return true;
 
         bool loaded = true;
-        loadedAssemblyNames.Add(referenceKey);
-
         IBdoLog packageLog = log?.NewLog().WithTitle($"Processing package '{reference.AssemblyName}'");
 
         try
         {
-            Assembly assembly = null;
-
-            // Attempt to load from various data sources
-            foreach (var source in _loadOptions.Sources)
-            {
-                IBdoLog sourceLog = packageLog?.InsertChild(BdoEventKinds.Message, title: $"Probing source: {source.Kind}");
-
-                switch (source.Kind)
-                {
-                    case DatasourceKind.Memory:
-                        assembly = _appDomain.LoadAssembly(reference, sourceLog);
-                        break;
-
-                    case DatasourceKind.Repository:
-                        string fileName = string.IsNullOrEmpty(reference.AssemblyFileName)
-                            ? reference.AssemblyName + ".dll"
-                            : reference.AssemblyFileName;
-
-                        string filePath = Path.Combine(source.Uri.ToPath(), fileName);
-
-                        if (File.Exists(filePath))
-                        {
-                            assembly = _appDomain.LoadAssemblyFromFile(filePath, sourceLog);
-                        }
-                        else
-                        {
-                            sourceLog?.AddEvent(BdoEventKinds.Error, $"File not found: {filePath}");
-                        }
-                        break;
-                }
-
-                if (assembly != null) break;
-            }
-
+            Assembly assembly = ResolveAssemblyFromSources(reference, packageLog);
             if (assembly == null)
             {
                 log?.AddChild(packageLog);
                 return false;
             }
 
-            // Extract package metadata and discover definitions
-            var packageDefinition = ExtractPackageDefinition(assembly, null, log);
-            packageDefinition?.Alias = reference.Alias;
+            // Single-pass extraction + caching per Assembly
+            var catalog = BdoExtensionAssemblyCache.GetOrBuild(assembly, log);
+            var packageDefinition = catalog.PackageDefinition;
+            if (packageDefinition != null && !string.IsNullOrEmpty(reference.Alias))
+            {
+                packageDefinition.Alias = reference.Alias;
+            }
 
             // Recursive loading of dependencies ("Using" references)
             if (packageDefinition?.UsingAssemblyReferences?.Count > 0)
             {
-                foreach (var usingRef in packageDefinition.UsingAssemblyReferences)
+                for (int i = 0; i < packageDefinition.UsingAssemblyReferences.Count; i++)
                 {
-                    loaded &= LoadAll(usingRef, loadedAssemblyNames, log);
+                    loaded &= LoadFromReference(
+                        packageDefinition.UsingAssemblyReferences[i],
+                        kindsToLoad,
+                        loadedAssemblyKeys,
+                        log);
                 }
             }
 
-            // Load dictionaries for each extension kind
-            var kindsToLoad = _loadOptions.ExtensionKinds?.Count > 0
-                ? _loadOptions.ExtensionKinds
-                : [BdoExtensionKinds.Connector, BdoExtensionKinds.Entity, BdoExtensionKinds.Function, BdoExtensionKinds.Task];
-
-            foreach (var kind in kindsToLoad)
+            // Register cached definitions matching requested kinds into the target store
+            for (int i = 0; i < kindsToLoad.Length; i++)
             {
-                var dictLog = log?.NewLog();
-                int itemCount = LoadDictionary(assembly, kind, packageDefinition, dictLog);
+                var kind = kindsToLoad[i];
+                int itemCount = catalog.RegisterInto(_store, kind, reference.Alias);
 
-                if (dictLog?.HasEvent(BdoEventKinds.Error, BdoEventKinds.Exception) == true)
-                {
-                    log?.AddChild(dictLog, title: $"Dictionary '{kind}' failed ({itemCount} items found)");
-                }
-                else if (itemCount > 0)
+                if (itemCount > 0)
                 {
                     log?.AddEvent(BdoEventKinds.Message, $"Dictionary '{kind}' loaded with {itemCount} items.");
                 }
@@ -198,6 +248,45 @@ internal partial class BdoExtensionStoreLoader(
         return loaded;
     }
 
+    private Assembly ResolveAssemblyFromSources(IBdoAssemblyReference reference, IBdoLog packageLog)
+    {
+        Assembly assembly = null;
+
+        for (int i = 0; i < _loadOptions.Sources.Count; i++)
+        {
+            var source = _loadOptions.Sources[i];
+            IBdoLog sourceLog = packageLog?.InsertChild(BdoEventKinds.Message, title: $"Probing source: {source.Kind}");
+
+            switch (source.Kind)
+            {
+                case DatasourceKind.Memory:
+                    assembly = _appDomain.LoadAssembly(reference, sourceLog);
+                    break;
+
+                case DatasourceKind.Repository:
+                    string fileName = string.IsNullOrEmpty(reference.AssemblyFileName)
+                        ? reference.AssemblyName + ".dll"
+                        : reference.AssemblyFileName;
+
+                    string filePath = Path.Combine(source.Uri.ToPath(), fileName);
+
+                    if (File.Exists(filePath))
+                    {
+                        assembly = _appDomain.LoadAssemblyFromFile(filePath, sourceLog);
+                    }
+                    else
+                    {
+                        sourceLog?.AddEvent(BdoEventKinds.Error, $"File not found: {filePath}");
+                    }
+                    break;
+            }
+
+            if (assembly != null) break;
+        }
+
+        return assembly;
+    }
+
     // ------------------------------------------
     // DISPOSAL
     // ------------------------------------------
@@ -209,15 +298,15 @@ internal partial class BdoExtensionStoreLoader(
     protected override void Dispose(bool isDisposing)
     {
         if (_isDisposed) return;
+        _isDisposed = true;
 
-        if (isDisposing)
+        if (isDisposing && _ownsLoadOptions)
         {
             _loadOptions?.Dispose();
         }
 
-        _isDisposed = true;
         base.Dispose(isDisposing);
     }
 
-    #endregion   
+    #endregion
 }

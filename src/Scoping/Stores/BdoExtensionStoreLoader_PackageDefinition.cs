@@ -1,10 +1,8 @@
 ﻿using BindOpen.Data;
-using BindOpen.Data.Assemblies;
 using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
 using BindOpen.Logging;
 using System;
-using System.Linq;
 using System.Reflection;
 using System.Xml.Serialization;
 
@@ -16,7 +14,7 @@ namespace BindOpen.Scoping.Stores;
 internal partial class BdoExtensionStoreLoader : IBdoExtensionStoreLoader
 {
     /// <summary>
-    /// The default resource file name prefix for library definitions.
+    /// The default resource file name suffix for library definitions.
     /// </summary>
     private const string __DefaultResourceFileName = "BindOpen.Extension";
 
@@ -25,36 +23,38 @@ internal partial class BdoExtensionStoreLoader : IBdoExtensionStoreLoader
     /// </summary>
     /// <param name="assembly">The assembly to scan.</param>
     /// <param name="resourceFullName">The full name of the resource to consider. If null, searches for the default name.</param>
+    /// <param name="manifestResourceNames">Optional pre-fetched manifest resource names to avoid redundant metadata lookups.</param>
     /// <param name="log">The log to populate with diagnostic events.</param>
     /// <returns>Returns the extracted <see cref="IBdoPackageDefinition"/>.</returns>
-    private static IBdoPackageDefinition ExtractPackageDefinition(
+    internal static IBdoPackageDefinition ExtractPackageDefinition(
         Assembly assembly,
         string resourceFullName = null,
+        string[] manifestResourceNames = null,
         IBdoLog log = null)
     {
         if (assembly == null) return null;
 
         IBdoPackageDefinition definition = null;
 
+        manifestResourceNames ??= assembly.GetManifestResourceNames();
+
         // 1. Try to find the manifest resource file (XML)
         resourceFullName ??= Array.Find(
-            assembly.GetManifestResourceNames(),
+            manifestResourceNames,
             p => p.EndsWith(__DefaultResourceFileName, StringComparison.OrdinalIgnoreCase));
 
-        if (resourceFullName == null)
-        {
-            log?.AddEvent(BdoEventKinds.Warning,
-                $"Could not find any library definition resource in assembly (expected: '{__DefaultResourceFileName}')");
-        }
-        else
+        if (resourceFullName != null)
         {
             try
             {
-                // 2. Deserialize the XML definition if found
+                // 2. Deserialize the XML definition using the cached XmlSerializer
                 using var stream = assembly.GetManifestResourceStream(resourceFullName);
                 if (stream != null)
                 {
-                    var serializer = new XmlSerializer(typeof(BdoPackageDefinition));
+                    var serializer = SerializerCache.GetOrAdd(
+                        typeof(BdoPackageDefinition),
+                        static t => new XmlSerializer(t));
+
                     definition = (BdoPackageDefinition)serializer.Deserialize(stream);
                     definition?.Initialize();
                 }
@@ -68,19 +68,17 @@ internal partial class BdoExtensionStoreLoader : IBdoExtensionStoreLoader
         // 3. Fallback: Auto-generate definition from Assembly metadata if XML is missing or incomplete
         definition ??= new BdoPackageDefinition();
 
-        definition.AssemblyName ??= assembly.GetName().Name;
+        var assemblyName = assembly.GetName().Name;
+        definition.AssemblyName ??= assemblyName;
         definition.FileName ??= definition.AssemblyName + ".dll";
         definition.Identifier ??= GlobalHelpers.NewGuid();
         definition.Name ??= resourceFullName ?? definition.AssemblyName;
         definition.RootNamespace ??= resourceFullName ?? definition.AssemblyName;
 
-        // Extract Description from Assembly Attributes
+        // Extract Description from Assembly Attributes without LINQ allocations
         if (string.IsNullOrEmpty(definition.Description?.Get()))
         {
-            var descriptionAttr = assembly
-                 .GetCustomAttributes<AssemblyDescriptionAttribute>()
-                 .FirstOrDefault();
-
+            var descriptionAttr = assembly.GetCustomAttribute<AssemblyDescriptionAttribute>();
             if (descriptionAttr != null)
             {
                 definition.Description ??= BdoData.NewDictionary<string>();
@@ -95,8 +93,8 @@ internal partial class BdoExtensionStoreLoader : IBdoExtensionStoreLoader
             definition.Title.With($"Extension library '{definition.AssemblyName}'");
         }
 
-        // Map referenced assemblies
-        definition.UsingAssemblyReferences ??= [.. assembly.GetReferencedAssemblies().ToReferences()];
+        // Default to empty list when not explicitly declared in XML to avoid scanning System.* dependencies
+        definition.UsingAssemblyReferences ??= [];
 
         return definition;
     }
