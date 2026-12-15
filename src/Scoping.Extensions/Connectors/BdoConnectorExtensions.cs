@@ -20,6 +20,12 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates an instance of the connector matching the specified data type.
     /// </summary>
+    /// <param name="scope">The scope to create the connector in.</param>
+    /// <param name="dataType">The data type matching the connector.</param>
+    /// <param name="metaSet">The optional metadata set to initialize the connector with.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoConnector"/>, or <see langword="null"/> when it cannot be resolved.</returns>
     public static IBdoConnector CreateConnector(
         this IBdoScope scope,
         IBdoDataType dataType,
@@ -59,6 +65,11 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates an instance of the connector described by the specified configuration.
     /// </summary>
+    /// <param name="scope">The scope to create the connector in.</param>
+    /// <param name="config">The configuration describing the connector.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoConnector"/>, or <see langword="null"/> when it cannot be created.</returns>
     public static IBdoConnector CreateConnector(
         this IBdoScope scope,
         IBdoConfiguration config,
@@ -73,6 +84,11 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates an instance of the connector described by the specified meta object.
     /// </summary>
+    /// <param name="scope">The scope to create the connector in.</param>
+    /// <param name="meta">The meta object describing the connector.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoConnector"/>, or <see langword="null"/> when it cannot be created.</returns>
     public static IBdoConnector CreateConnector(
         this IBdoScope scope,
         IBdoMetaObject meta,
@@ -88,6 +104,12 @@ public static partial class BdoConnectorExtensions
     /// Creates a strongly-typed connector instance of <typeparamref name="T"/> in O(1)
     /// without reflection or intermediate <see cref="IBdoDataType"/> allocations.
     /// </summary>
+    /// <typeparam name="T">The connector type to create.</typeparam>
+    /// <param name="scope">The scope to create the connector in.</param>
+    /// <param name="metaSet">The optional metadata set to initialize the connector with.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created connector instance, or <see langword="null"/> when the scope is invalid.</returns>
     public static T CreateConnector<T>(
         this IBdoScope scope,
         IBdoMetaSet metaSet = null,
@@ -115,6 +137,12 @@ public static partial class BdoConnectorExtensions
     /// Creates a connector instance by its unique definition name in O(1)
     /// without allocating an intermediate <see cref="IBdoDataType"/>.
     /// </summary>
+    /// <param name="scope">The scope to create the connector in.</param>
+    /// <param name="definitionUniqueName">The unique name of the connector definition.</param>
+    /// <param name="metaSet">The optional metadata set to initialize the connector with.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoConnector"/>, or <see langword="null"/> when it cannot be resolved.</returns>
     public static IBdoConnector CreateConnector(
         this IBdoScope scope,
         string definitionUniqueName,
@@ -141,6 +169,11 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates a connector instance from the specified data source.
     /// </summary>
+    /// <param name="scope">The scope to create the connector in.</param>
+    /// <param name="dataSource">The data source to create the connector from.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoConnector"/>, or <see langword="null"/> when it cannot be created.</returns>
     public static IBdoConnector CreateConnector(
         this IBdoScope scope,
         IBdoDatasource dataSource,
@@ -188,6 +221,10 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates a new connected service bound to the specified connector.
     /// </summary>
+    /// <typeparam name="T">The connected service type to create.</typeparam>
+    /// <param name="scope">The scope to create the service in.</param>
+    /// <param name="connector">The connector to bind the service to.</param>
+    /// <returns>The created <see cref="IBdoConnected"/> service, or <see langword="null"/> when it cannot be created.</returns>
     public static T CreateConnected<T>(
         this IBdoScope scope,
         IBdoConnector connector)
@@ -202,6 +239,11 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Creates and opens a connection of type <typeparamref name="T"/> from the specified meta object.
     /// </summary>
+    /// <typeparam name="T">The connection type to create.</typeparam>
+    /// <param name="scope">The scope to create the connection in.</param>
+    /// <param name="meta">The meta object describing the connection.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The opened connection, or <see langword="null"/> when it cannot be created.</returns>
     public static T Open<T>(
         this IBdoScope scope,
         IBdoMetaObject meta,
@@ -234,6 +276,10 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Adds or updates the connection string entry on the specified meta set.
     /// </summary>
+    /// <typeparam name="T">The type of the meta set.</typeparam>
+    /// <param name="metaSet">The meta set to update.</param>
+    /// <param name="connectionString">The connection string to store.</param>
+    /// <returns>The same meta set for fluent chaining.</returns>
     public static T WithConnectionString<T>(
         this T metaSet,
         string connectionString)
@@ -246,6 +292,9 @@ public static partial class BdoConnectorExtensions
     /// <summary>
     /// Gets the connection string entry from the specified meta set.
     /// </summary>
+    /// <typeparam name="T">The type of the meta set.</typeparam>
+    /// <param name="metaSet">The meta set to read from.</param>
+    /// <returns>The stored connection string, or <see langword="null"/> when absent.</returns>
     public static string GetConnectionString<T>(
         this T metaSet)
         where T : IBdoMetaSet
