@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using BindOpen.Data.Objects;
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 
@@ -7,8 +8,8 @@ namespace BindOpen.Data.Schema;
 /// <summary>
 /// This class represents a definition document, extending the <see cref="SchemaSetDto"/> with metadata.
 /// </summary>
-[XmlType("Definition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
-[XmlRoot("definition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("Definition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+[XmlRoot("definition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class DefinitionDto : SchemaSetDto
 {
     // -------------------------------------------------------

@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Helpers;
+using BindOpen.Data.Objects;
 using BindOpen.Hosting.Settings;
 using Microsoft.Extensions.Configuration;
 using System;

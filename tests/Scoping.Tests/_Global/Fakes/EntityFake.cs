@@ -1,6 +1,8 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Meta;
+using BindOpen.Data.Schema;
 using BindOpen.Scoping.Entities;
+using BindOpen.Scoping.Functions;
 using System;
 using System.ComponentModel;
 
@@ -45,7 +47,7 @@ public class EntityFake : BdoEntity, IEntityFake
     [BdoProperty("boolValue", "b", "bValue")]
     [BdoProperty(Description = "This is a boolean property with aliases.")]
     [BdoProperty(RequirementLevels.Optional, @"$eq($this(""stringValue""), ""AA"")")]
-    public ITBdoMetaScalar<bool?> BoolValue { get; set; }
+    public IBdoMetaScalar<bool?> BoolValue { get; set; }
 
     /// <summary>
     /// A simple string property.

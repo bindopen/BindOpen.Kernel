@@ -1,4 +1,5 @@
-﻿using DeepEqual.Syntax;
+﻿using BindOpen.Data.Meta;
+using DeepEqual.Syntax;
 using NUnit.Framework;
 
 namespace BindOpen.Data.Meta;

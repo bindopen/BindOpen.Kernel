@@ -1,4 +1,6 @@
-﻿using BindOpen.Logging.Tests;
+﻿using BindOpen.Logging.Fluent;
+using BindOpen.Logging.Logs;
+using BindOpen.Logging.Tests;
 using Microsoft.Extensions.Logging;
 using NUnit.Framework;
 using Serilog;

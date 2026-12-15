@@ -1,5 +1,4 @@
-﻿using BindOpen.Data;
-using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Meta;
 using BindOpen.Logging;
 using System.Threading;
 using System.Threading.Tasks;
@@ -11,12 +10,6 @@ namespace BindOpen.Scoping.Tasks;
 /// </summary>
 public abstract class BdoTask : BdoExtension, IBdoTask
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the BdoTask class.
     /// </summary>
@@ -24,8 +17,6 @@ public abstract class BdoTask : BdoExtension, IBdoTask
     {
         ExtensionKind = BdoExtensionKinds.Task;
     }
-
-    #endregion
 
     //------------------------------------------
     // EXECUTION

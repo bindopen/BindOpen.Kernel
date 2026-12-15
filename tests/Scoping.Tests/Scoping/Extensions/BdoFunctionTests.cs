@@ -1,4 +1,6 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
+using BindOpen.Scoping;
 using BindOpen.Scoping.Script;
 using BindOpen.Scoping.Tests;
 using NUnit.Framework;
@@ -39,14 +41,14 @@ public class BdoFunctionTests
     {
         // 1. Manually build the metadata for the function call
         // Specify the unique DataType that points to the 'testEqual' extension
-        var meta = BdoMetaSetExtensions.Add(
-            BdoData.NewObject()
-                .WithDataType(BdoExtensionKinds.Function, "scoping.tests$testEqual"),
-            BdoData.NewScalar("stringValue", _testData.stringValue as string),
-            BdoData.NewScalar("intValue", _testData.intValue as int?));
+        var config = BdoData.NewConfig(
+                BdoData.NewScalar("stringValue", _testData.stringValue as string),
+                BdoData.NewScalar("intValue", _testData.intValue as int?)
+            )
+            .WithDataType(BdoExtensionKinds.Function, "scoping.tests$testEqual");
 
         // 2. Convert the metadata into a script word
-        var word = BdoScript.NewWord(meta);
+        var word = BdoScript.NewWord(config);
 
         // 3. Call the function through the scoping engine
         var result = ScopingTestData.Scope?.CallFunction<bool?>(word);

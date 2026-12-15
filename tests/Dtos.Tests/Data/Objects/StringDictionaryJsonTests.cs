@@ -6,7 +6,7 @@ using System.IO;
 namespace BindOpen.Data;
 
 /// <summary>
-/// Contains unit tests for JSON serialization and deserialization of <see cref="ITBdoDictionary{T}"/>
+/// Contains unit tests for JSON serialization and deserialization of <see cref="IBdoDictionary{T}"/>
 /// string dictionaries via <see cref="StringDictionaryDto"/> conversion.
 /// </summary>
 /// <remarks>
@@ -39,15 +39,15 @@ public class StringDictionaryJsonTests
     }
 
     /// <summary>
-    /// Determines whether two <see cref="ITBdoDictionary{T}"/> string dictionary instances
+    /// Determines whether two <see cref="IBdoDictionary{T}"/> string dictionary instances
     /// are non-null and deeply equal.
     /// </summary>
     /// <param name="exp1">The first dictionary instance to compare.</param>
     /// <param name="exp2">The second dictionary instance to compare.</param>
     /// <returns><c>true</c> if both dictionaries are non-null and deeply equal; otherwise, <c>false</c>.</returns>
     public static bool Equals(
-        ITBdoDictionary<string> exp1,
-        ITBdoDictionary<string> exp2)
+        IBdoDictionary<string> exp1,
+        IBdoDictionary<string> exp2)
     {
         var b = exp1 != null && exp2 != null
             && exp1.IsDeepEqual(exp2);
@@ -57,7 +57,7 @@ public class StringDictionaryJsonTests
     // Test 1
 
     /// <summary>
-    /// Verifies that the first test <see cref="ITBdoDictionary{T}"/> string dictionary converts to a
+    /// Verifies that the first test <see cref="IBdoDictionary{T}"/> string dictionary converts to a
     /// <see cref="StringDictionaryDto"/> and saves cleanly to a JSON file.
     /// </summary>
     [Test]
@@ -94,7 +94,7 @@ public class StringDictionaryJsonTests
     // Test 2
 
     /// <summary>
-    /// Verifies that the second test <see cref="ITBdoDictionary{T}"/> string dictionary converts to a
+    /// Verifies that the second test <see cref="IBdoDictionary{T}"/> string dictionary converts to a
     /// <see cref="StringDictionaryDto"/> and saves cleanly to a JSON file.
     /// </summary>
     [Test]
@@ -131,7 +131,7 @@ public class StringDictionaryJsonTests
     // Test 3
 
     /// <summary>
-    /// Verifies that the third test <see cref="ITBdoDictionary{T}"/> string dictionary converts to a
+    /// Verifies that the third test <see cref="IBdoDictionary{T}"/> string dictionary converts to a
     /// <see cref="StringDictionaryDto"/> and saves cleanly to a JSON file.
     /// </summary>
     [Test]

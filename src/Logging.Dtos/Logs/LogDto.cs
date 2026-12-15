@@ -1,11 +1,12 @@
 ﻿using BindOpen.Data.Meta;
 using BindOpen.Logging.Events;
+using BindOpen.Logging.Execution;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using System.Xml;
 using System.Xml.Serialization;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Logs;
 
 /// <summary>
 /// This class represents a logger of tasks.

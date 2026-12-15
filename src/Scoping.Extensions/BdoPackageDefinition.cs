@@ -1,0 +1,177 @@
+﻿using BindOpen.Data;
+using BindOpen.Data.Assemblies;
+using BindOpen.Data.Helpers;
+using BindOpen.Data.Objects;
+using System.Collections.Generic;
+
+namespace BindOpen.Scoping;
+
+/// <summary>
+/// This class represents the definition of a library.
+/// </summary>
+public class BdoPackageDefinition() : BdoObject, IBdoPackageDefinition
+{
+    // ------------------------------------------
+    // IBdoPackageDefinition Implementation
+    // ------------------------------------------
+
+    #region IBdoPackageDefinition
+
+    /// <summary>
+    /// Name of the group of this instance.
+    /// </summary>
+    public string GroupName { get; set; }
+
+    /// <summary>
+    /// Name of the assembly where the library can be loaded.
+    /// </summary>
+    public string AssemblyName { get; set; }
+
+    /// <summary>
+    /// Root name space of this intance.
+    /// </summary>
+    public string RootNamespace { get; set; }
+
+    /// <summary>
+    /// The alias of this instance.
+    /// </summary>
+    public string Alias { get; set; }
+
+    // Files -------------------------------------
+
+    /// <summary>
+    /// File name of this instance.
+    /// </summary>
+    public string FileName { get; set; }
+
+    /// <summary>
+    /// Names of the using assembly files of this instance.
+    /// </summary>
+    public IList<IBdoAssemblyReference> UsingAssemblyReferences { get; set; }
+
+    // Dictionary full names -------------------------------------
+
+    /// <summary>
+    /// Dictionary full names of this instance.
+    /// </summary>
+    public IBdoDictionary<string> ItemIndexFullNameDictionary { get; set; }
+
+    /// <summary>
+    /// Gets the root namespace.
+    /// </summary>
+    /// <returns>Returns the root namspace.</returns>
+    public string GetRootNamespace()
+    {
+        return !string.IsNullOrEmpty(RootNamespace) ? RootNamespace : AssemblyName.EndingWith(".") + "extension";
+    }
+
+    /// <summary>
+    /// Initializes this instance.
+    /// </summary>
+    public void Initialize()
+    {
+        if (ItemIndexFullNameDictionary != null)
+        {
+            foreach (var pair in ItemIndexFullNameDictionary)
+            {
+                ItemIndexFullNameDictionary[pair.Key] =
+                    RootNamespace.EndingWith(".").Concatenate(pair.Value, ".");
+            }
+        }
+    }
+
+    #endregion
+
+    // ------------------------------------------
+    // IDISPOSABLE METHODS
+    // ------------------------------------------
+
+    #region IDisposable_Methods
+
+    private bool _isDisposed = false;
+
+    /// <summary>
+    /// Disposes this instance. 
+    /// </summary>
+    /// <param name="isDisposing">Indicates whether this instance is disposing</param>
+    protected override void Dispose(bool isDisposing)
+    {
+        if (_isDisposed)
+        {
+            return;
+        }
+
+        ItemIndexFullNameDictionary?.Dispose();
+
+        _isDisposed = true;
+
+        base.Dispose(isDisposing);
+    }
+
+    #endregion
+
+    // ------------------------------------------
+    // IReferenced Implementation
+    // ------------------------------------------
+
+    #region IReferenced
+
+    /// <summary>
+    /// Returns the key of this instance.
+    /// </summary>
+    public string Key() => Name;
+
+    #endregion
+
+    // ------------------------------------------
+    // IIdentified Implementation
+    // ------------------------------------------
+
+    #region IIdentified
+
+    /// <summary>
+    /// The identifier of this instance.
+    /// </summary>
+    public string Identifier { get; set; }
+
+    #endregion
+
+    // ------------------------------------------
+    // INamed Implementation
+    // ------------------------------------------
+
+    #region INamed
+
+    /// <summary>
+    /// Name of this instance.
+    /// </summary>
+    public string Name { get; set; }
+
+    #endregion
+
+    // ------------------------------------------
+    // IGloballyTitled Implementation
+    // ------------------------------------------
+
+    #region IGloballyTitled
+
+    /// <summary>
+    /// Title of this instance.
+    /// </summary>
+    public IBdoDictionary<string> Title { get; set; }
+
+    #endregion
+
+    // ------------------------------------------
+    // IGloballyDescribed Implementation
+    // ------------------------------------------
+
+    #region IGloballyDescribed
+
+    /// <summary>
+    /// Description of this instance.
+    /// </summary>
+    public IBdoDictionary<string> Description { get; set; }
+
+    #endregion
+}

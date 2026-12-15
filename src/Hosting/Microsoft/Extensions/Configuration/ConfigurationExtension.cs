@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Logging;
@@ -98,12 +99,12 @@ public static class ConfigurationExtension
 
         if (scope != null)
         {
-            return Convert.ChangeType(scope.Interpreter?.Evaluate(
+            return ObjectHelper.ConvertValue(scope.Interpreter?.Evaluate(
                 BdoData.NewExp(value, BdoExpressionKind.Script), varSet, log), type);
         }
         else if (type == typeof(string))
         {
-            return Convert.ChangeType(value, type);
+            return ObjectHelper.ConvertValue(value, type);
         }
         return default;
     }

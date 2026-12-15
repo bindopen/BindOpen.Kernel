@@ -41,7 +41,7 @@ public class IOTaskTests
     {
         if (_task == null)
         {
-            IBdoMetaObject meta = BdoTaskFaker.NewMetaObject(_testData);
+            IBdoMetaSet meta = BdoTaskFaker.NewConfiguration(_testData);
             _task = ScopingTestData.Scope.CreateTask<TaskFake>(meta);
         }
 
@@ -63,7 +63,7 @@ public class IOTaskTests
         }
 
         var meta = XmlHelper.LoadXml<MetaObjectDto>(BdoTaskFaker.XmlFilePath).ToPoco();
-        var task = ScopingTestData.Scope.CreateTask<TaskFake>(meta);
+        var task = ScopingTestData.Scope.CreateTask<TaskFake>(meta.Detail);
 
         Assert.That(task, Is.Not.Null, "Task loading from XML failed.");
 
@@ -81,8 +81,8 @@ public class IOTaskTests
     {
         if (_task == null)
         {
-            IBdoMetaObject meta = BdoTaskFaker.NewMetaObject(_testData);
-            _task = ScopingTestData.Scope.CreateTask<TaskFake>(meta);
+            IBdoConfiguration config = BdoTaskFaker.NewConfiguration(_testData);
+            _task = ScopingTestData.Scope.CreateTask<TaskFake>(config);
         }
 
         var isSaved = _task.ToMeta(ScopingTestData.Scope).ToDto().SaveJson(BdoTaskFaker.JsonFilePath);
@@ -103,7 +103,7 @@ public class IOTaskTests
         }
 
         var meta = JsonHelper.LoadJson<MetaObjectDto>(BdoTaskFaker.JsonFilePath).ToPoco();
-        var task = ScopingTestData.Scope.CreateTask<TaskFake>(meta);
+        var task = ScopingTestData.Scope.CreateTask<TaskFake>(meta.Detail);
 
         Assert.That(task, Is.Not.Null, "Task loading from JSON failed.");
 

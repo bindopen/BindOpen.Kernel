@@ -784,9 +784,9 @@
             </summary>
             <returns>A dynamic object containing connection properties.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.BdoConnectorFaker.NewMetaObject(System.Object)">
+        <member name="M:BindOpen.Scoping.Tests.BdoConnectorFaker.NewConfig(System.Object)">
             <summary>
-            Creates a new BdoMetaObject initialized with connector data.
+            Creates a new configuration.
             </summary>
             <param name="data">The dynamic data to use. If null, new data is generated.</param>
             <returns>An IBdoMetaObject configured for a test connector.</returns>
@@ -813,9 +813,9 @@
             </summary>
             <returns>A dynamic ExpandoObject containing entity properties.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.BdoEntityFaker.NewMetaObject(System.Object)">
+        <member name="M:BindOpen.Scoping.Tests.BdoEntityFaker.NewConfig(System.Object)">
             <summary>
-            Creates a new BdoMetaObject initialized with entity data, including nested nodes.
+            Creates a new configuration.
             </summary>
             <param name="data">The dynamic data source. If null, fresh data is generated.</param>
             <returns>An IBdoMetaObject configured for a test entity.</returns>
@@ -906,9 +906,9 @@
             </summary>
             <returns>An anonymous object containing randomized task parameters.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.BdoTaskFaker.NewMetaObject(System.Object)">
+        <member name="M:BindOpen.Scoping.Tests.BdoTaskFaker.NewConfiguration(System.Object)">
             <summary>
-            Creates a new BdoMetaObject configured as a Task extension.
+            Creates a new configuration.
             Distinguishes between Properties, Inputs, and Outputs for specialized task handling.
             </summary>
             <param name="data">The source data. If null, fresh data is generated.</param>

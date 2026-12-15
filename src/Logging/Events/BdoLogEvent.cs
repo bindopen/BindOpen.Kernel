@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Meta;
+using BindOpen.Logging.Logs;
 using System.Collections.Generic;
 
 namespace BindOpen.Logging.Events;
@@ -15,7 +16,7 @@ public class BdoLogEvent : BdoEvent, IBdoLogEvent
     #region Constructors
 
     /// <summary>
-    /// Instantiates a new instance of the LogEvent class.
+    /// Instantiates a new instance of the <see cref="BdoLogEvent"/> class.
     /// </summary>
     public BdoLogEvent() : base()
     {
@@ -75,6 +76,11 @@ public class BdoLogEvent : BdoEvent, IBdoLogEvent
         return Clone(null);
     }
 
+    /// <summary>
+    /// Clones this instance.
+    /// </summary>
+    /// <param name="parent">The parent log to assign to the cloned instance. May be <see langword="null"/>.</param>
+    /// <returns>The cloned <see cref="IBdoLogEvent"/> instance.</returns>
     public IBdoLogEvent Clone(IBdoCompleteLog parent)
     {
         var cloned = base.Clone() as BdoLogEvent;

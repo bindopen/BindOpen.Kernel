@@ -127,6 +127,93 @@
             custom object types such as <see cref="T:BindOpen.Tests.ClassFake"/> include their fully qualified type descriptor.
             </remarks>
         </member>
+        <member name="T:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators">
+            <summary>
+            Contains unit tests for the comparison operators of <see cref="T:BindOpen.Data.Conditions.BdoBasicCondition"/>.
+            </summary>
+            <remarks>
+            These tests verify that <see cref="T:BindOpen.Data.Conditions.IBdoBasicCondition"/> correctly evaluates
+            the comparison operators GreaterThan (&gt;), LesserThan (&lt;),
+            GreaterOrEqualThan (&gt;=) and LesserOrEqualThan (&lt;=)
+            between <see cref="T:BindOpen.Data.Meta.BdoMetaScalar"/> arguments.
+            </remarks>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.Evaluate_GreaterThan">
+            <summary>
+            Verifies that the GreaterThan (&gt;) operator returns true when the left operand
+            is greater than the right operand, and false when it is not.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.Evaluate_GreaterThan_EqualValues">
+            <summary>
+            Verifies that the GreaterThan (&gt;) operator returns false when both operands are equal.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.Evaluate_LesserThan">
+            <summary>
+            Verifies that the LesserThan (&lt;) operator returns true when the left operand
+            is lesser than the right operand, and false when it is not.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.Evaluate_LesserThan_EqualValues">
+            <summary>
+            Verifies that the LesserThan (&lt;) operator returns false when both operands are equal.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.Evaluate_GreaterOrEqualThan">
+            <summary>
+            Verifies that the GreaterOrEqualThan (&gt;=) operator returns true when the left operand
+            is greater than or equal to the right operand, and false when it is lesser.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.Evaluate_LesserOrEqualThan">
+            <summary>
+            Verifies that the LesserOrEqualThan (&lt;=) operator returns true when the left operand
+            is lesser than or equal to the right operand, and false when it is greater.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.Evaluate_Operators_WithDoubleValues">
+            <summary>
+            Verifies that the comparison operators (&gt;, &lt;, &gt;=, &lt;=) also evaluate
+            correctly with non-integer (double) scalar values.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter">
+            <summary>
+            A minimal <see cref="T:BindOpen.Scoping.Script.IBdoScriptInterpreter"/> implementation used to satisfy
+            the <c>BdoConditionExtensions.Evaluate</c> extension receiver.
+            </summary>
+            <remarks>
+            The basic-condition evaluation path never delegates to the interpreter,
+            so all members throw when actually invoked.
+            </remarks>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <inheritdoc/>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Data.IBdoReference,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+            <inheritdoc/>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.FindNextWord(System.String,BindOpen.Logging.IBdoLog)">
+            <inheritdoc/>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Clone">
+            <inheritdoc/>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Clone``1">
+            <inheritdoc/>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="T:BindOpen.Data.Tests.Helpers.ObjectHelperConvertValueTests">
+            <summary>
+            This class represents tests for the <see cref="T:BindOpen.Data.Helpers.ObjectHelper"/> value conversion methods.
+            </summary>
+        </member>
         <member name="T:BindOpen.Data.Meta.BdoConfigurationTests">
             <summary>
             Provides comprehensive unit tests for <see cref="T:BindOpen.Data.Meta.IBdoConfiguration"/> management.
@@ -476,7 +563,7 @@
         </member>
         <member name="T:BindOpen.Data.BdoStringDictionaryTests">
             <summary>
-            Contains unit tests for <see cref="T:BindOpen.Data.TBdoDictionary`1"/>, focusing on specialized string key access.
+            Contains unit tests for <see cref="T:BindOpen.Data.BdoDictionary`1"/>, focusing on specialized string key access.
             </summary>
             <remarks>
             These tests verify advanced dictionary features such as wildcard keys (<c>"*"</c>),
@@ -485,7 +572,7 @@
         </member>
         <member name="F:BindOpen.Data.BdoStringDictionaryTests._dico">
             <summary>
-            Gets or sets the <see cref="T:BindOpen.Data.TBdoDictionary`1"/> string instance currently under test.
+            Gets or sets the <see cref="T:BindOpen.Data.BdoDictionary`1"/> string instance currently under test.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.OneTimeSetUp">
@@ -493,9 +580,9 @@
             Initializes randomized string values for dictionary testing before any tests in this fixture are executed.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.BdoStringDictionaryTests.Test(BindOpen.Data.Objects.ITBdoDictionary{System.String})">
+        <member name="M:BindOpen.Data.BdoStringDictionaryTests.Test(BindOpen.Data.Objects.IBdoDictionary{System.String})">
             <summary>
-            Validates that the core entries of the specified <see cref="T:BindOpen.Data.Objects.ITBdoDictionary`1"/> match the expected test dataset.
+            Validates that the core entries of the specified <see cref="T:BindOpen.Data.Objects.IBdoDictionary`1"/> match the expected test dataset.
             </summary>
             <param name="dico">The string dictionary instance to validate.</param>
         </member>
@@ -512,18 +599,18 @@
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.Create3Test">
             <summary>
-            Verifies implicit conversion from a single <see cref="T:System.String"/> into a dictionary containing a wildcard (<see cref="F:BindOpen.Data.Helpers.StringHelper.__Star"/>) entry.
+            Verifies implicit conversion from a single <see cref="T:System.String"/> into a dictionary containing a wildcard (<see cref="F:BindOpen.Data.Helpers.StringTokens.__Star"/>) entry.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.EqualsTest">
             <summary>
-            Verifies reflexive equality evaluation for <see cref="T:BindOpen.Data.Objects.ITBdoDictionary`1"/> instances.
+            Verifies reflexive equality evaluation for <see cref="T:BindOpen.Data.Objects.IBdoDictionary`1"/> instances.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.Create5Test">
             <summary>
             Verifies multi-key fallback resolution, missing key handling (<see langword="null"/> return),
-            and wildcard (<see cref="F:BindOpen.Data.Helpers.StringHelper.__Star"/>) fallback behavior.
+            and wildcard (<see cref="F:BindOpen.Data.Helpers.StringTokens.__Star"/>) fallback behavior.
             </summary>
         </member>
         <member name="T:BindOpen.Data.BdoStringTokensTests">
@@ -880,7 +967,7 @@
             Represents a fake hierarchical node used for testing tree structures and recursive operations.
             </summary>
             <remarks>
-            This class implements <see cref="T:BindOpen.Data.ITTreeNode`1"/> to simulate complex parent-child 
+            This class implements <see cref="T:BindOpen.Data.ITreeNode`1"/> to simulate complex parent-child 
             relationships within the BindOpen Kernel.
             </remarks>
         </member>

@@ -264,3 +264,7 @@ paket-files/
 # Python Tools for Visual Studio (PTVS)
 __pycache__/
 *.pyc
+
+# Local .NET 11 SDK (machine-local; not for source control)
+tools/.dotnet/
+

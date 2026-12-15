@@ -2,44 +2,43 @@
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 
-namespace BindOpen.Scoping.Tasks
+namespace BindOpen.Scoping.Tasks;
+
+/// <summary>
+/// This class represents a DTO task dico.
+/// </summary>
+[XmlType("TaskDictionary", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "task.dico", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
+public class TaskDictionaryDto : BdoExtensionDictionaryDto<TaskDefinitionDto>
 {
+    // ------------------------------------------
+    // PROPERTIES
+    // ------------------------------------------
+
+    #region Properties
+
     /// <summary>
-    /// This class represents a DTO task dico.
+    /// Definitions of this instance.
     /// </summary>
-    [XmlType("TaskDictionary", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
-    [XmlRoot(ElementName = "task.dico", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
-    public class TaskDictionaryDto : TBdoExtensionDictionaryDto<TaskDefinitionDto>
+    [JsonPropertyName("definitions")]
+    [XmlArray("definitions")]
+    [XmlArrayItem("add.definition")]
+    public List<TaskDefinitionDto> Definitions { get; set; }
+
+    #endregion
+
+    // ------------------------------------------
+    // CONSTRUCTORS
+    // ------------------------------------------
+
+    #region Constructors
+
+    /// <summary>
+    /// Instantiates a new instance of the BdoTaskDictionaryDto class.
+    /// </summary>
+    public TaskDictionaryDto()
     {
-        // ------------------------------------------
-        // PROPERTIES
-        // ------------------------------------------
-
-        #region Properties
-
-        /// <summary>
-        /// Definitions of this instance.
-        /// </summary>
-        [JsonPropertyName("definitions")]
-        [XmlArray("definitions")]
-        [XmlArrayItem("add.definition")]
-        public List<TaskDefinitionDto> Definitions { get; set; }
-
-        #endregion
-
-        // ------------------------------------------
-        // CONSTRUCTORS
-        // ------------------------------------------
-
-        #region Constructors
-
-        /// <summary>
-        /// Instantiates a new instance of the BdoTaskDictionaryDto class.
-        /// </summary>
-        public TaskDictionaryDto()
-        {
-        }
-
-        #endregion
     }
+
+    #endregion
 }

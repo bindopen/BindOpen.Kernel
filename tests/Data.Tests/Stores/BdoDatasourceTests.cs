@@ -1,4 +1,6 @@
-﻿using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta;
+using BindOpen.Data.Stores;
 using BindOpen.Scoping;
 using Bogus;
 using NUnit.Framework;
@@ -29,7 +31,7 @@ public class BdoDatasourceTests
         var f = new Faker();
 
         // Simulate a connector configuration (e.g., SMTP or Database)
-        _metaSet = BdoMetaSetExtensions.Add(
+        _metaSet = BdoData.NewSet(
             BdoData.NewObject("testA")
                 .WithId()
                 .WithDataType(BdoExtensionKinds.Connector, "bindopen.tests$testConnector"),

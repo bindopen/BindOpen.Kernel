@@ -1,9 +1,11 @@
 ﻿using BindOpen.Data.Assemblies;
 using BindOpen.Data.Conditions;
 using BindOpen.Data.Helpers;
+using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using BindOpen.Logging;
 using BindOpen.Scoping;
+using BindOpen.Scoping.Script;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -12,14 +14,8 @@ namespace BindOpen.Data.Meta;
 /// <summary>
 /// This class represents a data element.
 /// </summary>
-public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
+public abstract class BdoMetaData : BdoObject, IBdoMetaData
 {
-    // --------------------------------------------------
-    // VARIABLES
-    // --------------------------------------------------
-
-    #region Variables
-
     /// <summary>
     /// The item of this instance.
     /// </summary>
@@ -30,26 +26,10 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     /// </summary>
     protected readonly string _namePreffix;
 
-    #endregion
-
-    // --------------------------------------------------
-    // PROPERTIES
-    // --------------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// The scope of the service.
     /// </summary>
     public IBdoScope Scope { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
 
     /// <summary>
     /// Initializes a new data element.
@@ -73,14 +53,6 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         this.WithName(name);
         Identifier = id;
     }
-
-    #endregion
-
-    // --------------------------------------------------
-    // CONVERTERS
-    // --------------------------------------------------
-
-    #region Converters
 
     // String
 
@@ -124,26 +96,10 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         return meta as BdoMetaData;
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IIdentified Implementation
-    // ------------------------------------------
-
-    #region IIdentified
-
     /// <summary>
     /// 
     /// </summary>
     public string Identifier { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoMetaData Implementation
-    // --------------------------------------------------
-
-    #region IBdoMetaData
 
     // Items --------------------------------------------
 
@@ -192,11 +148,6 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
             }
             else
             {
-                if (Reference == null)
-                {
-                    log?.AddEvent(BdoEventKinds.Warning, "Script missing");
-                }
-
                 obj = scope.Interpreter.Evaluate<object>(Reference, varSet, log);
             }
         }
@@ -216,10 +167,15 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
     public virtual void Clear()
     {
         _data = null;
+        Reference = null;
     }
 
     /// <summary>
     /// Sets the data of this instance.
+    /// A reference object is stored in the reference slot, while any other
+    /// value is kept as a fallback data value. Both may coexist: the
+    /// reference is evaluated first when a scope is available, and the
+    /// stored data acts as a default value otherwise.
     /// </summary>
     /// <param name="obj">The item to set as the data of this instance.</param>
     public virtual void SetData(object obj)
@@ -360,7 +316,7 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         if (Schema != null)
         {
             var localVarSet = BdoData.NewSet(varSet?.ToArray());
-            localVarSet.Add(BdoData.__VarName_This, this);
+            localVarSet.AddItems(BdoData.NewObject(BdoData.__VarName_This, this));
 
             var rule = Schema?.GetRule(groupId, ruleKind, scope, localVarSet, log);
 
@@ -396,14 +352,6 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         return string.Empty;
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // CLONING
-    // --------------------------------------------------
-
-    #region Cloning
-
     /// <summary>
     /// Clones this instance.
     /// </summary>
@@ -414,7 +362,7 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
 
         if (!string.IsNullOrEmpty(Identifier))
         {
-            obj.Identifier = StringHelper.NewGuid();
+            obj.Identifier = GlobalHelpers.NewGuid();
         }
 
         obj.Reference = Reference?.Clone<BdoReference>();
@@ -424,53 +372,21 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         return obj;
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IIndexed Implementation
-    // ------------------------------------------
-
-    #region IIndexed
-
     /// <summary>
     /// The index of this instance.
     /// </summary>
     public int? Index { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IReferenced Implementation
-    // ------------------------------------------
-
-    #region IReferenced
 
     /// <summary>
     /// 
     /// </summary>
     public virtual string Key() => string.IsNullOrEmpty(Name) ? Reference?.MetaData?.Name : Name;
 
-    #endregion
-
-    // ------------------------------------------
-    // INamed Implementation
-    // ------------------------------------------
-
-    #region INamed
-
     /// <summary>
     /// 
     /// </summary>
     [BdoProperty("name")]
     public string Name { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IConditional Implementation
-    // ------------------------------------------
-
-    #region IConditional
 
     /// <summary>
     /// The condition.
@@ -495,7 +411,7 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         if (Condition != null)
         {
             var localVarSet = BdoData.NewSet(varSet?.ToArray());
-            localVarSet.Add(BdoData.__VarName_This, this);
+            localVarSet.AddItems(BdoData.__VarName_This, this);
 
             var b = scope?.Interpreter?.Evaluate(Condition, localVarSet, log) == true;
 
@@ -516,14 +432,6 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         IBdoLog log = null)
         => GetConditionValue(Scope, varSet, log);
 
-    #endregion
-
-    // ------------------------------------------
-    // IDISPOSABLE METHODS
-    // ------------------------------------------
-
-    #region IDisposable_Methods
-
     private bool _isDisposed = false;
 
     /// <summary>
@@ -542,5 +450,22 @@ public abstract partial class BdoMetaData : BdoObject, IBdoMetaData
         base.Dispose(isDisposing);
     }
 
-    #endregion
+    /// <summary>
+    /// Updates this instance from the specified item.
+    /// </summary>
+    /// <param name="item">The item to update from.</param>
+    /// <param name="areas">The areas to consider.</param>
+    /// <param name="updateModes">The update modes to consider.</param>
+    /// <param name="log">The log to populate.</param>
+    public virtual void Update(
+        object item,
+        string[] areas = null,
+        UpdateModes[] updateModes = null,
+        IBdoLog log = null)
+    {
+        if (item is IBdoMetaData meta)
+        {
+            BdoMetaDataExtensions.Update(this, meta, areas, updateModes, log);
+        }
+    }
 }

@@ -7,7 +7,7 @@ using NUnit.Framework;
 namespace BindOpen.Data;
 
 /// <summary>
-/// Contains unit tests for <see cref="TBdoDictionary{T}"/>, focusing on specialized string key access.
+/// Contains unit tests for <see cref="BdoDictionary{T}"/>, focusing on specialized string key access.
 /// </summary>
 /// <remarks>
 /// These tests verify advanced dictionary features such as wildcard keys (<c>"*"</c>),
@@ -19,9 +19,9 @@ public class BdoStringDictionaryTests
     private dynamic _valueSet;
 
     /// <summary>
-    /// Gets or sets the <see cref="TBdoDictionary{T}"/> string instance currently under test.
+    /// Gets or sets the <see cref="BdoDictionary{T}"/> string instance currently under test.
     /// </summary>
-    public TBdoDictionary<string> _dico = null;
+    public BdoDictionary<string> _dico = null;
 
     /// <summary>
     /// Initializes randomized string values for dictionary testing before any tests in this fixture are executed.
@@ -40,10 +40,10 @@ public class BdoStringDictionaryTests
     }
 
     /// <summary>
-    /// Validates that the core entries of the specified <see cref="ITBdoDictionary{T}"/> match the expected test dataset.
+    /// Validates that the core entries of the specified <see cref="IBdoDictionary{T}"/> match the expected test dataset.
     /// </summary>
     /// <param name="dico">The string dictionary instance to validate.</param>
-    public void Test(ITBdoDictionary<string> dico)
+    public void Test(IBdoDictionary<string> dico)
     {
         dico["value1"].Should().Be((string)_valueSet.value1);
         dico["value2"].Should().Be((string)_valueSet.value2);
@@ -82,19 +82,19 @@ public class BdoStringDictionaryTests
     }
 
     /// <summary>
-    /// Verifies implicit conversion from a single <see cref="string"/> into a dictionary containing a wildcard (<see cref="StringHelper.__Star"/>) entry.
+    /// Verifies implicit conversion from a single <see cref="string"/> into a dictionary containing a wildcard (<see cref="StringTokens.__Star"/>) entry.
     /// </summary>
     [Test]
     public void Create3Test()
     {
         _dico = _valueSet.valueStar as string;
 
-        _dico[StringHelper.__Star].Should().Be((string)_valueSet.valueStar);
+        _dico[StringTokens.__Star].Should().Be((string)_valueSet.valueStar);
         _dico.Get().Should().Be((string)_valueSet.valueStar);
     }
 
     /// <summary>
-    /// Verifies reflexive equality evaluation for <see cref="ITBdoDictionary{T}"/> instances.
+    /// Verifies reflexive equality evaluation for <see cref="IBdoDictionary{T}"/> instances.
     /// </summary>
     [Test]
     public void EqualsTest()
@@ -109,19 +109,19 @@ public class BdoStringDictionaryTests
 
     /// <summary>
     /// Verifies multi-key fallback resolution, missing key handling (<see langword="null"/> return),
-    /// and wildcard (<see cref="StringHelper.__Star"/>) fallback behavior.
+    /// and wildcard (<see cref="StringTokens.__Star"/>) fallback behavior.
     /// </summary>
     [Test]
     public void Create5Test()
     {
         _dico = new[] {
-            (StringHelper.__Star, _valueSet.valueStar as string),
+            (StringTokens.__Star, _valueSet.valueStar as string),
             ("value1", _valueSet.value1 as string),
             ("value2", _valueSet.value2 as string),
             ("value3", _valueSet.value3 as string) };
 
         // Test wildcard access
-        _dico[StringHelper.__Star].Should().Be((string)_valueSet.valueStar);
+        _dico[StringTokens.__Star].Should().Be((string)_valueSet.valueStar);
 
         // Test direct access
         _dico["value1"].Should().Be((string)_valueSet.value1);
@@ -133,6 +133,6 @@ public class BdoStringDictionaryTests
         _dico["value4"].Should().BeNull();
 
         // Test wildcard fallback: if 'value5' is missing, use the star value
-        _dico["value5", StringHelper.__Star].Should().Be((string)_valueSet.valueStar);
+        _dico["value5", StringTokens.__Star].Should().Be((string)_valueSet.valueStar);
     }
 }

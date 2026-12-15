@@ -72,7 +72,7 @@ public class BdoEntityTests
     public void CreateEntityTest_FromMetaSet()
     {
         // 1. Generate meta-object from fake data
-        IBdoMetaObject meta = BdoEntityFaker.NewMetaObject(_testData);
+        IBdoMetaSet meta = BdoEntityFaker.NewConfig(_testData);
 
         // 2. Resolve the concrete entity via the Scope
         _entity1 = ScopingTestData.Scope.CreateEntity<EntityFake>(meta);
@@ -87,10 +87,10 @@ public class BdoEntityTests
     [Test]
     public void CreateEntityTest_FromConfig()
     {
-        IBdoMetaObject meta = BdoEntityFaker.NewMetaObject(_testData);
+        IBdoConfiguration config = BdoEntityFaker.NewConfig(_testData);
 
         // Resolve using the generic CreateEntity method
-        _entity2 = ScopingTestData.Scope.CreateEntity(meta) as EntityFake;
+        _entity2 = ScopingTestData.Scope.CreateEntity(config) as EntityFake;
 
         AssertFake(_entity2);
     }
@@ -112,10 +112,10 @@ public class BdoEntityTests
         };
 
         // 2. Extract metadata from the POCO using the Scope's reflection extensions
-        var config = entity.ToMeta(ScopingTestData.Scope);
+        var meta = entity.ToMeta(ScopingTestData.Scope);
 
         // 3. Re-create the entity from that metadata to verify bidirectional mapping
-        _entity3 = ScopingTestData.Scope.CreateEntity(config) as EntityFake;
+        _entity3 = ScopingTestData.Scope.CreateEntity(meta) as EntityFake;
 
         AssertFake(_entity3);
     }

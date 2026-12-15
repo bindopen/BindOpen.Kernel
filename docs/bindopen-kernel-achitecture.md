@@ -1,243 +1,95 @@
-# BindOpen.Data
+# BindOpen.Kernel Global Architecture
 
-![BindOpen logo](https://storage.bindopen.org/ress/img/logos/logo_bindopen.png)
+**BindOpen.Kernel** is the foundational toolkit of the BindOpen ecosystem. It provides a metadata-driven data model, a dynamic scoping and extension engine, a script execution engine, a hierarchical logging system, an application hosting layer, as well as serialization (JSON, XML, XSD) and relational persistence mechanisms (Entity Framework Core).
 
-![Github release version](https://img.shields.io/nuget/v/BindOpen.Abstractions.svg?style=plastic)
+---
 
+## 1. Overview and Layered Architecture
 
-BindOpen is a framework that enables the development of highly extensible applications. It allows you to enhance your .NET projects with custom script functions, connectors, entities, and tasks.
+The architecture relies on a strict separation between abstraction contracts, core domain implementations, data transfer layers (DTOs), and persistence or execution adapters.
 
-## About
+| Layer | Main Projects | Responsibility |
+| :--- | :--- | :--- |
+| **Contracts & Abstractions** | `BindOpen.Abstractions` | Core interfaces (`IBdoObject`, `IBdoMetaData`, `IBdoScope`, `IBdoLog`, `IBdoHost`) shared across all modules. |
+| **Data Model** | `BindOpen.Data` | Metadata graph (`BdoMetaSet`, `BdoMetaObject`, `BdoMetaScalar`), schemas, conditions, mergers, depots (`Depots`), class/assembly references. |
+| **Execution & Extension Engine** | `BindOpen.Scoping`<br>`BindOpen.Scoping.Extensions`<br>`BindOpen.Scoping.Script` | Scope lifecycle management (`IBdoScope`), extension discovery and registration (`BdoExtensionStore`), task execution (`IBdoTask`), connectors (`IBdoConnector`), expression interpreter, and scriptwords (`IBdoScriptword`). |
+| **Logging** | `BindOpen.Logging` | Structured, hierarchical logging (`BdoLog`, sub-logs, event levels, filters, and handlers). |
+| **Hosting** | `BindOpen.Hosting` | Application bootstrapping (`BdoHosting.NewHost`), host path resolution, configuration loading (`appconfig.xml`), and depot registration. |
+| **Serialization & External Contracts** | `BindOpen.Dtos`<br>`BindOpen.Dtos.Xsd`<br>`BindOpen.Logging.Dtos`<br>`@bindopen/kernel-dtos` | Data Transfer Objects (`*Dto`), bidirectional `ToDto()` / `ToPoco()` conversion, JSON/XML serialization, XSD schema generation, and TypeScript/JavaScript package. |
+| **Relational Persistence** | `BindOpen.Relational`<br>`BindOpen.Logging.Relational` | EF Core object-relational mapping (`DataDbContext`, `MetaDataDbConverter`, `ScriptwordDbConverter`) and log persistence. |
 
-BindOpen.Kernel is the core module of the BindOpen framework. It enables you to easily model your business context, including data and operations.
+---
 
-BindOpen.Kernel is composed of the following modules:
+## 2. Internal Dependency Graph
 
-* __Data__ offers a comprehensive data model based on metadata.
-* __Scoping__ offers an effective mechanism for loading and using your extensions.
-* [Hosting](https://github.com/bindopen/BindOpen.Hosting) allows you to integrate a BindOpen agent within the .NET service builder.
-* [Logging](https://github.com/bindopen/BindOpen.Logging) provides a straightforward and multi-dimensional logging system.
-* __Dtos.Converters__ provides packages to serialize and deserialize BindOpen.Kernel objects.
+* **`BindOpen.Abstractions`** sits at the root with no internal dependencies.
+* **`BindOpen.Data`** depends solely on `BindOpen.Abstractions` and handles reflection, validation, and metadata manipulation logic.
+* **`BindOpen.Logging`** builds on `BindOpen.Data` to structure events and contextual details (`IBdoMetaSet`).
+* **`BindOpen.Scoping`** (along with `.Extensions` and `.Script`) orchestrates `BindOpen.Data` and `BindOpen.Logging` to load assemblies, resolve definitions, and evaluate scripts.
+* **`BindOpen.Hosting`** brings everything together (`Data`, `Scoping`, `Logging`) to initialize an application's runtime environment.
+* **`BindOpen.Dtos`** and **`BindOpen.Relational`** plug into the outer edges of the domain to handle interoperability (JSON/XML/TS) and database storage, respectively.
 
-This repository contains the Data, Scoping and Dtos.Converters modules. The two other ones are separate repositories.
+---
 
-A [full list of all the BindOpen repos](https://github.com/bindopen?tab=repositories) is available as well.
+## 3. Core Architectural Pillars
 
+### 3.1. Metadata-Driven Model (`BindOpen.Data`)
 
-## Install
+All data manipulated by the kernel is represented as a graph of typed metadata:
 
-To get started, install the BindOpen.Kernel module you want to use.
+* **`IBdoMetaData`**: The base identifiable unit (`Identifier`, `Name`, `DataType`, `Schema`).
+* **`IBdoMetaScalar`**: Holds one or more typed values (`DataValueTypes`) along with validation rules or dynamic scripts.
+* **`IBdoMetaObject`**: A structured entity whose properties are stored in its `Detail` collection (`IBdoMetaSet`).
+* **`IBdoMetaSet` / `IBdoConfiguration`**: An ordered, indexable metadata container used to model hierarchical configurations.
+* **Object Mapping (`NewMetaWrapper<T>` / `UpdateFromMeta`)**: Automatic projection between an `IBdoMetaSet` and C# classes decorated with `[BdoProperty]` or `[BdoOutput]`.
 
-Note: We recommend that later on, you install only the package you need.
+### 3.2. Scoping, Dynamic Loading, and Performance (`BindOpen.Scoping`)
 
-### From Visual Studio
+**`IBdoScope`** represents the execution context of an application or process:
 
-| Module | Instruction |
-|--------|-----|
-| [BindOpen.Data](https://www.nuget.org/packages/BindOpen.Data) | ```PM> Install-Package BindOpen.Data``` |
-| [BindOpen.Scoping](https://www.nuget.org/packages/BindOpen.Scoping) | ```PM> Install-Package BindOpen.Scoping``` |
-| [BindOpen.Dtos.Converters](https://www.nuget.org/packages/BindOpen.Dtos.Converters) | ```PM> Install-Package BindOpen.Dtos.Converters``` |
+* **Extension Discovery (`BdoExtensionStoreLoader`)**: Scans loaded assemblies to detect `[BdoConnector]`, `[BdoEntity]`, `[BdoTask]`, and `[BdoFunction]` attributes, then merges them with package XML metadata.
+* **$O(1)$ Storage and Lookup (`BdoExtensionStore`)**: Case-insensitive unique name indexing via dedicated dictionaries per extension kind, paired with a reverse index by runtime `Type` (`GetDefinitionFromType`).
+* **Compiled Instantiation (`AssemblyHelper`)**: Thread-safe caching (`ConditionalWeakTable`) of compiled `Expression.New` factory delegates to avoid `Activator.CreateInstance` overhead.
+* **Script Execution (`BdoFunctionExtensions`)**: Caches a `FunctionInvocationPlan` per function definition (sorted additional schemas, typed `params` arrays, validation schema) and directly invokes typed delegates (`BdoFunctionDelegate`, `BdoFunctionDomainedDelegate`) without `DynamicInvoke` overhead.
 
-### From .NET CLI
+### 3.3. Serialization and Interoperability (`BindOpen.Dtos` & `@bindopen/kernel-dtos`)
 
-| Module | Instruction |
-|--------|-----|
-| [BindOpen.Data](https://www.nuget.org/packages/BindOpen.Data) | ```> dotnet add package BindOpen.Data``` |
-| [BindOpen.Scoping](https://www.nuget.org/packages/BindOpen.Scoping) | ```> dotnet add package BindOpen.Scoping``` |
-| [BindOpen.Dtos.Converters](https://www.nuget.org/packages/BindOpen.Dtos) | ```> dotnet add package BindOpen.Dtos.Converters``` |
+Domain objects are decoupled from their transport representations:
 
-## Get started
+* **`POCO <-> DTO` Round-Trip**: Each domain entity provides symmetrical `ToDto()` and `ToPoco()` extension methods.
+* **Supported Formats**: JSON (`JsonHelper`) and XML (`XmlHelper`) reading/writing, as well as XSD schema generation (`BindOpen.Dtos.Xsd`).
+* **Web/Node.js Ecosystem**: The `@bindopen/kernel-dtos` npm package exposes TypeScript contracts aligned with the .NET DTOs via dedicated subpath exports (`./data`, `./logging`, `./scoping`).
 
-### Data
+### 3.4. Relational Persistence (`BindOpen.Relational` & `BindOpen.Logging.Relational`)
 
-__Data__ package offers a comprehensive data model based on metadata.
+Persistence relies on **Entity Framework Core** (`DataDbContext`) and a set of dedicated converters (`*DbConverter`):
 
-#### Metadata
+* **Unified Database Model**: Metadata entities (`MetaDataDb`) use an inheritance hierarchy to store scalars, objects, sets, and scriptwords (`ScriptwordDb`) while preserving parent-child trees (`MetaItems`, `Child`).
+* **Bidirectional Synchronization (`ToDb` / `UpdateFromPoco` / `ToPoco`)**:
+  * On write (`UpdateFromPoco`), the POCO graph state (including `Detail` collections on `IBdoMetaObject` and `IBdoScriptword`) is reconciled with the EF Core context via `Upsert`.
+  * On read (`ToPoco`), entities loaded from the database accurately reconstruct object hierarchies, type references, and `Parent` links.
 
-Define your data context using metadata.
+### 3.5. Hosting and Lifecycle (`BindOpen.Hosting`)
 
-```csharp
-var meta = BdoData.NewMeta("host", DataValueTypes.Text, "my-test-host");
-```
+`BdoHosting.NewHost(...)` centralizes application instance initialization:
 
-#### Configuration
+1. **Configuration**: Sequential loading and merging of configuration files (`AddConfigurationFile`), accessible through `options.Settings`.
+2. **Depots (`Depots`)**: Registration and hydration of configured datasources (`RegisterDatasources`, `AddFromSettings`) and shared resources.
+3. **Lifecycle**: Execution state management (`ProcessExecutionState`) and coordinated service startup (`Start()`).
 
-Your configurations can, for instance, be defined as a set of metadata, allowing flexible and declarative setups.
+---
 
-```csharp
-var config = BdoData.NewConfig(
-        "test-config",
-        BdoData.NewScalar("comment", DataValueTypes.Text, "Sunny day"),
-        BdoData.NewScalar("temperature", DataValueTypes.Integer, 25, 26, 26),
-        BdoData.NewScalar("date", DataValueTypes.Date, DateTime.Now),
-        BdoData.NewNode(
-            "subscriber"
-            BdoData.NewScalar("name", DataValueTypes.Text, "Ernest E."),
-            BdoData.NewScalar("code", DataValueTypes.Integer, 1560))
-    )
-    .WithTitle("Example of configuration")
-    .WithDescription(("en", "This is an example of description"))
-```
+## 4. Typical Data Flow
 
-### Scoping
+1. **Bootstrapping**: `BdoHost` loads XML configuration files into `IBdoSettings` and initializes the `IBdoScope`.
+2. **Registration**: `BdoExtensionStore` indexes available connectors, entities, tasks, and functions; `DatasourceDepot` instantiates configured datasources.
+3. **Execution**: The engine dynamically creates requested connectors or tasks, evaluates script expressions via `BdoScriptInterpreter`, and records operations in a hierarchical `IBdoLog`.
+4. **Exchange or Storage**: Results or configurations are converted into `*Dto` objects (JSON/XML/API) or persisted to a relational database via `DataDbContext.Upsert(...)`.
 
-__Scoping__ package offers an effective mechanism for loading and using your extensions.
+---
 
-```csharp
-var scope = BdoScoping.NewScope()
-    .LoadExtensions(q => q.AddAllAssemblies());
-```
+## 5. Design Conventions
 
-#### Script
-
-Functions can be executed seamlessly using BindOpen's scripting capabilities.
-
-```csharp
-// Define your script functions
-
-[BdoFunction(
-    Name = "testFunction",
-    Description = "Returns true if second string parameter is the first one ending with underscore")]
-public static object Fun_Func2a(
-    this string st1,
-    string st2)
-{
-    return st1 == st2 + "_";
-}
-
-...
-
-// Interprete script
-
-var exp = "$testFunction('MYTABLE', $text('MYTABLE_'))";
-var result = scope.Interpreter.Evaluate<bool?>(exp);
-// result is True
-```
-
-#### Tasks
-
-```csharp
-
-[BdoTask("taskFake")]
-public class TaskFake : BdoTask
-{
-    [BdoProperty(Name = "boolValue")]
-    public bool BoolValue { get; set; }
-
-    [BdoOutput(Name = "stringValue")]
-    public string StringValue { get; set; }
-
-    [BdoInput(Name = "enumValue")]
-    public ActionPriorities EnumValue { get; set; }
-
-    ...
-
-    public override Task<bool> ExecuteAsync(
-        CancellationToken token,
-        IBdoScope scope = null,
-        IBdoMetaSet varSet = null,
-        RuntimeModes runtimeMode = RuntimeModes.Normal,
-        IBdoLog log = null)
-    {
-        ...
-
-        Debug.WriteLine("Task completed");
-
-        return Task.FromResult(true);
-    }
-}
-
-...
-
-var meta = BdoData.NewObject()
-    .WithDataType(BdoExtensionKinds.Task, "scoping.tests$taskFake")
-    .WithProperties(("boolValue", false))
-    .WithInputs(BdoData.NewScalar("enumValue", ActionPriorities.Low))
-    .WithOutputs(("stringValue", "test-out"));
-                    
-var task = scope.CreateTask<TaskFake>(meta);
-var cancelToken = new CancellationTokenSource();
-task.Execute(cancelToken.Token, scope);
-```
-
-### Dtos.Converters
-
-__Dtos.Converters__ provides packages to serialize and deserialize BindOpen.Kernel objects.
-
-#### Serialization
-
-Serialize your models to JSON and XML with minimal configuration.
-
-```csharp
-var metaSet = BdoData.NewNode("test-io").With(("host", "host-test"), ("address", "0.0.0.0"));
-metaSet.ToDto().SaveXml("output.xml");
-```
-
-#### Deserialization
-
-Models can be easily deserialized from JSON and XML formats.
-
-```csharp
-var metaSet = JsonHelper.LoadJson<MetaSetDb>("output.xml").ToPoco();
-```
-
-## License
-
-This project is licensed under the terms of the MIT license. [See LICENSE](https://github.com/bindopen/BindOpen.Kernel/blob/master/LICENSE).
-
-## Packages
-
-This repository contains the code of the following Nuget packages:
-
-| Package | Provision |
-|----------|-----|
-| [BindOpen.Abstractions](https://www.nuget.org/packages/BindOpen.Abstractions) | Interfaces and enumerations |
-| [BindOpen.Data](https://www.nuget.org/packages/BindOpen.Data) | Core data model |
-| [BindOpen.Scoping](https://www.nuget.org/packages/BindOpen.Scoping) | Extension manager |
-| [BindOpen.Scoping.Extensions](https://www.nuget.org/packages/BindOpen.Scoping.Extensions) | Classes of extensions |
-| [BindOpen.Scoping.Script](https://www.nuget.org/packages/BindOpen.Scoping.Script) | Script interpreter |
-| [BindOpen.Dtos.Converters](https://www.nuget.org/packages/BindOpen.Dtos) | Serialization / Deserialization |
-| [BindOpen.Dtos](https://www.nuget.org/packages/BindOpen.Dtos.Dbs) | Data transfer classes |
-
-The atomicity of these packages allows you install only what you need respecting your solution's architecture.
-
-All of our NuGet packages are available from [our NuGet.org profile page](https://www.nuget.org/profiles/bindopen).
-
-
-## Other repos and Projects
-
-[BindOpen.Hosting](https://github.com/bindopen/BindOpen.Hosting) enables you to integrate a BindOpen agent within the .NET service builder.
-
-[BindOpen.Logging](https://github.com/bindopen/BindOpen.Logging) provides a simple and multidimensional logging system, perfect to monitor nested task executions.
-
-[BindOpen.Labs](https://github.com/bindopen/BindOpen.Labs) is a collection of projects based on BindOpen.
-
-
-A [full list of all the repos](https://github.com/bindopen?tab=repositories) is available as well.
-
-
-## Documentation and Further Learning
-
-### [BindOpen Docs](https://docs.bindopen.org/)
-
-The BindOpen Docs are the ideal place to start if you are new to BindOpen. They are categorized in 3 broader topics:
-
-* [Articles](https://docs.bindopen.org/articles) to learn how to use BindOpen;
-* [Notes](https://docs.bindopen.org/notes) to follow our releases;
-* [Api](https://docs.bindopen.org/api) to have an overview of BindOpen APIs.
-
-### [BindOpen Blog](https://www.bindopen.org/blog)
-
-The BindOpen Blog is where we announce new features, write engineering blog posts, demonstrate proof-of-concepts and features under development.
-
-
-## Feed back
-
-If you're having trouble with BindOpen, file a bug on the [BindOpen Issue Tracker](https://github.com/bindopen/BindOpen/issues). 
-
-## Donation
-
-You are welcome to support this project. All donations are optional but are greatly appreciated.
-
-[![Please donate](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/donate/?hosted_button_id=PHG3WSUFYSMH4)
-
+* **Consistent Interfaces**: Every domain concept is exposed through an `IBdo*` interface in `BindOpen.Abstractions`, enabling decoupling and unit testing.
+* **Fluent Builders**: Extension methods located in `*.Fluent` namespaces (`WithTitle`, `WithDetail`, `WithDataType`, `WithChild`, etc.) allow declarative construction of metadata graphs.
+* **Separation of Concerns**: Domain classes hold state and contracts, while construction, conversion (`ToDto`, `ToDb`, `ToPoco`), and execution logic are isolated in dedicated extension classes and static converters.

@@ -1,0 +1,30 @@
+﻿using System.Text.Json.Serialization;
+using System.Xml.Serialization;
+namespace BindOpen.Data;
+
+/// <summary>
+/// This class represents a result item.
+/// </summary>
+public class ResultItem : IResultItem
+{
+    /// <summary>
+    /// The key of this instance.
+    /// </summary>
+    [JsonPropertyName("key")]
+    [XmlElement("key")]
+    public string Key { get; set; }
+
+    /// <summary>
+    /// The status of this instance.
+    /// </summary>
+    [JsonPropertyName("status")]
+    [XmlElement("status")]
+    public ResourceStatus Status { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of the ResultItem class.
+    /// </summary>
+    public ResultItem()
+    {
+    }
+}

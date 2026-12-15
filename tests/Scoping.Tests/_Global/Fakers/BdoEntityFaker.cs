@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using Bogus;
 using System.Dynamic;
@@ -39,28 +40,27 @@ public static class BdoEntityFaker
     }
 
     /// <summary>
-    /// Creates a new BdoMetaObject initialized with entity data, including nested nodes.
+    /// Creates a new configuration.
     /// </summary>
     /// <param name="data">The dynamic data source. If null, fresh data is generated.</param>
     /// <returns>An IBdoMetaObject configured for a test entity.</returns>
-    public static IBdoMetaObject NewMetaObject(dynamic data = null)
+    public static IBdoConfiguration NewConfig(dynamic data = null)
     {
         data ??= NewData();
 
         // We define the meta-object as an Entity extension
-        var meta = BdoMetaSetExtensions.Add(
-BdoData.NewObject()
-            .WithDataType(BdoExtensionKinds.Entity, "scoping.tests$testEntity")
-, BdoData.NewScalar("boolValue", data.boolValue as bool?),
+        var meta = BdoData.NewConfig(
+                BdoData.NewScalar("boolValue", data.boolValue as bool?),
                 BdoData.NewScalar("enumValue", data.enumValue as AccessibilityLevels?),
                 BdoData.NewScalar("intValue", data.intValue as int?),
                 BdoData.NewScalar("stringValue", data.stringValue as string),
 
                 // Demonstration of a nested MetaSet for grouped properties
                 BdoData.NewSet("inputs",
-                    BdoData.NewScalar("bool1", data.boolValue as bool?),
-                    BdoData.NewScalar("int1", (int)data.intValue))
-            );
+                BdoData.NewScalar("bool1", data.boolValue as bool?),
+                BdoData.NewScalar("int1", (int)data.intValue))
+            )
+            .WithDataType(BdoExtensionKinds.Entity, "scoping.tests$testEntity");
 
         return meta;
     }

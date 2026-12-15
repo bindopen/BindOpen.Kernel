@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Helpers;
+using BindOpen.Data.Objects;
 using System.IO;
 
 namespace BindOpen.Logging.Dtos.Tests;

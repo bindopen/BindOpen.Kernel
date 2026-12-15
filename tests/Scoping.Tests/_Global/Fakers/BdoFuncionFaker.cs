@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Meta;
 using Bogus;
 using System.Dynamic;
 

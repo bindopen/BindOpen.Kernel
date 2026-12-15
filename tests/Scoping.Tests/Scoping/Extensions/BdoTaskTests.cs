@@ -36,7 +36,7 @@ public class BdoTaskTests
     public void CreateTaskTest_FromMetaSet()
     {
         // 1. Generate a meta-object containing task configuration
-        IBdoMetaObject meta = BdoTaskFaker.NewMetaObject(_testData);
+        IBdoMetaSet meta = BdoTaskFaker.NewConfiguration(_testData);
 
         // 2. Resolve the concrete task instance via the Scope
         var task = ScopingTestData.Scope.CreateTask<TaskFake>(meta);
@@ -52,10 +52,10 @@ public class BdoTaskTests
     [Test]
     public void CreateTaskTest_FromConfig()
     {
-        IBdoMetaObject meta = BdoTaskFaker.NewMetaObject(_testData);
+        IBdoConfiguration config = BdoTaskFaker.NewConfiguration(_testData);
 
         // Resolve using the non-generic CreateTask method
-        var task = ScopingTestData.Scope.CreateTask(meta) as TaskFake;
+        var task = ScopingTestData.Scope.CreateTask(config) as TaskFake;
 
         BdoTaskFaker.AssertFake(task, _testData);
     }
@@ -77,10 +77,10 @@ public class BdoTaskTests
         };
 
         // 2. Transform the POCO into a metadata object (ToMeta)
-        var config = task.ToMeta(ScopingTestData.Scope, "testConfig");
+        var meta = task.ToMeta(ScopingTestData.Scope, "testConfig");
 
         // 3. Re-instantiate the task from the generated metadata
-        task = ScopingTestData.Scope.CreateTask(config) as TaskFake;
+        task = ScopingTestData.Scope.CreateTask(meta) as TaskFake;
 
         BdoTaskFaker.AssertFake(task, _testData);
     }

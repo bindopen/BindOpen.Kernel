@@ -21,8 +21,12 @@
         </member>
         <member name="M:BindOpen.Logging.Events.BdoConditionalEvent.GetConditionValue(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
             <summary>
-            The item requirement level of this instance.
+            Evaluates the <see cref="P:BindOpen.Logging.Events.BdoConditionalEvent.Condition"/> of this instance and returns its resulting value.
             </summary>
+            <param name="scope">The scope used to evaluate the condition. May be <see langword="null"/>.</param>
+            <param name="varSet">The variable set to consider during the evaluation. May be <see langword="null"/>.</param>
+            <param name="log">The log to consider during the evaluation. May be <see langword="null"/>.</param>
+            <returns>The value of the evaluated condition; <see langword="true"/> when no condition is defined.</returns>
         </member>
         <member name="T:BindOpen.Logging.Events.BdoEvent">
             <summary>
@@ -48,17 +52,18 @@
         </member>
         <member name="M:BindOpen.Logging.Events.BdoEvent.Key">
             <summary>
-            
+            Gets the key identifying this instance.
             </summary>
+            <returns>The key of this instance.</returns>
         </member>
         <member name="P:BindOpen.Logging.Events.BdoEvent.Identifier">
             <summary>
-            
+            The identifier of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.BdoEvent.Name">
             <summary>
-            
+            The name of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.BdoEvent.Title">
@@ -119,7 +124,7 @@
         </member>
         <member name="M:BindOpen.Logging.Events.BdoLogEvent.#ctor">
             <summary>
-            Instantiates a new instance of the LogEvent class.
+            Instantiates a new instance of the <see cref="T:BindOpen.Logging.Events.BdoLogEvent"/> class.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.BdoLogEvent.ResultCode">
@@ -152,6 +157,13 @@
             Clones this instance.
             </summary>
             <returns>Returns a cloned instance.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Events.BdoLogEvent.Clone(BindOpen.Logging.IBdoCompleteLog)">
+            <summary>
+            Clones this instance.
+            </summary>
+            <param name="parent">The parent log to assign to the cloned instance. May be <see langword="null"/>.</param>
+            <returns>The cloned <see cref="T:BindOpen.Logging.Events.IBdoLogEvent"/> instance.</returns>
         </member>
         <member name="T:BindOpen.Logging.Events.IBdoConditionalEvent">
             <summary>
@@ -193,6 +205,7 @@
             <summary>
             Sets the criticality of the specified object.
             </summary>
+            <typeparam name="T">The type of the event.</typeparam>
             <param name="ev">The event to consider.</param>
             <param name="criticality">The criticality to consider.</param>
             <returns>Returns the specified object.</returns>
@@ -201,6 +214,7 @@
             <summary>
             Sets the date of the specified object.
             </summary>
+            <typeparam name="T">The type of the event.</typeparam>
             <param name="ev">The event to consider.</param>
             <param name="date">The date to consider.</param>
             <returns>Returns the specified object.</returns>
@@ -209,6 +223,7 @@
             <summary>
             Sets the kind of the specified object.
             </summary>
+            <typeparam name="T">The type of the event.</typeparam>
             <param name="ev">The event to consider.</param>
             <param name="kind">The kind to consider.</param>
             <returns>Returns the specified object.</returns>
@@ -217,6 +232,7 @@
             <summary>
             Sets the long description of the specified object.
             </summary>
+            <typeparam name="T">The type of the event.</typeparam>
             <param name="ev">The event to consider.</param>
             <param name="longDescription">The long description to consider.</param>
             <returns>Returns the specified object.</returns>
@@ -256,14 +272,16 @@
             <summary>
             Sets the log of the specified event.
             </summary>
+            <typeparam name="T">The type of the log event.</typeparam>
             <param name="ev">The event to consider.</param>
-            <param name="log">The log to consider</param>
+            <param name="log">The log to consider.</param>
             <returns>Returns the specified object.</returns>
         </member>
         <member name="M:BindOpen.Logging.Events.IBdoLogEventExtensions.WithParent``1(``0,BindOpen.Logging.IBdoCompleteLog)">
             <summary>
             Sets the parent of the specified event.
             </summary>
+            <typeparam name="T">The type of the log event.</typeparam>
             <param name="ev">The event to consider.</param>
             <param name="parent">The parent log to consider.</param>
             <returns>Returns the specified object.</returns>
@@ -272,6 +290,7 @@
             <summary>
             Sets the result code of the specified event.
             </summary>
+            <typeparam name="T">The type of the log event.</typeparam>
             <param name="ev">The event to consider.</param>
             <param name="resultCode">The result code to consider.</param>
             <returns>Returns the specified object.</returns>
@@ -280,6 +299,7 @@
             <summary>
             Sets the source of the specified object.
             </summary>
+            <typeparam name="T">The type of the log event.</typeparam>
             <param name="ev">The event to consider.</param>
             <param name="source">The source to consider.</param>
             <returns>Returns the specified object.</returns>
@@ -288,6 +308,7 @@
             <summary>
             Sets the stack traces of the specified event.
             </summary>
+            <typeparam name="T">The type of the log event.</typeparam>
             <param name="ev">The event to consider.</param>
             <param name="stackTraces">The stack traces to consider.</param>
             <returns>Returns the specified object.</returns>
@@ -296,10 +317,11 @@
             <summary>
             Gets the maximum event kind of the specified event.
             </summary>
+            <typeparam name="T">The type of the log event.</typeparam>
             <param name="ev">The event to consider.</param>
-            <param name="isRecursive">Indicate whether the search is recursive.</param>
-            <param name="kinds">The kinds to consider.</param>
-            <returns>True if this instance has the specified events. False otherwise.</returns>
+            <param name="isRecursive">Indicates whether the search is recursive.</param>
+            <param name="kinds">The kinds to consider. When empty, all kinds are considered.</param>
+            <returns>The maximum event kind found in the event's log, or the kind of the event itself.</returns>
         </member>
         <member name="T:BindOpen.Logging.Events.IBdoLogEventStackTrace">
             <summary>
@@ -338,60 +360,60 @@
         </member>
         <member name="M:BindOpen.Logging.BdoLogEventExtension.GetEvents(System.Collections.Generic.List{BindOpen.Logging.Events.IBdoLogEvent},BindOpen.Logging.BdoEventKinds[])">
             <summary>
-            Gets the specified events of this instance.
+            Gets the events of the specified kinds from the given list of log events.
             </summary>
-            <param name="logEvents">The log events to consider.</param>
-            <param name="kinds">The event kinds to consider.</param>
-            <returns>True if this instance has the specified events. False otherwise.</returns>
+            <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+            <param name="kinds">The event kinds to filter on. When empty, all events are returned.</param>
+            <returns>The filtered list of log events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogEventExtension.GetWarnings(System.Collections.Generic.List{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
-            Gets the warnings of this instance.
+            Gets the warnings of the specified log events.
             </summary>
-            <param name="logEvents">The log events to consider.</param>
-            <returns>True if this instance has the specified events. False otherwise.</returns>
+            <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+            <returns>The list of warning events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogEventExtension.GetErrors(System.Collections.Generic.List{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
-            Gets the errors of this instance.
+            Gets the errors of the specified log events.
             </summary>
-            <param name="logEvents">The log events to consider.</param>
-            <returns>True if this instance has the specified events. False otherwise.</returns>
+            <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+            <returns>The list of error events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogEventExtension.GetExceptions(System.Collections.Generic.List{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
-            Gets the exceptions of this instance.
+            Gets the exceptions of the specified log events.
             </summary>
-            <param name="logEvents">The log events to consider.</param>
-            <returns>True if this instance has the specified events. False otherwise.</returns>
+            <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+            <returns>The list of exception events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogEventExtension.GetMessages(System.Collections.Generic.List{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
-            Gets the messages of this instance.
+            Gets the messages of the specified log events.
             </summary>
-            <param name="logEvents">The log events to consider.</param>
-            <returns>True if this instance has the specified events. False otherwise.</returns>
+            <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+            <returns>The list of message events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogEventExtension.GetErrorOrExceptions(System.Collections.Generic.List{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
-            Gets the errors or exceptions of this instance.
+            Gets the errors or exceptions of the specified log events.
             </summary>
-            <param name="logEvents">The log events to consider.</param>
-            <returns>True if this instance has the specified events. False otherwise.</returns>
+            <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+            <returns>The list of error and exception events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogEventExtension.GetErrorOrExceptionOrWarnings(System.Collections.Generic.List{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
-            Gets the warnings, errors or exceptions of this instance.
+            Gets the warnings, errors or exceptions of the specified log events.
             </summary>
-            <param name="logEvents">The log events to consider.</param>
-            <returns>True if this instance has the specified events. False otherwise.</returns>
+            <param name="logEvents">The log events to consider. May be <see langword="null"/>.</param>
+            <returns>The list of warning, error and exception events; an empty list if <paramref name="logEvents"/> is <see langword="null"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogEventExtension.GetStatus(System.Collections.Generic.List{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
-            Executes this instance.
+            Determines the <see cref="T:BindOpen.Logging.ProcessExecutionStatus"/> from the specified log events.
             </summary>
-            <param name="events">The events to consider.</param>
-            <returns>Returns the output value of the execution.</returns>
+            <param name="events">The log events to consider. May be <see langword="null"/>.</param>
+            <returns>The resulting <see cref="T:BindOpen.Logging.ProcessExecutionStatus"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogEventExtension.Has(System.Collections.Generic.List{BindOpen.Logging.Events.IBdoLogEvent},BindOpen.Logging.BdoEventKinds[])">
             <summary>
@@ -445,125 +467,351 @@
         </member>
         <member name="M:BindOpen.Logging.BdoLogEventExtension.ToString``1(BindOpen.Logging.Events.IBdoLogEvent)">
             <summary>
-            Converts the specified event to string.
+            Converts the specified event to a string using the specified formatter.
             </summary>
+            <typeparam name="T">The type of the logger formatter to use.</typeparam>
             <param name="ev">The event to consider.</param>
-            <returns>The string corresponding to the specified event using the specified formater.</returns>
+            <returns>The string representation of the specified event, formatted by <typeparamref name="T"/>.</returns>
         </member>
         <member name="T:BindOpen.Logging.BdoProcessExecution">
             <summary>
-            This class represents a job.
+            Represents the execution tracking information for a BindOpen process.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.BdoProcessExecution.CustomStatus">
+            <summary>
+            Gets or sets a custom string representing the business-logic status of the process.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.BdoProcessExecution.Duration">
+            <summary>
+            Gets the total UTC duration of the execution.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.BdoProcessExecution.EndDate">
+            <summary>
+            Gets or sets the UTC date and time when the process finished.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.BdoProcessExecution.Location">
+            <summary>
+            Gets or sets the machine name or environment URI where the process is executing.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.BdoProcessExecution.ProgressIndex">
+            <summary>
+            Gets or sets the current progress value (e.g., number of items processed).
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.BdoProcessExecution.ProgressMax">
+            <summary>
+            Gets or sets the maximum progress value (e.g., total items to process).
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.BdoProcessExecution.RestartDate">
+            <summary>
+            Gets or sets the UTC date and time when the process was last restarted.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.BdoProcessExecution.ResultLevel">
+            <summary>
+            Gets or sets a numerical representation of the result quality.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.BdoProcessExecution.StartDate">
+            <summary>
+            Gets or sets the UTC date and time when the process began.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.BdoProcessExecution.State">
+            <summary>
+            Gets or sets the high-level state of the execution.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.BdoProcessExecution.Status">
+            <summary>
+            Gets or sets the detailed status of the execution.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.BdoProcessExecution.Detail">
+            <summary>
+            Gets or sets the metadata details associated with this execution.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.BdoProcessExecution.#ctor">
             <summary>
-            Instantiates a new instance of the BdoProcessExecution class.
+            Initializes a new instance of the <see cref="T:BindOpen.Logging.BdoProcessExecution"/> class.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.BdoProcessExecution.Key">
+            <summary>
+            Returns the unique key of this execution instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.BdoProcessExecution.Identifier">
             <summary>
-            
+            Gets or sets the unique identifier of this execution.
             </summary>
+        </member>
+        <member name="M:BindOpen.Logging.BdoProcessExecution.Clone">
+            <summary>
+            Creates a deep copy of this execution instance.
+            </summary>
+            <returns>A cloned <see cref="T:BindOpen.Logging.BdoProcessExecution"/> instance.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.BdoProcessExecution.Dispose(System.Boolean)">
+            <summary>
+            Releases the managed resources used by this instance.
+            </summary>
+            <param name="isDisposing"><see langword="true"/> when called from <see cref="M:System.IDisposable.Dispose"/>.</param>
+        </member>
+        <member name="T:BindOpen.Logging.Loggers.BdoConsoleLogger`1">
+            <summary>
+            This class represents a console logger that uses the specified formater.
+            </summary>
+            <typeparam name="T">The type of the logger formater.</typeparam>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger`1.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:BindOpen.Logging.Loggers.BdoConsoleLogger`1"/> class.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger`1.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Logs the specified log item.
+            </summary>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger`1.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates the execution of the specified log item.
+            </summary>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger`1.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates the detail of the specified log item.
+            </summary>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger`1.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Logs the specified log event.
+            </summary>
+            <param name="item">The event to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger`1.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates the detail of the specified log event.
+            </summary>
+            <param name="item">The event to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
         </member>
         <member name="T:BindOpen.Logging.Loggers.BdoConsoleLogger">
             <summary>
-            This class represents a logger.
+            This class represents a console logger that uses the default formater.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger.#ctor">
             <summary>
-            Initializes a new instance of the BdoLogger class.
+            Initializes a new instance of the <see cref="T:BindOpen.Logging.Loggers.BdoConsoleLogger"/> class.
             </summary>
+        </member>
+        <member name="T:BindOpen.Logging.Loggers.BdoTraceLogger`1">
+            <summary>
+            This class represents a trace logger that uses the specified formater.
+            </summary>
+            <typeparam name="T">The type of the logger formater.</typeparam>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger`1.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:BindOpen.Logging.Loggers.BdoTraceLogger`1"/> class.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger`1.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Logs the specified log item.
+            </summary>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger`1.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates the execution of the specified log item.
+            </summary>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger`1.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates the detail of the specified log item.
+            </summary>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger`1.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Logs the specified log event.
+            </summary>
+            <param name="item">The event to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger`1.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates the detail of the specified log event.
+            </summary>
+            <param name="item">The event to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
         </member>
         <member name="T:BindOpen.Logging.Loggers.BdoTraceLogger">
             <summary>
-            This class represents a logger.
+            This class represents a trace logger that uses the default formater.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger.#ctor">
             <summary>
+            Initializes a new instance of the <see cref="T:BindOpen.Logging.Loggers.BdoTraceLogger"/> class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Logging.Loggers.BdoExternalLogger`1">
+            <summary>
+            This class represents an external logger that wraps a native logger.
+            </summary>
+            <typeparam name="T">The type of the logger formater.</typeparam>
+        </member>
+        <member name="P:BindOpen.Logging.Loggers.BdoExternalLogger`1.ExternalLogger">
+            <summary>
+            The native logger.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:BindOpen.Logging.Loggers.BdoExternalLogger`1"/> class.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.SetExternal(Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            Sets the native logger.
+            </summary>
+            <param name="nativeLogger">The native logger to consider.</param>
+            <returns>The logger with the native logger set.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Logs the specified log item using the native logger.
+            </summary>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates the execution of the specified log item using the native logger.
+            </summary>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates the detail of the specified log item using the native logger.
+            </summary>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Logs the specified log event using the native logger.
+            </summary>
+            <param name="ev">The event to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
+            <summary>
+            Updates the detail of the specified log event using the native logger.
+            </summary>
+            <param name="ev">The event to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
+        </member>
+        <member name="T:BindOpen.Logging.Loggers.BdoLogger`1">
+            <summary>
+            This class represents a generic logger that uses the specified formater.
+            </summary>
+            <typeparam name="T">The type of the logger formater.</typeparam>
+        </member>
+        <member name="P:BindOpen.Logging.Loggers.BdoLogger`1.Formater">
+            <summary>
             Initializes a new instance of the BdoLogger class.
             </summary>
         </member>
-        <member name="T:BindOpen.Logging.Loggers.TBdoConsoleLogger`1">
+        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.#ctor">
             <summary>
-            This class represents a logger.
+            Initializes a new instance of the <see cref="T:BindOpen.Logging.Loggers.BdoLogger`1"/> class.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoConsoleLogger`1.#ctor">
+        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.NewRootLog(System.String)">
             <summary>
-            Initializes a new instance of the BdoLogger class.
+            Creates a new root log.
             </summary>
+            <param name="id">The identifier of the root log. May be <see langword="null"/>.</param>
+            <returns>The new root log.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoConsoleLogger`1.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
             <summary>
-            
+            Logs the specified log item.
             </summary>
-            <typeparam name="ev"></typeparam>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoConsoleLogger`1.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
             <summary>
-            
+            Updates the execution of the specified log item.
             </summary>
-            <typeparam name="ev"></typeparam>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoConsoleLogger`1.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
             <summary>
-            
+            Updates the detail of the specified log item.
             </summary>
-            <typeparam name="ev"></typeparam>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoConsoleLogger`1.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
             <summary>
-            
+            Logs the specified log event.
             </summary>
-            <typeparam name="ev"></typeparam>
+            <param name="ev">The event to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoConsoleLogger`1.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
             <summary>
-            
+            Updates the detail of the specified log event.
             </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.TBdoTraceLogger`1">
-            <summary>
-            This class represents a logger.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoTraceLogger`1.#ctor">
-            <summary>
-            Initializes a new instance of the BdoLogger class.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoTraceLogger`1.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoTraceLogger`1.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoTraceLogger`1.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoTraceLogger`1.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoTraceLogger`1.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
+            <param name="ev">The event to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
         </member>
         <member name="T:BindOpen.Logging.Loggers.BdoSnapLoggerFormater">
             <summary>
@@ -577,11 +825,37 @@
             <param name="log">The log to consider.</param>
             <returns>Returns the string that converts the specified log.</returns>
         </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.FormatExecution(BindOpen.Logging.IBdoLog,System.String)">
+            <summary>
+            Converts the execution of the log to the string.
+            </summary>
+            <param name="log">The log to consider.</param>
+            <param name="indent">The indentation to apply. May be empty.</param>
+            <returns>Returns the string that converts the execution of the specified log.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.FormatDetail(BindOpen.Logging.IBdoLog,System.String)">
+            <summary>
+            Converts the detail of the log to the string.
+            </summary>
+            <param name="log">The log to consider.</param>
+            <param name="indent">The indentation to apply. May be empty.</param>
+            <returns>Returns the string that converts the detail of the specified log.</returns>
+        </member>
         <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.Format(BindOpen.Logging.Events.IBdoLogEvent,System.String)">
             <summary>
-            
+            Converts the log event to the string.
             </summary>
-            <typeparam name="ev"></typeparam>
+            <param name="ev">The event to consider.</param>
+            <param name="indent">The indentation to apply. May be empty.</param>
+            <returns>Returns the string that converts the specified log event.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.FormatDetail(BindOpen.Logging.Events.IBdoLogEvent,System.String)">
+            <summary>
+            Converts the detail of the log event to the string.
+            </summary>
+            <param name="ev">The event to consider.</param>
+            <param name="indent">The indentation to apply. May be empty.</param>
+            <returns>Returns the string that converts the detail of the specified log event.</returns>
         </member>
         <member name="T:BindOpen.Logging.Loggers.IBdoLoggerFormater">
             <summary>
@@ -595,6 +869,22 @@
             <param name="log">The log to consider.</param>
             <returns>Returns the string that converts the specified log.</returns>
         </member>
+        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.FormatExecution(BindOpen.Logging.IBdoLog,System.String)">
+            <summary>
+            Converts the execution of the log to the string.
+            </summary>
+            <param name="log">The log to consider.</param>
+            <param name="indent">The indentation to apply. May be empty.</param>
+            <returns>Returns the string that converts the execution of the specified log.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.FormatDetail(BindOpen.Logging.IBdoLog,System.String)">
+            <summary>
+            Converts the detail of the log to the string.
+            </summary>
+            <param name="log">The log to consider.</param>
+            <param name="indent">The indentation to apply. May be empty.</param>
+            <returns>Returns the string that converts the detail of the specified log.</returns>
+        </member>
         <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.Format(BindOpen.Logging.Events.IBdoLogEvent,System.String)">
             <summary>
             Converts the log event to the string.
@@ -602,102 +892,37 @@
             <param name="ev">The event to consider.</param>
             <returns>Returns the string that converts the specified log event.</returns>
         </member>
-        <member name="T:BindOpen.Logging.Loggers.TBdoExternalLogger`1">
+        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.FormatDetail(BindOpen.Logging.Events.IBdoLogEvent,System.String)">
             <summary>
-            This class represents a logger.
+            Converts the detail of the log event to the string.
             </summary>
+            <param name="ev">The event to consider.</param>
+            <param name="indent">The indentation to apply. May be empty.</param>
+            <returns>Returns the string that converts the detail of the specified log event.</returns>
         </member>
-        <member name="P:BindOpen.Logging.Loggers.TBdoExternalLogger`1.ExternalLogger">
+        <member name="T:BindOpen.Logging.Loggers.IBdoExternalLogger`1">
             <summary>
-            The native logger.
+            This interface defines an external logger that wraps a native logger.
             </summary>
+            <typeparam name="T">The type of the logger formater.</typeparam>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoExternalLogger`1.#ctor">
-            <summary>
-            Initializes a new instance of the BdoLogger class.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoExternalLogger`1.SetExternal(Microsoft.Extensions.Logging.ILogger)">
+        <member name="M:BindOpen.Logging.Loggers.IBdoExternalLogger`1.SetExternal(Microsoft.Extensions.Logging.ILogger)">
             <summary>
             Sets the native logger.
             </summary>
             <param name="nativeLogger">The native logger to consider.</param>
-            <returns>True if this instance has the specified events. False otherwise.</returns>
+            <returns>The logger with the native logger set.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoExternalLogger`1.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
+        <member name="T:BindOpen.Logging.Loggers.IBdoLogger`1">
             <summary>
-            
+            This interface defines a generic logger that uses the specified formater.
             </summary>
-            <typeparam name="ev"></typeparam>
+            <typeparam name="T">The type of the logger formater.</typeparam>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoExternalLogger`1.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoExternalLogger`1.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoExternalLogger`1.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoExternalLogger`1.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.TBdoLogger`1">
-            <summary>
-            This class represents a logger.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Loggers.TBdoLogger`1.Formater">
+        <member name="P:BindOpen.Logging.Loggers.IBdoLogger`1.Formater">
             <summary>
             Initializes a new instance of the BdoLogger class.
             </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoLogger`1.#ctor">
-            <summary>
-            Initializes a new instance of the BdoLogger class.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoLogger`1.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoLogger`1.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoLogger`1.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoLogger`1.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.TBdoLogger`1.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            
-            </summary>
-            <typeparam name="ev"></typeparam>
         </member>
         <member name="T:BindOpen.Logging.Loggers.IBdoLogger">
             <summary>
@@ -713,38 +938,48 @@
             <summary>
             Creates a new root log.
             </summary>
-            <param name="id"></param>
-            <returns></returns>
+            <param name="id">The identifier of the root log. May be <see langword="null"/>.</param>
+            <returns>The new root log.</returns>
         </member>
         <member name="M:BindOpen.Logging.Loggers.IBdoLogger.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
             <summary>
-            
+            Logs the specified log item.
             </summary>
-            <typeparam name="ev"></typeparam>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
         </member>
         <member name="M:BindOpen.Logging.Loggers.IBdoLogger.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
             <summary>
-            
+            Updates the execution of the specified log item.
             </summary>
-            <typeparam name="ev"></typeparam>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
         </member>
         <member name="M:BindOpen.Logging.Loggers.IBdoLogger.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
             <summary>
-            
+            Updates the detail of the specified log item.
             </summary>
-            <typeparam name="ev"></typeparam>
+            <param name="item">The log to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
         </member>
         <member name="M:BindOpen.Logging.Loggers.IBdoLogger.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
             <summary>
-            
+            Logs the specified log event.
             </summary>
-            <typeparam name="ev"></typeparam>
+            <param name="ev">The event to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
         </member>
         <member name="M:BindOpen.Logging.Loggers.IBdoLogger.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
             <summary>
-            
+            Updates the detail of the specified log event.
             </summary>
-            <typeparam name="ev"></typeparam>
+            <param name="ev">The event to consider.</param>
+            <param name="log">The log to consider. May be <see langword="null"/>.</param>
+            <returns>A result item indicating the status of the operation.</returns>
         </member>
         <member name="T:BindOpen.Logging.Loggers.IBdoLoggerTracked">
             <summary>
@@ -758,35 +993,17 @@
         </member>
         <member name="T:BindOpen.Logging.Loggers.IBdoLoggerTrackedExtensions">
             <summary>
-            
+            This class represents an extension of the <see cref="T:BindOpen.Logging.Loggers.IBdoLoggerTracked"/> interface.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Loggers.IBdoLoggerTrackedExtensions.WithLoggers``1(``0,BindOpen.Logging.Loggers.IBdoLogger[])">
             <summary>
-            
+            Sets the loggers of the specified tracked object.
             </summary>
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.ITBdoExternalLogger`1">
-            <summary>
-            
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.ITBdoExternalLogger`1.SetExternal(Microsoft.Extensions.Logging.ILogger)">
-            <summary>
-            Sets the native logger.
-            </summary>
-            <param name="nativeLogger">The native logger to consider.</param>
-            <returns>True if this instance has the specified events. False otherwise.</returns>
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.ITBdoLogger`1">
-            <summary>
-            
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Loggers.ITBdoLogger`1.Formater">
-            <summary>
-            Initializes a new instance of the BdoLogger class.
-            </summary>
+            <typeparam name="T">The type of the tracked object.</typeparam>
+            <param name="tracked">The tracked object to consider.</param>
+            <param name="loggers">The loggers to set.</param>
+            <returns>The tracked object.</returns>
         </member>
         <member name="T:BindOpen.Logging.BdoLog">
             <summary>
@@ -938,90 +1155,6 @@
             <summary>
             
             </summary>
-        </member>
-        <member name="T:BindOpen.Logging.ProcessExecution">
-            <summary>
-            This class represents the process execution.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.Identifier">
-            <summary>
-            Identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.Detail">
-            <summary>
-            Detail of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.Location">
-            <summary>
-            Location of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.ProgressIndex">
-            <summary>
-            Progression index of this instance. By default it is set to 0.
-            </summary>
-            <seealso cref="P:BindOpen.Logging.ProcessExecution.ProgressMax"/>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.ProgressMax">
-            <summary>
-            Maximum progression of this instance. By default, it is set to 100.
-            </summary>
-            <seealso cref="P:BindOpen.Logging.ProcessExecution.ProgressIndex"/>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.Status">
-            <summary>
-            Status of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.State">
-            <summary>
-            State of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.CustomStatus">
-            <summary>
-            Custom status of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.StartDate">
-            <summary>
-            Start date of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.RestartDate">
-            <summary>
-            Re-start date of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.EndDate">
-            <summary>
-            End date of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.Duration">
-            <summary>
-            End date of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.ProcessExecution.ResultLevel">
-            <summary>
-            Result level of this instance. Over a certain value the result can be considered 
-            as satisfying.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.ProcessExecution.#ctor">
-            <summary>
-            Instantiates a new instance of the ProcessExecution class.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.ProcessExecution.Dispose(System.Boolean)">
-            <summary>
-            Disposes this instance. 
-            </summary>
-            <param name="isDisposing">Indicates whether this instance is disposing</param>
         </member>
         <member name="T:BindOpen.Logging.IBdoCompleteLog">
             <summary>
@@ -1246,6 +1379,90 @@
             </summary>
             <param name="isRecursive">Indicates whether the search must be recursive.</param>
             <returns>True if this instance has the specified events. False otherwise.</returns>
+        </member>
+        <member name="T:BindOpen.Logging.ProcessExecution">
+            <summary>
+            This class represents the process execution.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.Identifier">
+            <summary>
+            Identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.Detail">
+            <summary>
+            Detail of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.Location">
+            <summary>
+            Location of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.ProgressIndex">
+            <summary>
+            Progression index of this instance. By default it is set to 0.
+            </summary>
+            <seealso cref="P:BindOpen.Logging.ProcessExecution.ProgressMax"/>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.ProgressMax">
+            <summary>
+            Maximum progression of this instance. By default, it is set to 100.
+            </summary>
+            <seealso cref="P:BindOpen.Logging.ProcessExecution.ProgressIndex"/>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.Status">
+            <summary>
+            Status of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.State">
+            <summary>
+            State of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.CustomStatus">
+            <summary>
+            Custom status of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.StartDate">
+            <summary>
+            Start date of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.RestartDate">
+            <summary>
+            Re-start date of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.EndDate">
+            <summary>
+            End date of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.Duration">
+            <summary>
+            End date of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.ProcessExecution.ResultLevel">
+            <summary>
+            Result level of this instance. Over a certain value the result can be considered 
+            as satisfying.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.ProcessExecution.#ctor">
+            <summary>
+            Instantiates a new instance of the ProcessExecution class.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.ProcessExecution.Dispose(System.Boolean)">
+            <summary>
+            Disposes this instance. 
+            </summary>
+            <param name="isDisposing">Indicates whether this instance is disposing</param>
         </member>
         <member name="T:BindOpen.Logging.BdoLogging">
             <summary>

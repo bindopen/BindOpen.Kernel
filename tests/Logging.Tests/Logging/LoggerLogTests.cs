@@ -1,4 +1,5 @@
-﻿using BindOpen.Logging.Tests;
+﻿using BindOpen.Logging.Fluent;
+using BindOpen.Logging.Tests;
 using NUnit.Framework;
 
 namespace BindOpen.Logging.Loggers;

@@ -1,97 +1,62 @@
-﻿using BindOpen.Data.Helpers;
-using BindOpen.Data.Objects;
-using System;
+﻿using System;
 
-namespace BindOpen.Data
+namespace BindOpen.Data.Objects;
+
+/// <summary>
+/// This class represents a data item.
+/// </summary>
+/// <remarks>The data item has only an ID, a creation and a last-modification dates.</remarks>
+public abstract class BdoObject : IBdoObject, IClonable
 {
     /// <summary>
-    /// This class represents a data item.
+    /// Instantiates a new instance of the DataItem class.
     /// </summary>
-    /// <remarks>The data item has only an ID, a creation and a last-modification dates.</remarks>
-    public abstract class BdoObject : IBdoObject, IClonable
+    protected BdoObject()
     {
-        // ------------------------------------------
-        // CONSTRUCTORS
-        // ------------------------------------------
+    }
 
-        #region Constructors
+    /// <summary>
+    /// Clones this instance.
+    /// </summary>
+    /// <param name="areas">The areas to consider.</param>
+    /// <returns>Returns a cloned instance.</returns>
+    public virtual object Clone()
+    {
+        return MemberwiseClone();
+    }
 
-        /// <summary>
-        /// Instantiates a new instance of the DataItem class.
-        /// </summary>
-        protected BdoObject()
+    /// <summary>
+    /// Clones this instance.
+    /// </summary>
+    /// <param name="areas">The areas to consider.</param>
+    /// <returns>Returns a cloned instance.</returns>
+    public T Clone<T>()
+    {
+        return Clone().As<T>();
+    }
+
+    /// <summary>
+    /// Disposes this instance.
+    /// </summary>
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    private bool _isDisposed = false;
+
+    /// <summary>
+    /// Disposes specifying whether this instance is disposing.
+    /// </summary>
+    /// <param name="isDisposing">Indicates whether this instance is disposing</param>
+    protected virtual void Dispose(bool isDisposing)
+    {
+        if (_isDisposed)
         {
+            return;
         }
 
-        /// <summary>
-        /// Disposes this instance.
-        /// </summary>
-        ~BdoObject()
-        {
-            Dispose(false);
-        }
-
-        #endregion
-
-        // --------------------------------------------------
-        // IClonable Implementation
-        // --------------------------------------------------
-
-        #region IClonable
-
-        /// <summary>
-        /// Clones this instance.
-        /// </summary>
-        /// <param name="areas">The areas to consider.</param>
-        /// <returns>Returns a cloned instance.</returns>
-        public virtual object Clone()
-        {
-            return MemberwiseClone();
-        }
-
-        /// <summary>
-        /// Clones this instance.
-        /// </summary>
-        /// <param name="areas">The areas to consider.</param>
-        /// <returns>Returns a cloned instance.</returns>
-        public T Clone<T>()
-        {
-            return Clone().As<T>();
-        }
-
-        #endregion
-
-        // --------------------------------------------------
-        // IDisposable Implementation
-        // --------------------------------------------------
-
-        #region IDisposable Implementation
-
-        /// <summary>
-        /// Disposes this instance.
-        /// </summary>
-        public void Dispose()
-        {
-            Dispose(true);
-            GC.SuppressFinalize(this);
-        }
-
-        private bool _isDisposed = false;
-
-        /// <summary>
-        /// Disposes specifying whether this instance is disposing.
-        /// </summary>
-        /// <param name="isDisposing">Indicates whether this instance is disposing</param>
-        protected virtual void Dispose(bool isDisposing)
-        {
-            if (_isDisposed)
-            {
-                return;
-            }
-
-            _isDisposed = true;
-        }
-
-        #endregion
+        _isDisposed = true;
     }
 }

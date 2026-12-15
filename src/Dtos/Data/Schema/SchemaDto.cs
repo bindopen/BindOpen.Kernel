@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data.Assemblies;
 using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
+using BindOpen.Data.Objects;
 using BindOpen.Scoping.Script;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,8 +14,8 @@ namespace BindOpen.Data.Schema;
 /// <summary>
 /// This class represents a data element schema.
 /// </summary>
-[XmlType("Schema", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "schema", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("Schema", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "schema", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class SchemaDto : IBdoDto, IIdentified
 {
     // --------------------------------------------------

@@ -1,6 +1,6 @@
-﻿using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Fluent;
 using BindOpen.Data.Objects;
-using BindOpen.Scoping;
+using BindOpen.Scoping.Tasks;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,120 +8,114 @@ using System.Linq;
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// This class represents an application 
+/// Provides extension methods for configuring task properties, inputs, and outputs on <see cref="IBdoMetaSet"/>.
 /// </summary>
 public static class BdoTaskExtensions_Configuration
 {
-    // Get
+    // Get ---------------------------------------------
 
     /// <summary>
     /// Gets the properties from the specified set.
     /// </summary>
-    /// <param name="set">The set to consider.</param>
-    /// <returns>Returns the properties from the set.</returns>
-    public static ITBdoSet<IBdoMetaData> Properties(this IBdoMetaSet set)
-        => BdoData.NewSet(set?.Where(q => q.IsProperty())?.ToArray());
+    /// <param name="set">The metadata set to read properties from.</param>
+    /// <returns>A new set containing only the property entries of the specified set, or an empty set when it is <see langword="null"/>.</returns>
+    public static IBdoSet<IBdoMetaData> Properties(this IBdoMetaSet set)
+        => BdoData.NewSet(set?.Where(static q => q.IsProperty()).ToArray());
 
     /// <summary>
     /// Gets the inputs from the specified set.
     /// </summary>
-    /// <param name="set">The set to consider.</param>
-    /// <returns>Returns the inputs from the set.</returns>
-    public static ITBdoSet<IBdoMetaData> Inputs(this IBdoMetaSet set)
-        => BdoData.NewSet(set?.Where(q => q.IsInput())?.ToArray());
+    /// <param name="set">The metadata set to read inputs from.</param>
+    /// <returns>A new set containing only the input entries of the specified set, or an empty set when it is <see langword="null"/>.</returns>
+    public static IBdoSet<IBdoMetaData> Inputs(this IBdoMetaSet set)
+        => BdoData.NewSet(set?.Where(static q => q.IsInput()).ToArray());
 
     /// <summary>
     /// Gets the outputs from the specified set.
     /// </summary>
-    /// <param name="set">The set to consider.</param>
-    /// <returns>Returns the outputs from the set.</returns>
-    public static ITBdoSet<IBdoMetaData> Outputs(this IBdoMetaSet set)
-        => BdoData.NewSet(set?.Where(q => q.IsOutput())?.ToArray());
+    /// <param name="set">The metadata set to read outputs from.</param>
+    /// <returns>A new set containing only the output entries of the specified set, or an empty set when it is <see langword="null"/>.</returns>
+    public static IBdoSet<IBdoMetaData> Outputs(this IBdoMetaSet set)
+        => BdoData.NewSet(set?.Where(static q => q.IsOutput()).ToArray());
 
-    // Is
+    // Is ----------------------------------------------
 
     /// <summary>
     /// Determines whether the specified metadata is a property.
     /// </summary>
-    /// <param name="meta">The metadata to consider.</param>
-    /// <returns>Returns <c>true</c> if the metadata is a property; otherwise <c>false</c>.</returns>
+    /// <param name="meta">The metadata entry to inspect.</param>
+    /// <returns><see langword="true"/> when the entry is a property; otherwise <see langword="false"/>.</returns>
     public static bool IsProperty(this IBdoMetaData meta)
-        => meta.OfGroup(null);
+        => meta != null && meta.OfGroup(null);
 
     /// <summary>
     /// Determines whether the specified metadata is an input.
     /// </summary>
-    /// <param name="meta">The metadata to consider.</param>
-    /// <returns>Returns <c>true</c> if the metadata is an input; otherwise <c>false</c>.</returns>
+    /// <param name="meta">The metadata entry to inspect.</param>
+    /// <returns><see langword="true"/> when the entry is an input; otherwise <see langword="false"/>.</returns>
     public static bool IsInput(this IBdoMetaData meta)
-        => meta.OfGroup(IBdoTaskExtensions.__Token_Input);
+        => meta != null && meta.OfGroup(IBdoTaskExtensions.__Token_Input);
 
     /// <summary>
     /// Determines whether the specified metadata is an output.
     /// </summary>
-    /// <param name="meta">The metadata to consider.</param>
-    /// <returns>Returns <c>true</c> if the metadata is an output; otherwise <c>false</c>.</returns>
+    /// <param name="meta">The metadata entry to inspect.</param>
+    /// <returns><see langword="true"/> when the entry is an output; otherwise <see langword="false"/>.</returns>
     public static bool IsOutput(this IBdoMetaData meta)
-        => meta.OfGroup(IBdoTaskExtensions.__Token_Output);
+        => meta != null && meta.OfGroup(IBdoTaskExtensions.__Token_Output);
 
-    // As
+    // As ----------------------------------------------
 
     /// <summary>
     /// Sets the specified metadata as a property.
     /// </summary>
-    /// <param name="meta">The metadata to consider.</param>
-    /// <returns>Returns the metadata set as a property.</returns>
-    public static IBdoMetaData AsProperty(
-        this IBdoMetaData meta)
+    /// <param name="meta">The metadata entry to mark as a property.</param>
+    /// <returns>The same entry, now marked as a property.</returns>
+    public static IBdoMetaData AsProperty(this IBdoMetaData meta)
     {
         meta?.WithGroupId(null);
-
         return meta;
     }
 
     /// <summary>
     /// Sets the specified metadata as an input.
     /// </summary>
-    /// <param name="meta">The metadata to consider.</param>
-    /// <returns>Returns the metadata set as an input.</returns>
-    public static IBdoMetaData AsInput(
-        this IBdoMetaData meta)
+    /// <param name="meta">The metadata entry to mark as an input.</param>
+    /// <returns>The same entry, now marked as an input.</returns>
+    public static IBdoMetaData AsInput(this IBdoMetaData meta)
     {
         meta?.WithGroupId(IBdoTaskExtensions.__Token_Input);
-
         return meta;
     }
 
     /// <summary>
     /// Sets the specified metadata as an output.
     /// </summary>
-    /// <param name="meta">The metadata to consider.</param>
-    /// <returns>Returns the metadata set as an output.</returns>
-    public static IBdoMetaData AsOutput(
-        this IBdoMetaData meta)
+    /// <param name="meta">The metadata entry to mark as an output.</param>
+    /// <returns>The same entry, now marked as an output.</returns>
+    public static IBdoMetaData AsOutput(this IBdoMetaData meta)
     {
         meta?.WithGroupId(IBdoTaskExtensions.__Token_Output);
-
         return meta;
     }
 
-    // Properties
+    // Properties --------------------------------------
 
     /// <summary>
     /// Replaces the properties of the specified object with the specified properties.
     /// </summary>
-    /// <typeparam name="T">The type of the object to consider.</typeparam>
-    /// <param name="obj">The object to consider.</param>
-    /// <param name="props">The properties to set.</param>
-    /// <returns>Returns the object with the properties replaced.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="props">The property entries to apply.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T WithProperties<T>(
         this T obj,
         params IBdoMetaData[] props)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         if (obj != null)
         {
-            obj.Remove(q => q.OfGroup(null));
+            obj.Remove(static q => q.OfGroup(null));
             obj.AddProperties(props);
         }
 
@@ -129,65 +123,62 @@ public static class BdoTaskExtensions_Configuration
     }
 
     /// <summary>
-    /// Adds a new value to this instance.
+    /// Replaces the properties of the specified object with the specified key-value pairs.
     /// </summary>
-    /// <param name="pairs">The value to add.</param>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to apply as properties.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T WithProperties<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.WithProperties(pairs?.Select(q => BdoData.NewMeta(q.Key, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.WithProperties(ToMetaArray(pairs));
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Replaces the properties of the specified object with the specified name-value pairs.
     /// </summary>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to apply as properties.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T WithProperties<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.WithProperties(pairs?.Select(q => BdoData.NewMeta(q.Name, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.WithProperties(ToMetaArray(pairs));
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Replaces the properties of the specified object with the specified typed name-value pairs.
     /// </summary>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to apply as properties.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T WithProperties<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.WithProperties(pairs?.Select(q => BdoData.NewMeta(q.Name, q.ValueType, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.WithProperties(ToMetaArray(pairs));
 
     /// <summary>
     /// Adds the specified properties to the specified object.
     /// </summary>
-    /// <typeparam name="T">The type of the object to consider.</typeparam>
-    /// <param name="obj">The object to consider.</param>
-    /// <param name="props">The properties to add.</param>
-    /// <returns>Returns the object with the properties added.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="props">The property entries to add.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T AddProperties<T>(
         this T obj,
         params IBdoMetaData[] props)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
-        if (obj != null)
+        if (obj != null && props is { Length: > 0 })
         {
-
-            Array.ForEach(props, q => { q.AsProperty(); });
+            for (int i = 0; i < props.Length; i++)
+            {
+                props[i]?.AsProperty();
+            }
             obj.AddItems(props);
         }
 
@@ -195,66 +186,61 @@ public static class BdoTaskExtensions_Configuration
     }
 
     /// <summary>
-    /// Adds a new value to this instance.
+    /// Adds the specified key-value pairs as properties to this instance.
     /// </summary>
-    /// <param name="pairs">The value to add.</param>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to add as properties.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T AddProperties<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.AddProperties(pairs?.Select(q => BdoData.NewMeta(q.Key, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.AddProperties(ToMetaArray(pairs));
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Adds the specified name-value pairs as properties to this instance.
     /// </summary>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to add as properties.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T AddProperties<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.AddProperties(pairs?.Select(q => BdoData.NewMeta(q.Name, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.AddProperties(ToMetaArray(pairs));
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Adds the specified typed name-value pairs as properties to this instance.
     /// </summary>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to add as properties.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T AddProperties<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.AddProperties(pairs?.Select(q => BdoData.NewMeta(q.Name, q.ValueType, q.Value)).ToArray());
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.AddProperties(ToMetaArray(pairs));
 
-        return obj;
-    }
-
-    // Inputs
+    // Inputs ------------------------------------------
 
     /// <summary>
     /// Replaces the inputs of the specified object with the specified inputs.
     /// </summary>
-    /// <typeparam name="T">The type of the object to consider.</typeparam>
-    /// <param name="obj">The object to consider.</param>
-    /// <param name="inputs">The inputs to set.</param>
-    /// <returns>Returns the object with the inputs replaced.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="inputs">The input entries to apply.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T WithInputs<T>(
         this T obj,
         params IBdoMetaData[] inputs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         if (obj != null)
         {
-            obj.Remove(q => q.OfGroup(IBdoTaskExtensions.__Token_Input));
+            obj.Remove(static q => q.OfGroup(IBdoTaskExtensions.__Token_Input));
             obj.AddInputs(inputs);
         }
 
@@ -262,65 +248,62 @@ public static class BdoTaskExtensions_Configuration
     }
 
     /// <summary>
-    /// Adds a new value to this instance.
+    /// Replaces the inputs of the specified object with the specified key-value pairs.
     /// </summary>
-    /// <param name="pairs">The value to add.</param>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to apply as inputs.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T WithInputs<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.WithInputs(pairs?.Select(q => BdoData.NewMeta(q.Key, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.WithInputs(ToMetaArray(pairs));
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Replaces the inputs of the specified object with the specified name-value pairs.
     /// </summary>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to apply as inputs.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T WithInputs<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.WithInputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.WithInputs(ToMetaArray(pairs));
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Replaces the inputs of the specified object with the specified typed name-value pairs.
     /// </summary>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to apply as inputs.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T WithInputs<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.WithInputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.ValueType, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.WithInputs(ToMetaArray(pairs));
 
     /// <summary>
     /// Adds the specified inputs to the specified object.
     /// </summary>
-    /// <typeparam name="T">The type of the object to consider.</typeparam>
-    /// <param name="obj">The object to consider.</param>
-    /// <param name="inputs">The inputs to add.</param>
-    /// <returns>Returns the object with the inputs added.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="inputs">The input entries to add.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T AddInputs<T>(
         this T obj,
         params IBdoMetaData[] inputs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
-        if (obj != null)
+        if (obj != null && inputs is { Length: > 0 })
         {
-
-            Array.ForEach(inputs, q => { q.AsInput(); });
+            for (int i = 0; i < inputs.Length; i++)
+            {
+                inputs[i]?.AsInput();
+            }
             obj.AddItems(inputs);
         }
 
@@ -328,66 +311,61 @@ public static class BdoTaskExtensions_Configuration
     }
 
     /// <summary>
-    /// Adds a new value to this instance.
+    /// Adds the specified key-value pairs as inputs to this instance.
     /// </summary>
-    /// <param name="pairs">The value to add.</param>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to add as inputs.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T AddInputs<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.AddInputs(pairs?.Select(q => BdoData.NewMeta(q.Key, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.AddInputs(ToMetaArray(pairs));
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Adds the specified name-value pairs as inputs to this instance.
     /// </summary>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to add as inputs.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T AddInputs<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.AddInputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.AddInputs(ToMetaArray(pairs));
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Adds the specified typed name-value pairs as inputs to this instance.
     /// </summary>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to add as inputs.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T AddInputs<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.AddInputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.ValueType, q.Value)).ToArray());
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.AddInputs(ToMetaArray(pairs));
 
-        return obj;
-    }
-
-    // Outputs
+    // Outputs -----------------------------------------
 
     /// <summary>
     /// Replaces the outputs of the specified object with the specified outputs.
     /// </summary>
-    /// <typeparam name="T">The type of the object to consider.</typeparam>
-    /// <param name="obj">The object to consider.</param>
-    /// <param name="outputs">The outputs to set.</param>
-    /// <returns>Returns the object with the outputs replaced.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="outputs">The output entries to apply.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T WithOutputs<T>(
         this T obj,
         params IBdoMetaData[] outputs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
         if (obj != null)
         {
-            obj.Remove(q => q.OfGroup(IBdoTaskExtensions.__Token_Output));
+            obj.Remove(static q => q.OfGroup(IBdoTaskExtensions.__Token_Output));
             obj.AddOutputs(outputs);
         }
 
@@ -395,64 +373,62 @@ public static class BdoTaskExtensions_Configuration
     }
 
     /// <summary>
-    /// Adds a new value to this instance.
+    /// Replaces the outputs of the specified object with the specified key-value pairs.
     /// </summary>
-    /// <param name="pairs">The value to add.</param>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to apply as outputs.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T WithOutputs<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.WithOutputs(pairs?.Select(q => BdoData.NewMeta(q.Key, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.WithOutputs(ToMetaArray(pairs));
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Replaces the outputs of the specified object with the specified name-value pairs.
     /// </summary>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to apply as outputs.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T WithOutputs<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.WithOutputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.WithOutputs(ToMetaArray(pairs));
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Replaces the outputs of the specified object with the specified typed name-value pairs.
     /// </summary>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to apply as outputs.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T WithOutputs<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.WithOutputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.ValueType, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.WithOutputs(ToMetaArray(pairs));
 
     /// <summary>
     /// Adds the specified outputs to the specified object.
     /// </summary>
-    /// <typeparam name="T">The type of the object to consider.</typeparam>
-    /// <param name="obj">The object to consider.</param>
-    /// <param name="outputs">The outputs to add.</param>
-    /// <returns>Returns the object with the outputs added.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="outputs">The output entries to add.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T AddOutputs<T>(
         this T obj,
         params IBdoMetaData[] outputs)
-        where T : IBdoMetaObject
+        where T : IBdoMetaSet
     {
-        if (obj != null)
+        if (obj != null && outputs is { Length: > 0 })
         {
-            Array.ForEach(outputs, q => { q.AsOutput(); });
+            for (int i = 0; i < outputs.Length; i++)
+            {
+                outputs[i]?.AsOutput();
+            }
             obj.AddItems(outputs);
         }
 
@@ -460,46 +436,79 @@ public static class BdoTaskExtensions_Configuration
     }
 
     /// <summary>
-    /// Adds a new value to this instance.
+    /// Adds the specified key-value pairs as outputs to this instance.
     /// </summary>
-    /// <param name="pairs">The value to add.</param>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to add as outputs.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T AddOutputs<T>(
         this T obj,
         params KeyValuePair<string, object>[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.AddOutputs(pairs?.Select(q => BdoData.NewMeta(q.Key, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.AddOutputs(ToMetaArray(pairs));
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Adds the specified name-value pairs as outputs to this instance.
     /// </summary>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to add as outputs.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T AddOutputs<T>(
         this T obj,
         params (string Name, object Value)[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.AddOutputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.Value)).ToArray());
-
-        return obj;
-    }
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.AddOutputs(ToMetaArray(pairs));
 
     /// <summary>
-    /// Adds a new value to this instance with the specified key and text.
+    /// Adds the specified typed name-value pairs as outputs to this instance.
     /// </summary>
-    /// <param name="text">The text to consider.</param>
-    /// <returns>Returns the added data key value.</returns>
+    /// <typeparam name="T">The type of the metadata set to configure, constrained to <see cref="IBdoMetaSet"/>.</typeparam>
+    /// <param name="obj">The metadata set to configure.</param>
+    /// <param name="pairs">The name/value pairs to add as outputs.</param>
+    /// <returns>The specified set after the operation.</returns>
     public static T AddOutputs<T>(
         this T obj,
         params (string Name, DataValueTypes ValueType, object Value)[] pairs)
-        where T : IBdoMetaObject
-    {
-        obj?.AddOutputs(pairs?.Select(q => BdoData.NewMeta(q.Name, q.ValueType, q.Value)).ToArray());
+        where T : IBdoMetaSet
+        => obj == null ? obj : obj.AddOutputs(ToMetaArray(pairs));
 
-        return obj;
+    // Internal Conversion Helpers ---------------------
+
+    private static IBdoMetaData[] ToMetaArray(KeyValuePair<string, object>[] pairs)
+    {
+        if (pairs is not { Length: > 0 }) return null;
+
+        var items = new IBdoMetaData[pairs.Length];
+        for (int i = 0; i < pairs.Length; i++)
+        {
+            items[i] = BdoData.NewMeta(pairs[i].Key, pairs[i].Value);
+        }
+        return items;
+    }
+
+    private static IBdoMetaData[] ToMetaArray((string Name, object Value)[] pairs)
+    {
+        if (pairs is not { Length: > 0 }) return null;
+
+        var items = new IBdoMetaData[pairs.Length];
+        for (int i = 0; i < pairs.Length; i++)
+        {
+            items[i] = BdoData.NewMeta(pairs[i].Name, pairs[i].Value);
+        }
+        return items;
+    }
+
+    private static IBdoMetaData[] ToMetaArray((string Name, DataValueTypes ValueType, object Value)[] pairs)
+    {
+        if (pairs is not { Length: > 0 }) return null;
+
+        var items = new IBdoMetaData[pairs.Length];
+        for (int i = 0; i < pairs.Length; i++)
+        {
+            items[i] = BdoData.NewMeta(pairs[i].Name, pairs[i].ValueType, pairs[i].Value);
+        }
+        return items;
     }
 }

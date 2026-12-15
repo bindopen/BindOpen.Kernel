@@ -1,5 +1,7 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
+using BindOpen.Data.Objects;
 using System;
 
 namespace BindOpen.Logging.Events;
@@ -57,8 +59,9 @@ public class BdoEvent : BdoObject, IBdoEvent
     #region IReferenced
 
     /// <summary>
-    /// 
+    /// Gets the key identifying this instance.
     /// </summary>
+    /// <returns>The key of this instance.</returns>
     public string Key() => Identifier;
 
     #endregion
@@ -70,7 +73,7 @@ public class BdoEvent : BdoObject, IBdoEvent
     #region IIdentifiedPoco
 
     /// <summary>
-    /// 
+    /// The identifier of this instance.
     /// </summary>
     public string Identifier { get; set; }
 
@@ -83,7 +86,7 @@ public class BdoEvent : BdoObject, IBdoEvent
     #region INamedPoco
 
     /// <summary>
-    /// 
+    /// The name of this instance.
     /// </summary>
     public string Name { get; set; }
 

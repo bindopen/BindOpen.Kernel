@@ -15,7 +15,7 @@ namespace BindOpen.Scoping.Tests;
 /// This class represents a fake database connection used to test Pull and Push operations
 /// within the BindOpen scoping environment.
 /// </summary>
-public class ConnectionFake : BdoConnection, ITBdoConnection<EntityFake>
+public class ConnectionFake : BdoConnection, IBdoConnection<EntityFake>
 {
     // ------------------------------------------
     // CONSTRUCTORS
@@ -80,7 +80,7 @@ public class ConnectionFake : BdoConnection, ITBdoConnection<EntityFake>
             .Select(q =>
             {
                 // Use the faker to generate a meta-object
-                var meta = BdoEntityFaker.NewMetaObject()
+                var meta = BdoEntityFaker.NewConfig()
                     .WithGroupId(paramSet?.GetData<string>(nameof(BdoSchema.GroupId)));
 
                 // Instantiate the typed entity via the Scope

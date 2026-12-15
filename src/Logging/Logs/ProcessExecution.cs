@@ -1,8 +1,9 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Meta;
+using BindOpen.Data.Objects;
 using System;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Logs;
 
 /// <summary>
 /// This class represents the process execution.

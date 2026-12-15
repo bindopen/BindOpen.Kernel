@@ -1,4 +1,6 @@
-﻿using BindOpen.Tests;
+﻿using BindOpen.Data.Meta;
+using BindOpen.Data.Objects;
+using BindOpen.Tests;
 using FluentAssertions;
 using NUnit.Framework;
 
@@ -87,19 +89,19 @@ public class BdoMetaScalarSetTests
 
         var elSetB = BdoData.NewSet(elBA, elBB);
 
-        TBdoSetExtensions.AddItems(elSetB, elBB);
-        TBdoSetExtensions.AddItems(elSetA, elAB);
+        BdoSetExtensions.AddItems(elSetB, elBB);
+        BdoSetExtensions.AddItems(elSetA, elAB);
         elSetB.Update(elSetA);
 
         // Advanced repair testing: adding nulls and type-based placeholders
-        TBdoSetExtensions.AddItems(elSetA, (IBdoMetaData[])null);
-        TBdoSetExtensions.AddItems(elSetB, (IBdoMetaScalar)null)
+        BdoSetExtensions.AddItems(elSetA, (IBdoMetaData[])null);
+        BdoSetExtensions.AddItems(elSetB, (IBdoMetaScalar)null)
             .AddItems(BdoData.NewScalar("name1", typeof(string)))
             .AddItems(BdoData.NewScalar("name3", typeof(int)))
             .AddItems(BdoData.NewScalar("name4", typeof(double)))
             .AddItems(BdoData.NewScalar("name5", DataValueTypes.Text));
 
-        TBdoSetExtensions.AddItems(elSetA, BdoData.NewScalar("name1", typeof(string)))
+        BdoSetExtensions.AddItems(elSetA, BdoData.NewScalar("name1", typeof(string)))
             .AddItems((IBdoMetaData)BdoData.NewObject("name2", null as string))
             .AddItems(BdoData.NewScalar("name4", DataValueTypes.Text, null))
             .AddItems(BdoData.NewScalar("name5", null as string));

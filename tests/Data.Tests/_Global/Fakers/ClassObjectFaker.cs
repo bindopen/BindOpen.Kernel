@@ -25,7 +25,7 @@ public static class ClassObjectFaker
     {
         return new ClassFake()
         {
-            DateTimeProp = DateTime.Now,
+            DateTimeProp = DateTime.UtcNow,
             DoubleProp = _faker.Random.Double(),
             FloatProp = _faker.Random.Float(),
             IntProp = _faker.Random.Int(),

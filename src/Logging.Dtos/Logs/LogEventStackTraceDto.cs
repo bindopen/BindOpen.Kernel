@@ -1,7 +1,7 @@
 ﻿using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Logs;
 
 /// <summary>
 /// This structures defines the stack trace of a task result.

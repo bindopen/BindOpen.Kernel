@@ -1,9 +1,8 @@
-﻿namespace BindOpen
+﻿namespace BindOpen;
+
+/// <summary>
+/// This interface defines a BindOpen DTO object.
+/// </summary>
+public interface IBdoDto
 {
-    /// <summary>
-    /// This interface defines a BindOpen DTO object.
-    /// </summary>
-    public interface IBdoDto
-    {
-    }
 }

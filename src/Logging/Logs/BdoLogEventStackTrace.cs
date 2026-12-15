@@ -1,6 +1,6 @@
 ﻿using BindOpen.Logging.Events;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Logs;
 
 /// <summary>
 /// This structures defines the stack trace of a task result.

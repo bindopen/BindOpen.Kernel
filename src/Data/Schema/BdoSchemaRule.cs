@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
+using BindOpen.Data.Objects;
 using BindOpen.Logging;
 using BindOpen.Scoping;
 
@@ -10,12 +11,6 @@ namespace BindOpen.Data.Schema;
 /// </summary>
 public class BdoSchemaRule : BdoObject, IBdoSchemaRule
 {
-    // --------------------------------------------------
-    // PROPERTIES
-    // --------------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// The mode.
     /// </summary>
@@ -47,28 +42,12 @@ public class BdoSchemaRule : BdoObject, IBdoSchemaRule
     /// </summary>
     public object Value { get; set; }
 
-    #endregion
-
-    // --------------------------------------------------
-    // CONVERTERS
-    // --------------------------------------------------
-
-    #region Converters
-
     public static implicit operator BdoSchemaRule((string Reference, object Value, IBdoCondition Condition) item)
     {
         var rule = BdoData.NewRequirement(item.Reference, item.Value, item.Condition);
 
         return rule;
     }
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
 
     /// <summary>
     /// Instantiates a new instance of the BdoSchemaRule class.
@@ -77,52 +56,20 @@ public class BdoSchemaRule : BdoObject, IBdoSchemaRule
     {
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IReferenced Implementation
-    // ------------------------------------------
-
-    #region IReferenced
-
     /// <summary>
     /// 
     /// </summary>
     public string Key() => Identifier;
-
-    #endregion
-
-    // ------------------------------------------
-    // IIndexed Implementation
-    // ------------------------------------------
-
-    #region IIndexed
 
     /// <summary>
     /// The index of this instance.
     /// </summary>
     public int? Index { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // IIdentified Implementation
-    // ------------------------------------------
-
-    #region IIdentified
-
     /// <summary>
     /// 
     /// </summary>
     public string Identifier { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IConditional Implementation
-    // ------------------------------------------
-
-    #region IConditional
 
     /// <summary>
     /// The condition.
@@ -141,6 +88,4 @@ public class BdoSchemaRule : BdoObject, IBdoSchemaRule
 
         return b;
     }
-
-    #endregion
 }

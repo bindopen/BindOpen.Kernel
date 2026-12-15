@@ -9,10 +9,10 @@ namespace BindOpen.Tests;
 /// Represents a fake hierarchical node used for testing tree structures and recursive operations.
 /// </summary>
 /// <remarks>
-/// This class implements <see cref="ITTreeNode{T}"/> to simulate complex parent-child 
+/// This class implements <see cref="ITreeNode{T}"/> to simulate complex parent-child 
 /// relationships within the BindOpen Kernel.
 /// </remarks>
-public class TreeFake : INamed, ITTreeNode<TreeFake>
+public class TreeFake : INamed, ITreeNode<TreeFake>
 {
     private TreeFake _parent;
 
@@ -26,7 +26,7 @@ public class TreeFake : INamed, ITTreeNode<TreeFake>
     /// <summary>
     /// Gets or sets the set of child nodes.
     /// </summary>
-    public ITBdoSet<TreeFake> _Children { get; set; }
+    public IBdoSet<TreeFake> _Children { get; set; }
 
     /// <summary>
     /// Gets or sets the parent node of this instance.

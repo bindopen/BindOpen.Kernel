@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using BindOpen.Data.Objects;
+using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 
 namespace BindOpen.Data.Conditions;
@@ -7,8 +8,8 @@ namespace BindOpen.Data.Conditions;
 /// This class represents an expression condition DTO.
 /// An expression condition is evaluated from a single <see cref="ExpressionDto"/>.
 /// </summary>
-[XmlType("ExpressionCondition", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel")]
-[XmlRoot(ElementName = "condition.expression", Namespace = "https://bindopen.blob.core.windows.net/ress/xsd/bindopen/kernel", IsNullable = false)]
+[XmlType("ExpressionCondition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
+[XmlRoot(ElementName = "condition.expression", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class ExpressionConditionDto : ConditionDto
 {
     // ------------------------------------------

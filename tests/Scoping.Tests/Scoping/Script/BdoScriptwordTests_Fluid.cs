@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Scoping.Script;
 using NUnit.Framework;
@@ -54,8 +55,8 @@ public class BdoScriptwordTests_Fluid
         var interpreter = ScopingTestData.Scope.Interpreter;
 
         // 2. Set up a node set (parent) containing two children (toto and titi)
-        var set = BdoData.NewObject().Add(("toto", 123), ("titi", 125));
-        var meta = set[0]; // 'this' will be 'toto'
+        var obj = BdoData.NewObject().Add(("toto", 123), ("titi", 125));
+        var meta = obj.Detail[0]; // 'this' will be 'toto'
 
         var metaSet = BdoData.NewSet((BdoData.__VarName_This, meta));
 
@@ -79,9 +80,8 @@ public class BdoScriptwordTests_Fluid
         var interpreter = ScopingTestData.Scope.Interpreter;
 
         // 2. Valid hierarchy test
-        var set = BdoData.NewObject()
-            .Add(("toto", 123), ("titi", 125));
-        var meta = set[0];
+        var obj = BdoData.NewObject().Add(("toto", 123), ("titi", 125));
+        var meta = obj.Detail[0];
 
         var varSet = BdoData.NewSet((BdoData.__VarName_This, meta));
 
@@ -90,7 +90,7 @@ public class BdoScriptwordTests_Fluid
 
         // 3. Broken hierarchy test (Parent is null)
         BdoMetaData meta1 = ("toto", 123); // No parent assigned
-        varSet.Add(BdoData.__VarName_This, meta1);
+        varSet.AddItems(BdoData.__VarName_This, meta1);
 
         result = interpreter.Evaluate<int?>(exp, varSet);
 

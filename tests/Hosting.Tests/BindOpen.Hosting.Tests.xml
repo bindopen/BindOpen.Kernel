@@ -87,7 +87,7 @@
         <member name="M:BindOpen.Hosting.DatasourcesTests.CreateDatasourceTest">
             <summary>
             Verifies that a <see cref="T:BindOpen.Data.Stores.BdoDatasource"/> wrapper can be instantiated from an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/>
-            and properly exposes its connection string and <see cref="T:BindOpen.Data.DatasourceKind"/>.
+            and properly exposes its connection string and <see cref="T:BindOpen.Data.Stores.DatasourceKind"/>.
             </summary>
         </member>
         <member name="M:BindOpen.Hosting.DatasourcesTests.AddFromConnectionStringsTest">

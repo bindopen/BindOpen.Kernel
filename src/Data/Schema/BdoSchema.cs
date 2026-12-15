@@ -16,12 +16,6 @@ namespace BindOpen.Data.Schema;
 /// </summary>
 public partial class BdoSchema : BdoObject, IBdoSchema
 {
-    // --------------------------------------------------
-    // CONSTANTS
-    // --------------------------------------------------
-
-    #region Constants
-
     /// <summary>
     /// Names of the attribute areas of the TBdoSchema class.
     /// </summary>
@@ -34,14 +28,6 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         nameof(DataAreaKind.Items)
     ];
 
-    #endregion
-
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Initializes a new instance of the BdoSchema class.
     /// </summary>
@@ -49,17 +35,9 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     {
     }
 
-    #endregion
+    protected IBdoSet<IBdoSchema> _children = null;
 
-    // ------------------------------------------
-    // ITParent Implementation
-    // ------------------------------------------
-
-    #region ITParent
-
-    protected ITBdoSet<IBdoSchema> _children = null;
-
-    public ITBdoSet<IBdoSchema> _Children { get => _children; set { _children = value; } }
+    public IBdoSet<IBdoSchema> _Children { get => _children; set { _children = value; } }
 
     public Q InsertChild<Q>(Action<Q> updater) where Q : IBdoSchema, new()
     {
@@ -84,18 +62,10 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         }
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoSchema Implementation
-    // --------------------------------------------------
-
-    #region IBdoSchema
-
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoGroupsOf<IBdoSchemaRule> RuleSet { get; set; }
+    public IBdoGroupsOf<IBdoSchemaRule> RuleSet { get; set; }
 
     /// <summary>
     /// The identifier of the group of this instance.
@@ -117,114 +87,42 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     /// </summary>
     public AccessibilityLevels AccessibilityLevel { get; set; } = AccessibilityLevels.Public;
 
-    #endregion
-
-    // ------------------------------------------
-    // ITParent Implementation
-    // ------------------------------------------
-
-    #region ITParent
-
     public IBdoSchema Parent { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IIndexed Implementation
-    // ------------------------------------------
-
-    #region IIndexed
 
     /// <summary>
     /// The index of this instance.
     /// </summary>
     public int? Index { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // IIdentified Implementation
-    // ------------------------------------------
-
-    #region IIdentified
-
     /// <summary>
     /// 
     /// </summary>
     public string Identifier { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IReferenced Implementation
-    // ------------------------------------------
-
-    #region IReferenced
 
     /// <summary>
     /// 
     /// </summary>
     public string Key() => Name;
 
-    #endregion
-
-    // ------------------------------------------
-    // INamed Implementation
-    // ------------------------------------------
-
-    #region INamed
-
     /// <summary>
     /// 
     /// </summary>
     public string Name { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // IGloballyTitled Implementation
-    // ------------------------------------------
-
-    #region IGloballyTitled
+    /// <summary>
+    /// 
+    /// </summary>
+    public IBdoDictionary<string> Title { get; set; }
 
     /// <summary>
     /// 
     /// </summary>
-    public ITBdoDictionary<string> Title { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IGloballyDescribed Implementation
-    // ------------------------------------------
-
-    #region IGloballyDescribed
-
-    /// <summary>
-    /// 
-    /// </summary>
-    public ITBdoDictionary<string> Description { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // IGloballyDescribed Implementation
-    // ------------------------------------------
-
-    #region IGloballyDescribed
+    public IBdoDictionary<string> Description { get; set; }
 
     /// <summary>
     /// 
     /// </summary>
     public IBdoMetaSet Detail { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // IBdoSchema Implementation
-    // --------------------------------------------------
-
-    #region IBdoSchema
 
     public IBdoSchemaSet ItemSet { get; set; }
 
@@ -292,14 +190,6 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         return rule?.Value;
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IConditional Implementation
-    // ------------------------------------------
-
-    #region IConditional
-
     /// <summary>
     /// The condition.
     /// </summary>
@@ -318,14 +208,6 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         return b;
     }
 
-    #endregion
-
-    // --------------------------------------------------
-    // IClonable
-    // --------------------------------------------------
-
-    #region IClonable
-
     /// <summary>
     /// Clones this instance.
     /// </summary>
@@ -336,7 +218,7 @@ public partial class BdoSchema : BdoObject, IBdoSchema
 
         if (!string.IsNullOrEmpty(Identifier))
         {
-            obj.Identifier = StringHelper.NewGuid();
+            obj.Identifier = GlobalHelpers.NewGuid();
         }
 
         obj._children = _children == null ? null : BdoData.NewItemSet(_children?.Select(q => q.Clone<IBdoSchema>()).ToArray());
@@ -347,20 +229,12 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         obj.Reference = Reference?.Clone<BdoReference>();
         obj.DataType = DataType?.Clone<BdoDataType>();
         obj.DefaultData = DefaultData;
-        obj.Description = Condition?.Clone<TBdoDictionary<string>>();
+        obj.Description = Condition?.Clone<BdoDictionary<string>>();
         obj.Detail = Condition?.Clone<BdoMetaSet>();
-        obj.Title = Condition?.Clone<TBdoDictionary<string>>();
+        obj.Title = Condition?.Clone<BdoDictionary<string>>();
 
         return obj;
     }
-
-    #endregion
-
-    // ------------------------------------------
-    // IDISPOSABLE METHODS
-    // ------------------------------------------
-
-    #region IDisposable_Methods
 
     private bool _isDisposed = false;
 
@@ -383,5 +257,33 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         base.Dispose(isDisposing);
     }
 
-    #endregion
+    public void Update(
+        object item,
+        string[] areas = null,
+        UpdateModes[] updateModes = null,
+        IBdoLog log = null)
+    {
+        if (item is IBdoSchema schema)
+        {
+            _children = schema?._Children?.Clone<IBdoSet<IBdoSchema>>();
+            AccessibilityLevel = schema?.AccessibilityLevel ?? AccessibilityLevels.None;
+            Aliases = schema?.Aliases == null ? null : new List<string>(schema?.Aliases);
+            AvailableDataModes = schema?.AvailableDataModes == null ? null : new List<DataMode>(schema?.AvailableDataModes);
+            Condition = schema?.Condition?.Clone<IBdoCondition>();
+            DataType = schema?.DataType ?? new BdoDataType();
+            DefaultData = schema?.DefaultData;
+            Description = schema?.Description?.Clone<BdoDictionary<string>>();
+            Detail = schema?.Detail?.Clone<IBdoMetaSet>();
+            GroupId = schema?.GroupId;
+            Index = schema?.Index;
+            InheritanceLevel = schema?.InheritanceLevel ?? InheritanceLevels.None;
+            ItemSet = schema?.ItemSet?.Clone<BdoSchemaSet>();
+            Label = schema?.Label;
+            MinDataItemNumber = schema?.MinDataItemNumber ?? 0;
+            Name = schema?.Name;
+            Reference = schema?.Reference?.Clone<IBdoReference>();
+            RuleSet = schema?.RuleSet?.Clone<IBdoGroupsOf<IBdoSchemaRule>>();
+            Title = schema?.Title?.Clone<BdoDictionary<string>>();
+        }
+    }
 }

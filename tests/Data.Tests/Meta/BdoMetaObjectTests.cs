@@ -1,4 +1,5 @@
-﻿using BindOpen.Data.Meta.Reflection;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta.Reflection;
 using BindOpen.Tests;
 using FluentAssertions;
 using NUnit.Framework;

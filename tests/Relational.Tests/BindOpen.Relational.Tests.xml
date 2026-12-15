@@ -91,7 +91,7 @@
         </member>
         <member name="T:BindOpen.Data.MergerDbTests">
             <summary>
-            Verifies that <see cref="T:BindOpen.Data.BdoMerger"/> instances are correctly persisted to the relational database.
+            Verifies that <see cref="T:BindOpen.Data.Objects.BdoMerger"/> instances are correctly persisted to the relational database.
             </summary>
         </member>
         <member name="M:BindOpen.Data.MergerDbTests.OneTimeSetUp">
@@ -121,7 +121,7 @@
         </member>
         <member name="T:BindOpen.Data.ReferenceDbTests">
             <summary>
-            Verifies that <see cref="T:BindOpen.Data.IBdoReference"/> instances are correctly persisted to the relational database.
+            Verifies that <see cref="T:BindOpen.Data.Objects.IBdoReference"/> instances are correctly persisted to the relational database.
             </summary>
         </member>
         <member name="M:BindOpen.Data.ReferenceDbTests.OneTimeSetUp">

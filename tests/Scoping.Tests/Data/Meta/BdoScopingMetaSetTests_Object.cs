@@ -1,4 +1,6 @@
-﻿using BindOpen.Data.Meta.Reflection;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta.Reflection;
+using BindOpen.Data.Objects;
 using BindOpen.Scoping.Tests;
 using Bogus;
 using NUnit.Framework;
@@ -80,9 +82,10 @@ public class BdoScopingMetaSetTests_Object
     public void NewTest()
     {
         // A. Manual construction
-        var metaObj1 = BdoMetaSetExtensions.Add(
-            BdoData.NewObject("object1"),
-            BdoData.NewScalar("path", _testData.path1 as string));
+        var metaObj1 = BdoData.NewObject("object1")
+            .AddItems(
+                BdoData.NewScalar("path", _testData.path1 as string)
+            );
 
         // B. Construction from existing POCO with UpdateTree resolution
         var metaObj2 = BdoData.NewObject("object2", "scoping.tests$testEntity")

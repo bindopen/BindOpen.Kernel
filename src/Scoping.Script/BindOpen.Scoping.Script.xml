@@ -231,7 +231,7 @@
             <param name="scriptDomain">The current script execution domain providing context.</param>
             <returns>Returns the evaluated data object.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.Standard.Functions.BdoDescendant(BindOpen.Data.Meta.IBdoMetaSet,System.Object[])">
+        <member name="M:BindOpen.Scoping.Script.Standard.Functions.Descendant(BindOpen.Data.Meta.IBdoMetaData,System.Object[])">
             <summary>
             Retrieves a specific descendant from a metadata set based on a path of tokens.
             </summary>
@@ -239,7 +239,7 @@
             <param name="tokens">The path tokens (names or indexes) identifying the descendant.</param>
             <returns>Returns the found <see cref="T:BindOpen.Data.Meta.IBdoMetaData"/>; otherwise, null.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.Standard.Functions.BdoHas(BindOpen.Data.Meta.IBdoMetaSet,System.Object[])">
+        <member name="M:BindOpen.Scoping.Script.Standard.Functions.Has(BindOpen.Data.Meta.IBdoMetaData,System.String)">
             <summary>
             Checks for the existence of a descendant within a metadata set.
             </summary>
@@ -312,6 +312,22 @@
             This function iterates through all provided arguments, converts them to strings, 
             and joins them without separators.
             </remarks>
+        </member>
+        <member name="T:BindOpen.Scoping.Script.TBdoScriptword`1">
+            <summary>
+            This class represents a strongly-typed script word.
+            </summary>
+            <typeparam name="T">The type of the item or value associated with this script word.</typeparam>
+            <remarks>
+            This class extends the standard <see cref="T:BindOpen.Scoping.Script.BdoScriptword"/> to provide type-specific 
+            context, allowing for better integration with strongly-typed data models and 
+            enhanced validation during script execution.
+            </remarks>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.TBdoScriptword`1.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:BindOpen.Scoping.Script.TBdoScriptword`1"/> class.
+            </summary>
         </member>
         <member name="T:BindOpen.Scoping.Script.BdoScriptword">
             <summary>
@@ -481,7 +497,7 @@
             <param name="kind">The token kind (Function, Variable, etc.).</param>
             <param name="name">The name of the script word.</param>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript.NewWord``1(BindOpen.Data.Meta.IBdoMetaObject)">
+        <member name="M:BindOpen.Scoping.Script.BdoScript.NewWord``1(BindOpen.Data.Meta.IBdoMetaSet)">
             <summary>
             Creates a new strongly-typed script word from a meta object.
             </summary>
@@ -491,12 +507,12 @@
             Creates a new script word.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript.NewWord(BindOpen.Data.Meta.IBdoMetaObject)">
+        <member name="M:BindOpen.Scoping.Script.BdoScript.NewWord(BindOpen.Data.Meta.IBdoMetaSet)">
             <summary>
             Creates a new script word from a meta object.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript.NewWord``1(System.Func{BindOpen.Scoping.Script.ITBdoScriptword{``0},BindOpen.Scoping.Script.IBdoScriptword})">
+        <member name="M:BindOpen.Scoping.Script.BdoScript.NewWord``1(System.Func{BindOpen.Scoping.Script.IBdoScriptword{``0},BindOpen.Scoping.Script.IBdoScriptword})">
             <summary>
             Creates a new script word using a functional builder.
             </summary>
@@ -634,7 +650,7 @@
             <param name="propName">The name of the property to retrieve.</param>
             <returns>Returns the value of the specified property.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript.NewCondition``1(System.Func{BindOpen.Scoping.Script.ITBdoScriptword{``0},BindOpen.Scoping.Script.IBdoScriptword})">
+        <member name="M:BindOpen.Scoping.Script.BdoScript.NewCondition``1(System.Func{BindOpen.Scoping.Script.IBdoScriptword{``0},BindOpen.Scoping.Script.IBdoScriptword})">
             <summary>
             Creates a new script-based condition using a functional builder.
             </summary>
@@ -642,7 +658,7 @@
             <param name="func">The function defining the scriptword logic.</param>
             <returns>Returns a new <see cref="T:BindOpen.Data.Conditions.IBdoCondition"/>.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript.WithCondition``2(``0,System.Func{BindOpen.Scoping.Script.ITBdoScriptword{``1},BindOpen.Scoping.Script.IBdoScriptword})">
+        <member name="M:BindOpen.Scoping.Script.BdoScript.WithCondition``2(``0,System.Func{BindOpen.Scoping.Script.IBdoScriptword{``1},BindOpen.Scoping.Script.IBdoScriptword})">
             <summary>
             Attaches a script-based condition to a conditional object.
             </summary>
@@ -718,28 +734,28 @@
             or <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/> trees into evaluated data results.
             </remarks>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript._Parent(BindOpen.Scoping.Script.ITBdoScriptword{BindOpen.Data.Meta.IBdoMetaData})">
+        <member name="M:BindOpen.Scoping.Script.BdoScript._Parent(BindOpen.Scoping.Script.IBdoScriptword{BindOpen.Data.Meta.IBdoMetaData})">
             <summary>
             Navigates to the parent of the specified metadata scriptword.
             </summary>
             <param name="meta">The current metadata scriptword.</param>
             <returns>Returns a scriptword representing the parent metadata.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript._Name(BindOpen.Scoping.Script.ITBdoScriptword{BindOpen.Data.Meta.IBdoMetaData})">
+        <member name="M:BindOpen.Scoping.Script.BdoScript._Name(BindOpen.Scoping.Script.IBdoScriptword{BindOpen.Data.Meta.IBdoMetaData})">
             <summary>
             Retrieves the name property of the specified metadata scriptword.
             </summary>
             <param name="meta">The current metadata scriptword.</param>
             <returns>Returns a scriptword representing the metadata name as a string.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript._Value(BindOpen.Scoping.Script.ITBdoScriptword{BindOpen.Data.Meta.IBdoMetaData})">
+        <member name="M:BindOpen.Scoping.Script.BdoScript._Value(BindOpen.Scoping.Script.IBdoScriptword{BindOpen.Data.Meta.IBdoMetaData})">
             <summary>
             Evaluates the value of the specified metadata scriptword.
             </summary>
             <param name="meta">The current metadata scriptword.</param>
             <returns>Returns a scriptword representing the boolean evaluation of the metadata value.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript._Has(BindOpen.Scoping.Script.ITBdoScriptword{BindOpen.Data.Meta.IBdoMetaData},System.String)">
+        <member name="M:BindOpen.Scoping.Script.BdoScript._Has(BindOpen.Scoping.Script.IBdoScriptword{BindOpen.Data.Meta.IBdoMetaData},System.String)">
             <summary>
             Checks if the specified metadata scriptword has a child with the given name.
             </summary>
@@ -747,7 +763,7 @@
             <param name="name">The name of the child to check for.</param>
             <returns>Returns a scriptword evaluating to true if the child exists.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript._Descendant(BindOpen.Scoping.Script.ITBdoScriptword{BindOpen.Data.Meta.IBdoMetaData},System.Object[])">
+        <member name="M:BindOpen.Scoping.Script.BdoScript._Descendant(BindOpen.Scoping.Script.IBdoScriptword{BindOpen.Data.Meta.IBdoMetaData},System.Object[])">
             <summary>
             Navigates to a specific descendant within the metadata or schema hierarchy.
             </summary>
@@ -755,28 +771,28 @@
             <param name="tokens">The tokens identifying the path to the descendant.</param>
             <returns>Returns a scriptword representing the target descendant metadata.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript._Parent(BindOpen.Scoping.Script.ITBdoScriptword{BindOpen.Data.Schema.IBdoSchema})">
+        <member name="M:BindOpen.Scoping.Script.BdoScript._Parent(BindOpen.Scoping.Script.IBdoScriptword{BindOpen.Data.Schema.IBdoSchema})">
             <summary>
             Navigates to the parent of the specified schema scriptword.
             </summary>
             <param name="schema">The current schema scriptword.</param>
             <returns>Returns a scriptword representing the parent schema.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript._Name(BindOpen.Scoping.Script.ITBdoScriptword{BindOpen.Data.Schema.IBdoSchema})">
+        <member name="M:BindOpen.Scoping.Script.BdoScript._Name(BindOpen.Scoping.Script.IBdoScriptword{BindOpen.Data.Schema.IBdoSchema})">
             <summary>
             Retrieves the name property of the specified schema scriptword.
             </summary>
             <param name="schema">The current schema scriptword.</param>
             <returns>Returns a scriptword representing the schema name as a string.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript.Value(BindOpen.Scoping.Script.ITBdoScriptword{BindOpen.Data.Schema.IBdoSchema})">
+        <member name="M:BindOpen.Scoping.Script.BdoScript.Value(BindOpen.Scoping.Script.IBdoScriptword{BindOpen.Data.Schema.IBdoSchema})">
             <summary>
             Evaluates the value associated with the specified schema scriptword.
             </summary>
             <param name="schema">The current schema scriptword.</param>
             <returns>Returns a scriptword representing the boolean result of the schema value.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript._Has(BindOpen.Scoping.Script.ITBdoScriptword{BindOpen.Data.Schema.IBdoSchema},System.String)">
+        <member name="M:BindOpen.Scoping.Script.BdoScript._Has(BindOpen.Scoping.Script.IBdoScriptword{BindOpen.Data.Schema.IBdoSchema},System.String)">
             <summary>
             Checks if the specified schema scriptword contains a sub-schema with the given name.
             </summary>
@@ -784,7 +800,7 @@
             <param name="name">The name of the sub-schema to look for.</param>
             <returns>Returns a scriptword evaluating to true if the sub-schema exists.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScript._Descendant(BindOpen.Scoping.Script.ITBdoScriptword{BindOpen.Data.Schema.IBdoSchema},System.Object[])">
+        <member name="M:BindOpen.Scoping.Script.BdoScript._Descendant(BindOpen.Scoping.Script.IBdoScriptword{BindOpen.Data.Schema.IBdoSchema},System.Object[])">
             <summary>
             Navigates to a specific descendant within the schema hierarchy.
             </summary>
@@ -861,22 +877,6 @@
             </summary>
             <param name="name">The name to assign.</param>
             <returns>Returns the current <see cref="T:BindOpen.Scoping.Script.IScriptItem"/> for fluent chaining.</returns>
-        </member>
-        <member name="T:BindOpen.Scoping.Script.TBdoScriptword`1">
-            <summary>
-            This class represents a strongly-typed script word.
-            </summary>
-            <typeparam name="T">The type of the item or value associated with this script word.</typeparam>
-            <remarks>
-            This class extends the standard <see cref="T:BindOpen.Scoping.Script.BdoScriptword"/> to provide type-specific 
-            context, allowing for better integration with strongly-typed data models and 
-            enhanced validation during script execution.
-            </remarks>
-        </member>
-        <member name="M:BindOpen.Scoping.Script.TBdoScriptword`1.#ctor">
-            <summary>
-            Initializes a new instance of the <see cref="T:BindOpen.Scoping.Script.TBdoScriptword`1"/> class.
-            </summary>
         </member>
     </members>
 </doc>

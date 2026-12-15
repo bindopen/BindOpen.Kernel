@@ -1,4 +1,5 @@
-﻿using BindOpen.Hosting.Tests;
+﻿using BindOpen.Hosting.Settings;
+using BindOpen.Hosting.Tests;
 using BindOpen.Logging;
 using NUnit.Framework;
 

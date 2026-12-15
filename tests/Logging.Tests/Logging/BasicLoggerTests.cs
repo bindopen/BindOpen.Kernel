@@ -1,4 +1,5 @@
-﻿using BindOpen.Data;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Logging.Logs;
 using BindOpen.Logging.Tests;
 using NUnit.Framework;
 

@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Stores;
+using BindOpen.Hosting.Settings;
 using BindOpen.Hosting.Tests;
 using BindOpen.Logging;
 using NUnit.Framework;
@@ -34,7 +35,7 @@ public class DatasourcesTests
     public void CreateDatasourceTest()
     {
         var detail = BdoData.NewSet()
-            .Add(
+            .AddItems(
                 (IBdoDatasource.__ConnectionString_Token, "test_connectionString"),
                 (IBdoDatasource.__ConnectionString_DatasourceKind, DatasourceKind.EmailServer));
 

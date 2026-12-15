@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using Bogus;
 using NUnit.Framework;
@@ -38,17 +39,17 @@ public static class BdoTaskFaker
     }
 
     /// <summary>
-    /// Creates a new BdoMetaObject configured as a Task extension.
+    /// Creates a new configuration.
     /// Distinguishes between Properties, Inputs, and Outputs for specialized task handling.
     /// </summary>
     /// <param name="data">The source data. If null, fresh data is generated.</param>
     /// <returns>An IBdoMetaObject representing a Task.</returns>
-    public static IBdoMetaObject NewMetaObject(dynamic data = null)
+    public static IBdoConfiguration NewConfiguration(dynamic data = null)
     {
         data ??= NewData();
 
         // Define the meta-object with the 'Task' extension kind
-        var meta = BdoData.NewObject()
+        var meta = BdoData.NewConfig()
             .WithDataType(BdoExtensionKinds.Task, "scoping.tests$taskFake")
             .WithProperties(
                 ("boolValue", data.boolValue as bool?),

@@ -1,17 +1,16 @@
-﻿using BindOpen.Data;
+﻿using BindOpen.Data.Objects;
 using BindOpen.Scoping.Connectors;
 using BindOpen.Scoping.Entities;
 using BindOpen.Scoping.Functions;
 using BindOpen.Scoping.Tasks;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Stores;
 
 /// <summary>
 /// This class represents a BindOpen extension store, managing specialized dictionaries 
-/// for connectors, entities, functions, and tasks.
+/// for connectors, entities, functions, and tasks with O(1) name and runtime-type lookups.
 /// </summary>
 public class BdoExtensionStore : BdoObject, IBdoExtensionStore
 {
@@ -21,10 +20,11 @@ public class BdoExtensionStore : BdoObject, IBdoExtensionStore
 
     #region Variables
 
-    private readonly Dictionary<string, IBdoConnectorDefinition> _connectorDictionary = [];
-    private readonly Dictionary<string, IBdoEntityDefinition> _entityDictionary = [];
-    private readonly Dictionary<string, IBdoFunctionDefinition> _functionDictionary = [];
-    private readonly Dictionary<string, IBdoTaskDefinition> _taskDictionary = [];
+    private readonly Dictionary<string, IBdoConnectorDefinition> _connectorDictionary = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, IBdoEntityDefinition> _entityDictionary = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, IBdoFunctionDefinition> _functionDictionary = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, IBdoTaskDefinition> _taskDictionary = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<Type, IBdoExtensionDefinition> _typeDictionary = [];
 
     #endregion
 
@@ -56,18 +56,33 @@ public class BdoExtensionStore : BdoObject, IBdoExtensionStore
     /// <returns>An enumeration of extension definitions.</returns>
     public IEnumerable<IBdoExtensionDefinition> GetDefinitions(BdoExtensionKinds kind = BdoExtensionKinds.Any)
     {
-        var list = new List<IBdoExtensionDefinition>();
+        bool includeAll = kind == BdoExtensionKinds.Any;
+        bool includeConnectors = includeAll || (kind & BdoExtensionKinds.Connector) != 0;
+        bool includeEntities = includeAll || (kind & BdoExtensionKinds.Entity) != 0;
+        bool includeFunctions = includeAll || (kind & BdoExtensionKinds.Function) != 0;
+        bool includeTasks = includeAll || (kind & BdoExtensionKinds.Task) != 0;
 
-        if (kind.HasFlag(BdoExtensionKinds.Connector) || kind == BdoExtensionKinds.Any)
+        int capacity =
+            (includeConnectors ? _connectorDictionary.Count : 0) +
+            (includeEntities ? _entityDictionary.Count : 0) +
+            (includeFunctions ? _functionDictionary.Count : 0) +
+            (includeTasks ? _taskDictionary.Count : 0);
+
+        if (capacity == 0)
+            return [];
+
+        var list = new List<IBdoExtensionDefinition>(capacity);
+
+        if (includeConnectors)
             list.AddRange(_connectorDictionary.Values);
 
-        if (kind.HasFlag(BdoExtensionKinds.Entity) || kind == BdoExtensionKinds.Any)
+        if (includeEntities)
             list.AddRange(_entityDictionary.Values);
 
-        if (kind.HasFlag(BdoExtensionKinds.Function) || kind == BdoExtensionKinds.Any)
+        if (includeFunctions)
             list.AddRange(_functionDictionary.Values);
 
-        if (kind.HasFlag(BdoExtensionKinds.Task) || kind == BdoExtensionKinds.Any)
+        if (includeTasks)
             list.AddRange(_taskDictionary.Values);
 
         return list;
@@ -83,20 +98,27 @@ public class BdoExtensionStore : BdoObject, IBdoExtensionStore
     {
         if (string.IsNullOrEmpty(uniqueName)) return null;
 
-        string key = uniqueName.ToUpper();
+        if (kind == BdoExtensionKinds.Any)
+        {
+            if (_connectorDictionary.TryGetValue(uniqueName, out var connector)) return connector;
+            if (_entityDictionary.TryGetValue(uniqueName, out var entity)) return entity;
+            if (_functionDictionary.TryGetValue(uniqueName, out var function)) return function;
+            if (_taskDictionary.TryGetValue(uniqueName, out var task)) return task;
+            return null;
+        }
 
         return kind switch
         {
-            BdoExtensionKinds.Connector => _connectorDictionary.TryGetValue(key, out var val) ? val : null,
-            BdoExtensionKinds.Entity => _entityDictionary.TryGetValue(key, out var val) ? val : null,
-            BdoExtensionKinds.Function => _functionDictionary.TryGetValue(key, out var val) ? val : null,
-            BdoExtensionKinds.Task => _taskDictionary.TryGetValue(key, out var val) ? val : null,
+            BdoExtensionKinds.Connector => _connectorDictionary.TryGetValue(uniqueName, out var val) ? val : null,
+            BdoExtensionKinds.Entity => _entityDictionary.TryGetValue(uniqueName, out var val) ? val : null,
+            BdoExtensionKinds.Function => _functionDictionary.TryGetValue(uniqueName, out var val) ? val : null,
+            BdoExtensionKinds.Task => _taskDictionary.TryGetValue(uniqueName, out var val) ? val : null,
             _ => null
         };
     }
 
     /// <summary>
-    /// Gets the extension definition associated with the specified runtime type.
+    /// Gets the extension definition associated with the specified runtime type in O(1).
     /// </summary>
     /// <param name="type">The runtime type to look for.</param>
     /// <returns>The matching definition; otherwise, null.</returns>
@@ -104,15 +126,7 @@ public class BdoExtensionStore : BdoObject, IBdoExtensionStore
     {
         if (type == null) return null;
 
-        var kind = type.GetExtensionKind();
-
-        return kind switch
-        {
-            BdoExtensionKinds.Connector => _connectorDictionary.Values.FirstOrDefault(q => q.RuntimeType == type),
-            BdoExtensionKinds.Entity => _entityDictionary.Values.FirstOrDefault(q => q.RuntimeType == type),
-            BdoExtensionKinds.Task => _taskDictionary.Values.FirstOrDefault(q => q.RuntimeType == type),
-            _ => null
-        };
+        return _typeDictionary.TryGetValue(type, out var definition) ? definition : null;
     }
 
     /// <summary>
@@ -125,6 +139,7 @@ public class BdoExtensionStore : BdoObject, IBdoExtensionStore
         _entityDictionary.Clear();
         _functionDictionary.Clear();
         _taskDictionary.Clear();
+        _typeDictionary.Clear();
         return this;
     }
 
@@ -137,23 +152,34 @@ public class BdoExtensionStore : BdoObject, IBdoExtensionStore
     {
         if (definition == null) return this;
 
-        string key = definition.UniqueName?.ToUpper();
+        string key = definition.UniqueName;
         if (string.IsNullOrEmpty(key)) return this;
+
+        Type runtimeType = null;
+        bool added = false;
 
         switch (definition)
         {
             case IBdoConnectorDefinition connector:
-                _connectorDictionary.TryAdd(key, connector);
+                added = _connectorDictionary.TryAdd(key, connector);
+                runtimeType = connector.RuntimeType;
                 break;
             case IBdoEntityDefinition entity:
-                _entityDictionary.TryAdd(key, entity);
+                added = _entityDictionary.TryAdd(key, entity);
+                runtimeType = entity.RuntimeType;
                 break;
             case IBdoFunctionDefinition function:
-                _functionDictionary.TryAdd(key, function);
+                added = _functionDictionary.TryAdd(key, function);
                 break;
             case IBdoTaskDefinition task:
-                _taskDictionary.TryAdd(key, task);
+                added = _taskDictionary.TryAdd(key, task);
+                runtimeType = task.RuntimeType;
                 break;
+        }
+
+        if (added && runtimeType != null)
+        {
+            _typeDictionary.TryAdd(runtimeType, definition);
         }
 
         return this;
@@ -171,6 +197,29 @@ public class BdoExtensionStore : BdoObject, IBdoExtensionStore
     /// Gets or sets the identifier of this store.
     /// </summary>
     public string Identifier { get; set; }
+
+    #endregion
+
+    // ------------------------------------------
+    // IDisposable Implementation
+    // ------------------------------------------
+
+    #region IDisposable
+
+    private bool _isDisposed;
+
+    protected override void Dispose(bool isDisposing)
+    {
+        if (_isDisposed) return;
+        _isDisposed = true;
+
+        if (isDisposing)
+        {
+            Clear();
+        }
+
+        base.Dispose(isDisposing);
+    }
 
     #endregion
 }

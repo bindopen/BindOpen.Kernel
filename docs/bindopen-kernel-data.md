@@ -1,243 +1,240 @@
-# BindOpen.Data
+# BindOpen.Data — Core Metadata & Data Model
 
-![BindOpen logo](https://storage.bindopen.org/ress/img/logos/logo_bindopen.png)
+**BindOpen.Data** is the foundational data layer of **BindOpen.Kernel**. It provides a self-describing, metadata-driven data model that replaces rigid POCOs with dynamically typed, validatable, and queryable metadata graphs, alongside fluent builders, reflection-based object wrappers, schemas, conditions, mergers, and resource depots.
 
-![Github release version](https://img.shields.io/nuget/v/BindOpen.Abstractions.svg?style=plastic)
+---
 
+## 1. Core Concepts & Type Hierarchy
 
-BindOpen is a framework that enables the development of highly extensible applications. It allows you to enhance your .NET projects with custom script functions, connectors, entities, and tasks.
+Everything in `BindOpen.Data` revolves around `IBdoObject` and `IBdoMetaData`. Instead of hardcoding static schemas for configurations, messages, or extension parameters, BindOpen models data as a tree of typed metadata nodes.
 
-## About
+| Interface / Class | Role | Key Characteristics |
+| :--- | :--- | :--- |
+| **`IBdoObject`** | Root base contract | Provides `Identifier` (GUID/string) and basic cloning/equality semantics. |
+| **`IBdoMetaData`** | Base metadata node | Extends `IBdoObject` with `Name`, `DataType` (`IBdoDataType`), `Schema` (`IBdoSchema`), `Parent`, `Reference`, and dynamic value retrieval (`GetData<T>()`). |
+| **`IBdoMetaScalar`** | Leaf value node | Holds one or multiple typed values (`DataValueTypes`), dynamic script expressions, or object references. |
+| **`IBdoMetaSet`** | Ordered metadata collection | An indexable, iterable container of `IBdoMetaData` items (`set["key"]`, `Add`, `Descendant<T>(...)`). |
+| **`IBdoMetaObject`** | Structured entity node | Represents a complex object whose properties/fields are stored in its `Detail` property (`IBdoMetaSet`). |
+| **`IBdoConfiguration`** | Configuration container | Extends `IBdoMetaSet` with `Title`, `Description` (multi-language dictionary), and hierarchical child configurations. |
+| **`IBdoDataType`** | Runtime & semantic type descriptor | Combines `ValueType` (`DataValueTypes` enum), `DefinitionUniqueName` (e.g., `"messages$smtp"`), and `ClassReference`. |
+| **`IBdoSchema`** | Validation & structural rule | Defines expected value types, cardinality (`MinDataItemNumber`, `MaxDataItemNumber`), default values, conditions, and allowed child properties. |
 
-BindOpen.Kernel is the core module of the BindOpen framework. It enables you to easily model your business context, including data and operations.
+### Supported Value Types (`DataValueTypes`)
 
-BindOpen.Kernel is composed of the following modules:
+`DataValueTypes` defines the primitive and structural types supported across scalars, schemas, and serialization:
+- **Primitives**: `Text`, `Integer`, `Long`, `Number` (double/decimal), `Boolean`, `Date`, `Time`, `DateTime`, `Duration`, `Binary`, `Guid`.
+- **Structural / Engine**: `Any`, `Null`, `Object`, `MetaData`, `Scriptword`, `Expression`, `Condition`, `ClassReference`.
 
-* __Data__ offers a comprehensive data model based on metadata.
-* __Scoping__ offers an effective mechanism for loading and using your extensions.
-* [Hosting](https://github.com/bindopen/BindOpen.Hosting) allows you to integrate a BindOpen agent within the .NET service builder.
-* [Logging](https://github.com/bindopen/BindOpen.Logging) provides a straightforward and multi-dimensional logging system.
-* __Dtos.Converters__ provides packages to serialize and deserialize BindOpen.Kernel objects.
+---
 
-This repository contains the Data, Scoping and Dtos.Converters modules. The two other ones are separate repositories.
+## 2. Entry Points & Fluent Builders
 
-A [full list of all the BindOpen repos](https://github.com/bindopen?tab=repositories) is available as well.
+`BindOpen.Data` uses static factory methods on **`BdoData`** combined with fluent extension methods in **`BindOpen.Data.Fluent`** (`With*` methods).
 
-
-## Install
-
-To get started, install the BindOpen.Kernel module you want to use.
-
-Note: We recommend that later on, you install only the package you need.
-
-### From Visual Studio
-
-| Module | Instruction |
-|--------|-----|
-| [BindOpen.Data](https://www.nuget.org/packages/BindOpen.Data) | ```PM> Install-Package BindOpen.Data``` |
-| [BindOpen.Scoping](https://www.nuget.org/packages/BindOpen.Scoping) | ```PM> Install-Package BindOpen.Scoping``` |
-| [BindOpen.Dtos.Converters](https://www.nuget.org/packages/BindOpen.Dtos.Converters) | ```PM> Install-Package BindOpen.Dtos.Converters``` |
-
-### From .NET CLI
-
-| Module | Instruction |
-|--------|-----|
-| [BindOpen.Data](https://www.nuget.org/packages/BindOpen.Data) | ```> dotnet add package BindOpen.Data``` |
-| [BindOpen.Scoping](https://www.nuget.org/packages/BindOpen.Scoping) | ```> dotnet add package BindOpen.Scoping``` |
-| [BindOpen.Dtos.Converters](https://www.nuget.org/packages/BindOpen.Dtos) | ```> dotnet add package BindOpen.Dtos.Converters``` |
-
-## Get started
-
-### Data
-
-__Data__ package offers a comprehensive data model based on metadata.
-
-#### Metadata
-
-Define your data context using metadata.
+### 2.1. Creating Scalars, Sets, Objects, and Configurations
 
 ```csharp
-var meta = BdoData.NewMeta("host", DataValueTypes.Text, "my-test-host");
+using System;
+using BindOpen.Data;
+using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta;
+using static BindOpen.Data.BdoData;
+
+// 1. Single & multi-value scalars
+IBdoMetaScalar hostScalar = NewScalar("host", "smtp.example.com");
+IBdoMetaScalar portsScalar = NewScalar("ports", 25, 465, 587);
+IBdoMetaScalar typedScalar = NewMeta("timeout", DataValueTypes.Integer, 30000);
+
+// 2. MetaSet (flat or nested collection of metadata items)
+IBdoMetaSet metaSet = NewSet(
+        NewScalar("enabled", true),
+        NewScalar("retryCount", 3))
+    .With(("region", "eu-west"), ("maxSize", 1024));
+
+// 3. MetaObject (typed entity with properties stored in .Detail)
+IBdoMetaObject smtpConfig = NewObject("db.testA")
+    .WithDataType(BdoExtensionKinds.Connector, "messages$smtp")
+    .WithDetail(
+        NewScalar("host", "smtp.example.com"),
+        NewScalar("port", 587),
+        NewScalar("isSslEnabled", true));
+
+// 4. Hierarchical Configuration with localized metadata
+IBdoConfiguration appConfig = NewConfig(
+        "app-settings",
+        NewNode("database",
+            NewScalar("connectionString", "Server=localhost;Database=AppDb;"),
+            NewScalar("poolSize", 50)),
+        smtpConfig)
+    .WithTitle("Application Configuration")
+    .WithDescription(("en", "Main service configuration"), ("fr", "Configuration principale"));
+
 ```
 
-#### Configuration
+### 2.2. Querying and Navigating Metadata Trees
 
-Your configurations can, for instance, be defined as a set of metadata, allowing flexible and declarative setups.
+`IBdoMetaSet` and `IBdoMetaNode` provide indexer access, typed extraction, and path-based descendant traversal:
 
 ```csharp
-var config = BdoData.NewConfig(
-        "test-config",
-        BdoData.NewScalar("comment", DataValueTypes.Text, "Sunny day"),
-        BdoData.NewScalar("temperature", DataValueTypes.Integer, 25, 26, 26),
-        BdoData.NewScalar("date", DataValueTypes.Date, DateTime.Now),
-        BdoData.NewNode(
-            "subscriber"
-            BdoData.NewScalar("name", DataValueTypes.Text, "Ernest E."),
-            BdoData.NewScalar("code", DataValueTypes.Integer, 1560))
-    )
-    .WithTitle("Example of configuration")
-    .WithDescription(("en", "This is an example of description"))
+// Direct lookup by name (case-insensitive key matching via BdoKeyEquals)
+IBdoMetaData portNode = smtpConfig.Detail["port"];
+int? port = smtpConfig.Detail.GetData<int?>("port"); // 587
+string host = smtpConfig.Detail.GetData<string>("host"); // "smtp.example.com"
+
+// Multi-value extraction
+IList<int> ports = portsScalar.GetDataList<int>(); // [25, 465, 587]
+
+// Path-based descendant lookup across nested sets/objects
+var dbConfig = appConfig.Descendant<IBdoMetaObject>("database");
+string connStr = appConfig.Descendant<IBdoMetaScalar>("database", "connectionString")?.GetData<string>();
+
 ```
 
-### Scoping
+---
 
-__Scoping__ package offers an effective mechanism for loading and using your extensions.
+## 3. Reflection & POCO Mapping (`NewMetaWrapper` / `UpdateFromMeta`)
 
-```csharp
-var scope = BdoScoping.NewScope()
-    .LoadExtensions(q => q.AddAllAssemblies());
-```
+`BindOpen.Data` bridges dynamic metadata trees and strongly-typed C# classes using `[BdoProperty]` and `[BdoOutput]` attributes.
 
-#### Script
-
-Functions can be executed seamlessly using BindOpen's scripting capabilities.
+### 3.1. Defining a Metadata-Mapped Class
 
 ```csharp
-// Define your script functions
+using BindOpen.Data;
+using BindOpen.Data.Meta;
+using BindOpen.Data.Meta.Reflection;
 
-[BdoFunction(
-    Name = "testFunction",
-    Description = "Returns true if second string parameter is the first one ending with underscore")]
-public static object Fun_Func2a(
-    this string st1,
-    string st2)
+public class SmtpSettings : BdoObject
 {
-    return st1 == st2 + "_";
+    [BdoProperty(Name = "host")]
+    public string Host { get; set; }
+
+    [BdoProperty(Name = "port")]
+    public int Port { get; set; } = 25;
+
+    [BdoProperty(Name = "isSslEnabled")]
+    public bool IsSslEnabled { get; set; }
+
+    // Bind directly to IBdoMetaScalar<T> to preserve script expressions or metadata state
+    [BdoProperty(Name = "timeout")]
+    public IBdoMetaScalar<int?> Timeout { get; set; }
 }
 
-...
-
-// Interprete script
-
-var exp = "$testFunction('MYTABLE', $text('MYTABLE_'))";
-var result = scope.Interpreter.Evaluate<bool?>(exp);
-// result is True
 ```
 
-#### Tasks
+### 3.2. Hydrating and Extracting Metadata
 
 ```csharp
+// Hydrate a strongly-typed wrapper from an IBdoMetaSet (e.g., an object's .Detail)
+SmtpSettings settings = scope.NewMetaWrapper<SmtpSettings>(smtpConfig.Detail);
+// settings.Host == "smtp.example.com", settings.Port == 587, settings.IsSslEnabled == true
 
-[BdoTask("taskFake")]
-public class TaskFake : BdoTask
-{
-    [BdoProperty(Name = "boolValue")]
-    public bool BoolValue { get; set; }
+// Or update an existing instance in place
+var existing = new SmtpSettings();
+existing.UpdateFromMeta(smtpConfig.Detail, updateMode: true);
 
-    [BdoOutput(Name = "stringValue")]
-    public string StringValue { get; set; }
+// Reverse: extract a POCO's [BdoProperty] values back into an IBdoMetaSet
+IBdoMetaSet exportedSet = settings.ToMetaSet();
 
-    [BdoInput(Name = "enumValue")]
-    public ActionPriorities EnumValue { get; set; }
-
-    ...
-
-    public override Task<bool> ExecuteAsync(
-        CancellationToken token,
-        IBdoScope scope = null,
-        IBdoMetaSet varSet = null,
-        RuntimeModes runtimeMode = RuntimeModes.Normal,
-        IBdoLog log = null)
-    {
-        ...
-
-        Debug.WriteLine("Task completed");
-
-        return Task.FromResult(true);
-    }
-}
-
-...
-
-var meta = BdoData.NewObject()
-    .WithDataType(BdoExtensionKinds.Task, "scoping.tests$taskFake")
-    .WithProperties(("boolValue", false))
-    .WithInputs(BdoData.NewScalar("enumValue", ActionPriorities.Low))
-    .WithOutputs(("stringValue", "test-out"));
-                    
-var task = scope.CreateTask<TaskFake>(meta);
-var cancelToken = new CancellationTokenSource();
-task.Execute(cancelToken.Token, scope);
 ```
 
-### Dtos.Converters
+---
 
-__Dtos.Converters__ provides packages to serialize and deserialize BindOpen.Kernel objects.
+## 4. Schemas & Validation (`BindOpen.Data.Schema`)
 
-#### Serialization
-
-Serialize your models to JSON and XML with minimal configuration.
+Schemas define structural rules, constraints, and default values that can be validated against any `IBdoMetaData` or `IBdoMetaSet`.
 
 ```csharp
-var metaSet = BdoData.NewNode("test-io").With(("host", "host-test"), ("address", "0.0.0.0"));
-metaSet.ToDto().SaveXml("output.xml");
+using BindOpen.Data;
+using BindOpen.Data.Fluent;
+using BindOpen.Data.Schema;
+
+IBdoSchema connectionSchema = BdoData.NewSchema("connectionSchema")
+    .WithDataType(DataValueTypes.Object)
+    .WithChildren(
+        BdoData.NewSchema("host")
+            .WithDataType(DataValueTypes.Text)
+            .WithMinDataItemNumber(1)
+            .WithMaxDataItemNumber(1),
+        BdoData.NewSchema("port")
+            .WithDataType(DataValueTypes.Integer)
+            .WithDefaultData(587));
+
+// Validate a metadata set against the schema
+var log = BdoLogging.NewLog();
+var validator = scope.CreateValidator();
+bool isValid = validator.Check(smtpConfig.Detail, connectionSchema, log: log);
+
 ```
 
-#### Deserialization
+---
 
-Models can be easily deserialized from JSON and XML formats.
+## 5. Conditions, Expressions & References
+
+`BindOpen.Data` includes built-in primitives for rule evaluation and external references without taking a dependency on the full scripting engine:
+
+* **Conditions (`IBdoCondition` / `BdoCondition`)**:
+* **Basic conditions (`IBdoBasicCondition`)**: Compare a target metadata item or expression against a value using operators (`Equal`, `Different`, `GreaterThan`, `LowerThan`, `Contains`, `In`, `IsNull`, etc.).
+* **Composite conditions (`IBdoCompositeCondition`)**: Combine multiple conditions using logical operators (`And`, `Or`, `Xor`).
+
+
+* **References (`IBdoReference`)**:
+* Point to external items, variables, or expressions (`ReferenceKind`: `Identifier`, `Expression`, `Scriptword`, `Path`).
+
+
+* **Mergers (`IBdoMerger`)**:
+* Define inclusion/exclusion wildcard patterns (`+prefix*`, `-excluded*`) used when merging configurations, dictionaries, or extension sets.
+
+
 
 ```csharp
-var metaSet = JsonHelper.LoadJson<MetaSetDb>("output.xml").ToPoco();
+// Example: Basic condition checking if port == 587
+var condition = BdoData.NewBasicCondition(
+    BdoData.NewReference("port"),
+    DataValueOperator.Equal,
+    BdoData.NewScalar(587));
+
 ```
 
-## License
+---
 
-This project is licensed under the terms of the MIT license. [See LICENSE](https://github.com/bindopen/BindOpen.Kernel/blob/master/LICENSE).
+## 6. Depots & Stores (`BindOpen.Data.Stores`)
 
-## Packages
+Depots provide named, in-memory repositories for runtime resources such as datasources, configurations, or custom domain collections:
 
-This repository contains the code of the following Nuget packages:
+* **`IBdoDepot<T>`**: Generic keyed store supporting `Add`, `Get(name)`, indexer `depot["name"]`, `Remove`, and `Clear`.
+* **`IBdoDatasourceDepot` & `IBdoDatasource**`: Specialized depot for managing external service/database connections (`DatasourceKind`: `Database`, `EmailServer`, `RestApi`, `SoapApi`, `Repository`, `Memory`, etc.) with `ConnectionString` and `Detail` metadata.
 
-| Package | Provision |
-|----------|-----|
-| [BindOpen.Abstractions](https://www.nuget.org/packages/BindOpen.Abstractions) | Interfaces and enumerations |
-| [BindOpen.Data](https://www.nuget.org/packages/BindOpen.Data) | Core data model |
-| [BindOpen.Scoping](https://www.nuget.org/packages/BindOpen.Scoping) | Extension manager |
-| [BindOpen.Scoping.Extensions](https://www.nuget.org/packages/BindOpen.Scoping.Extensions) | Classes of extensions |
-| [BindOpen.Scoping.Script](https://www.nuget.org/packages/BindOpen.Scoping.Script) | Script interpreter |
-| [BindOpen.Dtos.Converters](https://www.nuget.org/packages/BindOpen.Dtos) | Serialization / Deserialization |
-| [BindOpen.Dtos](https://www.nuget.org/packages/BindOpen.Dtos.Dbs) | Data transfer classes |
+```csharp
+using BindOpen.Data;
+using BindOpen.Data.Stores;
 
-The atomicity of these packages allows you install only what you need respecting your solution's architecture.
+var depot = BdoData.NewDatasourceDepot();
+var ds = BdoData.NewDatasource("main-db")
+    .WithKind(DatasourceKind.Database)
+    .WithConnectionString("Server=localhost;Database=Core;");
 
-All of our NuGet packages are available from [our NuGet.org profile page](https://www.nuget.org/profiles/bindopen).
+depot.Add(ds);
+IBdoDatasource retrieved = depot["main-db"];
 
+```
 
-## Other repos and Projects
+---
 
-[BindOpen.Hosting](https://github.com/bindopen/BindOpen.Hosting) enables you to integrate a BindOpen agent within the .NET service builder.
+## 7. Key Namespaces & Conventions
 
-[BindOpen.Logging](https://github.com/bindopen/BindOpen.Logging) provides a simple and multidimensional logging system, perfect to monitor nested task executions.
+| Namespace | Contents |
+| --- | --- |
+| `BindOpen.Data` | Static factory `BdoData`, core helpers (`StringHelper`, `TypeHelper`, `AssemblyHelper`), and `DataValueTypes`. |
+| `BindOpen.Data.Meta` | `BdoMetaScalar`, `BdoMetaSet`, `BdoMetaObject`, `BdoConfiguration`, `BdoDataType`. |
+| `BindOpen.Data.Meta.Reflection` | `[BdoProperty]`, `[BdoOutput]`, `NewMetaWrapper<T>`, `UpdateFromMeta`, `ToMetaSet`. |
+| `BindOpen.Data.Fluent` | Fluent `With*` builders for metadata, schemas, conditions, and datasources. |
+| `BindOpen.Data.Schema` | `BdoSchema`, `BdoSchemaSet`, validation rules, and schema definitions. |
+| `BindOpen.Data.Conditions` | `BdoBasicCondition`, `BdoCompositeCondition`, and comparison operators. |
+| `BindOpen.Data.Stores` | `BdoDatasource`, `BdoDatasourceDepot`, and generic depot collections. |
+| `BindOpen.Data.Assemblies` | `BdoClassReference`, `BdoAssemblyReference`, and compiled `Expression.New` instance caching (`AssemblyHelper.CreateInstance`). |
 
-[BindOpen.Labs](https://github.com/bindopen/BindOpen.Labs) is a collection of projects based on BindOpen.
+### Usage Guidelines & Pitfalls to Avoid
 
-
-A [full list of all the repos](https://github.com/bindopen?tab=repositories) is available as well.
-
-
-## Documentation and Further Learning
-
-### [BindOpen Docs](https://docs.bindopen.org/)
-
-The BindOpen Docs are the ideal place to start if you are new to BindOpen. They are categorized in 3 broader topics:
-
-* [Articles](https://docs.bindopen.org/articles) to learn how to use BindOpen;
-* [Notes](https://docs.bindopen.org/notes) to follow our releases;
-* [Api](https://docs.bindopen.org/api) to have an overview of BindOpen APIs.
-
-### [BindOpen Blog](https://www.bindopen.org/blog)
-
-The BindOpen Blog is where we announce new features, write engineering blog posts, demonstrate proof-of-concepts and features under development.
-
-
-## Feed back
-
-If you're having trouble with BindOpen, file a bug on the [BindOpen Issue Tracker](https://github.com/bindopen/BindOpen/issues). 
-
-## Donation
-
-You are welcome to support this project. All donations are optional but are greatly appreciated.
-
-[![Please donate](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/donate/?hosted_button_id=PHG3WSUFYSMH4)
-
+1. **`IBdoMetaObject` vs `IBdoMetaSet` properties**: On an `IBdoMetaObject`, child properties belong in **`obj.Detail`** (accessed via `WithDetail(...)` or `obj.Detail["prop"]`), whereas on an `IBdoMetaSet`, items are stored directly in the set (`set["prop"]`).
+2. **Case-insensitive key comparisons**: Always use `.BdoKeyEquals(...)` when comparing metadata names or keys rather than raw `==`, as BindOpen treats metadata identifiers/names as case-insensitive keys.
+3. **Preserving dynamic metadata on POCOs**: When a property in C# might receive either a literal value or an unevaluated script/reference, type the C# property as `IBdoMetaScalar<T>` instead of `T` so `UpdateFromMeta` preserves the underlying scalar metadata instead of eagerly evaluating it.

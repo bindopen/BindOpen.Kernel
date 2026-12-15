@@ -1,4 +1,5 @@
-﻿using BindOpen.Data.Helpers;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Data.Helpers;
 using BindOpen.Data.Objects;
 using Bogus;
 using FluentAssertions;

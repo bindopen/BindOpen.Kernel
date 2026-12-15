@@ -1,5 +1,5 @@
-﻿using BindOpen.Data;
-using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Meta;
+using BindOpen.Data.Objects;
 using BindOpen.Hosting.Settings;
 
 namespace BindOpen.Hosting.Tests;
@@ -31,7 +31,7 @@ public class TestSettings : BdoHostSettings
     /// The News URIs of this instance.
     /// </summary>
     [BdoProperty("uris")]
-    public TBdoDictionary<string> NewsUris { get; set; }
+    public BdoDictionary<string> NewsUris { get; set; }
 
     #endregion
 
