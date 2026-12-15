@@ -2,6 +2,7 @@
 using BindOpen.Data.Assemblies;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Meta.Reflection;
+using BindOpen.Data.Stores;
 using BindOpen.Logging;
 using BindOpen.Scoping.Tasks;
 using System;
@@ -9,20 +10,15 @@ using System;
 namespace BindOpen.Scoping;
 
 /// <summary>
-/// This class represents an application 
+/// This class provides extension methods for creating tasks within a <see cref="IBdoScope"/>.
 /// </summary>
 public static partial class BdoTaskExtensions
 {
-    // Create
+    // Create ------------------------------------------
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates an instance of the task matching the specified data type.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <returns>Returns the created task.</returns>
     public static IBdoTask CreateTask(
         this IBdoScope scope,
         IBdoDataType dataType,
@@ -30,105 +26,71 @@ public static partial class BdoTaskExtensions
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        IBdoTask task = null;
+        if (dataType == null || scope?.Check(true, log: log) != true)
+            return null;
 
-        if (metaSet != null && scope?.Check(true, log: log) == true)
-        {
-            Type type = dataType?.GetRuntimeType(scope, log);
+        Type type = dataType.GetRuntimeType(scope, log);
+        if (type == null)
+            return null;
 
-            // we get the task class reference
+        var definitionUniqueName = dataType.DefinitionUniqueName
+            ?? scope.ExtensionStore?.GetDefinitionFromType(type)?.UniqueName;
 
-            if (type != null)
-            {
-                object item = type.CreateInstance(log);
-
-                if (log?.HasEvent(BdoEventKinds.Error, BdoEventKinds.Exception) != false)
-                {
-                    if ((task = item as IBdoTask) != null)
-                    {
-                        task.DefinitionUniqueName = dataType?.DefinitionUniqueName;
-                        task.DefinitionUniqueName ??= scope.ExtensionStore?.GetDefinitionFromType(type)?.UniqueName;
-
-                        task.UpdateFromMeta(metaSet, true, null, scope: scope, varSet: varSet);
-                        task.UpdateFromMeta<BdoInputAttribute>(metaSet, true, IBdoTaskExtensions.__Token_Input, scope: scope, varSet: varSet);
-                        task.UpdateFromMeta<BdoOutputAttribute>(metaSet, true, IBdoTaskExtensions.__Token_Output, scope: scope, varSet: varSet);
-                    }
-                }
-            }
-        }
-
-        return task;
+        return InstantiateTask(scope, type, definitionUniqueName, metaSet, varSet, log);
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates an instance of the task described by the specified configuration.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The configuration to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <returns>Returns the created connector.</returns>
     public static IBdoTask CreateTask(
         this IBdoScope scope,
         IBdoConfiguration config,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var task = scope.CreateTask(config?.DataType, config, varSet, log);
+        if (config == null) return null;
 
-        return task;
+        return scope.CreateTask(config.DataType, config, varSet, log);
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates an instance of the task described by the specified meta object.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="meta">The meta object to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <returns>Returns the created connector.</returns>
     public static IBdoTask CreateTask(
         this IBdoScope scope,
         IBdoMetaObject meta,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var task = scope.CreateTask(meta?.DataType, meta?.Detail, varSet, log);
+        if (meta == null) return null;
 
-        return task;
+        return scope.CreateTask(meta.DataType, meta.Detail, varSet, log);
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates a strongly-typed task instance of <typeparamref name="T"/> in O(1)
+    /// without allocating an intermediate <see cref="IBdoDataType"/>.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <typeparam name="T">The task class to return.</typeparam>
-    /// <returns>Returns the created task.</returns>
     public static T CreateTask<T>(
         this IBdoScope scope,
         IBdoMetaSet metaSet = null,
         IBdoMetaSet varSet = null,
-        IBdoLog log = null) where T : class, IBdoTask, new()
+        IBdoLog log = null)
+        where T : class, IBdoTask, new()
     {
-        var dataType = BdoData.NewDataType<T>();
+        if (scope?.Check(true, log: log) != true)
+            return null;
 
-        var task = scope.CreateTask(dataType, metaSet, varSet, log) as T;
+        var type = typeof(T);
+        var definitionUniqueName = scope.ExtensionStore?.GetDefinitionFromType(type)?.UniqueName;
 
-        return task;
+        return InstantiateTask(scope, type, definitionUniqueName, metaSet, varSet, log) as T;
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates a task instance by its unique definition name in O(1)
+    /// without allocating an intermediate <see cref="IBdoDataType"/>.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <typeparam name="T">The connector class to return.</typeparam>
-    /// <returns>Returns the created connector.</returns>
     public static IBdoTask CreateTask(
         this IBdoScope scope,
         string definitionUniqueName,
@@ -136,10 +98,49 @@ public static partial class BdoTaskExtensions
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var dataType = BdoData.NewDataType(BdoExtensionKinds.Task, definitionUniqueName);
+        if (string.IsNullOrEmpty(definitionUniqueName) || scope?.Check(true, log: log) != true)
+            return null;
 
-        var task = scope.CreateTask(dataType, metaSet, varSet, log);
+        var definition = scope.ExtensionStore?.GetDefinition(BdoExtensionKinds.Task, definitionUniqueName) as IBdoTaskDefinition;
+        var type = definition?.RuntimeType;
 
-        return task;
+        if (type == null)
+        {
+            var dataType = BdoData.NewDataType(BdoExtensionKinds.Task, definitionUniqueName);
+            return scope.CreateTask(dataType, metaSet, varSet, log);
+        }
+
+        return InstantiateTask(scope, type, definition.UniqueName ?? definitionUniqueName, metaSet, varSet, log);
+    }
+
+    // Internal Instantiation Helper -------------------
+
+    private static IBdoTask InstantiateTask(
+        IBdoScope scope,
+        Type runtimeType,
+        string definitionUniqueName,
+        IBdoMetaSet metaSet,
+        IBdoMetaSet varSet,
+        IBdoLog log)
+    {
+        object item = runtimeType.CreateInstance(log);
+
+        if (log?.HasEvent(BdoEventKinds.Error, BdoEventKinds.Exception) == true)
+            return null;
+
+        if (item is IBdoTask task)
+        {
+            task.DefinitionUniqueName = definitionUniqueName;
+
+            if (metaSet != null)
+            {
+                task.UpdateFromMeta(metaSet, true, null, scope: scope, varSet: varSet);
+                task.UpdateFromMeta<BdoInputAttribute>(metaSet, true, IBdoTaskExtensions.__Token_Input, scope: scope, varSet: varSet);
+                task.UpdateFromMeta<BdoOutputAttribute>(metaSet, true, IBdoTaskExtensions.__Token_Output, scope: scope, varSet: varSet);
+            }
+
+            return task;
+        }
+        return null;
     }
 }

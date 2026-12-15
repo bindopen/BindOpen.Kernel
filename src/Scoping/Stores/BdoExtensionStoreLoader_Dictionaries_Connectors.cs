@@ -4,6 +4,7 @@ using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using BindOpen.Scoping.Connectors;
+using BindOpen.Scoping.Entities;
 using System;
 using System.Reflection;
 

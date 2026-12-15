@@ -1,13 +1,15 @@
-﻿using BindOpen.Data.Fluent;
+﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Scoping.Connectors;
 using BindOpen.Scoping.Entities;
 using BindOpen.Scoping.Functions;
+using BindOpen.Scoping.Stores;
 using BindOpen.Scoping.Tasks;
 
 namespace BindOpen.Scoping;
 
 /// <summary>
-/// This static class provides factory methods to create scoping objects and definitions.
+/// This static class provides factory methods to create scoping definitions.
 /// </summary>
 public static partial class BdoScoping
 {
@@ -16,19 +18,45 @@ public static partial class BdoScoping
     /// <summary>
     /// Creates a new instance of an entity definition.
     /// </summary>
-    /// <param name="packageDefinition">The package definition to associate with this entity.</param>
-    /// <param name="name">The name of the entity definition.</param>
-    /// <returns>A new instance of <see cref="BdoEntityDefinition"/>.</returns>
     public static BdoEntityDefinition NewEntityDefinition(
         this IBdoPackageDefinition packageDefinition,
         string name = null)
     {
-        var definition = new BdoEntityDefinition(name, packageDefinition);
+        var definition = new BdoEntityDefinition(name, packageDefinition)
+        {
+            LibraryId = packageDefinition?.Identifier
+        };
+
         if (!string.IsNullOrEmpty(name))
         {
             definition.WithName(name);
         }
 
+        return definition;
+    }
+
+    /// <summary>
+    /// Creates a new strongly-typed entity definition bound to <typeparamref name="TEntity"/>.
+    /// </summary>
+    public static BdoEntityDefinition NewEntityDefinition<TEntity>(
+        this IBdoPackageDefinition packageDefinition,
+        string name = null,
+        bool inspectAttributes = true)
+        where TEntity : class, IBdoEntity, new()
+    {
+        var type = typeof(TEntity);
+        if (inspectAttributes)
+        {
+            var built = BdoExtensionStoreLoader.BuildEntityDefinition(type, packageDefinition, dictionary: null) as BdoEntityDefinition;
+            if (built != null)
+            {
+                if (!string.IsNullOrEmpty(name)) built.WithName(name);
+                return built;
+            }
+        }
+
+        var definition = packageDefinition.NewEntityDefinition(name);
+        definition.RuntimeType = type;
         return definition;
     }
 
@@ -37,14 +65,15 @@ public static partial class BdoScoping
     /// <summary>
     /// Creates a new instance of a connector definition.
     /// </summary>
-    /// <param name="packageDefinition">The package definition to associate with this connector.</param>
-    /// <param name="name">The name of the connector definition.</param>
-    /// <returns>A new instance of <see cref="BdoConnectorDefinition"/>.</returns>
     public static BdoConnectorDefinition NewConnectorDefinition(
         this IBdoPackageDefinition packageDefinition,
         string name = null)
     {
-        var definition = new BdoConnectorDefinition(name, packageDefinition);
+        var definition = new BdoConnectorDefinition(name, packageDefinition)
+        {
+            LibraryId = packageDefinition?.Identifier
+        };
+
         if (!string.IsNullOrEmpty(name))
         {
             definition.WithName(name);
@@ -53,19 +82,45 @@ public static partial class BdoScoping
         return definition;
     }
 
+    /// <summary>
+    /// Creates a new strongly-typed connector definition bound to <typeparamref name="TConnector"/>.
+    /// </summary>
+    public static BdoConnectorDefinition NewConnectorDefinition<TConnector>(
+        this IBdoPackageDefinition packageDefinition,
+        string name = null,
+        bool inspectAttributes = true)
+        where TConnector : class, IBdoConnector, new()
+    {
+        var type = typeof(TConnector);
+        if (inspectAttributes)
+        {
+            var built = BdoExtensionStoreLoader.BuildConnectorDefinition(type, packageDefinition, dictionary: null) as BdoConnectorDefinition;
+            if (built != null)
+            {
+                if (!string.IsNullOrEmpty(name)) built.WithName(name);
+                return built;
+            }
+        }
+
+        var definition = packageDefinition.NewConnectorDefinition(name);
+        definition.RuntimeType = type;
+        return definition;
+    }
+
     // Functions ------------------------------------------------
 
     /// <summary>
     /// Creates a new instance of a function definition.
     /// </summary>
-    /// <param name="packageDefinition">The package definition to associate with this function.</param>
-    /// <param name="name">The name of the function definition.</param>
-    /// <returns>A new instance of <see cref="BdoFunctionDefinition"/>.</returns>
     public static BdoFunctionDefinition NewFunctionDefinition(
         this IBdoPackageDefinition packageDefinition,
         string name = null)
     {
-        var definition = new BdoFunctionDefinition(name, packageDefinition);
+        var definition = new BdoFunctionDefinition(name, packageDefinition)
+        {
+            LibraryId = packageDefinition?.Identifier
+        };
+
         if (!string.IsNullOrEmpty(name))
         {
             definition.WithName(name);
@@ -79,19 +134,45 @@ public static partial class BdoScoping
     /// <summary>
     /// Creates a new instance of a task definition.
     /// </summary>
-    /// <param name="packageDefinition">The package definition to associate with this task.</param>
-    /// <param name="name">The name of the task definition.</param>
-    /// <returns>A new instance of <see cref="BdoTaskDefinition"/>.</returns>
     public static BdoTaskDefinition NewTaskDefinition(
         this IBdoPackageDefinition packageDefinition,
         string name = null)
     {
-        var definition = new BdoTaskDefinition(name, packageDefinition);
+        var definition = new BdoTaskDefinition(name, packageDefinition)
+        {
+            LibraryId = packageDefinition?.Identifier
+        };
+
         if (!string.IsNullOrEmpty(name))
         {
             definition.WithName(name);
         }
 
+        return definition;
+    }
+
+    /// <summary>
+    /// Creates a new strongly-typed task definition bound to <typeparamref name="TTask"/>.
+    /// </summary>
+    public static BdoTaskDefinition NewTaskDefinition<TTask>(
+        this IBdoPackageDefinition packageDefinition,
+        string name = null,
+        bool inspectAttributes = true)
+        where TTask : class, IBdoTask, new()
+    {
+        var type = typeof(TTask);
+        if (inspectAttributes)
+        {
+            var built = BdoExtensionStoreLoader.BuildTaskDefinition(type, packageDefinition, dictionary: null) as BdoTaskDefinition;
+            if (built != null)
+            {
+                if (!string.IsNullOrEmpty(name)) built.WithName(name);
+                return built;
+            }
+        }
+
+        var definition = packageDefinition.NewTaskDefinition(name);
+        definition.RuntimeType = type;
         return definition;
     }
 }

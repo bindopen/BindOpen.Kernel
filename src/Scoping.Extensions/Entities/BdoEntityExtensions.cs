@@ -2,6 +2,7 @@
 using BindOpen.Data.Assemblies;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Meta.Reflection;
+using BindOpen.Data.Stores;
 using BindOpen.Logging;
 using BindOpen.Scoping.Entities;
 using System;
@@ -9,20 +10,15 @@ using System;
 namespace BindOpen.Scoping;
 
 /// <summary>
-/// This class represents an application 
+/// This class provides extension methods for creating entities within a <see cref="IBdoScope"/>.
 /// </summary>
 public static partial class BdoEntityExtensions
 {
-    // Create
+    // Create ------------------------------------------
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates an instance of the entity matching the specified data type.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <returns>Returns the created entity.</returns>
     public static IBdoEntity CreateEntity(
         this IBdoScope scope,
         IBdoDataType dataType,
@@ -30,103 +26,71 @@ public static partial class BdoEntityExtensions
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        IBdoEntity entity = null;
+        if (dataType == null || scope?.Check(true, log: log) != true)
+            return null;
 
-        if (metaSet != null && scope?.Check(true, log: log) == true)
-        {
-            Type type = dataType?.GetRuntimeType(scope, log);
+        Type type = dataType.GetRuntimeType(scope, log);
+        if (type == null)
+            return null;
 
-            // we get the entity class reference
+        var definitionUniqueName = dataType.DefinitionUniqueName
+            ?? scope.ExtensionStore?.GetDefinitionFromType(type)?.UniqueName;
 
-            if (type != null)
-            {
-                object item = type.CreateInstance(log);
-
-                if (log?.HasEvent(BdoEventKinds.Error, BdoEventKinds.Exception) != false)
-                {
-                    if ((entity = item as IBdoEntity) != null)
-                    {
-                        entity.DefinitionUniqueName = dataType?.DefinitionUniqueName;
-                        entity.DefinitionUniqueName ??= scope.ExtensionStore?.GetDefinitionFromType(type)?.UniqueName;
-
-                        entity.UpdateFromMeta(metaSet, true, scope: scope, varSet: varSet);
-                    }
-                }
-            }
-        }
-
-        return entity;
+        return InstantiateEntity(scope, type, definitionUniqueName, metaSet, varSet, log);
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates an instance of the entity described by the specified configuration.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The configuration to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <returns>Returns the created connector.</returns>
     public static IBdoEntity CreateEntity(
         this IBdoScope scope,
         IBdoConfiguration config,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var entity = scope.CreateEntity(config?.DataType, config, varSet, log);
+        if (config == null) return null;
 
-        return entity;
+        return scope.CreateEntity(config.DataType, config, varSet, log);
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates an instance of the entity described by the specified meta object.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="meta">The meta object to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <returns>Returns the created connector.</returns>
     public static IBdoEntity CreateEntity(
         this IBdoScope scope,
         IBdoMetaObject meta,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var entity = scope.CreateEntity(meta?.DataType, meta?.Detail, varSet, log);
+        if (meta == null) return null;
 
-        return entity;
+        return scope.CreateEntity(meta.DataType, meta.Detail, varSet, log);
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates a strongly-typed entity instance of <typeparamref name="T"/> in O(1)
+    /// without allocating an intermediate <see cref="IBdoDataType"/>.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <typeparam name="T">The entity class to return.</typeparam>
-    /// <returns>Returns the created entity.</returns>
     public static T CreateEntity<T>(
         this IBdoScope scope,
         IBdoMetaSet metaSet = null,
         IBdoMetaSet varSet = null,
-        IBdoLog log = null) where T : class, IBdoEntity, new()
+        IBdoLog log = null)
+        where T : class, IBdoEntity, new()
     {
-        var dataType = BdoData.NewDataType<T>();
+        if (scope?.Check(true, log: log) != true)
+            return null;
 
-        var entity = scope.CreateEntity(dataType, metaSet, varSet, log) as T;
+        var type = typeof(T);
+        var definitionUniqueName = scope.ExtensionStore?.GetDefinitionFromType(type)?.UniqueName;
 
-        return entity;
+        return InstantiateEntity(scope, type, definitionUniqueName, metaSet, varSet, log) as T;
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates an entity instance by its unique definition name in O(1)
+    /// without allocating an intermediate <see cref="IBdoDataType"/>.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <typeparam name="T">The connector class to return.</typeparam>
-    /// <returns>Returns the created connector.</returns>
     public static IBdoEntity CreateEntity(
         this IBdoScope scope,
         string definitionUniqueName,
@@ -134,10 +98,48 @@ public static partial class BdoEntityExtensions
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var dataType = BdoData.NewDataType(BdoExtensionKinds.Entity, definitionUniqueName);
+        if (string.IsNullOrEmpty(definitionUniqueName) || scope?.Check(true, log: log) != true)
+            return null;
 
-        var entity = scope.CreateEntity(dataType, metaSet, varSet, log);
+        var definition = scope.ExtensionStore?.GetDefinition(BdoExtensionKinds.Entity, definitionUniqueName) as IBdoEntityDefinition;
+        var type = definition?.RuntimeType;
 
-        return entity;
+        if (type == null)
+        {
+            var dataType = BdoData.NewDataType(BdoExtensionKinds.Entity, definitionUniqueName);
+            return scope.CreateEntity(dataType, metaSet, varSet, log);
+        }
+
+        return InstantiateEntity(scope, type, definition.UniqueName ?? definitionUniqueName, metaSet, varSet, log);
+    }
+
+    // Internal Instantiation Helper -------------------
+
+    private static IBdoEntity InstantiateEntity(
+        IBdoScope scope,
+        Type runtimeType,
+        string definitionUniqueName,
+        IBdoMetaSet metaSet,
+        IBdoMetaSet varSet,
+        IBdoLog log)
+    {
+        object item = runtimeType.CreateInstance(log);
+
+        if (log?.HasEvent(BdoEventKinds.Error, BdoEventKinds.Exception) == true)
+            return null;
+
+        if (item is IBdoEntity entity)
+        {
+            entity.DefinitionUniqueName = definitionUniqueName;
+
+            if (metaSet != null)
+            {
+                entity.UpdateFromMeta(metaSet, true, scope: scope, varSet: varSet);
+            }
+
+            return entity;
+        }
+
+        return null;
     }
 }

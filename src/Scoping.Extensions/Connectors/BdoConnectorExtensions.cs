@@ -11,20 +11,15 @@ using System;
 namespace BindOpen.Scoping;
 
 /// <summary>
-/// This class represents an application 
+/// This class provides extension methods for creating and opening connectors within a <see cref="IBdoScope"/>.
 /// </summary>
 public static partial class BdoConnectorExtensions
 {
-    // Create
+    // Create ------------------------------------------
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates an instance of the connector matching the specified data type.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <returns>Returns the created connector.</returns>
     public static IBdoConnector CreateConnector(
         this IBdoScope scope,
         IBdoDataType dataType,
@@ -32,103 +27,94 @@ public static partial class BdoConnectorExtensions
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        IBdoConnector connector = null;
+        if (dataType == null || scope?.Check(true, log: log) != true)
+            return null;
 
-        if (metaSet != null && scope?.Check(true, log: log) == true)
+        Type type = null;
+        string definitionUniqueName = dataType.DefinitionUniqueName;
+
+        // 1. Fast O(1) lookup via ExtensionStore when DefinitionUniqueName is specified
+        if (!string.IsNullOrEmpty(definitionUniqueName))
         {
-            Type type = dataType?.GetRuntimeType(scope, log);
+            var definition = scope.ExtensionStore?.GetDefinition(BdoExtensionKinds.Connector, definitionUniqueName)
+                as IBdoConnectorDefinition;
 
-            // we get the connector class reference
-
-            if (type != null)
+            if (definition != null)
             {
-                object item = type.CreateInstance(log);
-
-                if (log?.HasEvent(BdoEventKinds.Error, BdoEventKinds.Exception) != false)
-                {
-                    if ((connector = item as IBdoConnector) != null)
-                    {
-                        connector.DefinitionUniqueName = dataType?.DefinitionUniqueName;
-                        connector.DefinitionUniqueName ??= scope.ExtensionStore?.GetDefinitionFromType(type)?.UniqueName;
-
-                        connector.UpdateFromMeta(metaSet, true, scope: scope, varSet: varSet);
-                    }
-                }
+                type = definition.RuntimeType;
+                definitionUniqueName = definition.UniqueName ?? definitionUniqueName;
             }
         }
 
-        return connector;
+        // 2. Fallback to generic DataType runtime resolution (ClassReference, Type, etc.)
+        type ??= dataType.GetRuntimeType(scope, log);
+        if (type == null)
+            return null;
+
+        definitionUniqueName ??= scope.ExtensionStore?.GetDefinitionFromType(type)?.UniqueName;
+
+        return InstantiateConnector(scope, type, definitionUniqueName, metaSet, varSet, log);
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates an instance of the connector described by the specified configuration.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The configuration to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <returns>Returns the created connector.</returns>
     public static IBdoConnector CreateConnector(
         this IBdoScope scope,
         IBdoConfiguration config,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var connector = scope.CreateConnector(config?.DataType, config, varSet, log);
+        if (config == null) return null;
 
-        return connector;
+        return scope.CreateConnector(config.DataType, config, varSet, log);
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates an instance of the connector described by the specified meta object.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="meta">The meta object to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <returns>Returns the created connector.</returns>
     public static IBdoConnector CreateConnector(
         this IBdoScope scope,
         IBdoMetaObject meta,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var connector = scope.CreateConnector(meta?.DataType, meta?.Detail, varSet, log);
+        if (meta == null) return null;
 
-        return connector;
+        return scope.CreateConnector(meta.DataType, meta.Detail, varSet, log);
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates a strongly-typed connector instance of <typeparamref name="T"/> in O(1)
+    /// without reflection or intermediate <see cref="IBdoDataType"/> allocations.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <typeparam name="T">The connector class to return.</typeparam>
-    /// <returns>Returns the created connector.</returns>
     public static T CreateConnector<T>(
         this IBdoScope scope,
         IBdoMetaSet metaSet = null,
         IBdoMetaSet varSet = null,
-        IBdoLog log = null) where T : class, IBdoConnector, new()
+        IBdoLog log = null)
+        where T : class, IBdoConnector, new()
     {
-        var dataType = BdoData.NewDataType<T>();
+        if (scope?.Check(true, log: log) != true)
+            return null;
 
-        var connector = scope.CreateConnector(dataType, metaSet, varSet, log) as T;
+        var connector = new T
+        {
+            DefinitionUniqueName = scope.ExtensionStore?.GetDefinitionFromType(typeof(T))?.UniqueName
+        };
+
+        if (metaSet != null)
+        {
+            connector.UpdateFromMeta(metaSet, true, scope: scope, varSet: varSet);
+        }
 
         return connector;
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates a connector instance by its unique definition name in O(1)
+    /// without allocating an intermediate <see cref="IBdoDataType"/>.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <typeparam name="T">The connector class to return.</typeparam>
-    /// <returns>Returns the created connector.</returns>
     public static IBdoConnector CreateConnector(
         this IBdoScope scope,
         string definitionUniqueName,
@@ -136,60 +122,86 @@ public static partial class BdoConnectorExtensions
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        var dataType = BdoData.NewDataType(BdoExtensionKinds.Connector, definitionUniqueName);
+        if (string.IsNullOrEmpty(definitionUniqueName) || scope?.Check(true, log: log) != true)
+            return null;
 
-        var connector = scope.CreateConnector(dataType, metaSet, varSet, log);
+        var definition = scope.ExtensionStore?.GetDefinition(BdoExtensionKinds.Connector, definitionUniqueName)
+            as IBdoConnectorDefinition;
+        var type = definition?.RuntimeType;
 
-        return connector;
+        if (type == null)
+        {
+            var dataType = BdoData.NewDataType(BdoExtensionKinds.Connector, definitionUniqueName);
+            return scope.CreateConnector(dataType, metaSet, varSet, log);
+        }
+
+        return InstantiateConnector(scope, type, definition.UniqueName ?? definitionUniqueName, metaSet, varSet, log);
     }
 
     /// <summary>
-    /// Creates the instance of the specified definition.
+    /// Creates a connector instance from the specified data source.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <param name="varSet">The variable element set to use.</param>
-    /// <typeparam name="T">The connector class to return.</typeparam>
-    /// <returns>Returns the created connector.</returns>
     public static IBdoConnector CreateConnector(
         this IBdoScope scope,
         IBdoDatasource dataSource,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        dataSource.UpdateDetail(null);
-        var connector = scope.CreateConnector(dataSource?.DataType, dataSource?.Detail, varSet, log);
+        if (dataSource == null) return null;
 
-        return connector;
+        dataSource.UpdateDetail(null);
+        return scope.CreateConnector(dataSource.DataType, dataSource.Detail, varSet, log);
     }
 
+    // Internal Instantiation Helper -------------------
+
+    private static IBdoConnector InstantiateConnector(
+        IBdoScope scope,
+        Type runtimeType,
+        string definitionUniqueName,
+        IBdoMetaSet metaSet,
+        IBdoMetaSet varSet,
+        IBdoLog log)
+    {
+        object item = runtimeType.CreateInstance(log);
+
+        if (log?.HasEvent(BdoEventKinds.Error, BdoEventKinds.Exception) == true)
+            return null;
+
+        if (item is IBdoConnector connector)
+        {
+            connector.DefinitionUniqueName = definitionUniqueName;
+
+            if (metaSet != null)
+            {
+                connector.UpdateFromMeta(metaSet, true, scope: scope, varSet: varSet);
+            }
+
+            return connector;
+        }
+
+        return null;
+    }
+
+    // Connected Service & Connection ------------------
+
     /// <summary>
-    /// Creates a new connected service.
+    /// Creates a new connected service bound to the specified connector.
     /// </summary>
-    /// <param name="scope"></param>
-    /// <param name="connector"></param>
-    /// <typeparam name="T"></typeparam>
-    /// <returns>Returns the log of the operation.</returns>
     public static T CreateConnected<T>(
         this IBdoScope scope,
         IBdoConnector connector)
         where T : IBdoConnected, new()
     {
         var service = scope.CreateScoped<T>();
-
-        service.WithConnector(connector);
+        service?.WithConnector(connector);
 
         return service;
     }
 
     /// <summary>
-    /// Creates a connector using the specified data module and connector unique name.
+    /// Creates and opens a connection of type <typeparamref name="T"/> from the specified meta object.
     /// </summary>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="config">The connector config to consider.</param>
-    /// <param name="log">The log of execution to consider.</param>
-    /// <returns>Returns True if the connector has been opened. False otherwise.</returns>
     public static T Open<T>(
         this IBdoScope scope,
         IBdoMetaObject meta,
@@ -199,15 +211,16 @@ public static partial class BdoConnectorExtensions
         if (meta == null)
         {
             log?.AddEvent(BdoEventKinds.Error, "Connection missing");
+            return default;
         }
-        else if (scope?.Check(true, log: log) == true)
+
+        if (scope?.Check(true, log: log) == true)
         {
             var connector = scope.CreateConnector(meta, log: log);
-
             if (connector != null)
             {
                 var connection = connector.NewConnection(log) as T;
-                connection.Connect(log);
+                connection?.Connect(log);
 
                 return connection;
             }
@@ -216,11 +229,11 @@ public static partial class BdoConnectorExtensions
         return default;
     }
 
+    // Connection String Helpers -----------------------
+
     /// <summary>
-    /// Creates a new literal exp into auto mode.
+    /// Adds or updates the connection string entry on the specified meta set.
     /// </summary>
-    /// <param name="text">The script text to consider.</param>
-    /// <returns>Returns the script exp.</returns>
     public static T WithConnectionString<T>(
         this T metaSet,
         string connectionString)
@@ -231,10 +244,8 @@ public static partial class BdoConnectorExtensions
     }
 
     /// <summary>
-    /// Creates a new literal exp into auto mode.
+    /// Gets the connection string entry from the specified meta set.
     /// </summary>
-    /// <param name="text">The script text to consider.</param>
-    /// <returns>Returns the script exp.</returns>
     public static string GetConnectionString<T>(
         this T metaSet)
         where T : IBdoMetaSet
