@@ -1,136 +1,135 @@
-# BindOpen.Scoping
+# BindOpen.Scoping — Dynamic Scope, Extensions & Scripting Engine
 
-![BindOpen logo](https://storage.bindopen.org/ress/img/logos/logo_bindopen.png)
+**BindOpen.Scoping** (comprising `BindOpen.Scoping`, `BindOpen.Scoping.Extensions`, and `BindOpen.Scoping.Script`) is the execution and extensibility engine of **BindOpen.Kernel**. It provides a runtime execution context (`IBdoScope`) capable of discovering .NET assemblies, indexing extension definitions in $O(1)$, instantiating connectors, entities, and tasks via compiled factories, and evaluating dynamic script expressions.
 
-![Github release version](https://img.shields.io/nuget/v/BindOpen.Abstractions.svg?style=plastic)
+---
 
+## 1. Core Architecture & Packages
 
-BindOpen is a framework that enables the development of highly extensible applications. It allows you to enhance your .NET projects with custom script functions, connectors, entities, and tasks.
+| Package | Role | Key Types |
+| :--- | :--- | :--- |
+| **`BindOpen.Scoping`** | Core scope runtime & extension store | `BdoScoping`, `IBdoScope`, `BdoExtensionStore`, `IBdoConnector`, `IBdoEntity`, `IBdoConnected`. |
+| **`BindOpen.Scoping.Extensions`** | Extension definitions & executable tasks | `IBdoTask`, `BdoTask`, `IBdoExtensionDefinition`, `BdoExtensionKinds`, `RuntimeModes`. |
+| **`BindOpen.Scoping.Script`** | Expression parser, scriptwords & functions | `BdoScriptInterpreter`, `IBdoScriptword`, `IBdoFunctionDefinition`, `IBdoScriptDomain`, `[BdoFunction]`. |
 
-## About
+---
 
-BindOpen.Kernel is the core module of the BindOpen framework. It enables you to easily model your business context, including data and operations.
+## 2. Creating and Configuring a Scope (`IBdoScope`)
 
-BindOpen.Kernel is composed of the following modules:
-
-* __Data__ offers a comprehensive data model based on metadata.
-* __Scoping__ offers an effective mechanism for loading and using your extensions.
-* [Hosting](https://github.com/bindopen/BindOpen.Hosting) allows you to integrate a BindOpen agent within the .NET service builder.
-* [Logging](https://github.com/bindopen/BindOpen.Logging) provides a straightforward and multi-dimensional logging system.
-* __Dtos.Converters__ provides packages to serialize and deserialize BindOpen.Kernel objects.
-
-This repository contains the Data, Scoping and Dtos.Converters modules. The two other ones are separate repositories.
-
-A [full list of all the BindOpen repos](https://github.com/bindopen?tab=repositories) is available as well.
-
-
-## Install
-
-To get started, install the BindOpen.Kernel module you want to use.
-
-Note: We recommend that later on, you install only the package you need.
-
-### From Visual Studio
-
-| Module | Instruction |
-|--------|-----|
-| [BindOpen.Data](https://www.nuget.org/packages/BindOpen.Data) | ```PM> Install-Package BindOpen.Data``` |
-| [BindOpen.Scoping](https://www.nuget.org/packages/BindOpen.Scoping) | ```PM> Install-Package BindOpen.Scoping``` |
-| [BindOpen.Dtos.Converters](https://www.nuget.org/packages/BindOpen.Dtos.Converters) | ```PM> Install-Package BindOpen.Dtos.Converters``` |
-
-### From .NET CLI
-
-| Module | Instruction |
-|--------|-----|
-| [BindOpen.Data](https://www.nuget.org/packages/BindOpen.Data) | ```> dotnet add package BindOpen.Data``` |
-| [BindOpen.Scoping](https://www.nuget.org/packages/BindOpen.Scoping) | ```> dotnet add package BindOpen.Scoping``` |
-| [BindOpen.Dtos.Converters](https://www.nuget.org/packages/BindOpen.Dtos) | ```> dotnet add package BindOpen.Dtos.Converters``` |
-
-## Get started
-
-### Data
-
-__Data__ package offers a comprehensive data model based on metadata.
-
-#### Metadata
-
-Define your data context using metadata.
+An `IBdoScope` acts as an isolated service container and extension registry. Extensions are discovered from assemblies using attributes (`[BdoConnector]`, `[BdoEntity]`, `[BdoTask]`, `[BdoFunction]`) and optional package definition metadata.
 
 ```csharp
-var meta = BdoData.NewMeta("host", DataValueTypes.Text, "my-test-host");
+using BindOpen.Logging;
+using BindOpen.Scoping;
+
+var log = BdoLogging.NewLog();
+
+// Initialize a scope and load all available BindOpen extensions
+IBdoScope scope = BdoScoping.NewScope()
+    .LoadExtensions(options => options.AddAllAssemblies(), log: log);
+
+// Or target specific assemblies
+IBdoScope targetedScope = BdoScoping.NewScope()
+    .LoadExtensions(options => options
+        .AddAssembly(typeof(MyCustomConnector).Assembly)
+        .AddAssembly(typeof(MyCustomTask).Assembly), log: log);
+
 ```
 
-#### Configuration
+### Extension Lookup (`BdoExtensionStore`)
 
-Your configurations can, for instance, be defined as a set of metadata, allowing flexible and declarative setups.
+Once loaded, `scope.ExtensionStore` maintains dedicated case-insensitive dictionaries per `BdoExtensionKinds` (`Connector`, `Entity`, `Task`, `Function`) as well as a reverse index by runtime `Type`:
 
 ```csharp
-var config = BdoData.NewConfig(
-        "test-config",
-        BdoData.NewScalar("comment", DataValueTypes.Text, "Sunny day"),
-        BdoData.NewScalar("temperature", DataValueTypes.Integer, 25, 26, 26),
-        BdoData.NewScalar("date", DataValueTypes.Date, DateTime.UTCNow),
-        BdoData.NewNode(
-            "subscriber"
-            BdoData.NewScalar("name", DataValueTypes.Text, "Ernest E."),
-            BdoData.NewScalar("code", DataValueTypes.Integer, 1560))
-    )
-    .WithTitle("Example of configuration")
-    .WithDescription(("en", "This is an example of description"))
+// O(1) lookup by unique name ("packageAlias$extensionName")
+var connectorDef = scope.ExtensionStore.GetDefinition<IBdoConnectorDefinition>("messages$smtp");
+
+// O(1) reverse lookup from a C# runtime Type
+var defFromType = scope.ExtensionStore.GetDefinitionFromType(typeof(MyCustomConnector));
+
 ```
 
-### Scoping
+---
 
-__Scoping__ package offers an effective mechanism for loading and using your extensions.
+## 3. Extension Kinds & Implementation Patterns
 
-```csharp
-var scope = BdoScoping.NewScope()
-    .LoadExtensions(q => q.AddAllAssemblies());
-```
+Every BindOpen extension combines a C# implementation class decorated with a discovery attribute and a unique definition name formatted as `<packageAlias>$<extensionName>`.
 
-#### Script
+### 3.1. Connectors & Connections (`IBdoConnector` / `IBdoConnection`)
 
-Functions can be executed seamlessly using BindOpen's scripting capabilities.
+Connectors encapsulate external system settings and act as factories for active connections (`IBdoConnection`).
 
 ```csharp
-// Define your script functions
+using BindOpen.Data.Meta;
+using BindOpen.Logging;
+using BindOpen.Scoping.Connectors;
 
-[BdoFunction(
-    Name = "testFunction",
-    Description = "Returns true if second string parameter is the first one ending with underscore")]
-public static object Fun_Func2a(
-    this string st1,
-    string st2)
+[BdoConnector(Name = "myApp$httpApi")]
+public class HttpApiConnector : BdoConnector, IBdoConnector<HttpApiConnection>
 {
-    return st1 == st2 + "_";
+    [BdoProperty(Name = "baseUrl")]
+    public string BaseUrl { get; set; }
+
+    [BdoProperty(Name = "timeout")]
+    public int? Timeout { get; set; }
+
+    public override HttpApiConnection NewConnection(IBdoLog log = null)
+    {
+        return new HttpApiConnection(this);
+    }
 }
 
-...
-
-// Interprete script
-
-var exp = "$testFunction('MYTABLE', $text('MYTABLE_'))";
-var result = scope.Interpreter.Evaluate<bool?>(exp);
-// result is True
 ```
 
-#### Tasks
+#### Instantiating and Opening Connectors
 
 ```csharp
+using BindOpen.Data;
+using BindOpen.Data.Fluent;
+using BindOpen.Scoping;
+using BindOpen.Scoping.Fluent;
 
-[BdoTask("taskFake")]
-public class TaskFake : BdoTask
+// 1. Strongly-typed O(1) instantiation (no intermediate DataType allocation)
+var configSet = BdoData.NewSet()
+    .With(("baseUrl", "[https://api.example.com](https://api.example.com)"), ("timeout", 5000));
+
+var connector = scope.CreateConnector<HttpApiConnector>(configSet);
+
+// 2. Dynamic instantiation from a unique definition name or IBdoMetaObject
+var dynamicConnector = scope.CreateConnector("myApp$httpApi", configSet);
+
+// 3. Create and open a connection directly from a meta object
+var metaObj = BdoData.NewObject()
+    .WithDataType(BdoExtensionKinds.Connector, "myApp$httpApi")
+    .WithDetail(configSet);
+
+using var connection = scope.Open<HttpApiConnection>(metaObj);
+
+```
+
+### 3.2. Executable Tasks (`IBdoTask` / `BdoTask`)
+
+Tasks represent discrete, parameterized units of work with typed input properties (`[BdoProperty]`) and output properties (`[BdoOutput]`).
+
+```csharp
+using System.Threading;
+using System.Threading.Tasks;
+using BindOpen.Data.Meta;
+using BindOpen.Logging;
+using BindOpen.Scoping;
+using BindOpen.Scoping.Tasks;
+
+[BdoTask(Name = "myApp$syncRecords")]
+public class SyncRecordsTask : BdoTask
 {
-    [BdoProperty(Name = "boolValue")]
-    public bool BoolValue { get; set; }
+    [BdoProperty(Name = "batchSize")]
+    public int BatchSize { get; set; } = 100;
 
-    [BdoOutput(Name = "stringValue")]
-    public string StringValue { get; set; }
+    [BdoProperty(Name = "dryRun")]
+    public bool DryRun { get; set; }
 
-    [BdoInput(Name = "enumValue")]
-    public ActionPriorities EnumValue { get; set; }
-
-    ...
+    [BdoOutput(Name = "processedCount")]
+    public int ProcessedCount { get; set; }
 
     public override Task<bool> ExecuteAsync(
         CancellationToken token,
@@ -139,105 +138,141 @@ public class TaskFake : BdoTask
         RuntimeModes runtimeMode = RuntimeModes.Normal,
         IBdoLog log = null)
     {
-        ...
-
-        Debug.WriteLine("Task completed");
-
+        ProcessedCount = DryRun ? 0 : BatchSize;
+        log?.AddMessage($"Processed {ProcessedCount} records.");
         return Task.FromResult(true);
     }
 }
 
-...
-
-var meta = BdoData.NewObject()
-    .WithDataType(BdoExtensionKinds.Task, "scoping.tests$taskFake")
-    .WithProperties(("boolValue", false))
-    .WithInputs(BdoData.NewScalar("enumValue", ActionPriorities.Low))
-    .WithOutputs(("stringValue", "test-out"));
-                    
-var task = scope.CreateTask<TaskFake>(meta);
-var cancelToken = new CancellationTokenSource();
-task.Execute(cancelToken.Token, scope);
 ```
 
-### Dtos.Converters
-
-__Dtos.Converters__ provides packages to serialize and deserialize BindOpen.Kernel objects.
-
-#### Serialization
-
-Serialize your models to JSON and XML with minimal configuration.
+#### Creating and Running Tasks
 
 ```csharp
-var metaSet = BdoData.NewNode("test-io").With(("host", "host-test"), ("address", "0.0.0.0"));
-metaSet.ToDto().SaveXml("output.xml");
+using BindOpen.Data;
+using BindOpen.Data.Fluent;
+using BindOpen.Scoping;
+using BindOpen.Scoping.Fluent;
+
+// 1. Strongly-typed instantiation
+var taskMeta = BdoData.NewSet()
+    .With(("batchSize", 250), ("dryRun", false));
+
+var task = scope.CreateTask<SyncRecordsTask>(taskMeta);
+bool success = await task.ExecuteAsync(CancellationToken.None, scope);
+int count = task.ProcessedCount; // 250
+
+// 2. Dynamic instantiation from IBdoMetaObject configuration
+var taskObject = BdoData.NewObject()
+    .WithDataType(BdoExtensionKinds.Task, "myApp$syncRecords")
+    .WithProperties(("batchSize", 500));
+
+IBdoTask dynamicTask = scope.CreateTask(taskObject);
+await dynamicTask.ExecuteAsync(CancellationToken.None, scope);
+
 ```
 
-#### Deserialization
+### 3.3. Entities (`IBdoEntity` / `BdoEntity`)
 
-Models can be easily deserialized from JSON and XML formats.
+Entities represent extensible domain models managed within a scope and hydrated from metadata:
 
 ```csharp
-var metaSet = JsonHelper.LoadJson<MetaSetDb>("output.xml").ToPoco();
+[BdoEntity(Name = "myApp$customer")]
+public class CustomerEntity : BdoEntity
+{
+    [BdoProperty(Name = "email")]
+    public string Email { get; set; }
+}
+
+// Creation
+var customer = scope.CreateEntity<CustomerEntity>(
+    BdoData.NewSet().With(("email", "alice@example.com")));
+
 ```
 
-## License
+---
 
-This project is licensed under the terms of the MIT license. [See LICENSE](https://github.com/bindopen/BindOpen.Kernel/blob/master/LICENSE).
+## 4. Scripting Engine & Custom Functions (`BindOpen.Scoping.Script`)
 
-## Packages
+BindOpen embeds an expression interpreter (`scope.Interpreter`) capable of resolving variables (`$varName`), chaining scriptwords, and executing custom C# functions registered via `[BdoFunction]`.
 
-This repository contains the code of the following Nuget packages:
+### 4.1. Defining Custom Script Functions
 
-| Package | Provision |
-|----------|-----|
-| [BindOpen.Abstractions](https://www.nuget.org/packages/BindOpen.Abstractions) | Interfaces and enumerations |
-| [BindOpen.Data](https://www.nuget.org/packages/BindOpen.Data) | Core data model |
-| [BindOpen.Scoping](https://www.nuget.org/packages/BindOpen.Scoping) | Extension manager |
-| [BindOpen.Scoping.Extensions](https://www.nuget.org/packages/BindOpen.Scoping.Extensions) | Classes of extensions |
-| [BindOpen.Scoping.Script](https://www.nuget.org/packages/BindOpen.Scoping.Script) | Script interpreter |
-| [BindOpen.Dtos.Converters](https://www.nuget.org/packages/BindOpen.Dtos) | Serialization / Deserialization |
-| [BindOpen.Dtos](https://www.nuget.org/packages/BindOpen.Dtos.Dbs) | Data transfer classes |
+Static C# methods decorated with `[BdoFunction]` are automatically discovered during `LoadExtensions`:
 
-The atomicity of these packages allows you install only what you need respecting your solution's architecture.
+```csharp
+using BindOpen.Scoping.Functions;
+using BindOpen.Scoping.Script;
 
-All of our NuGet packages are available from [our NuGet.org profile page](https://www.nuget.org/profiles/bindopen).
+public static class CustomScriptFunctions
+{
+    // Simple stateless function
+    [BdoFunction(
+        Name = "concatWithUnderscore",
+        Description = "Concatenates two strings separated by an underscore.")]
+    public static string ConcatWithUnderscore(string left, string right)
+    {
+        return $"{left}_{right}";
+    }
 
+    // Domain-aware function receiving the active execution context (IBdoScriptDomain)
+    [BdoFunction(Name = "getEnvVar")]
+    public static object GetEnvVar(IBdoScriptDomain domain, string key)
+    {
+        return domain?.VarSet?.GetData<string>(key);
+    }
+}
 
-## Other repos and Projects
+```
 
-[BindOpen.Hosting](https://github.com/bindopen/BindOpen.Hosting) enables you to integrate a BindOpen agent within the .NET service builder.
+### 4.2. Evaluating Script Expressions
 
-[BindOpen.Logging](https://github.com/bindopen/BindOpen.Logging) provides a simple and multidimensional logging system, perfect to monitor nested task executions.
+```csharp
+using BindOpen.Data;
+using BindOpen.Data.Fluent;
 
-[BindOpen.Labs](https://github.com/bindopen/BindOpen.Labs) is a collection of projects based on BindOpen.
+// Provide runtime variables via an IBdoMetaSet
+var varSet = BdoData.NewSet()
+    .With(("prefix", "ORDER"), ("id", 42));
 
+// Evaluate expressions using scope.Interpreter
+string formatted = scope.Interpreter.Evaluate<string>(
+    "$concatWithUnderscore($prefix, $text($id))",
+    varSet: varSet); // "ORDER_42"
 
-A [full list of all the repos](https://github.com/bindopen?tab=repositories) is available as well.
+// Or invoke a function directly by name or IBdoScriptword
+var directResult = scope.CallFunction<string>(
+    "concatWithUnderscore",
+    BdoData.NewSet().With(("param1", "ITEM"), ("param2", "99"))); // "ITEM_99"
 
+```
 
-## Documentation and Further Learning
+---
 
-### [BindOpen Docs](https://docs.bindopen.org/)
+## 5. Performance & Caching Architecture
 
-The BindOpen Docs are the ideal place to start if you are new to BindOpen. They are categorized in 3 broader topics:
+`BindOpen.Scoping` is designed to minimize reflection overhead on hot paths:
 
-* [Articles](https://docs.bindopen.org/articles) to learn how to use BindOpen;
-* [Notes](https://docs.bindopen.org/notes) to follow our releases;
-* [Api](https://docs.bindopen.org/api) to have an overview of BindOpen APIs.
+1. **Compiled Factory Delegates (`AssemblyHelper`)**: Runtime types resolved by the extension store are instantiated via cached `Expression.New` delegates stored in a thread-safe `ConditionalWeakTable`, avoiding `Activator.CreateInstance` overhead.
+2. **Precomputed Function Invocation Plans (`BdoFunctionExtensions`)**: Each `IBdoFunctionDefinition` caches a `FunctionInvocationPlan` (sorted contextual parameter schemas, `ParamArrayAttribute` element type metadata, and pre-built `IBdoSchema` validation trees) in a `ConditionalWeakTable`.
+3. **Zero-Overhead Delegate Fast Paths**: Functions matching `BdoFunctionDelegate` (`Func<object>`) or `BdoFunctionDomainedDelegate` (`Func<IBdoScriptDomain, object>`) are invoked directly without `Delegate.DynamicInvoke`.
+4. **Generic Creation Fast Paths**: `CreateConnector<T>()`, `CreateEntity<T>()`, and `CreateTask<T>()` instantiate `new T()` directly without allocating intermediate `IBdoDataType` descriptors.
 
-### [BindOpen Blog](https://www.bindopen.org/blog)
+---
 
-The BindOpen Blog is where we announce new features, write engineering blog posts, demonstrate proof-of-concepts and features under development.
+## 6. Key Namespaces & Guidelines
 
+| Namespace | Contents |
+| --- | --- |
+| `BindOpen.Scoping` | `BdoScoping`, `BdoExtensionStore`, `BdoConnectorExtensions`, `BdoEntityExtensions`, `BdoTaskExtensions`, `BdoFunctionExtensions`. |
+| `BindOpen.Scoping.Connectors` | `BdoConnector`, `BdoConnection`, `BdoConnectorDefinition`, `[BdoConnector]`. |
+| `BindOpen.Scoping.Entities` | `BdoEntity`, `BdoEntityDefinition`, `[BdoEntity]`. |
+| `BindOpen.Scoping.Tasks` | `BdoTask`, `BdoTaskDefinition`, `[BdoTask]`, `[BdoOutput]`. |
+| `BindOpen.Scoping.Script` | `BdoScriptInterpreter`, `BdoScriptword`, `BdoScriptDomain`, `[BdoFunction]`. |
+| `BindOpen.Scoping.Fluent` | Fluent helpers (`WithConnector`, `WithProperties`, `WithOutputs`, `WithChild`). |
 
-## Feed back
+### Usage Guidelines
 
-If you're having trouble with BindOpen, file a bug on the [BindOpen Issue Tracker](https://github.com/bindopen/BindOpen/issues). 
-
-## Donation
-
-You are welcome to support this project. All donations are optional but are greatly appreciated.
-
-[![Please donate](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/donate/?hosted_button_id=PHG3WSUFYSMH4)
-
+1. **Always check logs on extension discovery**: Pass an `IBdoLog` instance to `LoadExtensions(..., log: log)` during startup to capture any assembly loading or attribute configuration issues.
+2. **Prefer generic overloads when the type is known at compile time**: Use `scope.CreateTask<T>(metaSet)` or `scope.CreateConnector<T>(metaSet)` when the concrete extension class is referenced directly, and reserve string/DataType overloads for configuration-driven dynamic dispatch.
+3. **Multiple attributes on extensions**: Extension attributes (`[BdoConnector]`, `[BdoTask]`, `[BdoEntity]`, `[BdoFunction]`) support multiple declarations on a single class or method (e.g., separating `Name` and `CreationDate`), and are merged sequentially into the resulting `IBdoExtensionDefinition`.

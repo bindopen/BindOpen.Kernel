@@ -2,12 +2,11 @@
 
 ![BindOpen logo](https://storage.bindopen.org/ress/img/logos/logo_bindopen.png)
 
-[![NuGet](https://img.shields.io/nuget/v/BindOpen.Abstractions.svg?style=flat-square)](https://www.nuget.org/packages/BindOpen.Abstractions)
+[![NuGet](https://img.shields.io/nuget/v/BindOpen.Data.svg?style=flat-square)](https://www.nuget.org/packages/BindOpen.Data)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/BindOpen.Data.svg?style=flat-square)](https://www.nuget.org/packages/BindOpen.Data)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/bindopen/BindOpen.Kernel/blob/master/LICENSE)
 
 **BindOpen.Kernel** is the foundational toolkit of the BindOpen ecosystem. It provides the core metadata-driven data model, the dynamic scoping & extension engine, structured hierarchical logging, application hosting, relational persistence, and cross-platform Data Transfer Objects (DTOs) shared across all BindOpen modules.
-
 
 ## What's Inside
 
@@ -15,6 +14,7 @@
 
 | Package | Description |
 |---------|-------------|
+| `BindOpen.Abstractions` | Core interfaces and contracts shared across the BindOpen ecosystem. |
 | `BindOpen.Data` | Core data model: meta sets, meta objects, scalars, dictionaries, schemas, mergers, assemblies/class references, depots, references, and conditions. |
 | `BindOpen.Scoping` | Scope management: `BdoScoping.NewScope()`, dynamic extension loading (`LoadExtensions`), entities, and connectors. |
 | `BindOpen.Scoping.Extensions` | Extension framework: executable tasks (`scope.CreateTask(...)`), extension kinds, and options. |
@@ -33,19 +33,17 @@
 |---------|-------------|
 | `@bindopen/kernel-dtos` | Strongly-typed DTO definitions and models for JavaScript/TypeScript consumers (ESM + CJS), with `./data`, `./logging`, and `./scoping` subpath exports. |
 
-
 ## Requirements
 
 - **.NET 11.0** SDK or later
 - [NuGet](https://www.nuget.org) package manager
 - [Node.js](https://nodejs.org) + [npm](https://www.npmjs.com) *(optional, for the TypeScript DTO package)*
 
-
-
 ## Installation
 
 ```bash
 # .NET Packages
+dotnet add package BindOpen.Abstractions
 dotnet add package BindOpen.Data
 dotnet add package BindOpen.Scoping
 dotnet add package BindOpen.Scoping.Extensions
@@ -62,7 +60,6 @@ dotnet add package BindOpen.Hosting
 npm install @bindopen/kernel-dtos
 
 ```
-
 
 ## Quick Start
 
@@ -82,16 +79,18 @@ var meta = BdoData.NewMeta("host", DataValueTypes.Text, "my-test-host");
 #### Configuration
 
 ```csharp
+using System;
+using BindOpen.Data.Fluent;
 using static BindOpen.Data.BdoData;
 
-var config = NewConfig("test-config",
+var config = NewConfig(
+        "test-config",
         NewScalar("comment", "Sunny day"),
         NewScalar("temperature", 25, 26, 26),
         NewScalar("date", DateTime.UtcNow),
         NewNode("subscriber",
             NewScalar("name", "Ernest E."),
-            NewScalar("code", 1560))
-    )
+            NewScalar("code", 1560)))
     .WithTitle("Example of configuration")
     .WithDescription(("en", "This is an example of description"));
 
@@ -112,23 +111,36 @@ var scope = BdoScoping.NewScope()
 #### Custom Script Functions
 
 ```csharp
+using BindOpen.Scoping.Functions;
+
 [BdoFunction(
     Name = "testFunction",
-    Description = "Returns true if second parameter matches first parameter + underscore")]
-public static object Fun_Func2a(this string st1, string st2)
+    Description = "Returns true if first parameter matches second parameter + underscore")]
+public static bool Fun_Func2a(string st1, string st2)
 {
     return st1 == st2 + "_";
 }
 
 // Evaluate expression
-var exp = "$testFunction('MYTABLE',$text('MYTABLE_'))";
-var result = scope.Interpreter.Evaluate<bool?>(exp); // Result: True
+var exp = "$testFunction('MYTABLE_',$text('MYTABLE'))";
+var result = scope.Interpreter.Evaluate<bool?>(exp); // Result: true
 
 ```
 
 #### Tasks
 
 ```csharp
+using System.Diagnostics;
+using System.Threading;
+using System.Threading.Tasks;
+using BindOpen.Data;
+using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta;
+using BindOpen.Logging;
+using BindOpen.Scoping;
+using BindOpen.Scoping.Fluent;
+using BindOpen.Scoping.Tasks;
+
 [BdoTask("taskFake")]
 public class TaskFake : BdoTask
 {
@@ -156,7 +168,7 @@ var meta = BdoData.NewObject()
     .WithProperties(("boolValue", false))
     .WithOutputs(("stringValue", "test-out"));
 
-var task = scope.CreateTask<TaskFake>(meta);
+var task = scope.CreateTask(meta);
 await task.ExecuteAsync(CancellationToken.None, scope);
 
 ```
@@ -167,6 +179,7 @@ Convert domain objects seamlessly to DTOs and persist them in JSON or XML:
 
 ```csharp
 using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Dtos;
 
 // Serialization
@@ -229,7 +242,6 @@ const metaSet: MetaSetDto = {
 
 ```
 
-
 ## Running Tests
 
 The solution uses **NUnit** across dedicated test projects (`BindOpen.Data.Tests`, `BindOpen.Scoping.Tests`, `BindOpen.Logging.Tests`, `BindOpen.Hosting.Tests`, `BindOpen.Dtos.Tests`, etc.) covering domain creation, JSON/XML round-trip serialization, script evaluation, and relational persistence:
@@ -239,12 +251,10 @@ dotnet test
 
 ```
 
-
 ## Ecosystem & Repositories
 
 * **[BindOpen.Kernel](https://github.com/bindopen/BindOpen.Kernel)** — Core data model, scoping, scripting, logging, hosting, relational persistence, and DTOs *(this repository)*.
 * **[BindOpen.Plus](https://github.com/bindopen/BindOpen.Plus)** — Higher-level extensions, connectors, forms, messages, databases, and BPM workflow modules.
-
 
 ## Documentation and Further Learning
 
