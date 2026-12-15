@@ -10,7 +10,7 @@ namespace BindOpen.Scoping.Connectors;
 /// Instantiates a new instance of the ConnectorDefinition class.
 /// </remarks>
 /// <param name="name">The name to consider.</param>
-/// <param name="extensionDefinition">The extensition definition to consider.</param>
+/// <param name="extensionDefinition">The extension definition to consider.</param>
 public class BdoConnectorDefinition(
     string name,
     IBdoPackageDefinition extensionDefinition) : BdoEntityDefinition(name, extensionDefinition, "connectorDef_"),

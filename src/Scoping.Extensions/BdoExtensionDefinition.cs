@@ -9,22 +9,18 @@ namespace BindOpen.Scoping;
 /// Instantiates a new instance of the BdoExtensionDefinition class.
 /// </remarks>
 /// <param name="name">The name to consider.</param>
-/// <param name="preffix">The preffix to consider.</param>
-/// <param name="extensionDefinition">The extensition definition to consider.</param>
+/// <param name="prefix">The prefix to consider.</param>
+/// <param name="extensionDefinition">The extension definition to consider.</param>
 public abstract class BdoExtensionDefinition(
     string name,
-    string preffix,
-    IBdoPackageDefinition extensionDefinition) : BdoDefinition(name, preffix),
+    string prefix,
+    IBdoPackageDefinition extensionDefinition) : BdoDefinition(name, prefix),
     IBdoExtensionDefinition
 {
     // --------------------------------------------------
     // CONSTRUCTORS
     // --------------------------------------------------
 
-
-    #region Constructors
-
-    #endregion
 
     // --------------------------------------------------
     // IBdoExtensionDefinition Implementation

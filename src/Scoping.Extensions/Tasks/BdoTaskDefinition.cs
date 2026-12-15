@@ -14,7 +14,7 @@ namespace BindOpen.Scoping.Tasks;
 /// Instantiates a new instance of the TaskDefinition class. 
 /// </remarks>
 /// <param name="name">The name to consider.</param>
-/// <param name="extensionDefinition">The extensition definition to consider.</param>
+/// <param name="extensionDefinition">The extension definition to consider.</param>
 public class BdoTaskDefinition(
     string name,
     IBdoPackageDefinition extensionDefinition) : BdoExtensionDefinition(name, "task_", extensionDefinition), IBdoTaskDefinition
@@ -26,7 +26,7 @@ public class BdoTaskDefinition(
     #region Properties
 
     /// <summary>
-    /// 
+    /// The class reference of this instance.
     /// </summary>
     public IBdoClassReference ClassReference { get; set; }
 

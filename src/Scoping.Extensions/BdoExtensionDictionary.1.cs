@@ -76,7 +76,7 @@ public class BdoExtensionDictionary<T> : BdoSet<T>,
     #region IReferenced
 
     /// <summary>
-    /// 
+    /// Returns the key of this instance.
     /// </summary>
     public override string Key() => Name;
 
@@ -89,7 +89,7 @@ public class BdoExtensionDictionary<T> : BdoSet<T>,
     #region INamed
 
     /// <summary>
-    /// 
+    /// Name of this instance.
     /// </summary>
     public string Name { get; set; }
 
@@ -102,7 +102,7 @@ public class BdoExtensionDictionary<T> : BdoSet<T>,
     #region IGloballyTitled
 
     /// <summary>
-    /// 
+    /// Title of this instance.
     /// </summary>
     public IBdoDictionary<string> Title { get; set; }
 
@@ -115,7 +115,7 @@ public class BdoExtensionDictionary<T> : BdoSet<T>,
     #region IGloballyDescribed
 
     /// <summary>
-    /// 
+    /// Description of this instance.
     /// </summary>
     public IBdoDictionary<string> Description { get; set; }
 

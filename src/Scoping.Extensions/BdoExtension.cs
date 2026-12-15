@@ -37,7 +37,7 @@ public abstract class BdoExtension : BdoObject, IBdoExtension
     public string DefinitionUniqueName { get; set; }
 
     /// <summary>
-    /// 
+    /// The extension kind of this instance.
     /// </summary>
     public BdoExtensionKinds ExtensionKind { get; set; }
 
@@ -50,7 +50,7 @@ public abstract class BdoExtension : BdoObject, IBdoExtension
     #region IIdentified
 
     /// <summary>
-    /// 
+    /// The identifier of this instance.
     /// </summary>
     public string Identifier { get; set; }
 

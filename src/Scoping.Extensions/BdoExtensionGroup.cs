@@ -84,7 +84,7 @@ public class BdoExtensionGroup : BdoObject, IBdoExtensionGroup
     #region IReferenced
 
     /// <summary>
-    /// 
+    /// Returns the key of this instance.
     /// </summary>
     public string Key() => Name;
 
@@ -97,7 +97,7 @@ public class BdoExtensionGroup : BdoObject, IBdoExtensionGroup
     #region IIdentified
 
     /// <summary>
-    /// 
+    /// The identifier of this instance.
     /// </summary>
     public string Identifier { get; set; }
 
@@ -110,7 +110,7 @@ public class BdoExtensionGroup : BdoObject, IBdoExtensionGroup
     #region INamed
 
     /// <summary>
-    /// 
+    /// Name of this instance.
     /// </summary>
     public string Name { get; set; }
 
@@ -123,7 +123,7 @@ public class BdoExtensionGroup : BdoObject, IBdoExtensionGroup
     #region IGloballyTitled
 
     /// <summary>
-    /// 
+    /// Title of this instance.
     /// </summary>
     public IBdoDictionary<string> Title { get; set; }
 
@@ -136,7 +136,7 @@ public class BdoExtensionGroup : BdoObject, IBdoExtensionGroup
     #region IGloballyDescribed
 
     /// <summary>
-    /// 
+    /// Description of this instance.
     /// </summary>
     public IBdoDictionary<string> Description { get; set; }
 
