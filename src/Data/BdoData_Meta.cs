@@ -99,15 +99,15 @@ public static partial class BdoData
         {
             var objList = data.ToObjectArray();
 
-            var node = NewSet(name);
+            var set = NewSet(name);
             if (objList != null)
             {
                 foreach (var obj in objList)
                 {
-                    node.InsertData(obj);
+                    set.InsertData(obj);
                 }
             }
-            return node;
+            return set;
         }
         else
         {

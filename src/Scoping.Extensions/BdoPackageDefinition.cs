@@ -9,23 +9,8 @@ namespace BindOpen.Scoping;
 /// <summary>
 /// This class represents the definition of a library.
 /// </summary>
-public class BdoPackageDefinition : BdoObject, IBdoPackageDefinition
+public class BdoPackageDefinition() : BdoObject, IBdoPackageDefinition
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of BdoPackageDefinition class.
-    /// </summary>
-    public BdoPackageDefinition()
-    {
-    }
-
-    #endregion
-
     // ------------------------------------------
     // IBdoPackageDefinition Implementation
     // ------------------------------------------

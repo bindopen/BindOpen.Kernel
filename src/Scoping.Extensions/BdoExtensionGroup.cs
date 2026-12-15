@@ -8,23 +8,8 @@ namespace BindOpen.Scoping;
 /// <summary>
 /// This class represents the group of BindOpen extension items.
 /// </summary>
-public class BdoExtensionGroup : BdoObject, IBdoExtensionGroup
+public class BdoExtensionGroup() : BdoObject, IBdoExtensionGroup
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the BdoExtensionGroup class.
-    /// </summary>
-    public BdoExtensionGroup()
-    {
-    }
-
-    #endregion
-
     // ------------------------------------------
     // IBdoExtensionGroup Implementation
     // ------------------------------------------

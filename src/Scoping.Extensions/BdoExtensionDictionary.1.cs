@@ -1,5 +1,4 @@
-﻿using BindOpen.Data;
-using BindOpen.Data.Objects;
+﻿using BindOpen.Data.Objects;
 using System;
 using System.Collections.Generic;
 
@@ -13,20 +12,12 @@ public class BdoExtensionDictionary<T> : BdoSet<T>,
     IBdoExtensionDictionary<T>
     where T : IBdoExtensionDefinition
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the TBdoExtensionDictionary class.
     /// </summary>
     public BdoExtensionDictionary()
     {
     }
-
-    #endregion
 
     // ------------------------------------------
     // ITBdoExtensionDictionary Implementation

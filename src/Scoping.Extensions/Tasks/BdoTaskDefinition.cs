@@ -51,9 +51,6 @@ public class BdoTaskDefinition(
     public Type RuntimeType { get; set; }
 
     #endregion
-    #region Constructors
-
-    #endregion
 
     // ------------------------------------------
     // ACCESSORS

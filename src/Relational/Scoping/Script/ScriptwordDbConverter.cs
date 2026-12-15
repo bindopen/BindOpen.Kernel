@@ -5,8 +5,6 @@ using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using BindOpen.Scoping.Fluent;
-using BindOpen.Scoping.Script;
-using System.Linq;
 
 namespace BindOpen.Scoping.Script;
 
@@ -89,24 +87,38 @@ public static class ScriptwordDbConverter
 
         BdoScriptword poco = new()
         {
-            DataType = new BdoDataType(dbItem?.ClassReference?.ToPoco())
+            Identifier = dbItem.Identifier,
+            Name = dbItem.Name,
+            TokenKind = dbItem.TokenKind,
+            Text = dbItem.Text,
+            DataType = new BdoDataType(dbItem.ClassReference?.ToPoco())
             {
                 DefinitionUniqueName = dbItem.DefinitionUniqueName,
                 Identifier = dbItem.Identifier,
                 ValueType = DataValueTypes.Scriptword
             },
-            Schema = dbItem.Schema.ToPoco(),
+            Schema = dbItem.Schema?.ToPoco(),
             ExpressionKind = BdoExpressionKind.Word
         };
 
-        poco.WithChild(dbItem.Child.ToPoco());
-        poco.AddItems(dbItem.MetaItems?.Select(
-            q =>
+        poco.WithChild(dbItem.Child?.ToPoco());
+
+        if (dbItem.MetaItems is { Count: > 0 })
+        {
+            var items = new IBdoMetaData[dbItem.MetaItems.Count];
+            int idx = 0;
+            foreach (var metaDb in dbItem.MetaItems)
             {
-                var item = q.ToPoco();
-                item?.Parent = poco;
-                return item;
-            }).ToArray());
+                var item = metaDb.ToPoco();
+                if (item != null)
+                {
+                    item.Parent = poco;
+                }
+                items[idx++] = item;
+            }
+
+            poco.WithDetail(BdoData.NewSet().AddItems(items));
+        }
 
         return poco;
     }

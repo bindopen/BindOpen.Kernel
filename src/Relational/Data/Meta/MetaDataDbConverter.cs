@@ -5,7 +5,9 @@ using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
 using BindOpen.Scoping.Script;
+using System.Collections.Generic;
 using System.Linq;
+
 namespace BindOpen.Data.Meta;
 
 /// <summary>
@@ -27,29 +29,26 @@ public static class MetaDataDbConverter
 
         if (poco is IBdoScriptword script)
         {
-            var dbItem = ScriptwordDbConverter.ToDb(script, context);
-            return dbItem;
+            return ScriptwordDbConverter.ToDb(script, context);
         }
-        else
+
+        var dbItem = new MetaDataDb();
+
+        if (poco is IBdoMetaObject)
         {
-            var dbItem = new MetaDataDb();
-
-            if (poco is IBdoMetaObject)
-            {
-                dbItem.Kind = BdoMetaDataKind.Object;
-            }
-            else if (poco is IBdoMetaScalar)
-            {
-                dbItem.Kind = BdoMetaDataKind.Scalar;
-            }
-            else if (poco is IBdoMetaSet)
-            {
-                dbItem.Kind = BdoMetaDataKind.Set;
-            }
-
-            dbItem.UpdateFromPoco(poco, context);
-            return dbItem;
+            dbItem.Kind = BdoMetaDataKind.Object;
         }
+        else if (poco is IBdoMetaScalar)
+        {
+            dbItem.Kind = BdoMetaDataKind.Scalar;
+        }
+        else if (poco is IBdoMetaSet)
+        {
+            dbItem.Kind = BdoMetaDataKind.Set;
+        }
+
+        dbItem.UpdateFromPoco(poco, context);
+        return dbItem;
     }
 
     /// <summary>
@@ -93,40 +92,26 @@ public static class MetaDataDbConverter
             && poco is IBdoScriptword script)
         {
             ScriptwordDbConverter.UpdateFromPoco(scriptDb, script, context);
-
             return dbItem;
         }
-        else if (poco is IBdoMetaScalar scalar)
+
+        if (poco is IBdoMetaScalar scalar)
         {
             dbItem.Reference = scalar.Reference.ToDb(context);
             dbItem.Schema = scalar.Schema.ToDb(context);
             dbItem.Items = scalar.GetDataList<object>()?.Select(q => q.ToBdoString(dbItem.ValueType)).ToList();
         }
-        else if (poco is IBdoMetaSet node)
+        else if (poco is IBdoMetaObject metaObj)
         {
-            dbItem.Reference = node.Reference.ToDb(context);
-            dbItem.Schema = node.Schema.ToDb(context);
-
-            if (context != null)
-            {
-                dbItem.MetaItems ??= [];
-                dbItem.MetaItems.RemoveAll(q => node.Items?.Any(p => p?.Identifier == q?.Identifier) != true);
-
-                if (node?.Items?.Count > 0)
-                {
-                    foreach (var subItem in node.Items)
-                    {
-                        var dbSubItem = context.Upsert(subItem);
-
-                        if (dbItem.MetaItems.Any(p => p?.Identifier == dbSubItem?.Identifier) != true)
-                        {
-                            dbSubItem.MetaParent = dbItem;
-                            dbSubItem.MetaParentId = dbItem?.Identifier;
-                            dbItem.MetaItems.Add(dbSubItem);
-                        }
-                    }
-                }
-            }
+            dbItem.Reference = metaObj.Reference.ToDb(context);
+            dbItem.Schema = metaObj.Schema.ToDb(context);
+            SyncMetaItems(dbItem, metaObj.Detail?.Items, context);
+        }
+        else if (poco is IBdoMetaSet set)
+        {
+            dbItem.Reference = set.Reference.ToDb(context);
+            dbItem.Schema = set.Schema.ToDb(context);
+            SyncMetaItems(dbItem, set.Items, context);
         }
 
         if (poco?.DataType != null)
@@ -153,6 +138,32 @@ public static class MetaDataDbConverter
         return dbItem;
     }
 
+    private static void SyncMetaItems(
+        MetaDataDb dbItem,
+        IList<IBdoMetaData> items,
+        DataDbContext context)
+    {
+        if (context == null) return;
+
+        dbItem.MetaItems ??= [];
+        dbItem.MetaItems.RemoveAll(q => items?.Any(p => p?.Identifier == q?.Identifier) != true);
+
+        if (items?.Count > 0)
+        {
+            foreach (var subItem in items)
+            {
+                var dbSubItem = context.Upsert(subItem);
+
+                if (dbItem.MetaItems.Any(p => p?.Identifier == dbSubItem?.Identifier) != true)
+                {
+                    dbSubItem.MetaParent = dbItem;
+                    dbSubItem.MetaParentId = dbItem.Identifier;
+                    dbItem.MetaItems.Add(dbSubItem);
+                }
+            }
+        }
+    }
+
     /// <summary>
     /// Converts a metadata database entity into a poco.
     /// </summary>
@@ -167,74 +178,78 @@ public static class MetaDataDbConverter
         {
             return ScriptwordDbConverter.ToPoco(script);
         }
-        else
+
+        switch (dbItem.Kind)
         {
-            switch (dbItem.Kind)
-            {
-                case BdoMetaDataKind.Object:
-                    BdoMetaObject obj = new()
+            case BdoMetaDataKind.Object:
+                BdoMetaObject obj = new()
+                {
+                    Reference = dbItem.Reference.ToPoco(),
+                    DataType = new BdoDataType(dbItem.ClassReference?.ToPoco())
                     {
-                        Reference = dbItem?.Reference.ToPoco(),
-
-                        DataType = new BdoDataType(dbItem?.ClassReference?.ToPoco())
-                        {
-                            DefinitionUniqueName = dbItem.DefinitionUniqueName,
-                            Identifier = dbItem.Identifier,
-                            ValueType = dbItem.ValueType
-                        },
+                        DefinitionUniqueName = dbItem.DefinitionUniqueName,
                         Identifier = dbItem.Identifier,
-                        Name = dbItem.Name,
-                        Schema = dbItem.Schema.ToPoco()
-                    };
+                        ValueType = dbItem.ValueType
+                    },
+                    Identifier = dbItem.Identifier,
+                    Name = dbItem.Name,
+                    Schema = dbItem.Schema.ToPoco()
+                };
 
-                    obj.AddItems(dbItem.MetaItems?.Select(q =>
+                if (dbItem.MetaItems is { Count: > 0 })
+                {
+                    var detailItems = dbItem.MetaItems.Select(q =>
                     {
                         var item = q.ToPoco();
                         item?.Parent = obj;
                         return item;
-                    }).ToArray());
-                    return obj;
-                case BdoMetaDataKind.Scalar:
-                    BdoMetaScalar scalar = new()
-                    {
-                        Reference = dbItem?.Reference.ToPoco(),
-                        DataType = new BdoDataType(dbItem?.ClassReference?.ToPoco())
-                        {
-                            DefinitionUniqueName = dbItem.DefinitionUniqueName,
-                            Identifier = dbItem.Identifier,
-                            ValueType = dbItem.ValueType
-                        },
-                        Identifier = dbItem.Identifier,
-                        Name = dbItem.Name,
-                        Schema = dbItem.Schema.ToPoco()
-                    };
+                    }).ToArray();
 
-                    var objects = dbItem.Items?.Select(q => q.ToObject(scalar.DataType.ValueType)).ToList();
-                    scalar.WithData(objects);
-                    return scalar;
-                case BdoMetaDataKind.Set:
-                    BdoMetaSet node = new()
-                    {
-                        Reference = dbItem?.Reference.ToPoco(),
-                        DataType = new BdoDataType(dbItem?.ClassReference?.ToPoco())
-                        {
-                            DefinitionUniqueName = dbItem.DefinitionUniqueName,
-                            Identifier = dbItem.Identifier,
-                            ValueType = dbItem.ValueType
-                        },
-                        Identifier = dbItem.Identifier,
-                        Name = dbItem.Name,
-                        Schema = dbItem.Schema.ToPoco()
-                    };
+                    obj.WithDetail(BdoData.NewSet().AddItems(detailItems));
+                }
+                return obj;
 
-                    node.AddItems(dbItem.MetaItems?.Select(q =>
+            case BdoMetaDataKind.Scalar:
+                BdoMetaScalar scalar = new()
+                {
+                    Reference = dbItem.Reference.ToPoco(),
+                    DataType = new BdoDataType(dbItem.ClassReference?.ToPoco())
                     {
-                        var item = q.ToPoco();
-                        item?.Parent = node;
-                        return item;
-                    }).ToArray());
-                    return node;
-            }
+                        DefinitionUniqueName = dbItem.DefinitionUniqueName,
+                        Identifier = dbItem.Identifier,
+                        ValueType = dbItem.ValueType
+                    },
+                    Identifier = dbItem.Identifier,
+                    Name = dbItem.Name,
+                    Schema = dbItem.Schema.ToPoco()
+                };
+
+                var objects = dbItem.Items?.Select(q => q.ToObject(scalar.DataType.ValueType)).ToList();
+                scalar.WithData(objects);
+                return scalar;
+
+            case BdoMetaDataKind.Set:
+                BdoMetaSet set = new()
+                {
+                    Reference = dbItem.Reference.ToPoco(),
+                    DataType = new BdoDataType(dbItem.ClassReference?.ToPoco())
+                    {
+                        DefinitionUniqueName = dbItem.DefinitionUniqueName,
+                        Identifier = dbItem.Identifier,
+                        ValueType = dbItem.ValueType
+                    },
+                    Identifier = dbItem.Identifier,
+                    Name = dbItem.Name,
+                    Schema = dbItem.Schema.ToPoco()
+                };
+
+                set.AddItems(dbItem.MetaItems?.Select(q =>
+                {
+                    var item = q.ToPoco();
+                    item?.Parent = set;
+                    return item;
+                }).ToArray());
+                return set;
         }
 
         return null;

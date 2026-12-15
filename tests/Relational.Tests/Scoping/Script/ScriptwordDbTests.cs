@@ -34,7 +34,7 @@ public class ScriptwordFromDbTests
         dbContext.Upsert(word);
         dbContext.SaveChanges();
 
-        var wordFromDb = dbContext.GetMetaData(word.Identifier).ToPoco();
+        var wordFromDb = dbContext.GetScriptword(word.Identifier).ToPoco();
         wordFromDb.WithDeepEqual(word)
             .IgnoreProperty<IBdoMetaData>(x => x.Parent)
             .Assert();

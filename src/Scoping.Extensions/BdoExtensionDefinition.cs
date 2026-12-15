@@ -18,11 +18,6 @@ public abstract class BdoExtensionDefinition(
     IBdoExtensionDefinition
 {
     // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-
-    // --------------------------------------------------
     // IBdoExtensionDefinition Implementation
     // --------------------------------------------------
 

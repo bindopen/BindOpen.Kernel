@@ -169,21 +169,21 @@ public static partial class BdoMetaReflectionExtension
             switch (prefix)
             {
                 case '$': // Mode NODE (Set)
-                    var node = BdoData.NewSet(cleanName);
+                    var set = BdoData.NewSet(cleanName);
                     if (tuple.Length > 2)
                     {
                         for (int i = 1; i < tuple.Length; i++)
-                            node.AddItems(ConvertToMeta(tuple[i]));
+                            set.AddItems(ConvertToMeta(tuple[i]));
                     }
                     else if (IsTupleEnumerable(value, out var tupleItems))
                     {
-                        node.AddItems(tupleItems.Select(ConvertToMeta).ToArray());
+                        set.AddItems(tupleItems.Select(ConvertToMeta).ToArray());
                     }
                     else
                     {
-                        node.AddItems(value);
+                        set.AddItems(value);
                     }
-                    return node;
+                    return set;
 
                 case '#': // Mode OBJECT
                     return BdoData.NewObject(cleanName).WithData(value);

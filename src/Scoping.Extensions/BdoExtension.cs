@@ -1,5 +1,4 @@
-﻿using BindOpen.Data;
-using BindOpen.Data.Fluent;
+﻿using BindOpen.Data.Fluent;
 using BindOpen.Data.Objects;
 
 namespace BindOpen.Scoping;
@@ -9,12 +8,6 @@ namespace BindOpen.Scoping;
 /// </summary>
 public abstract class BdoExtension : BdoObject, IBdoExtension
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the BdoExtension class.
     /// </summary>
@@ -22,8 +15,6 @@ public abstract class BdoExtension : BdoObject, IBdoExtension
     {
         this.WithId();
     }
-
-    #endregion
 
     // -----------------------------------------------
     // IBdoExtension
