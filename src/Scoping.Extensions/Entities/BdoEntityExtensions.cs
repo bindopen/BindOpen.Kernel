@@ -2,7 +2,6 @@
 using BindOpen.Data.Assemblies;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Meta.Reflection;
-using BindOpen.Data.Stores;
 using BindOpen.Logging;
 using BindOpen.Scoping.Entities;
 using System;
@@ -19,6 +18,12 @@ public static partial class BdoEntityExtensions
     /// <summary>
     /// Creates an instance of the entity matching the specified data type.
     /// </summary>
+    /// <param name="scope">The scope to create the entity in.</param>
+    /// <param name="dataType">The data type matching the entity.</param>
+    /// <param name="metaSet">The optional metadata set to initialize the entity with.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoEntity"/>, or <see langword="null"/> when it cannot be resolved.</returns>
     public static IBdoEntity CreateEntity(
         this IBdoScope scope,
         IBdoDataType dataType,
@@ -42,6 +47,11 @@ public static partial class BdoEntityExtensions
     /// <summary>
     /// Creates an instance of the entity described by the specified configuration.
     /// </summary>
+    /// <param name="scope">The scope to create the entity in.</param>
+    /// <param name="config">The configuration describing the entity.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoEntity"/>, or <see langword="null"/> when it cannot be created.</returns>
     public static IBdoEntity CreateEntity(
         this IBdoScope scope,
         IBdoConfiguration config,
@@ -56,6 +66,11 @@ public static partial class BdoEntityExtensions
     /// <summary>
     /// Creates an instance of the entity described by the specified meta object.
     /// </summary>
+    /// <param name="scope">The scope to create the entity in.</param>
+    /// <param name="meta">The meta object describing the entity.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoEntity"/>, or <see langword="null"/> when it cannot be created.</returns>
     public static IBdoEntity CreateEntity(
         this IBdoScope scope,
         IBdoMetaObject meta,
@@ -71,6 +86,12 @@ public static partial class BdoEntityExtensions
     /// Creates a strongly-typed entity instance of <typeparamref name="T"/> in O(1)
     /// without allocating an intermediate <see cref="IBdoDataType"/>.
     /// </summary>
+    /// <typeparam name="T">The entity type to create.</typeparam>
+    /// <param name="scope">The scope to create the entity in.</param>
+    /// <param name="metaSet">The optional metadata set to initialize the entity with.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created entity instance, or <see langword="null"/> when it cannot be created.</returns>
     public static T CreateEntity<T>(
         this IBdoScope scope,
         IBdoMetaSet metaSet = null,
@@ -91,6 +112,12 @@ public static partial class BdoEntityExtensions
     /// Creates an entity instance by its unique definition name in O(1)
     /// without allocating an intermediate <see cref="IBdoDataType"/>.
     /// </summary>
+    /// <param name="scope">The scope to create the entity in.</param>
+    /// <param name="definitionUniqueName">The unique name of the entity definition.</param>
+    /// <param name="metaSet">The optional metadata set to initialize the entity with.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoEntity"/>, or <see langword="null"/> when it cannot be resolved.</returns>
     public static IBdoEntity CreateEntity(
         this IBdoScope scope,
         string definitionUniqueName,

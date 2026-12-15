@@ -2,7 +2,6 @@
 using BindOpen.Data.Assemblies;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Meta.Reflection;
-using BindOpen.Data.Stores;
 using BindOpen.Logging;
 using BindOpen.Scoping.Tasks;
 using System;
@@ -19,6 +18,12 @@ public static partial class BdoTaskExtensions
     /// <summary>
     /// Creates an instance of the task matching the specified data type.
     /// </summary>
+    /// <param name="scope">The scope to create the task in.</param>
+    /// <param name="dataType">The data type matching the task.</param>
+    /// <param name="metaSet">The optional metadata set to initialize the task with.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoTask"/>, or <see langword="null"/> when it cannot be resolved.</returns>
     public static IBdoTask CreateTask(
         this IBdoScope scope,
         IBdoDataType dataType,
@@ -42,6 +47,11 @@ public static partial class BdoTaskExtensions
     /// <summary>
     /// Creates an instance of the task described by the specified configuration.
     /// </summary>
+    /// <param name="scope">The scope to create the task in.</param>
+    /// <param name="config">The configuration describing the task.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoTask"/>, or <see langword="null"/> when it cannot be created.</returns>
     public static IBdoTask CreateTask(
         this IBdoScope scope,
         IBdoConfiguration config,
@@ -56,6 +66,11 @@ public static partial class BdoTaskExtensions
     /// <summary>
     /// Creates an instance of the task described by the specified meta object.
     /// </summary>
+    /// <param name="scope">The scope to create the task in.</param>
+    /// <param name="meta">The meta object describing the task.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoTask"/>, or <see langword="null"/> when it cannot be created.</returns>
     public static IBdoTask CreateTask(
         this IBdoScope scope,
         IBdoMetaObject meta,
@@ -71,6 +86,12 @@ public static partial class BdoTaskExtensions
     /// Creates a strongly-typed task instance of <typeparamref name="T"/> in O(1)
     /// without allocating an intermediate <see cref="IBdoDataType"/>.
     /// </summary>
+    /// <typeparam name="T">The task type to create.</typeparam>
+    /// <param name="scope">The scope to create the task in.</param>
+    /// <param name="metaSet">The optional metadata set to initialize the task with.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created task instance, or <see langword="null"/> when it cannot be created.</returns>
     public static T CreateTask<T>(
         this IBdoScope scope,
         IBdoMetaSet metaSet = null,
@@ -91,6 +112,12 @@ public static partial class BdoTaskExtensions
     /// Creates a task instance by its unique definition name in O(1)
     /// without allocating an intermediate <see cref="IBdoDataType"/>.
     /// </summary>
+    /// <param name="scope">The scope to create the task in.</param>
+    /// <param name="definitionUniqueName">The unique name of the task definition.</param>
+    /// <param name="metaSet">The optional metadata set to initialize the task with.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The created <see cref="IBdoTask"/>, or <see langword="null"/> when it cannot be resolved.</returns>
     public static IBdoTask CreateTask(
         this IBdoScope scope,
         string definitionUniqueName,

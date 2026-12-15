@@ -1,5 +1,4 @@
-﻿using BindOpen.Scoping.Tasks;
-using System.Reflection;
+﻿using System.Reflection;
 
 namespace BindOpen.Scoping.Functions;
 
@@ -42,6 +41,6 @@ public static partial class BdoFunctionDefinitionExtensions
             return;
 
         // Cast to base interface to avoid infinite recursion on this extension method
-        ((IBdoExtensionDefinition)definition).Update(refDef);
+        definition.Update(refDef);
     }
 }

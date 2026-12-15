@@ -80,6 +80,12 @@ public static class BdoFunctionExtensions
     /// <summary>
     /// Calls the function with the specified name using the provided parameters.
     /// </summary>
+    /// <param name="scope">The scope to call the function in.</param>
+    /// <param name="functionName">The name of the function to call.</param>
+    /// <param name="paramSet">The optional parameter set to pass to the function.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The result returned by the function, or <see langword="null"/> when it cannot be invoked.</returns>
     public static object CallFunction(
         this IBdoScope scope,
         string functionName,
@@ -104,6 +110,13 @@ public static class BdoFunctionExtensions
     /// <summary>
     /// Calls the function with the specified name and returns a strongly-typed result.
     /// </summary>
+    /// <typeparam name="T">The type to cast the function result to.</typeparam>
+    /// <param name="scope">The scope to call the function in.</param>
+    /// <param name="functionName">The name of the function to call.</param>
+    /// <param name="paramSet">The optional parameter set to pass to the function.</param>
+    /// <param name="metaSet">The optional metadata set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The result returned by the function as <typeparamref name="T"/>.</returns>
     public static T CallFunction<T>(
         this IBdoScope scope,
         string functionName,
@@ -118,6 +131,11 @@ public static class BdoFunctionExtensions
     /// <summary>
     /// Calls the function represented by the specified script word.
     /// </summary>
+    /// <param name="scope">The scope to call the function in.</param>
+    /// <param name="word">The script word representing the function to call.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The result returned by the function, or <see langword="null"/> when it cannot be invoked.</returns>
     public static object CallFunction(
         this IBdoScope scope,
         IBdoScriptword word,
@@ -160,6 +178,12 @@ public static class BdoFunctionExtensions
     /// <summary>
     /// Calls the function represented by the specified script word and returns a strongly-typed result.
     /// </summary>
+    /// <typeparam name="T">The type to cast the function result to.</typeparam>
+    /// <param name="scope">The scope to call the function in.</param>
+    /// <param name="word">The script word representing the function to call.</param>
+    /// <param name="varSet">The optional variable set to resolve metadata with.</param>
+    /// <param name="log">The optional log to report issues to.</param>
+    /// <returns>The result returned by the function as <typeparamref name="T"/>.</returns>
     public static T CallFunction<T>(
         this IBdoScope scope,
         IBdoScriptword word,
@@ -304,6 +328,10 @@ public static class BdoFunctionExtensions
     /// <summary>
     /// Returns the function definitions matching the specified name.
     /// </summary>
+    /// <param name="scope">The scope to search for function definitions in.</param>
+    /// <param name="name">The name to match function definitions by.</param>
+    /// <param name="isExact">Whether to match the name exactly.</param>
+    /// <returns>The matching function definitions, or an empty sequence when none are found.</returns>
     public static IEnumerable<IBdoFunctionDefinition> GetFunctionDefinitionsWithName(
         this IBdoScope scope,
         string name,

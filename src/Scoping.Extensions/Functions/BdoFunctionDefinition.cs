@@ -18,12 +18,6 @@ public class BdoFunctionDefinition(
     IBdoPackageDefinition extensionDefinition,
     string namePrefix = "functionDef_") : BdoExtensionDefinition(name, namePrefix, extensionDefinition), IBdoFunctionDefinition
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// Gets or sets the additional schemas associated with this function definition.
     /// </summary>
@@ -58,9 +52,4 @@ public class BdoFunctionDefinition(
     /// Gets or sets the runtime basic function of this instance.
     /// </summary>
     public BdoFunctionDelegate RuntimeBasicFunction { get; set; }
-
-    #endregion
-    #region Constructors
-
-    #endregion
 }

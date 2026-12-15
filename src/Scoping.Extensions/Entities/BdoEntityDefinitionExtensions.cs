@@ -1,5 +1,4 @@
 ﻿using BindOpen.Data;
-using BindOpen.Scoping.Connectors;
 using System;
 using System.Reflection;
 

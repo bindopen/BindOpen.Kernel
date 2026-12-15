@@ -16,27 +16,10 @@ public class BdoConnectorDefinition(
     IBdoPackageDefinition extensionDefinition) : BdoEntityDefinition(name, extensionDefinition, "connectorDef_"),
     IBdoConnectorDefinition
 {
-    // --------------------------------------------------
-    // PROPERTIES
-    // --------------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// Data source kind of this instance.
     /// </summary>
     public DatasourceKind DatasourceKind { get; set; } = DatasourceKind.None;
-
-    #endregion
-    #region Constructors
-
-    #endregion
-
-    // ------------------------------------------
-    // ACCESSORS
-    // ------------------------------------------
-
-    #region Accessors
 
     /// <summary>
     /// Returns the key of this instance.
@@ -46,6 +29,4 @@ public class BdoConnectorDefinition(
     {
         return UniqueName;
     }
-
-    #endregion
 }

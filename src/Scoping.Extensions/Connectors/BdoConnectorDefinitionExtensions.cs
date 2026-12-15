@@ -45,6 +45,6 @@ public static partial class BdoConnectorDefinitionExtensions
             return;
 
         // Cast to base interface to avoid infinite recursion on this extension method
-        ((IBdoExtensionDefinition)definition).Update(refDef);
+        definition.Update(refDef);
     }
 }

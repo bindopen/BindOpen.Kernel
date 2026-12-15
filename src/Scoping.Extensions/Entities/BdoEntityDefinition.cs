@@ -18,12 +18,6 @@ public class BdoEntityDefinition(
     string prefix = "entityDef_") : BdoExtensionDefinition(name, prefix, extensionDefinition),
     IBdoEntityDefinition
 {
-    // --------------------------------------------------
-    // PROPERTIES
-    // --------------------------------------------------
-
-    #region Properties
-
     /// <summary>
     /// The class reference of this instance.
     /// </summary>
@@ -39,14 +33,6 @@ public class BdoEntityDefinition(
     /// </summary>
     public IBdoDictionary<string> ViewerDictionary { get; set; }
 
-    #endregion
-
-    // --------------------------------------------------
-    // ACCESSORS
-    // --------------------------------------------------
-
-    #region Accessors
-
     /// <summary>
     /// Returns the key of this instance.
     /// </summary>
@@ -55,6 +41,4 @@ public class BdoEntityDefinition(
     {
         return UniqueName;
     }
-
-    #endregion
 }

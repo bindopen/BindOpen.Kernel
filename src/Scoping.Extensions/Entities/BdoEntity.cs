@@ -5,12 +5,6 @@
 /// </summary>
 public abstract class BdoEntity : BdoExtension, IBdoEntity
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
     /// <summary>
     /// Instantiates a new instance of the BdoEntity class.
     /// </summary>
@@ -18,6 +12,4 @@ public abstract class BdoEntity : BdoExtension, IBdoEntity
     {
         ExtensionKind = BdoExtensionKinds.Entity;
     }
-
-    #endregion
 }
