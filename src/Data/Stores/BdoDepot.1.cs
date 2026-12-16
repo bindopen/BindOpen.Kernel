@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data.Assemblies;
 using BindOpen.Data.Objects;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
 using System;
 namespace BindOpen.Data.Stores;

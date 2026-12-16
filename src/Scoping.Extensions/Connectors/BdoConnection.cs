@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Objects;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 using System.Data;
 
 namespace BindOpen.Scoping.Connectors;

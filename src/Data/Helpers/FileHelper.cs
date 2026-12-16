@@ -1,5 +1,5 @@
 ﻿using BindOpen.Data.Helpers;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 using System;
 using System.IO;
 

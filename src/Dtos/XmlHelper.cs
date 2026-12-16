@@ -1,4 +1,5 @@
-﻿using BindOpen.Logging;
+﻿using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;

@@ -2,16 +2,16 @@
 using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Logging.Events;
-using BindOpen.Logging.Loggers;
+using BindOpen.Logging.Formatters;
+using BindOpen.Logging.Listeners;
 using BindOpen.Logging.Logs;
-using BindOpen.Scoping;
 using Microsoft.Extensions.Logging;
 using System;
 
 namespace BindOpen.Logging;
 
 /// <summary>
-/// This static class provides factory methods for logs, events, loggers, and process executions.
+/// This static class provides factory methods for logs, events, listeners, and process executions.
 /// </summary>
 public static class BdoLogging
 {
@@ -168,55 +168,55 @@ public static class BdoLogging
         return ev;
     }
 
-    // Logger -----------------------
+    // Listeners --------------------
 
     /// <summary>
-    /// Creates a new instance of the specified logger type.
-    /// </summary>
-    /// <typeparam name="T">The type of logger to instantiate.</typeparam>
-    /// <returns>The created logger instance.</returns>
-    public static T NewLogger<T>()
-        where T : IBdoLogger, new()
-        => new();
-
-    /// <summary>
-    /// Creates a new external logger wrapping the specified native <see cref="ILogger"/> with the given formater type.
-    /// </summary>
-    /// <typeparam name="T">The type of logger formater to use.</typeparam>
-    /// <param name="logger">The native logger to wrap.</param>
-    /// <returns>The created external logger instance.</returns>
-    public static BdoLogger<T> NewLogger<T>(ILogger logger)
-        where T : IBdoLoggerFormater, new()
-    {
-        var bdoLogger = new BdoExternalLogger<T>();
-        bdoLogger.SetExternal(logger);
-        return bdoLogger;
-    }
-
-    /// <summary>
-    /// Creates a new external logger wrapping the specified native <see cref="ILogger"/> with the default snap formater.
+    /// Creates a new <see cref="NativeLoggerListener"/> wrapping the specified native <see cref="ILogger"/>.
     /// </summary>
     /// <param name="logger">The native logger to wrap.</param>
-    /// <returns>The created external logger instance.</returns>
-    public static BdoLogger<BdoSnapLoggerFormater> NewLogger(ILogger logger)
-    {
-        var bdoLogger = new BdoExternalLogger<BdoSnapLoggerFormater>();
-        bdoLogger.SetExternal(logger);
-        return bdoLogger;
-    }
+    /// <param name="formatter">Optional formatter used to render events and execution updates.</param>
+    /// <param name="includeStructuredScope">Indicates whether structured hierarchy scope properties are emitted.</param>
+    /// <returns>The created <see cref="NativeLoggerListener"/> instance.</returns>
+    public static NativeLoggerListener NewListener(
+        ILogger logger,
+        IBdoLoggerFormatter formatter = null,
+        bool includeStructuredScope = true)
+        => new(logger, formatter, includeStructuredScope);
 
     /// <summary>
-    /// Creates a new external logger from the specified <see cref="ILoggerFactory"/> using the default snap formater.
+    /// Creates a new <see cref="NativeLoggerListener"/> from the specified <see cref="ILoggerFactory"/>.
     /// </summary>
     /// <param name="factory">The logger factory used to create the underlying logger.</param>
-    /// <returns>The created external logger instance.</returns>
-    public static BdoLogger<BdoSnapLoggerFormater> NewLogger(ILoggerFactory factory)
+    /// <param name="categoryName">The category name for the created logger.</param>
+    /// <param name="formatter">Optional formatter used to render events and execution updates.</param>
+    /// <param name="includeStructuredScope">Indicates whether structured hierarchy scope properties are emitted.</param>
+    /// <returns>The created <see cref="NativeLoggerListener"/> instance.</returns>
+    public static NativeLoggerListener NewListener(
+        ILoggerFactory factory,
+        string categoryName = "BindOpen.Logging",
+        IBdoLoggerFormatter formatter = null,
+        bool includeStructuredScope = true)
     {
         ArgumentNullException.ThrowIfNull(factory);
 
-        var logger = factory.CreateLogger<IBdoScope>();
-        return NewLogger(logger);
+        return new NativeLoggerListener(
+            factory.CreateLogger(categoryName),
+            formatter,
+            includeStructuredScope);
     }
+
+    /// <summary>
+    /// Creates a new <see cref="DelegateLogListener"/> invoking the specified callbacks.
+    /// </summary>
+    /// <param name="onEventAdded">Callback invoked when an event is added.</param>
+    /// <param name="onExecutionUpdated">Optional callback invoked when execution state is updated.</param>
+    /// <param name="onDetailUpdated">Optional callback invoked when detail metadata is updated.</param>
+    /// <returns>The created <see cref="DelegateLogListener"/> instance.</returns>
+    public static DelegateLogListener NewListener(
+        Action<IBdoEvent, IBdoLog, int> onEventAdded = null,
+        Action<IBdoLog, int> onExecutionUpdated = null,
+        Action<IBdoLog, int> onDetailUpdated = null)
+        => new(onEventAdded, onExecutionUpdated, onDetailUpdated);
 
     // Execution --------------------
 

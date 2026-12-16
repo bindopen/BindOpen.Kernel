@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 using System;
 using System.Collections;
 using System.Collections.Generic;

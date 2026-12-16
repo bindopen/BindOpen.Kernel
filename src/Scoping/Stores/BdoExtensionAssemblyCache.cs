@@ -1,5 +1,5 @@
 ﻿using BindOpen.Data;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping.Connectors;
 using BindOpen.Scoping.Entities;
 using BindOpen.Scoping.Functions;

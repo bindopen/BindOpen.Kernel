@@ -1,5 +1,5 @@
 ﻿using BindOpen.Data;
-using BindOpen.Logging.Loggers;
+using BindOpen.Logging.Formatters;
 using System;
 
 namespace BindOpen.Logging.Logs;
@@ -9,7 +9,7 @@ namespace BindOpen.Logging.Logs;
 /// </summary>
 public static class BdoLogExtensions
 {
-    private static class FormatterCache<T> where T : IBdoLoggerFormater, new()
+    private static class FormatterCache<T> where T : IBdoLoggerFormatter, new()
     {
         public static readonly T Instance = new();
     }
@@ -21,7 +21,7 @@ public static class BdoLogExtensions
     /// <param name="log">The log to consider.</param>
     /// <returns>The string corresponding to the specified log, or <see langword="null"/> if <paramref name="log"/> is <see langword="null"/>.</returns>
     public static string ToString<T>(this IBdoCompleteLog log)
-        where T : IBdoLoggerFormater, new()
+        where T : IBdoLoggerFormatter, new()
     {
         return log == null ? null : FormatterCache<T>.Instance.Format(log);
     }

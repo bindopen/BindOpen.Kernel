@@ -1,7 +1,8 @@
 ﻿using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
-using BindOpen.Logging;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
 using System;
 using System.Linq;

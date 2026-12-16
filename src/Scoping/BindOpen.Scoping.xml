@@ -78,7 +78,7 @@
             to handle assembly discovery and loading.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Application.AppDomainPoolExtensions.LoadAssemblyFromFile(System.AppDomain,System.String,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Application.AppDomainPoolExtensions.LoadAssemblyFromFile(System.AppDomain,System.String,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Loads or retrieves an assembly from the specified file path.
             </summary>
@@ -87,7 +87,7 @@
             <param name="log">The log to populate with loading events.</param>
             <returns>Returns the loaded <see cref="T:System.Reflection.Assembly"/>; otherwise, null.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Application.AppDomainPoolExtensions.LoadAssembly(System.AppDomain,BindOpen.Data.Assemblies.IBdoAssemblyReference,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Application.AppDomainPoolExtensions.LoadAssembly(System.AppDomain,BindOpen.Data.Assemblies.IBdoAssemblyReference,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Loads or retrieves an assembly based on a BindOpen assembly reference.
             </summary>
@@ -163,7 +163,7 @@
             Clears all stores within this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.BdoScope.Check(System.Boolean,System.Boolean,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoScope.Check(System.Boolean,System.Boolean,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Validates the existence and integrity of required stores.
             </summary>
@@ -172,7 +172,7 @@
             <param name="log">The log to populate with check results.</param>
             <returns>Returns True if all requested checks passed; otherwise, False.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoScope.NewScriptDomain(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoScope.NewScriptDomain(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a new script domain for script evaluation.
             </summary>
@@ -193,33 +193,33 @@
             leveraging O(1) store lookups and the single-pass assembly reflection cache.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.BdoScopeExtensions.LoadExtensions``1(``0,BindOpen.Scoping.IExtensionLoadOptions,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoScopeExtensions.LoadExtensions``1(``0,BindOpen.Scoping.IExtensionLoadOptions,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Loads extensions into the specified scope using the provided load options.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.BdoScopeExtensions.LoadExtensions``1(``0,System.Action{BindOpen.Scoping.IExtensionLoadOptions},BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoScopeExtensions.LoadExtensions``1(``0,System.Action{BindOpen.Scoping.IExtensionLoadOptions},BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Loads extensions into the specified scope using a configuration action for load options.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.BdoScopeExtensions.LoadExtensionsFrom``2(``0,BindOpen.Scoping.BdoExtensionKinds,System.String,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoScopeExtensions.LoadExtensionsFrom``2(``0,BindOpen.Scoping.BdoExtensionKinds,System.String,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Loads extensions from the assembly containing <typeparamref name="TAssemblyMarker"/>
             directly via <see cref="T:BindOpen.Scoping.Stores.BdoExtensionAssemblyCache"/>, bypassing reference resolution and disk probing.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.BdoScopeExtensions.LoadExtensionsFrom``1(``0,System.Reflection.Assembly,BindOpen.Scoping.BdoExtensionKinds,System.String,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoScopeExtensions.LoadExtensionsFrom``1(``0,System.Reflection.Assembly,BindOpen.Scoping.BdoExtensionKinds,System.String,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Loads extensions from the specified <see cref="T:System.Reflection.Assembly"/> directly via <see cref="T:BindOpen.Scoping.Stores.BdoExtensionAssemblyCache"/>.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.BdoScopeExtensions.LoadExtensionType``2(``0,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoScopeExtensions.LoadExtensionType``2(``0,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Registers a single extension runtime type into the scope without scanning its enclosing assembly.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.BdoScopeExtensions.LoadExtensionTypes``1(``0,BindOpen.Logging.IBdoLog,System.Type[])">
+        <member name="M:BindOpen.Scoping.BdoScopeExtensions.LoadExtensionTypes``1(``0,BindOpen.Logging.Logs.IBdoLog,System.Type[])">
             <summary>
             Registers explicit extension runtime types into the scope without scanning their enclosing assemblies.
             </summary>
@@ -391,36 +391,36 @@
             using a single-pass reflection cache to minimize overhead.
             </remarks>
         </member>
-        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.LoadAll(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.LoadAll(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Loads all configured extensions into the store.
             </summary>
             <param name="log">The log to populate with the loading report.</param>
             <returns>Returns True if all extensions were loaded successfully; otherwise, False.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.LoadExplicitTypes(System.Collections.Generic.IList{System.Type},BindOpen.Scoping.BdoExtensionKinds[],BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.LoadExplicitTypes(System.Collections.Generic.IList{System.Type},BindOpen.Scoping.BdoExtensionKinds[],BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Loads definitions directly from explicit runtime types without scanning their enclosing assemblies.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.LoadFromReference(BindOpen.Data.Assemblies.IBdoAssemblyReference,BindOpen.Scoping.BdoExtensionKinds[],System.Collections.Generic.HashSet{System.String},BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.LoadFromReference(BindOpen.Data.Assemblies.IBdoAssemblyReference,BindOpen.Scoping.BdoExtensionKinds[],System.Collections.Generic.HashSet{System.String},BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Loads extensions from a specific assembly reference and its dependencies using the single-pass assembly cache.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.LoadDictionary(System.Reflection.Assembly,BindOpen.Scoping.BdoExtensionKinds,BindOpen.Scoping.IBdoPackageDefinition,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.LoadDictionary(System.Reflection.Assembly,BindOpen.Scoping.BdoExtensionKinds,BindOpen.Scoping.IBdoPackageDefinition,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Loads the extension dictionary of the specified kind from the given assembly
             using the single-pass assembly cache.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.RegisterTypeDefinitions(System.Type,BindOpen.Scoping.IBdoPackageDefinition,BindOpen.Scoping.BdoExtensionKinds[],BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.RegisterTypeDefinitions(System.Type,BindOpen.Scoping.IBdoPackageDefinition,BindOpen.Scoping.BdoExtensionKinds[],BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Inspects a single runtime type and registers matching extension definitions into the store
             without scanning its enclosing assembly.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.ExtractDictionaryFromAssembly``1(System.Reflection.Assembly,System.String[],BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.ExtractDictionaryFromAssembly``1(System.Reflection.Assembly,System.String[],BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Extracts a dictionary of the specified type from an assembly's manifest resources
             using cached <see cref="T:System.Xml.Serialization.XmlSerializer"/> instances.
@@ -446,7 +446,7 @@
             Builds an entity definition from the specified runtime type and optional XML dictionary metadata.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.BuildFunctionDefinitions(System.Type,BindOpen.Scoping.IBdoPackageDefinition,BindOpen.Scoping.IBdoExtensionDictionary{BindOpen.Scoping.Functions.IBdoFunctionDefinition},BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.BuildFunctionDefinitions(System.Type,BindOpen.Scoping.IBdoPackageDefinition,BindOpen.Scoping.IBdoExtensionDictionary{BindOpen.Scoping.Functions.IBdoFunctionDefinition},BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Discovers and builds all script function definitions declared on the specified type.
             </summary>
@@ -466,7 +466,7 @@
             The default resource file name suffix for library definitions.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.ExtractPackageDefinition(System.Reflection.Assembly,System.String,System.String[],BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Stores.BdoExtensionStoreLoader.ExtractPackageDefinition(System.Reflection.Assembly,System.String,System.String[],BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Extracts the extension package definition from the specified assembly.
             </summary>

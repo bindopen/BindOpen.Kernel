@@ -2,6 +2,7 @@
 using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
 using BindOpen.Logging.Fluent;
+using BindOpen.Logging.Process;
 
 namespace BindOpen.Logging.Execution;
 

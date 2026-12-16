@@ -1,7 +1,8 @@
 ﻿using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
-using BindOpen.Logging;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
 
 namespace BindOpen.Data.Schema;

@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Helpers;
 using BindOpen.Logging.Logs;
+using BindOpen.Logging.Process;
 
 namespace BindOpen.Logging.Execution;
 

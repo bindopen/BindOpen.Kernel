@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Objects;
-using BindOpen.Logging;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
 using BindOpen.Scoping.Fluent;
 using System;

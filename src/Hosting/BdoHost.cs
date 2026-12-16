@@ -2,12 +2,13 @@
 using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
-using BindOpen.Data.Objects;
 using BindOpen.Data.Stores;
 using BindOpen.Hosting.Settings;
 using BindOpen.Logging;
-using BindOpen.Logging.Loggers;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Listeners;
 using BindOpen.Logging.Logs;
+using BindOpen.Logging.Process;
 using BindOpen.Scoping;
 using BindOpen.Scoping.Stores;
 using System;
@@ -21,28 +22,11 @@ namespace BindOpen.Hosting;
 /// This class represents a BindOpen host, which orchestrates the loading
 /// of settings, extensions and data stores at start-up.
 /// </summary>
-public partial class BdoHost : BdoScope, IBdoHost
+public partial class BdoHost() : BdoScope(), IBdoHost
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the <see cref="BdoHost"/> class.
-    /// </summary>
-    public BdoHost()
-    {
-    }
-
-    #endregion
-
     // ------------------------------------------
     // IBdoHost Implementation
     // ------------------------------------------
-
-    #region IBdoHost
 
     /// <summary>
     /// The options of this instance.
@@ -50,53 +34,68 @@ public partial class BdoHost : BdoScope, IBdoHost
     public IBdoHostOptions Options { get; set; }
 
     /// <summary>
-    /// Gets or sets the main logger used by the host.
+    /// Gets or sets the primary real-time log listener used by the host.
     /// </summary>
-    public IBdoLogger Logger { get; set; }
+    public IBdoLogListener Listener { get; set; }
 
     /// <summary>
-    /// Gets or sets the collection of loggers used by the host.
+    /// Gets or sets additional real-time log listeners used by the host.
     /// </summary>
-    public List<IBdoLogger> Loggers { get; set; }
+    public List<IBdoLogListener> Listeners { get; set; }
 
     /// <summary>
     /// Gets the current execution state of the host.
     /// </summary>
-    public ProcessExecutionState State => _state;
+    public BdoProcessExecutionState State => _state;
 
-    protected ProcessExecutionState _state;
+    protected BdoProcessExecutionState _state;
+
+    /// <summary>
+    /// Creates a new root <see cref="IBdoCompleteLog"/> wired to the host's listeners.
+    /// </summary>
+    public virtual IBdoCompleteLog NewLog()
+    {
+        var log = BdoLogging.NewLog();
+
+        if (Listener is not null)
+        {
+            log.AddListener(Listener);
+        }
+
+        if (Listeners is { Count: > 0 })
+        {
+            for (var i = 0; i < Listeners.Count; i++)
+            {
+                log.AddListener(Listeners[i]);
+            }
+        }
+
+        return log;
+    }
 
     /// <summary>
     /// Starts the application.
     /// </summary>
     public virtual void Start()
     {
-        // we start the application instance
-
-        _state = ProcessExecutionState.Pending;
-
-        // we initialize this instance
+        _state = BdoProcessExecutionState.Pending;
 
         Initialize();
 
-        //log?.Sanitize();
+        using var log = NewLog();
+        log.AddEvent(BdoEventKinds.Message, "Host starting...");
 
-        var log = Logger?.NewRootLog();
-        log?.AddEvent(BdoEventKinds.Message, "Host starting...");
-
-        if (_state == ProcessExecutionState.Pending)
+        if (_state == BdoProcessExecutionState.Pending)
         {
-            log?.AddEvent(BdoEventKinds.Message, "Host started successfully");
+            log.AddEvent(BdoEventKinds.Message, "Host started successfully");
             InitSucceeds();
         }
         else
         {
-            log?.AddEvent(BdoEventKinds.Message, "Host loaded with errors");
+            log.AddEvent(BdoEventKinds.Message, "Host loaded with errors");
             Stop();
             InitFails();
         }
-
-        Logger?.Log(log);
     }
 
     /// <summary>
@@ -104,75 +103,45 @@ public partial class BdoHost : BdoScope, IBdoHost
     /// </summary>
     public virtual void Stop()
     {
-        // we unload the host (syncrhonously for the moment)
-        _state = ProcessExecutionState.Ended;
+        _state = BdoProcessExecutionState.Ended;
         Clear();
 
-        var log = Logger?.NewRootLog();
-        log?.AddEvent(BdoEventKinds.Message, q => q.WithTitle("Host ended"));
-        Logger?.Log(log);
+        using var log = NewLog();
+        log.AddEvent(BdoEventKinds.Message, q => q.WithTitle("Host ended"));
     }
 
     // Trigger actions --------------------------------------
 
-    /// <summary>
-    /// Occurs when the host initialization succeeds.
-    /// </summary>
     public event EventHandler OnInitSucceeds;
 
-    /// <summary>
-    /// Indicates that this instance has successfully started.
-    /// </summary>
     private void InitSucceeds()
     {
         InvokeTriggerAction(HostBdoEventKinds.OnInitSuccess);
-
-        OnInitSucceeds?.Invoke(this, new EventArgs());
+        OnInitSucceeds?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>
-    /// Occurs when the host initialization fails.
-    /// </summary>
     public event EventHandler OnInitFails;
 
-    /// <summary>
-    /// Indicates that this instance has not successfully started.
-    /// </summary>
     private void InitFails()
     {
         InvokeTriggerAction(HostBdoEventKinds.OnInitFailure);
-
-        OnInitFails?.Invoke(this, new EventArgs());
+        OnInitFails?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>
-    /// Occurs when the host execution succeeds.
-    /// </summary>
     public event EventHandler OnExecutionSucceeds;
 
-    /// <summary>
-    /// Indicates that this instance completes.
-    /// </summary>
     private void ExecutionSucceeds()
     {
         InvokeTriggerAction(HostBdoEventKinds.OnExecutionSucess);
-
-        OnExecutionSucceeds?.Invoke(this, new EventArgs());
+        OnExecutionSucceeds?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>
-    /// Occurs when the host execution fails.
-    /// </summary>
     public event EventHandler OnExecutionFails;
 
-    /// <summary>
-    /// Indicates that this instance fails.
-    /// </summary>
     private void ExecutionFails()
     {
         InvokeTriggerAction(HostBdoEventKinds.OnExecutionFailure);
-
-        OnExecutionFails?.Invoke(this, new EventArgs());
+        OnExecutionFails?.Invoke(this, EventArgs.Empty);
     }
 
     private void InvokeTriggerAction(HostBdoEventKinds eventKind)
@@ -192,19 +161,13 @@ public partial class BdoHost : BdoScope, IBdoHost
     {
         var loaded = true;
 
-        // we update options (specially paths)
-
         Options.Update();
 
-        // we set the logger
+        Listener = Options.ListenerInit?.Invoke(this);
 
-        Logger = Options.LoggerInit?.Invoke(this);
+        using var log = NewLog();
 
-        var log = Logger?.NewRootLog();
-
-        // we launch the standard initialization of service
-
-        var subLog = log?.InsertChild(BdoEventKinds.Message, "Initializing host...");
+        var subLog = log.InsertChild(BdoEventKinds.Message, "Initializing host...");
 
         IBdoLog childLog = null;
 
@@ -212,8 +175,6 @@ public partial class BdoHost : BdoScope, IBdoHost
 
         try
         {
-            // we load the host config
-
             childLog = subLog?.InsertChild(BdoEventKinds.Message, "Loading host configuration...");
 
             Options.Settings ??= BdoData.NewMetaWrapper<BdoHostSettings>(this);
@@ -273,8 +234,6 @@ public partial class BdoHost : BdoScope, IBdoHost
 
             if (loaded)
             {
-                // we load extensions
-
                 childLog = subLog?.InsertChild(BdoEventKinds.Message, "Loading extensions...");
 
                 loaded &= this.LoadExtensions(
@@ -283,10 +242,8 @@ public partial class BdoHost : BdoScope, IBdoHost
                     childLog);
             }
 
-            if (_state == ProcessExecutionState.Pending)
+            if (_state == BdoProcessExecutionState.Pending)
             {
-                // we load the data store
-
                 Clear();
 
                 DepotStore = Options?.DepotStore;
@@ -311,16 +268,9 @@ public partial class BdoHost : BdoScope, IBdoHost
         {
             subLog?.AddException(ex);
         }
-        finally
-        {
-        }
 
-        Logger?.Log(log);
-
-        _state = loaded ? ProcessExecutionState.Pending : ProcessExecutionState.Ended;
+        _state = loaded ? BdoProcessExecutionState.Pending : BdoProcessExecutionState.Ended;
 
         return loaded;
     }
-
-    #endregion
 }

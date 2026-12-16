@@ -968,19 +968,19 @@
             </summary>
             <param name="connector">The connector containing the configuration for this connection.</param>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Connect(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Connect(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Simulates connecting to a data source.
             </summary>
             <param name="log">The log to populate with execution details.</param>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Disconnect(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Disconnect(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Simulates disconnecting from a data source.
             </summary>
             <param name="log">The log to populate with execution details.</param>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Pull(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Pull(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Pulls a randomized list of fake entities from the "data source".
             </summary>
@@ -988,12 +988,12 @@
             <param name="log">The execution log.</param>
             <returns>A collection of simulated entities.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.PullAsync(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.PullAsync(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Asynchronously pulls entities.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Push(BindOpen.Logging.IBdoLog,BindOpen.Scoping.Tests.EntityFake[])">
+        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Push(BindOpen.Logging.Logs.IBdoLog,BindOpen.Scoping.Tests.EntityFake[])">
             <summary>
             Simulates pushing (Saving/Updating) entities to a data source.
             </summary>
@@ -1001,7 +1001,7 @@
             <param name="entities">The entities to push.</param>
             <returns>A collection of result items indicating the status of each push.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.PushAsync(BindOpen.Logging.IBdoLog,BindOpen.Scoping.Tests.EntityFake[])">
+        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.PushAsync(BindOpen.Logging.Logs.IBdoLog,BindOpen.Scoping.Tests.EntityFake[])">
             <summary>
             Asynchronously pushes entities.
             </summary>
@@ -1038,7 +1038,7 @@
             Instantiates a new instance of the ConnectorFake class.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectorFake.NewConnection(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tests.ConnectorFake.NewConnection(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a new active connection based on this connector's configuration.
             </summary>
@@ -1391,7 +1391,7 @@
             Initializes a new instance of the <see cref="T:BindOpen.Scoping.Tests.TaskFake"/> class.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.TaskFake.ExecuteAsync(System.Threading.CancellationToken,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.RuntimeModes,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tests.TaskFake.ExecuteAsync(System.Threading.CancellationToken,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.RuntimeModes,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Asynchronously executes the task logic.
             </summary>

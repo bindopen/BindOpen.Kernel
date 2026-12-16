@@ -2,7 +2,8 @@
 using BindOpen.Data.Helpers;
 using BindOpen.Data.Objects;
 using BindOpen.Data.Stores;
-using BindOpen.Logging.Loggers;
+using BindOpen.Logging;
+using BindOpen.Logging.Listeners;
 using BindOpen.Scoping;
 using BindOpen.Scoping.Stores;
 using System;
@@ -17,12 +18,6 @@ namespace BindOpen.Hosting.Settings;
 /// </summary>
 public class BdoHostOptions : BdoObject, IBdoHostOptions
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     // Root ----------------------
 
     /// <summary>
@@ -78,15 +73,12 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
     /// <summary>
     /// Sets the options settings applying action on it.
     /// </summary>
-    /// <param name="action">The action to apply on the settings.</param>
     public IBdoHostOptions SetSettings(Action<IBdoSettings> action = null)
         => SetSettings<BdoHostSettings>(action);
 
     /// <summary>
     /// Sets the options settings applying action on it.
     /// </summary>
-    /// <typeparam name="T">The type of the settings.</typeparam>
-    /// <param name="action">The action to apply on the settings.</param>
     public IBdoHostOptions SetSettings<T>(Action<T> action = null)
         where T : class, IBdoSettings, new()
     {
@@ -96,12 +88,12 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
         return this;
     }
 
-    // Loggers -------------------------
+    // Listeners -------------------------
 
     /// <summary>
-    /// The logger initialization function of this instance.
+    /// Gets or sets the real-time log listener initialization function of this instance.
     /// </summary>
-    public Func<IBdoHost, IBdoLogger> LoggerInit { get; set; }
+    public Func<IBdoHost, IBdoLogListener> ListenerInit { get; set; }
 
     // Trigger actions ----------------------
 
@@ -110,13 +102,7 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
     /// </summary>
     public List<(HostBdoEventKinds EventKind, Action<IBdoHost> _Action)> EventActions { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
+    // Constructors ----------------------
 
     /// <summary>
     /// Instantiates a new instance of the BdoHostOptions class.
@@ -127,9 +113,6 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
             .AddSource(DatasourceKind.Memory)
             .AddSource(DatasourceKind.Repository, (@".\" + BdoDefaultHostPaths.__DefaultLibraryFolderPath).ToPath());
     }
-
-    #endregion
-
 
     /// <summary>
     /// Updates this instance by resolving the root folder path,
@@ -175,7 +158,7 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
 
         // Configuration paths
 
-        if (!(ConfigurationFiles?.Count> 0))
+        if (!(ConfigurationFiles?.Count > 0))
         {
             ConfigurationFiles = [(null, false, ConfigurationFileExtenions.Any)];
         }
@@ -212,18 +195,13 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
         ExtensionLoadOptions?.AddSource(DatasourceKind.Repository, LibraryFolderPath);
     }
 
-    // ------------------------------------------
-    // IDISPOSABLE METHODS
-    // ------------------------------------------
+    // IDisposable ----------------------
 
-    #region IDisposable_Methods
-
-    private bool _isDisposed = false;
+    private bool _isDisposed;
 
     /// <summary>
-    /// Disposes this instance. 
+    /// Disposes this instance.
     /// </summary>
-    /// <param name="isDisposing">Indicates whether this instance is disposing</param>
     protected override void Dispose(bool isDisposing)
     {
         if (_isDisposed)
@@ -231,13 +209,14 @@ public class BdoHostOptions : BdoObject, IBdoHostOptions
             return;
         }
 
-        ExtensionLoadOptions?.Dispose();
-        DepotStore?.Dispose();
+        if (isDisposing)
+        {
+            ExtensionLoadOptions?.Dispose();
+            DepotStore?.Dispose();
+        }
 
         _isDisposed = true;
 
         base.Dispose(isDisposing);
     }
-
-    #endregion
 }

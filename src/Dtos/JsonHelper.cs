@@ -1,4 +1,5 @@
-﻿using BindOpen.Logging;
+﻿using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;

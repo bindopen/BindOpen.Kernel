@@ -188,16 +188,16 @@
             so all members throw when actually invoked.
             </remarks>
         </member>
-        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <inheritdoc/>
         </member>
-        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog,System.Boolean)">
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog,System.Boolean)">
             <inheritdoc/>
         </member>
-        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Data.Objects.IBdoReference,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Data.Objects.IBdoReference,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <inheritdoc/>
         </member>
-        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.FindNextWord(System.String,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.FindNextWord(System.String,BindOpen.Logging.Logs.IBdoLog)">
             <inheritdoc/>
         </member>
         <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Clone">

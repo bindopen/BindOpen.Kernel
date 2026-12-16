@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <AssemblyName>BindOpen.Data.Abstractions</AssemblyName>
-    <PackageId>BindOpen.Data.Abstractions</PackageId>
+    <AssemblyName>BindOpen.Abstractions</AssemblyName>
+    <PackageId>BindOpen.Abstractions</PackageId>
     <Product>BindOpen.Kernel</Product>
     <Company>BindOpen</Company>
     <Copyright>Copyright   BindOpen 2011-2026</Copyright>
@@ -21,7 +21,7 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <DocumentationFile>BindOpen.Data.Abstractions.xml</DocumentationFile>
+    <DocumentationFile>BindOpen.Abstractions.xml</DocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>

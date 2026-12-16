@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data.Helpers;
 using BindOpen.Data.Schema;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
 using BindOpen.Scoping.Functions;
 

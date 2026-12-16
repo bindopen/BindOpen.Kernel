@@ -40,7 +40,7 @@
             <param name="assemblies">The assembly names to convert.</param>
             <returns>The corresponding collection of assembly references.</returns>
         </member>
-        <member name="M:BindOpen.Data.Assemblies.AssemblyHelper.CreateInstance``1(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Assemblies.AssemblyHelper.CreateInstance``1(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a new instance of the specified type using a cached compiled constructor.
             </summary>
@@ -48,7 +48,7 @@
             <param name="log">Optional log used to track errors.</param>
             <returns>The created instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Assemblies.AssemblyHelper.CreateInstance(System.Type,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Assemblies.AssemblyHelper.CreateInstance(System.Type,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a new instance of the specified type using a cached compiled parameterless constructor
             instead of <see cref="M:System.Activator.CreateInstance(System.Type)"/>.
@@ -57,7 +57,7 @@
             <param name="log">Optional log used to track errors.</param>
             <returns>The created instance, or null if creation failed.</returns>
         </member>
-        <member name="M:BindOpen.Data.Assemblies.AssemblyHelper.CreateInstance(System.String,System.Object@,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Assemblies.AssemblyHelper.CreateInstance(System.String,System.Object@,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a new instance of the type identified by its fully qualified name,
             caching both the resolved <see cref="T:System.Type"/> and its compiled constructor.
@@ -231,7 +231,7 @@
             <param name="obj">The object to compare with.</param>
             <returns><see langword="true"/> if the objects are equal; otherwise, <see langword="false"/>.</returns>
         </member>
-        <member name="M:BindOpen.Data.Assemblies.BdoClassReference.GetRuntimeType(BindOpen.Scoping.IBdoScope,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Assemblies.BdoClassReference.GetRuntimeType(BindOpen.Scoping.IBdoScope,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Resolves the runtime type described by this class reference.
             </summary>
@@ -327,7 +327,7 @@
             </summary>
             <returns>True if this data type has been specified; otherwise, false.</returns>
         </member>
-        <member name="M:BindOpen.Data.Assemblies.BdoDataType.GetRuntimeType(BindOpen.Scoping.IBdoScope,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Assemblies.BdoDataType.GetRuntimeType(BindOpen.Scoping.IBdoScope,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Resolves and returns the actual .NET type of this data type.
             </summary>
@@ -2277,7 +2277,7 @@
             Provides helper methods for common file system and path operations.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Helpers.FileHelper.CreateDirectory(System.String,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Helpers.FileHelper.CreateDirectory(System.String,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Ensures a directory exists at the specified path, logging any errors.
             </summary>
@@ -2857,7 +2857,7 @@
             <param name="filter">The filter used to select the children to remove.</param>
             <param name="isRecursive">Specifies whether to remove the children recursively.</param>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoConfiguration.Update(System.Object,System.String[],BindOpen.Data.Meta.UpdateModes[],BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoConfiguration.Update(System.Object,System.String[],BindOpen.Data.Meta.UpdateModes[],BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Updates this instance from the specified item.
             </summary>
@@ -2958,7 +2958,7 @@
             Specification of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.DataObject(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.DataObject(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item object of this instance.
             </summary>
@@ -2982,7 +2982,7 @@
             </summary>
             <param name="obj">The item to set as the data of this instance.</param>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetData(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetData(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item object of this instance.
             </summary>
@@ -2991,7 +2991,7 @@
             <param name="varSet">The variable element set to use.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetData(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetData(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item object of this instance.
             </summary>
@@ -2999,7 +2999,7 @@
             <param name="log">The log to populate.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetData``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetData``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item object of this instance.
             </summary>
@@ -3008,7 +3008,7 @@
             <param name="varSet">The variable element set to use.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetData``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetData``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item TItem of this instance.
             </summary>
@@ -3016,7 +3016,7 @@
             <param name="log">The log to populate.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetDataList(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetDataList(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item TItem of this instance.
             </summary>
@@ -3025,7 +3025,7 @@
             <param name="log">The log to populate.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetDataList(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetDataList(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the items of this instance as an object list.
             </summary>
@@ -3033,7 +3033,7 @@
             <param name="log">The log to populate.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetDataList``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetDataList``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item TItem of this instance.
             </summary>
@@ -3043,7 +3043,7 @@
             <param name="log">The log to populate.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetDataList``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetDataList``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item TItem of this instance.
             </summary>
@@ -3051,12 +3051,12 @@
             <param name="log">The log to populate.</param>
             <returns>Returns the items of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetSchemaRule(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetSchemaRule(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetSchemaRule(System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetSchemaRule(System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
@@ -3098,12 +3098,12 @@
             The condition.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetConditionValue(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetConditionValue(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetConditionValue(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.GetConditionValue(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the condition value of this instance.
             </summary>
@@ -3117,7 +3117,7 @@
             </summary>
             <param name="isDisposing">Indicates whether this instance is disposing</param>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaData.Update(System.Object,System.String[],BindOpen.Data.Meta.UpdateModes[],BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaData.Update(System.Object,System.String[],BindOpen.Data.Meta.UpdateModes[],BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Updates this instance from the specified item.
             </summary>
@@ -3131,7 +3131,7 @@
             Provides extension methods for manipulating, querying, and evaluating <see cref="T:BindOpen.Data.Meta.IBdoMetaData"/> elements.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.Update``1(``0,BindOpen.Data.Meta.IBdoMetaData,System.String[],BindOpen.Data.Meta.UpdateModes[],BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.Update``1(``0,BindOpen.Data.Meta.IBdoMetaData,System.String[],BindOpen.Data.Meta.UpdateModes[],BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Updates the specified metadata element from a reference item.
             </summary>
@@ -3167,7 +3167,7 @@
             <param name="label">The label string or script expression to assign.</param>
             <returns>The updated metadata element for fluent chaining.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.GetLabel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.GetLabel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Evaluates and returns the formatted display label of the specified metadata element.
             </summary>
@@ -3198,7 +3198,7 @@
             <param name="meta">The metadata element to convert.</param>
             <returns>A list of child metadata elements, or <see langword="null"/> if not a set.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.FindChildSpec(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Schema.IBdoSchema,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.FindChildSpec(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Schema.IBdoSchema,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Finds the first child schema of the specified parent whose condition is satisfied by the given metadata element.
             </summary>
@@ -3209,7 +3209,7 @@
             <param name="log">Optional log used for tracking.</param>
             <returns>The first matching child schema, the default unconditional child schema if any, or <see langword="null"/>.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.FindChildSpec``1(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Schema.IBdoSchema,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.FindChildSpec``1(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Schema.IBdoSchema,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Finds the first child schema of the specified parent whose condition is satisfied by the given metadata element, cast to <typeparamref name="T"/>.
             </summary>
@@ -3221,7 +3221,7 @@
             <param name="log">Optional log used for tracking.</param>
             <returns>The matching child schema cast to <typeparamref name="T"/>, or <see langword="default"/>.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.ToDictionary``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaDataExtensions.ToDictionary``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Converts the elements of the specified metadata set into a typed <see cref="T:BindOpen.Data.Objects.IBdoDictionary`1"/>.
             </summary>
@@ -3336,7 +3336,7 @@
             </summary>
             <param name="obj">The strongly-typed object to store.</param>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaObject`1.GetData(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaObject`1.GetData(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves the strongly-typed CLR object represented by this metadata instance.
             </summary>
@@ -3382,7 +3382,7 @@
             </summary>
             <returns><see langword="true"/> if the object instance was created and hydrated; otherwise, <see langword="false"/>.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaObject.Update(System.Object,System.String[],BindOpen.Data.Meta.UpdateModes[],BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaObject.Update(System.Object,System.String[],BindOpen.Data.Meta.UpdateModes[],BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Updates this instance and its <see cref="P:BindOpen.Data.Meta.BdoMetaObject.Detail"/> set from the specified item.
             </summary>
@@ -3451,7 +3451,7 @@
             </summary>
             <param name="obj">The data to set.</param>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaScalar`1.GetData(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaScalar`1.GetData(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item of type <typeparamref name="TItem"/> of this instance.
             </summary>
@@ -3460,7 +3460,7 @@
             <param name="log">The log to populate.</param>
             <returns>Returns the item of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaScalar`1.GetData(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaScalar`1.GetData(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item of type <typeparamref name="TItem"/> at the specified index of this instance.
             </summary>
@@ -3507,7 +3507,7 @@
             </summary>
             <returns>The formatted string value, or empty if no data is set.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.Count(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.Count(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the number of items of this instance.
             </summary>
@@ -3516,7 +3516,7 @@
             <param name="log">The log to populate.</param>
             <returns>Returns the number of items of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.GetData``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.GetData``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item of type <typeparamref name="Q"/> of this instance.
             </summary>
@@ -3525,7 +3525,7 @@
             <param name="log">The log to populate.</param>
             <returns>Returns the first item of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.GetData(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.GetData(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item of this instance at the specified index.
             </summary>
@@ -3535,7 +3535,7 @@
             <param name="log">The log to populate.</param>
             <returns>Returns the item of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.GetData``1(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaScalar.GetData``1(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item of type <typeparamref name="Q"/> of this instance at the specified index.
             </summary>
@@ -3585,12 +3585,12 @@
             Gets or sets the name of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the item object at the specified index.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData``1(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData``1(System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Returns the typed item at the specified index.
             </summary>
@@ -3625,22 +3625,22 @@
             Returns the metadata set at the specified index.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList(System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList(System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves a list of raw data values associated with the specified key.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList``1(System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList``1(System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves a typed list of raw data values associated with the specified key.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData(System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData(System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves the raw data value associated with the specified key.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData``1(System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData``1(System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves the typed raw data value associated with the specified key.
             </summary>
@@ -3650,22 +3650,22 @@
             Gets or sets the index of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.DataObject(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.DataObject(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Resolves and returns the underlying data object of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetSchemaRule(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetSchemaRule(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves the schema rule of the specified group using the provided scope.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetSchemaRule(System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetSchemaRule(System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves the schema rule of the specified group.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.Update(BindOpen.Data.Meta.IBdoMetaData,System.String[],BindOpen.Data.Meta.UpdateModes[],BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.Update(BindOpen.Data.Meta.IBdoMetaData,System.String[],BindOpen.Data.Meta.UpdateModes[],BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Updates this instance with the specified reference item.
             </summary>
@@ -3675,12 +3675,12 @@
             Gets or sets the condition of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetConditionValue(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetConditionValue(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Evaluates the condition of this instance using the specified scope.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetConditionValue(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetConditionValue(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Evaluates the condition of this instance.
             </summary>
@@ -3745,7 +3745,7 @@
             </summary>
             <param name="obj">The object to set.</param>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the data value of the set.
             </summary>
@@ -3754,7 +3754,7 @@
             <param name="log">The log to write events to.</param>
             <returns>The data value.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the data value of the set using the current scope.
             </summary>
@@ -3762,7 +3762,7 @@
             <param name="log">The log to write events to.</param>
             <returns>The data value.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the data value of the set as the specified type.
             </summary>
@@ -3772,7 +3772,7 @@
             <param name="log">The log to write events to.</param>
             <returns>The data value.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetData``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the data value of the set as the specified type, using the current scope.
             </summary>
@@ -3781,7 +3781,7 @@
             <param name="log">The log to write events to.</param>
             <returns>The data value.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the list of data values contained in the set.
             </summary>
@@ -3790,7 +3790,7 @@
             <param name="log">The log to write events to.</param>
             <returns>The list of data values.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the list of data values contained in the set, using the current scope.
             </summary>
@@ -3798,7 +3798,7 @@
             <param name="log">The log to write events to.</param>
             <returns>The list of data values.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the list of data values contained in the set as the specified type.
             </summary>
@@ -3808,7 +3808,7 @@
             <param name="log">The log to write events to.</param>
             <returns>The list of data values.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.BdoMetaSet.GetDataList``1(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the list of data values contained in the set as the specified type, using the current scope.
             </summary>
@@ -3970,12 +3970,12 @@
             This class represents a data element set.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetSchemaValue(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetSchemaValue(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetSchemaValue(BindOpen.Data.Meta.IBdoMetaData,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetSchemaValue(BindOpen.Data.Meta.IBdoMetaData,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
@@ -3986,12 +3986,12 @@
             <param name="log">The log to populate.</param>
             <returns>Returns the schema value of the specified meta data.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetSchemaValue``1(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetSchemaValue``1(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetSchemaValue``1(BindOpen.Data.Meta.IBdoMetaData,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetSchemaValue``1(BindOpen.Data.Meta.IBdoMetaData,System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
@@ -4003,12 +4003,12 @@
             <typeparam name="T">The expected type of the schema value.</typeparam>
             <returns>Returns the schema value of the specified meta data.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetRequirementLevel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetRequirementLevel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The requirement level of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetRequirementLevel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetRequirementLevel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The requirement level of this instance.
             </summary>
@@ -4017,12 +4017,12 @@
             <param name="log">The log to populate.</param>
             <returns>Returns the requirement level of the specified meta data.</returns>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetItemRequirementLevel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetItemRequirementLevel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetItemRequirementLevel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaDataExtensions.GetItemRequirementLevel(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
@@ -4082,32 +4082,32 @@
             Retrieves the child metadata set (composite) at the specified index.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaObjectExtensions.GetData(BindOpen.Data.Meta.IBdoMetaObject,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaObjectExtensions.GetData(BindOpen.Data.Meta.IBdoMetaObject,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves the raw data value of the property associated with the specified key.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaObjectExtensions.GetData``1(BindOpen.Data.Meta.IBdoMetaObject,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaObjectExtensions.GetData``1(BindOpen.Data.Meta.IBdoMetaObject,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves the typed raw data value of the property associated with the specified key.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaObjectExtensions.GetData(BindOpen.Data.Meta.IBdoMetaObject,System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaObjectExtensions.GetData(BindOpen.Data.Meta.IBdoMetaObject,System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves the raw data value of the property at the specified index.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaObjectExtensions.GetData``1(BindOpen.Data.Meta.IBdoMetaObject,System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaObjectExtensions.GetData``1(BindOpen.Data.Meta.IBdoMetaObject,System.Int32,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves the typed raw data value of the property at the specified index.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaObjectExtensions.GetDataList(BindOpen.Data.Meta.IBdoMetaObject,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaObjectExtensions.GetDataList(BindOpen.Data.Meta.IBdoMetaObject,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves a list of raw data values of the property associated with the specified key.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaObjectExtensions.GetDataList``1(BindOpen.Data.Meta.IBdoMetaObject,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaObjectExtensions.GetDataList``1(BindOpen.Data.Meta.IBdoMetaObject,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Retrieves a typed list of raw data values of the property associated with the specified key.
             </summary>
@@ -4247,13 +4247,13 @@
             defined by <paramref name="attributeType"/> or the CLR property name.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaReflectionExtension.UpdateFromMeta(System.Object,BindOpen.Data.Meta.IBdoMetaSet,System.Boolean,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaReflectionExtension.UpdateFromMeta(System.Object,BindOpen.Data.Meta.IBdoMetaSet,System.Boolean,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Updates the public properties of the specified object from a metadata set
             using <see cref="T:BindOpen.Data.Meta.BdoPropertyAttribute"/> mappings.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaReflectionExtension.UpdateFromMeta``1(System.Object,BindOpen.Data.Meta.IBdoMetaSet,System.Boolean,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Meta.Reflection.BdoMetaReflectionExtension.UpdateFromMeta``1(System.Object,BindOpen.Data.Meta.IBdoMetaSet,System.Boolean,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Updates the public properties of the specified object from a metadata set
             using attribute mappings of type <typeparamref name="T"/>.
@@ -4815,7 +4815,7 @@
             <param name="list">The source set containing the items to insert.</param>
             <returns>The updated set for fluent chaining.</returns>
         </member>
-        <member name="M:BindOpen.Data.Objects.BdoSetExtensions.Update``1(BindOpen.Data.Objects.IBdoSet{``0},BindOpen.Data.Objects.IBdoSet{``0},BindOpen.Data.Meta.UpdateModes[],System.String[],BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Objects.BdoSetExtensions.Update``1(BindOpen.Data.Objects.IBdoSet{``0},BindOpen.Data.Objects.IBdoSet{``0},BindOpen.Data.Meta.UpdateModes[],System.String[],BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Synchronizes the target set with the specified reference set according to the provided update modes.
             </summary>
@@ -4827,7 +4827,7 @@
             <param name="log">Optional log used for tracking.</param>
             <returns>The updated set for fluent chaining.</returns>
         </member>
-        <member name="M:BindOpen.Data.Objects.BdoSetExtensions.Update``1(BindOpen.Data.Objects.IBdoSet{``0},``0,BindOpen.Data.Meta.UpdateModes[],System.String[],BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Objects.BdoSetExtensions.Update``1(BindOpen.Data.Objects.IBdoSet{``0},``0,BindOpen.Data.Meta.UpdateModes[],System.String[],BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Synchronizes the target set with a single reference item according to the provided update modes.
             </summary>
@@ -4849,12 +4849,12 @@
             The scope of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Schema.BdoDataValidator.Check(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Schema.BdoDataValidator.Check(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Checks the schemaified meta data.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Schema.BdoDataValidator.Check(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Schema.IBdoSchema,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Schema.BdoDataValidator.Check(BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Schema.IBdoSchema,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Checks the schemaified meta data corresponding to the meta schema.
             </summary>
@@ -4864,7 +4864,7 @@
             Provides extension methods for validating BDO data against schemas.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Schema.BdoDataValidatorExtensions.Check``3(BindOpen.Scoping.IBdoScope,``1,``2,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Schema.BdoDataValidatorExtensions.Check``3(BindOpen.Scoping.IBdoScope,``1,``2,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Checks a schemaified object against the given schema using the specified validator.
             </summary>
@@ -4878,7 +4878,7 @@
             <param name="log">The log to populate.</param>
             <returns>True if the data is valid; otherwise, false.</returns>
         </member>
-        <member name="M:BindOpen.Data.Schema.BdoDataValidatorExtensions.Check``3(BindOpen.Scoping.IBdoScope,``1,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Schema.BdoDataValidatorExtensions.Check``3(BindOpen.Scoping.IBdoScope,``1,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Checks a schemaified object using the default schema.
             </summary>
@@ -4891,7 +4891,7 @@
             <param name="log">The log to populate.</param>
             <returns>True if the data is valid; otherwise, false.</returns>
         </member>
-        <member name="M:BindOpen.Data.Schema.BdoDataValidatorExtensions.Check(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Schema.IBdoSchema,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Schema.BdoDataValidatorExtensions.Check(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Schema.IBdoSchema,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Checks BDO meta data against the given schema.
             </summary>
@@ -4902,7 +4902,7 @@
             <param name="log">The log to populate.</param>
             <returns>True if the data is valid; otherwise, false.</returns>
         </member>
-        <member name="M:BindOpen.Data.Schema.BdoDataValidatorExtensions.Check(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Schema.BdoDataValidatorExtensions.Check(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaData,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Checks BDO meta data using the default schema.
             </summary>
@@ -5105,7 +5105,7 @@
             Indicates whether the value of this instance is a list.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Schema.BdoSchema.GetRule(System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Schema.BdoSchema.GetRule(System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the first schema rule for the given group and kind whose condition is satisfied.
             </summary>
@@ -5116,7 +5116,7 @@
             <param name="log">The log to write events to.</param>
             <returns>The matching rule, or <c>null</c> if none is found.</returns>
         </member>
-        <member name="M:BindOpen.Data.Schema.BdoSchema.GetRuleValue(System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Schema.BdoSchema.GetRuleValue(System.String,BindOpen.Data.Schema.BdoSchemaRuleKinds,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the value of the first schema rule for the given group and kind whose condition is satisfied.
             </summary>
@@ -5132,7 +5132,7 @@
             The condition.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Schema.BdoSchema.GetConditionValue(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Schema.BdoSchema.GetConditionValue(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
@@ -5149,7 +5149,7 @@
             </summary>
             <param name="isDisposing">Indicates whether this instance is disposing</param>
         </member>
-        <member name="M:BindOpen.Data.Schema.BdoSchema.Update(System.Object,System.String[],BindOpen.Data.Meta.UpdateModes[],BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Schema.BdoSchema.Update(System.Object,System.String[],BindOpen.Data.Meta.UpdateModes[],BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Updates this schema with the values from the given source item.
             </summary>
@@ -5307,7 +5307,7 @@
             The condition.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Schema.BdoSchemaRule.GetConditionValue(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Schema.BdoSchemaRule.GetConditionValue(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             The item requirement level of this instance.
             </summary>
@@ -5376,7 +5376,7 @@
             
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Services.BdoDataService.ExecuteScoped(System.Transactions.TransactionScope,System.Action{System.Transactions.TransactionScope,BindOpen.Data.IResultItem},BindOpen.Data.ResourceStatus,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Services.BdoDataService.ExecuteScoped(System.Transactions.TransactionScope,System.Action{System.Transactions.TransactionScope,BindOpen.Data.IResultItem},BindOpen.Data.ResourceStatus,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Executes the specified action within a transaction scope.
             </summary>
@@ -5450,7 +5450,7 @@
             <param name="action">The action to execute on the created depot.</param>
             <returns>Returns the data store to update.</returns>
         </member>
-        <member name="M:BindOpen.Data.Stores.BdoDatasourceDepotExtensions.RegisterDatasources``1(``0,System.Action{BindOpen.Data.Stores.IBdoDatasourceDepot,BindOpen.Logging.IBdoLog})">
+        <member name="M:BindOpen.Data.Stores.BdoDatasourceDepotExtensions.RegisterDatasources``1(``0,System.Action{BindOpen.Data.Stores.IBdoDatasourceDepot,BindOpen.Logging.Logs.IBdoLog})">
             <summary>
             Add a data source depot into the specified data store using the specified options.
             </summary>
@@ -5500,13 +5500,13 @@
             The initialization function of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Stores.BdoDepot`1.AddFromAllAssemblies(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Stores.BdoDepot`1.AddFromAllAssemblies(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Add the items from all the assemblies.
             </summary>
             <param name="log">The log to append.</param>
         </member>
-        <member name="M:BindOpen.Data.Stores.BdoDepot`1.AddFromAssembly(BindOpen.Data.Assemblies.IBdoAssemblyReference,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Stores.BdoDepot`1.AddFromAssembly(BindOpen.Data.Assemblies.IBdoAssemblyReference,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Add the items from the specified assembly.
             </summary>
@@ -5514,13 +5514,13 @@
             <param name="log">The log to append.</param>
             <returns>The updated depot.</returns>
         </member>
-        <member name="M:BindOpen.Data.Stores.BdoDepot`1.AddFromAssembly``1(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Stores.BdoDepot`1.AddFromAssembly``1(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Add the items from the assembly of the specified type.
             </summary>
             <param name="log">The log to append.</param>
         </member>
-        <member name="M:BindOpen.Data.Stores.BdoDepot`1.LoadLazy(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Stores.BdoDepot`1.LoadLazy(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Loads this instance.
             </summary>
@@ -5559,7 +5559,7 @@
             Clears this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Stores.BdoDepotStore.LoadLazy(BindOpen.Scoping.IBdoScope,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Stores.BdoDepotStore.LoadLazy(BindOpen.Scoping.IBdoScope,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Executes the lazy functions of all the depots of this instance.
             </summary>

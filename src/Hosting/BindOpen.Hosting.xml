@@ -12,7 +12,8 @@
         </member>
         <member name="M:BindOpen.Hosting.BdoHost.#ctor">
             <summary>
-            Instantiates a new instance of the <see cref="T:BindOpen.Hosting.BdoHost"/> class.
+            This class represents a BindOpen host, which orchestrates the loading
+            of settings, extensions and data stores at start-up.
             </summary>
         </member>
         <member name="P:BindOpen.Hosting.BdoHost.Options">
@@ -20,19 +21,24 @@
             The options of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Hosting.BdoHost.Logger">
+        <member name="P:BindOpen.Hosting.BdoHost.Listener">
             <summary>
-            Gets or sets the main logger used by the host.
+            Gets or sets the primary real-time log listener used by the host.
             </summary>
         </member>
-        <member name="P:BindOpen.Hosting.BdoHost.Loggers">
+        <member name="P:BindOpen.Hosting.BdoHost.Listeners">
             <summary>
-            Gets or sets the collection of loggers used by the host.
+            Gets or sets additional real-time log listeners used by the host.
             </summary>
         </member>
         <member name="P:BindOpen.Hosting.BdoHost.State">
             <summary>
             Gets the current execution state of the host.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.BdoHost.NewLog">
+            <summary>
+            Creates a new root <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/> wired to the host's listeners.
             </summary>
         </member>
         <member name="M:BindOpen.Hosting.BdoHost.Start">
@@ -43,46 +49,6 @@
         <member name="M:BindOpen.Hosting.BdoHost.Stop">
             <summary>
             Indicates the application ends.
-            </summary>
-        </member>
-        <member name="E:BindOpen.Hosting.BdoHost.OnInitSucceeds">
-            <summary>
-            Occurs when the host initialization succeeds.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.BdoHost.InitSucceeds">
-            <summary>
-            Indicates that this instance has successfully started.
-            </summary>
-        </member>
-        <member name="E:BindOpen.Hosting.BdoHost.OnInitFails">
-            <summary>
-            Occurs when the host initialization fails.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.BdoHost.InitFails">
-            <summary>
-            Indicates that this instance has not successfully started.
-            </summary>
-        </member>
-        <member name="E:BindOpen.Hosting.BdoHost.OnExecutionSucceeds">
-            <summary>
-            Occurs when the host execution succeeds.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.BdoHost.ExecutionSucceeds">
-            <summary>
-            Indicates that this instance completes.
-            </summary>
-        </member>
-        <member name="E:BindOpen.Hosting.BdoHost.OnExecutionFails">
-            <summary>
-            Occurs when the host execution fails.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.BdoHost.ExecutionFails">
-            <summary>
-            Indicates that this instance fails.
             </summary>
         </member>
         <member name="M:BindOpen.Hosting.BdoHost.Initialize">
@@ -192,6 +158,21 @@
         <member name="P:BindOpen.Hosting.IBdoHost.Options">
             <summary>
             Gets or sets the options of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.IBdoHost.Listener">
+            <summary>
+            Gets or sets the primary real-time log listener used by the host.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Hosting.IBdoHost.Listeners">
+            <summary>
+            Gets or sets additional real-time log listeners used by the host.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.IBdoHost.NewLog">
+            <summary>
+            Creates a new root <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/> wired to the host's listeners.
             </summary>
         </member>
         <member name="M:BindOpen.Hosting.IBdoHost.Start">
@@ -360,18 +341,15 @@
             <summary>
             Sets the options settings applying action on it.
             </summary>
-            <param name="action">The action to apply on the settings.</param>
         </member>
         <member name="M:BindOpen.Hosting.Settings.BdoHostOptions.SetSettings``1(System.Action{``0})">
             <summary>
             Sets the options settings applying action on it.
             </summary>
-            <typeparam name="T">The type of the settings.</typeparam>
-            <param name="action">The action to apply on the settings.</param>
         </member>
-        <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.LoggerInit">
+        <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.ListenerInit">
             <summary>
-            The logger initialization function of this instance.
+            Gets or sets the real-time log listener initialization function of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Hosting.Settings.BdoHostOptions.EventActions">
@@ -392,88 +370,28 @@
         </member>
         <member name="M:BindOpen.Hosting.Settings.BdoHostOptions.Dispose(System.Boolean)">
             <summary>
-            Disposes this instance. 
+            Disposes this instance.
             </summary>
-            <param name="isDisposing">Indicates whether this instance is disposing</param>
         </member>
         <member name="T:BindOpen.Hosting.Settings.BdoHostOptionsExtensions">
             <summary>
             This static class provides extension methods for <see cref="T:BindOpen.Hosting.Settings.IBdoHostOptions"/>.
             </summary>
         </member>
-        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.AddRootFolder``1(``0,System.Predicate{BindOpen.Hosting.Settings.IBdoHostOptions},System.String)">
+        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.SetListener``1(``0,System.Func{BindOpen.Hosting.IBdoHost,BindOpen.Logging.Listeners.IBdoLogListener})">
             <summary>
-            Adds a root folder path assignment.
+            Sets the real-time log listener initialization function.
             </summary>
-            <param name="predicate">The condition that must be satisfied.</param>
-            <param name="rootFolderPath">The root folder path.</param>
-            <returns>Returns the options instance.</returns>
         </member>
-        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.SetRootFolder``1(``0,System.String)">
+        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.SetListener``1(``0,Microsoft.Extensions.Logging.ILogger,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
             <summary>
-            Sets the specified root folder path.
+            Configures the host to forward real-time log events to the specified <see cref="T:Microsoft.Extensions.Logging.ILogger"/>.
             </summary>
-            <param name="path">The path to consider.</param>
-            <returns>Returns the options instance.</returns>
         </member>
-        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.AddConfigurationFile``1(``0,System.String,System.Boolean,BindOpen.Hosting.ConfigurationFileExtenions)">
+        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.SetListener``1(``0,Microsoft.Extensions.Logging.ILoggerFactory,System.String,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
             <summary>
-            Adds the specified configuration file path.
+            Configures the host to forward real-time log events to a logger created from the specified <see cref="T:Microsoft.Extensions.Logging.ILoggerFactory"/>.
             </summary>
-            <param name="path">The configuration file path.</param>
-            <param name="isRequired">Indicates whether the configuration file is required.</param>
-            <returns>Returns the options instance.</returns>
-        </member>
-        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.SetLogger``1(``0,System.Func{BindOpen.Hosting.IBdoHost,BindOpen.Logging.Loggers.IBdoLogger})">
-            <summary>
-            Sets the logger initialization function.
-            </summary>
-            <param name="initLogger">The logger initialization to consider.</param>
-            <returns>Returns the options instance.</returns>
-        </member>
-        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.ExecuteOnInitSuccess``1(``0,System.Action{BindOpen.Hosting.IBdoHost})">
-            <summary>  
-            The action that is executed when the start of this instance succedes.
-            </summary>
-            <param name="action">The action to execute.</param>
-        </member>
-        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.ExecuteOnInitFailure``1(``0,System.Action{BindOpen.Hosting.IBdoHost})">
-            <summary>
-            The action that is executed when the start of this instance fails.
-            </summary>
-            <param name="action">The action to execute.</param>
-        </member>
-        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.ExecuteOnExecutionSuccess``1(``0,System.Action{BindOpen.Hosting.IBdoHost})">
-            <summary>
-            The action that is executed when this instance is successfully completed.
-            </summary>
-            <param name="action">The action to execute.</param>
-        </member>
-        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.ExecuteOnExecutionFailure``1(``0,System.Action{BindOpen.Hosting.IBdoHost})">
-            <summary>
-            The action that is executed when this instance execution fails.
-            </summary>
-            <param name="action">The action to execute.</param>
-        </member>
-        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.ThrowExceptionOnInitFailure``1(``0,System.Boolean)">
-            <summary>
-            Throws an exception when initialization fails.
-            </summary>
-            <param name="throwException">Indicates whether the exception should be thrown.</param>
-            <returns>Returns the options instance.</returns>
-        </member>
-        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.ThrowExceptionOnExecutionFailure``1(``0,System.Boolean)">
-            <summary>
-            Throws an exception when execution fails.
-            </summary>
-            <param name="throwException">Indicates whether the exception should be thrown.</param>
-            <returns>Returns the options instance.</returns>
-        </member>
-        <member name="M:BindOpen.Hosting.Settings.BdoHostOptionsExtensions.AddDepotStore``1(``0,System.Action{BindOpen.Data.Stores.IBdoDepotStore})">
-            <summary>
-            Adds the data store executing the specified action.
-            </summary>
-            <param name="action">The action to execute on the created data store.</param>
         </member>
         <member name="T:BindOpen.Hosting.Settings.BdoHostPathKind">
             <summary>
@@ -599,9 +517,9 @@
             <typeparam name="T">The type of the settings.</typeparam>
             <param name="action">The action to apply on the settings.</param>
         </member>
-        <member name="P:BindOpen.Hosting.Settings.IBdoHostOptions.LoggerInit">
+        <member name="P:BindOpen.Hosting.Settings.IBdoHostOptions.ListenerInit">
             <summary>
-            The logger of this instance.
+            Gets or sets the real-time log listener initialization function of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Hosting.Settings.IBdoHostOptions.EventActions">
@@ -761,7 +679,7 @@
             This static class extends .Net core config.
             </summary>
         </member>
-        <member name="M:Microsoft.Extensions.Configuration.ConfigurationExtension.GetBdoValue``1(Microsoft.Extensions.Configuration.IConfiguration,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:Microsoft.Extensions.Configuration.ConfigurationExtension.GetBdoValue``1(Microsoft.Extensions.Configuration.IConfiguration,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the value of the specified key, converted to the specified type.
             </summary>
@@ -773,7 +691,7 @@
             <param name="log">The log to consider.</param>
             <returns>The value of the specified key.</returns>
         </member>
-        <member name="M:Microsoft.Extensions.Configuration.ConfigurationExtension.GetBdoValue``1(Microsoft.Extensions.Configuration.IConfiguration,System.String,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:Microsoft.Extensions.Configuration.ConfigurationExtension.GetBdoValue``1(Microsoft.Extensions.Configuration.IConfiguration,System.String,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the value of the specified key, converted to the specified type,
             using a default value.
@@ -796,7 +714,7 @@
             <param name="key">The key of the value to get.</param>
             <returns>The value of the specified key.</returns>
         </member>
-        <member name="M:Microsoft.Extensions.Configuration.ConfigurationExtension.GetBdoValue(Microsoft.Extensions.Configuration.IConfiguration,System.Type,System.String,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:Microsoft.Extensions.Configuration.ConfigurationExtension.GetBdoValue(Microsoft.Extensions.Configuration.IConfiguration,System.Type,System.String,System.String,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Gets the value of the specified key, converted to the specified type,
             using a default value.

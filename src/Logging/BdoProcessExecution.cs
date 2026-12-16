@@ -2,6 +2,7 @@
 using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
+using BindOpen.Logging.Process;
 using System;
 using System.Linq;
 
@@ -12,8 +13,8 @@ namespace BindOpen.Logging;
 /// </summary>
 public class BdoProcessExecution() : BdoObject(), IBdoProcessExecution
 {
-    private ProcessExecutionStatus _status = ProcessExecutionStatus.None;
-    private ProcessExecutionState _state = ProcessExecutionState.None;
+    private BdoProcessExecutionStatus _status = BdoProcessExecutionStatus.None;
+    private BdoProcessExecutionState _state = BdoProcessExecutionState.None;
     private bool _isDisposed;
 
     // ------------------------------------------
@@ -61,7 +62,7 @@ public class BdoProcessExecution() : BdoObject(), IBdoProcessExecution
     /// <summary>
     /// Gets or sets the detailed status of the execution.
     /// </summary>
-    public ProcessExecutionStatus Status
+    public BdoProcessExecutionStatus Status
     {
         get => _status;
         set
@@ -83,7 +84,7 @@ public class BdoProcessExecution() : BdoObject(), IBdoProcessExecution
     /// <summary>
     /// Gets or sets the high-level state of the execution.
     /// </summary>
-    public ProcessExecutionState State
+    public BdoProcessExecutionState State
     {
         get => _state;
         set

@@ -4,100 +4,77 @@
         <name>BindOpen.Logging.Tests</name>
     </assembly>
     <members>
-        <member name="T:BindOpen.Logging.Loggers.BasicLoggerTests">
+        <member name="T:BindOpen.Logging.Tests.LogListenerTests">
             <summary>
-            Contains unit tests for basic logger implementations (<see cref="T:BindOpen.Logging.Loggers.BdoTraceLogger"/> and <see cref="T:BindOpen.Logging.Loggers.BdoConsoleLogger"/>)
-            and root log lifecycle management within BindOpen Logging.
-            </summary>
-            <remarks>
-            These tests verify root log singleton consistency per logger instance and validate
-            high-volume hierarchical log population and output rendering.
-            </remarks>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BasicLoggerTests.OneTimeSetUp">
-            <summary>
-            Initializes test parameters before any tests in this fixture are executed.
+            Contains unit tests for real-time <see cref="T:BindOpen.Logging.Listeners.IBdoLogListener"/> propagation,
+            <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> structured scopes, flat tree reconstruction,
+            and thread-safe high-volume hierarchical log population.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BasicLoggerTests.PopulateLog(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Logging.Tests.LogListenerTests.RealTimeDelegateListenerTest">
             <summary>
-            Populates the specified <see cref="T:BindOpen.Logging.IBdoLog"/> with a structured hierarchy of errors,
-            exceptions, messages, warnings, and nested child log entries.
-            </summary>
-            <param name="log">The target log instance to populate.</param>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BasicLoggerTests.RootLogTest">
-            <summary>
-            Verifies that consecutive calls to <see cref="M:BindOpen.Logging.Loggers.IBdoLogger.NewRootLog(System.String)"/> on the same logger
-            return the same root log instance identified by matching <see cref="!:IBdoLog.Identifier"/> values.
+            Verifies that upward propagation notifies the root listener in real time with accurate depth
+            across a high-volume multi-level hierarchy.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BasicLoggerTests.TraceLoggerTest">
+        <member name="M:BindOpen.Logging.Tests.LogListenerTests.NativeLoggerStructuredScopeAndReconstructionTest">
             <summary>
-            Verifies that <see cref="T:BindOpen.Logging.Loggers.BdoTraceLogger"/> successfully processes and writes a large
-            multi-level hierarchy of log entries without errors.
+            Verifies that <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> forwards events to <see cref="T:Microsoft.Extensions.Logging.ILogger"/>
+            with structured hierarchy scope properties enabling flat-to-tree reconstruction.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BasicLoggerTests.ConsoleLoggerTest">
+        <member name="M:BindOpen.Logging.Tests.LogListenerTests.ConcurrentLogPopulationThreadSafetyTest">
             <summary>
-            Verifies that <see cref="T:BindOpen.Logging.Loggers.BdoConsoleLogger"/> successfully processes and renders a large
-            multi-level hierarchy of log entries to the console output without errors.
+            Verifies that concurrent writes from multiple threads onto the same <see cref="T:BindOpen.Logging.Logs.BdoLog"/> tree
+            complete without race conditions and notify listeners consistently.
             </summary>
         </member>
-        <member name="T:BindOpen.Logging.Loggers.LoggerLogTests">
+        <member name="T:BindOpen.Logging.Tests.LogExecutionTests">
             <summary>
-            Contains unit tests for log execution state transitions and lifecycle management
-            within BindOpen Logging.
-            </summary>
-            <remarks>
-            These tests verify that root logs created by loggers properly track execution metadata
-            and update their <see cref="T:BindOpen.Logging.ProcessExecutionStatus"/> when lifecycle methods are invoked.
-            </remarks>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.LoggerLogTests.OneTimeSetUp">
-            <summary>
-            Initializes test parameters before any tests in this fixture are executed.
+            Contains unit tests for log execution state transitions, lifecycle management,
+            and upward execution notifications within BindOpen Logging.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.LoggerLogTests.RootLogTest">
+        <member name="M:BindOpen.Logging.Tests.LogExecutionTests.ExecutionStartedTest">
             <summary>
-            Verifies that calling <c>WithExecutionAsStarted()</c> on a root log transitions
-            its <see cref="T:BindOpen.Logging.ProcessExecutionStatus"/> to <see cref="F:BindOpen.Logging.ProcessExecutionStatus.Processing"/>.
+            Verifies that calling <c>WithExecutionAsStarted()</c> on a log transitions
+            its <see cref="T:BindOpen.Logging.Process.BdoProcessExecutionStatus"/> to <see cref="F:BindOpen.Logging.Process.BdoProcessExecutionStatus.Processing"/>.
             </summary>
         </member>
-        <member name="T:BindOpen.Logging.Loggers.ExternalLoggerTests">
+        <member name="M:BindOpen.Logging.Tests.LogExecutionTests.ExecutionLifecycleAndListenerNotificationTest">
+            <summary>
+            Verifies the full execution lifecycle transitions (Started -> Paused -> Resumed -> Ended)
+            and ensures upward notifications reach the root listener with accurate depth.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Logging.Tests.ExternalLoggerTests">
             <summary>
             Contains unit tests for external logging framework integration (Microsoft.Extensions.Logging and Serilog)
-            within BindOpen Logging.
-            </summary>
-            <remarks>
-            These tests verify that <see cref="T:BindOpen.Logging.BdoLogging"/> can wrap an <see cref="T:Microsoft.Extensions.Logging.ILoggerFactory"/> configured
-            with third-party providers such as Serilog, and accurately record and forward high-volume
-            hierarchical logs without losing events or child entries.
-            </remarks>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.ExternalLoggerTests.OneTimeSetUp">
-            <summary>
-            Initializes test parameters before any tests in this fixture are executed.
+            via <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> within BindOpen Logging.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.ExternalLoggerTests.Test(BindOpen.Logging.Logs.IBdoCompleteLog)">
+        <member name="M:BindOpen.Logging.Tests.ExternalLoggerTests.SerilogRealTimeForwardingTest">
             <summary>
-            Validates that the specified <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/> contains the expected number
-            of errors, exceptions, messages, warnings, and child log entries.
+            Verifies that a <see cref="T:BindOpen.Logging.Logs.BdoLog"/> configured with a Serilog-backed <see cref="T:Microsoft.Extensions.Logging.ILoggerFactory"/>
+            via <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> forwards 1,000 entries of each event category and child log
+            in real time while preserving the in-memory tree integrity.
             </summary>
-            <param name="log">The complete log instance to validate.</param>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.ExternalLoggerTests.CreateTest">
+        <member name="M:BindOpen.Logging.Tests.ExternalLoggerTests.SerilogRoundTripTreeReconstructionTest">
             <summary>
-            Verifies that a BindOpen logger backed by a Serilog-configured <see cref="T:Microsoft.Extensions.Logging.ILoggerFactory"/>
-            processes and retains 1,000 entries of each event category and child log level.
+            Verifies that Serilog flat log events enriched via <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> scopes
+            can be reconstructed back into a multi-level <see cref="T:BindOpen.Logging.Logs.BdoLog"/> tree using <see cref="T:BindOpen.Logging.Listeners.BdoLogTreeBuilder"/>.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Tests.GlobalVariables.WorkingFolder">
+            <summary>
+            The global working folder.
             </summary>
         </member>
         <member name="T:BindOpen.Logging.LogFormatTests">
             <summary>
             Contains unit tests for log and log event formatting using specialized logger formatters
-            such as <see cref="T:BindOpen.Logging.Loggers.BdoSnapLoggerFormater"/>.
+            such as <see cref="T:BindOpen.Logging.Formatters.BdoSnapLoggerFormatter"/>.
             </summary>
             <remarks>
             These tests verify that hierarchical <see cref="T:BindOpen.Logging.Logs.BdoLog"/> structures and individual log events
@@ -120,11 +97,6 @@
             <summary>
             Verifies that <c>ToString&lt;BdoSnapLoggerFormater&gt;()</c> formats an individual log event
             entry into its expected single-line string representation.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Tests.GlobalVariables.WorkingFolder">
-            <summary>
-            The global working folder.
             </summary>
         </member>
     </members>

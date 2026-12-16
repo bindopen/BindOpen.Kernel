@@ -193,14 +193,14 @@
             This class represents a Db converter of process executions.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Execution.ProcessExecutionDbConverter.ToDb(BindOpen.Logging.IBdoProcessExecution,BindOpen.Logging.LoggingDbContext)">
+        <member name="M:BindOpen.Logging.Execution.ProcessExecutionDbConverter.ToDb(BindOpen.Logging.Process.IBdoProcessExecution,BindOpen.Logging.LoggingDbContext)">
             <summary>
             Converts a process execution poco into a database entity.
             </summary>
             <param name="poco">The poco to consider.</param>
             <returns>The database entity object.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Execution.ProcessExecutionDbConverter.UpdateFromPoco``1(``0,BindOpen.Logging.IBdoProcessExecution,BindOpen.Logging.LoggingDbContext)">
+        <member name="M:BindOpen.Logging.Execution.ProcessExecutionDbConverter.UpdateFromPoco``1(``0,BindOpen.Logging.Process.IBdoProcessExecution,BindOpen.Logging.LoggingDbContext)">
             <summary>
             Updates a process execution database entity from the given process execution poco.
             </summary>
@@ -290,7 +290,7 @@
             <param name="identifier">The identifier of the process execution to consider.</param>
             <returns>The process execution, or a null reference if no such process execution is found.</returns>
         </member>
-        <member name="M:BindOpen.Logging.LoggingDbContext.Upsert(BindOpen.Logging.IBdoProcessExecution)">
+        <member name="M:BindOpen.Logging.LoggingDbContext.Upsert(BindOpen.Logging.Process.IBdoProcessExecution)">
             <summary>
             Inserts or updates a process execution entity from the given poco.
             </summary>

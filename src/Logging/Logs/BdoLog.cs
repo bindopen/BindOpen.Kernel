@@ -1,75 +1,321 @@
 ﻿using BindOpen.Data;
-using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Logging.Events;
-using BindOpen.Logging.Fluent;
-using BindOpen.Logging.Loggers;
+using BindOpen.Logging.Listeners;
+using BindOpen.Logging.Process;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Serialization;
+using System.Threading;
 
 namespace BindOpen.Logging.Logs;
 
 /// <summary>
-/// This class represents a log of tasks and events.
+/// This class represents a thread-safe hierarchical log of tasks and events.
 /// </summary>
 public class BdoLog() : BdoObject(), IBdoCompleteLog
 {
+    private readonly Lock _syncRoot = new();
     private List<IBdoLogEvent> _events;
-    private bool _isDisposed;
+    private List<IBdoLogListener> _listeners;
+    private volatile bool _isDisposed;
 
-    public IList<IBdoLogEvent> _Events => _events;
-
-    // ------------------------------------------
-    // IBdoCompleteLog Implementation
-    // ------------------------------------------
-
-    public List<IBdoLogger> Loggers { get; set; }
-
-    public int RemoveEvents(
-        Predicate<IBdoLogEvent> filter = null,
-        bool isRecursive = true)
+    /// <summary>
+    /// Gets a thread-safe snapshot of the events contained in this log.
+    /// </summary>
+    public IList<IBdoLogEvent> _Events
     {
-        if (_events == null || _events.Count == 0)
+        get
         {
-            return 0;
-        }
-
-        var count = _events.RemoveAll(q => filter == null || filter(q));
-
-        if (isRecursive)
-        {
-            for (var i = 0; i < _events.Count; i++)
+            lock (_syncRoot)
             {
-                var childLog = _events[i]?.Log;
-                if (childLog != null && !ReferenceEquals(childLog, this))
-                {
-                    count += childLog.RemoveEvents(filter, true);
-                }
+                return _events is { Count: > 0 } ? [.. _events] : [];
             }
         }
-
-        return count;
     }
 
     // ------------------------------------------
-    // IParent Implementation
+    // Identification & Hierarchy
     // ------------------------------------------
 
     /// <summary>
-    /// Parent of this instance.
+    /// Gets or sets the unique identifier of this log node.
     /// </summary>
+    public string Identifier { get; set; } = GlobalHelpers.NewGuid();
+
+    /// <summary>
+    /// Gets or sets the name of this instance.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// Gets or sets the title of this instance.
+    /// </summary>
+    public string Title { get; set; }
+
+    /// <summary>
+    /// Gets or sets the description of this instance.
+    /// </summary>
+    public string Description { get; set; }
+
+    /// <summary>
+    /// Gets the key identifying this instance.
+    /// </summary>
+    public string Key() => Name ?? Identifier;
+
+    /// <summary>
+    /// Gets or sets the parent log of this instance.
+    /// </summary>
+    [JsonIgnore]
     public IBdoLog Parent { get; set; }
 
+    /// <summary>
+    /// Gets the identifier of the parent log, or <see langword="null"/> when this node is the root.
+    /// </summary>
+    public string ParentId => Parent?.Identifier;
+
+    /// <summary>
+    /// Gets the identifier of the root log in the hierarchy.
+    /// </summary>
+    public string RootId
+    {
+        get
+        {
+            var current = (IBdoLog)this;
+            var guard = 0;
+            while (current.Parent is not null && guard++ < 1024)
+            {
+                current = current.Parent;
+            }
+
+            return current.Identifier;
+        }
+    }
+
+    // ------------------------------------------
+    // Listeners (Upward Propagation)
+    // ------------------------------------------
+
+    /// <summary>
+    /// Gets or sets the real-time listeners attached directly to this log node.
+    /// </summary>
+    [JsonIgnore]
+    public List<IBdoLogListener> Listeners
+    {
+        get
+        {
+            lock (_syncRoot)
+            {
+                return _listeners is { Count: > 0 } ? [.. _listeners] : null;
+            }
+        }
+        set
+        {
+            lock (_syncRoot)
+            {
+                _listeners = value is { Count: > 0 } ? [.. value] : null;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Attaches a real-time listener to this log node.
+    /// </summary>
+    public BdoLog AddListener(IBdoLogListener listener)
+    {
+        if (listener is null || _isDisposed)
+        {
+            return this;
+        }
+
+        lock (_syncRoot)
+        {
+            if (_isDisposed)
+            {
+                return this;
+            }
+
+            _listeners ??= [];
+            if (!_listeners.Contains(listener))
+            {
+                _listeners.Add(listener);
+            }
+        }
+
+        return this;
+    }
+
+    /// <summary>
+    /// Removes a real-time listener from this log node.
+    /// </summary>
+    public bool RemoveListener(IBdoLogListener listener)
+    {
+        if (listener is null)
+        {
+            return false;
+        }
+
+        lock (_syncRoot)
+        {
+            return _listeners?.Remove(listener) ?? false;
+        }
+    }
+
+    internal void NotifyEventAdded(IBdoLogEvent ev)
+    {
+        var current = (IBdoLog)this;
+        var depth = 0;
+
+        while (current is not null && depth < 1024)
+        {
+            if (current is BdoLog bdoLog)
+            {
+                var snapshot = bdoLog.GetListenersSnapshot();
+                if (snapshot is not null)
+                {
+                    for (var i = 0; i < snapshot.Length; i++)
+                    {
+                        snapshot[i]?.OnEventAdded(ev, this, depth);
+                    }
+                }
+            }
+
+            current = current.Parent;
+            depth++;
+        }
+    }
+
+    internal void NotifyExecutionUpdated()
+    {
+        var current = (IBdoLog)this;
+        var depth = 0;
+
+        while (current is not null && depth < 1024)
+        {
+            if (current is BdoLog bdoLog)
+            {
+                var snapshot = bdoLog.GetListenersSnapshot();
+                if (snapshot is not null)
+                {
+                    for (var i = 0; i < snapshot.Length; i++)
+                    {
+                        snapshot[i]?.OnExecutionUpdated(this, depth);
+                    }
+                }
+            }
+
+            current = current.Parent;
+            depth++;
+        }
+    }
+
+    internal void NotifyDetailUpdated()
+    {
+        var current = (IBdoLog)this;
+        var depth = 0;
+
+        while (current is not null && depth < 1024)
+        {
+            if (current is BdoLog bdoLog)
+            {
+                var snapshot = bdoLog.GetListenersSnapshot();
+                if (snapshot is not null)
+                {
+                    for (var i = 0; i < snapshot.Length; i++)
+                    {
+                        snapshot[i]?.OnDetailUpdated(this, depth);
+                    }
+                }
+            }
+
+            current = current.Parent;
+            depth++;
+        }
+    }
+
+    private IBdoLogListener[] GetListenersSnapshot()
+    {
+        lock (_syncRoot)
+        {
+            return _listeners is { Count: > 0 } ? [.. _listeners] : null;
+        }
+    }
+
+    // ------------------------------------------
+    // IBdoLog Properties & Indexers
+    // ------------------------------------------
+
+    /// <summary>
+    /// Gets or sets the result code of this instance.
+    /// </summary>
+    public string ResultCode { get; set; }
+
+    /// <summary>
+    /// Gets or sets the execution tracking object of this instance.
+    /// </summary>
+    public IBdoProcessExecution Execution { get; set; }
+
+    /// <summary>
+    /// Initializes and assigns a new execution tracker to this instance.
+    /// </summary>
+    public IBdoProcessExecution InitExecution()
+    {
+        lock (_syncRoot)
+        {
+            return Execution = BdoLogging.NewExecution();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the task configuration of this instance.
+    /// </summary>
+    public IBdoConfiguration TaskConfig { get; set; }
+
+    /// <summary>
+    /// Gets or sets the detail metadata of this instance.
+    /// </summary>
+    public IBdoMetaSet Detail { get; set; }
+
+    /// <summary>
+    /// Gets or sets the predicate used to filter incoming events.
+    /// </summary>
+    [JsonIgnore]
+    public Predicate<IBdoLogEvent> EventFilter { get; set; }
+
+    /// <summary>
+    /// Gets the event with the specified identifier.
+    /// </summary>
+    public IBdoLogEvent this[string id] => this.Event(id, false);
+
+    /// <summary>
+    /// Gets the event at the specified index.
+    /// </summary>
+    public IBdoLogEvent this[int index]
+    {
+        get
+        {
+            lock (_syncRoot)
+            {
+                return _events is not null && (uint)index < (uint)_events.Count ? _events[index] : null;
+            }
+        }
+    }
+
+    // ------------------------------------------
+    // Children Management
+    // ------------------------------------------
+
+    [JsonIgnore]
     public IBdoSet<IBdoLog> _Children
     {
         get => BdoData.NewItemSet(this.Children()?.ToArray());
         set
         {
-            RemoveEvents(q => q.Log != null, false);
+            RemoveEvents(q => q.Log is not null, false);
 
-            if (value == null)
+            if (value is null)
             {
                 return;
             }
@@ -91,81 +337,6 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
         return child;
     }
 
-    public void RemoveChildren(Predicate<IBdoLog> filter = null, bool isRecursive = false)
-    {
-        if (_events == null || _events.Count == 0)
-        {
-            return;
-        }
-
-        _events.RemoveAll(p => p?.Log != null && (filter == null || filter(p.Log)));
-
-        if (isRecursive)
-        {
-            for (var i = 0; i < _events.Count; i++)
-            {
-                var childLog = _events[i]?.Log;
-                if (childLog != null && !ReferenceEquals(childLog, this))
-                {
-                    childLog.RemoveChildren(filter, true);
-                }
-            }
-        }
-    }
-
-    // ------------------------------------------
-    // IBdoLog Implementation
-    // ------------------------------------------
-
-    /// <summary>
-    /// Result code of this instance.
-    /// </summary>
-    public string ResultCode { get; set; }
-
-    /// <summary>
-    /// Execution of this instance.
-    /// </summary>
-    public IBdoProcessExecution Execution { get; set; }
-
-    /// <summary>
-    /// Initializes the execution of this instance.
-    /// </summary>
-    public IBdoProcessExecution InitExecution() => Execution = BdoLogging.NewExecution();
-
-    /// <summary>
-    /// Task configuration of this instance.
-    /// </summary>
-    public IBdoConfiguration TaskConfig { get; set; }
-
-    /// <summary>
-    /// Function that filters events.
-    /// </summary>
-    public Predicate<IBdoLogEvent> EventFilter { get; set; }
-
-    /// <summary>
-    /// Gets the event with the specified identifier.
-    /// </summary>
-    /// <param name="id">The identifier of the event.</param>
-    public IBdoLogEvent this[string id] => this.Event(id, false);
-
-    /// <summary>
-    /// Gets the event at the specified index.
-    /// </summary>
-    /// <param name="index">The zero-based index of the event.</param>
-    public IBdoLogEvent this[int index] =>
-        _events != null && (uint)index < (uint)_events.Count ? _events[index] : null;
-
-    /// <summary>
-    /// Removes checkpoint events when no error, exception, or warning is present.
-    /// </summary>
-    public void Sanitize()
-    {
-        if (!this.HasErrorOrExceptionOrWarning())
-        {
-            RemoveEventsByKinds(true, [BdoEventKinds.Checkpoint]);
-        }
-    }
-
     public IBdoLog InsertChild(BdoEventKinds kind = BdoEventKinds.Any, Action<IBdoLogEvent> updater = null)
     {
         var child = NewLog<BdoLog>();
@@ -182,6 +353,9 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
         string resultCode = null)
     {
         var child = NewLog<BdoLog>();
+        child.Title = title;
+        child.Description = description;
+
         var ev = new BdoLogEvent
         {
             Kind = kind,
@@ -205,6 +379,13 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
         DateTime? date = null,
         string resultCode = null)
     {
+        var resolvedChild = (child ?? BdoLogging.NewLog()) as IBdoCompleteLog;
+        if (resolvedChild is not null)
+        {
+            resolvedChild.Title ??= title;
+            resolvedChild.Description ??= description;
+        }
+
         var ev = new BdoLogEvent
         {
             Kind = kind,
@@ -212,7 +393,7 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
             Description = description,
             Date = date,
             ResultCode = resultCode,
-            Log = (child ?? BdoLogging.NewLog()) as IBdoCompleteLog
+            Log = resolvedChild
         };
 
         AddEvent(ev);
@@ -220,31 +401,134 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
         return this;
     }
 
+    public void RemoveChildren(Predicate<IBdoLog> filter = null, bool isRecursive = false)
+    {
+        IBdoCompleteLog[] childLogs = null;
+
+        lock (_syncRoot)
+        {
+            if (_events is null || _events.Count == 0)
+            {
+                return;
+            }
+
+            _events.RemoveAll(p => p?.Log is not null && (filter is null || filter(p.Log)));
+
+            if (isRecursive && _events.Count > 0)
+            {
+                childLogs = ExtractChildLogsUnsafe();
+            }
+        }
+
+        if (childLogs is not null)
+        {
+            for (var i = 0; i < childLogs.Length; i++)
+            {
+                var childLog = childLogs[i];
+                if (childLog is not null && !ReferenceEquals(childLog, this))
+                {
+                    childLog.RemoveChildren(filter, true);
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------
+    // Events Management
+    // ------------------------------------------
+
+    public void Sanitize()
+    {
+        if (!this.HasErrorOrExceptionOrWarning())
+        {
+            RemoveEventsByKinds(true, [BdoEventKinds.Checkpoint]);
+        }
+    }
+
     public bool HasEvent(bool isRecursive = true, params BdoEventKinds[] kinds)
         => this.HasEvent(isRecursive, kinds.AsSpan());
+
+    public int RemoveEvents(
+        Predicate<IBdoLogEvent> filter = null,
+        bool isRecursive = true)
+    {
+        var count = 0;
+        IBdoCompleteLog[] childLogs = null;
+
+        lock (_syncRoot)
+        {
+            if (_events is null || _events.Count == 0)
+            {
+                return 0;
+            }
+
+            count = _events.RemoveAll(q => filter is null || filter(q));
+
+            if (isRecursive && _events.Count > 0)
+            {
+                childLogs = ExtractChildLogsUnsafe();
+            }
+        }
+
+        if (childLogs is not null)
+        {
+            for (var i = 0; i < childLogs.Length; i++)
+            {
+                var childLog = childLogs[i];
+                if (childLog is not null && !ReferenceEquals(childLog, this))
+                {
+                    count += childLog.RemoveEvents(filter, true);
+                }
+            }
+        }
+
+        return count;
+    }
 
     public int RemoveEvents(bool isRecursive = true, params BdoEventKinds[] kinds)
         => RemoveEventsByKinds(isRecursive, kinds.AsSpan());
 
     private int RemoveEventsByKinds(bool isRecursive, ReadOnlySpan<BdoEventKinds> kinds)
     {
-        if (_events == null || _events.Count == 0 || kinds.IsEmpty)
+        if (kinds.IsEmpty)
         {
             return 0;
         }
 
         var count = 0;
-        for (var i = _events.Count - 1; i >= 0; i--)
+        IBdoCompleteLog[] childLogs = null;
+
+        lock (_syncRoot)
         {
-            var ev = _events[i];
-            if (ev != null && kinds.Contains(ev.Kind))
+            if (_events is null || _events.Count == 0)
             {
-                _events.RemoveAt(i);
-                count++;
+                return 0;
             }
-            else if (isRecursive && ev?.Log is BdoLog childLog && !ReferenceEquals(childLog, this))
+
+            for (var i = _events.Count - 1; i >= 0; i--)
             {
-                count += childLog.RemoveEventsByKinds(true, kinds);
+                var ev = _events[i];
+                if (ev is not null && kinds.Contains(ev.Kind))
+                {
+                    _events.RemoveAt(i);
+                    count++;
+                }
+            }
+
+            if (isRecursive && _events.Count > 0)
+            {
+                childLogs = ExtractChildLogsUnsafe();
+            }
+        }
+
+        if (childLogs is not null)
+        {
+            for (var i = 0; i < childLogs.Length; i++)
+            {
+                if (childLogs[i] is BdoLog childLog && !ReferenceEquals(childLog, this))
+                {
+                    count += childLog.RemoveEventsByKinds(true, kinds);
+                }
             }
         }
 
@@ -284,33 +568,35 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
 
     public IBdoLog AddEvent(IBdoLogEvent ev)
     {
-        if (ev == null || _isDisposed || EventFilter?.Invoke(ev) == false)
+        if (ev is null || _isDisposed || EventFilter?.Invoke(ev) == false)
         {
             return this;
         }
 
-        // Prevent direct or ancestor self-reference cycles
-        if (ev.Log != null && IsAncestorOrSelf(ev.Log))
+        lock (_syncRoot)
         {
-            throw new InvalidOperationException("Cannot attach a log event referencing an ancestor or self log.");
-        }
-
-        ev.Parent = this;
-        if (ev.Log != null)
-        {
-            ev.Log.Parent = this;
-        }
-
-        _events ??= [];
-        _events.Add(ev);
-
-        if (Loggers != null)
-        {
-            for (var i = 0; i < Loggers.Count; i++)
+            if (_isDisposed)
             {
-                Loggers[i]?.LogEvent(ev);
+                return this;
             }
+
+            if (ev.Log is not null && IsAncestorOrSelf(ev.Log))
+            {
+                throw new InvalidOperationException("Cannot attach a log event referencing an ancestor or self log.");
+            }
+
+            ev.Parent = this;
+            if (ev.Log is not null)
+            {
+                ev.Log.Parent = this;
+            }
+
+            _events ??= [];
+            _events.Add(ev);
         }
+
+        // Notify upward outside the lock to prevent deadlocks
+        NotifyEventAdded(ev);
 
         return this;
     }
@@ -323,32 +609,33 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
 
     public void BuildTree()
     {
-        if (_events == null)
-        {
-            return;
-        }
-
         var visited = new HashSet<IBdoLog>(ReferenceEqualityComparer.Instance) { this };
         BuildTreeCore(visited);
     }
 
     private void BuildTreeCore(HashSet<IBdoLog> visited)
     {
-        if (_events == null)
+        IBdoLogEvent[] snapshot;
+        lock (_syncRoot)
         {
-            return;
+            if (_events is null || _events.Count == 0)
+            {
+                return;
+            }
+
+            snapshot = [.. _events];
         }
 
-        for (var i = 0; i < _events.Count; i++)
+        for (var i = 0; i < snapshot.Length; i++)
         {
-            var ev = _events[i];
-            if (ev == null)
+            var ev = snapshot[i];
+            if (ev is null)
             {
                 continue;
             }
 
             ev.Parent = this;
-            if (ev.Log != null && visited.Add(ev.Log))
+            if (ev.Log is not null && visited.Add(ev.Log))
             {
                 ev.Log.Parent = this;
                 if (ev.Log is BdoLog childBdoLog)
@@ -363,11 +650,41 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
         }
     }
 
+    private IBdoCompleteLog[] ExtractChildLogsUnsafe()
+    {
+        var count = 0;
+        for (var i = 0; i < _events.Count; i++)
+        {
+            if (_events[i]?.Log is not null)
+            {
+                count++;
+            }
+        }
+
+        if (count == 0)
+        {
+            return null;
+        }
+
+        var result = new IBdoCompleteLog[count];
+        var index = 0;
+        for (var i = 0; i < _events.Count; i++)
+        {
+            var childLog = _events[i]?.Log;
+            if (childLog is not null)
+            {
+                result[index++] = childLog;
+            }
+        }
+
+        return result;
+    }
+
     private bool IsAncestorOrSelf(IBdoLog candidate)
     {
         var current = (IBdoLog)this;
         var guard = 0;
-        while (current != null && guard++ < 1024)
+        while (current is not null && guard++ < 1024)
         {
             if (ReferenceEquals(current, candidate))
             {
@@ -381,67 +698,9 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
     }
 
     // ------------------------------------------
-    // IReferenced Implementation
+    // IBdoObject & IDisposable Implementation
     // ------------------------------------------
 
-    /// <summary>
-    /// Gets the key identifying this instance.
-    /// </summary>
-    public string Key() => Name ?? Identifier;
-
-    // ------------------------------------------
-    // IIdentifiedPoco Implementation
-    // ------------------------------------------
-
-    /// <summary>
-    /// Gets or sets the identifier of this instance.
-    /// </summary>
-    public string Identifier { get; set; }
-
-    // ------------------------------------------
-    // INamedPoco Implementation
-    // ------------------------------------------
-
-    /// <summary>
-    /// Gets or sets the name of this instance.
-    /// </summary>
-    public string Name { get; set; }
-
-    // ------------------------------------------
-    // ITDetailedPoco Implementation
-    // ------------------------------------------
-
-    /// <summary>
-    /// Gets or sets the detail of this instance.
-    /// </summary>
-    public IBdoMetaSet Detail { get; set; }
-
-    // ------------------------------------------
-    // IDescribed Implementation
-    // ------------------------------------------
-
-    /// <summary>
-    /// Gets or sets the description of this instance.
-    /// </summary>
-    public string Description { get; set; }
-
-    // ------------------------------------------
-    // IDisplayNamed Implementation
-    // ------------------------------------------
-
-    /// <summary>
-    /// Gets or sets the title of this instance.
-    /// </summary>
-    public string Title { get; set; }
-
-    // ------------------------------------------
-    // IBdoObject Implementation
-    // ------------------------------------------
-
-    /// <summary>
-    /// Clones this instance.
-    /// </summary>
-    /// <returns>Returns a cloned instance.</returns>
     public override object Clone() => Clone(null);
 
     public IBdoCompleteLog Clone(IBdoCompleteLog parent)
@@ -451,18 +710,25 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
             return null;
         }
 
+        cloned.Identifier = Identifier;
         cloned.Parent = parent;
         cloned.TaskConfig = TaskConfig?.Clone<IBdoConfiguration>();
         cloned.Detail = Detail?.Clone<IBdoMetaSet>();
         cloned.Execution = Execution?.Clone<IBdoProcessExecution>();
 
-        if (_events != null)
+        IBdoLogEvent[] snapshot;
+        lock (_syncRoot)
         {
-            var clonedEvents = new List<IBdoLogEvent>(_events.Count);
-            for (var i = 0; i < _events.Count; i++)
+            snapshot = _events is { Count: > 0 } ? [.. _events] : null;
+        }
+
+        if (snapshot is not null)
+        {
+            var clonedEvents = new List<IBdoLogEvent>(snapshot.Length);
+            for (var i = 0; i < snapshot.Length; i++)
             {
-                var clonedEvent = _events[i]?.Clone(cloned);
-                if (clonedEvent != null)
+                var clonedEvent = snapshot[i]?.Clone(cloned);
+                if (clonedEvent is not null)
                 {
                     clonedEvents.Add(clonedEvent);
                 }
@@ -474,14 +740,6 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
         return cloned;
     }
 
-    // ------------------------------------------
-    // IDisposable Implementation
-    // ------------------------------------------
-
-    /// <summary>
-    /// Disposes this instance and all owned events, child logs, metadata, and execution state.
-    /// </summary>
-    /// <param name="isDisposing">Indicates whether this instance is disposing.</param>
     protected override void Dispose(bool isDisposing)
     {
         if (_isDisposed)
@@ -489,19 +747,39 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
             return;
         }
 
-        _isDisposed = true;
+        IBdoLogEvent[] eventsToDispose = null;
+
+        lock (_syncRoot)
+        {
+            if (_isDisposed)
+            {
+                return;
+            }
+
+            _isDisposed = true;
+
+            if (isDisposing)
+            {
+                if (_events is { Count: > 0 })
+                {
+                    eventsToDispose = [.. _events];
+                    _events.Clear();
+                }
+
+                _events = null;
+                _listeners?.Clear();
+                _listeners = null;
+            }
+        }
 
         if (isDisposing)
         {
-            if (_events != null)
+            if (eventsToDispose is not null)
             {
-                for (var i = 0; i < _events.Count; i++)
+                for (var i = 0; i < eventsToDispose.Length; i++)
                 {
-                    _events[i]?.Dispose();
+                    eventsToDispose[i]?.Dispose();
                 }
-
-                _events.Clear();
-                _events = null;
             }
 
             Execution?.Dispose();
@@ -512,9 +790,6 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
 
             Detail?.Dispose();
             Detail = null;
-
-            Loggers?.Clear();
-            Loggers = null;
 
             EventFilter = null;
             Parent = null;

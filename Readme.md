@@ -1,3 +1,4 @@
+
 # BindOpen.Kernel
 
 ![BindOpen logo](https://storage.bindopen.org/ress/img/logos/logo_bindopen.png)
@@ -6,7 +7,7 @@
 [![NuGet Downloads](https://img.shields.io/nuget/dt/BindOpen.Data.svg?style=flat-square)](https://www.nuget.org/packages/BindOpen.Data)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://github.com/bindopen/BindOpen.Kernel/blob/master/LICENSE)
 
-**BindOpen.Kernel** is the foundational toolkit of the BindOpen ecosystem. It provides the core metadata-driven data model, the dynamic scoping & extension engine, structured hierarchical logging, application hosting, relational persistence, and cross-platform Data Transfer Objects (DTOs) shared across all BindOpen modules.
+**BindOpen.Kernel** is the foundational toolkit of the BindOpen ecosystem. It provides the core metadata-driven data model, the dynamic scoping & extension engine, thread-safe structured hierarchical logging, application hosting, relational persistence, and cross-platform Data Transfer Objects (DTOs) shared across all BindOpen modules.
 
 ## What's Inside
 
@@ -18,14 +19,14 @@
 | `BindOpen.Data` | Core data model: meta sets, meta objects, scalars, dictionaries, schemas, mergers, assemblies/class references, depots, references, and conditions. |
 | `BindOpen.Scoping` | Scope management: `BdoScoping.NewScope()`, dynamic extension loading (`LoadExtensions`), entities, and connectors. |
 | `BindOpen.Scoping.Extensions` | Extension framework: executable tasks (`scope.CreateTask(...)`), extension kinds, and options. |
-| `BindOpen.Scoping.Script` | Scripting engine: `BdoScript`, scriptwords, expression interpreter, and script tasks. |
+| `BindOpen.Scoping.Script` | Scripting engine: `BdoScript`, script words, expression interpreter, and script tasks. |
 | `BindOpen.Dtos` | DTO classes (`*Dto`) and JSON / XML / text serialization (`ToDto`, `ToPoco`, `SaveJson`, `SaveXml`, `JsonHelper`, `XmlHelper`). |
 | `BindOpen.Dtos.Xsd` | XSD schema generation for the BindOpen DTO model. |
-| `BindOpen.Logging` | Structured event logging: `BdoLogging.NewLog()`, log events, hierarchical sub-logs, handlers, and filters. |
+| `BindOpen.Logging` | Structured, thread-safe event logging: `BdoLogging.NewLog()`, log events, hierarchical sub-logs, real-time listeners (`IBdoLogListener`), flat-to-tree reconstruction, and filters. |
 | `BindOpen.Logging.Dtos` | DTOs (`LogDto`) and JSON / XML serialization for logged events and log queries. |
 | `BindOpen.Logging.Relational` | Relational persistence of logs via Entity Framework Core. |
 | `BindOpen.Relational` | Relational persistence of the core data model via Entity Framework Core. |
-| `BindOpen.Hosting` | Application hosting: `BdoHosting.NewHost(...)`, known host paths, and configuration binding. |
+| `BindOpen.Hosting` | Application hosting: `BdoHosting.NewHost(...)`, known host paths, lifecycle listeners, and configuration binding. |
 
 ### JavaScript / TypeScript Package
 
@@ -35,7 +36,7 @@
 
 ## Requirements
 
-- **.NET 11.0** SDK or later
+- **.NET 9.0** SDK or later *(update to match your `.csproj` target framework)*
 - [NuGet](https://www.nuget.org) package manager
 - [Node.js](https://nodejs.org) + [npm](https://www.npmjs.com) *(optional, for the TypeScript DTO package)*
 
@@ -91,8 +92,8 @@ var config = NewConfig(
         NewNode("subscriber",
             NewScalar("name", "Ernest E."),
             NewScalar("code", 1560)))
-    .WithTitle("Example of configuration")
-    .WithDescription(("en", "This is an example of description"));
+    .WithTitle("Example configuration")
+    .WithDescription(("en", "This is an example description"));
 
 ```
 
@@ -115,7 +116,7 @@ using BindOpen.Scoping.Functions;
 
 [BdoFunction(
     Name = "testFunction",
-    Description = "Returns true if first parameter matches second parameter + underscore")]
+    Description = "Returns true if the first parameter matches the second parameter + underscore")]
 public static bool Fun_Func2a(string st1, string st2)
 {
     return st1 == st2 + "_";
@@ -136,7 +137,7 @@ using System.Threading.Tasks;
 using BindOpen.Data;
 using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
 using BindOpen.Scoping.Fluent;
 using BindOpen.Scoping.Tasks;
@@ -196,30 +197,46 @@ var loadedSet = JsonHelper.LoadJson<MetaSetDto>("output.json").ToPoco();
 
 ### Logging
 
-Create structured, hierarchical logs using `BdoLogging`:
+Create thread-safe, structured, hierarchical logs with real-time upward propagation using `BdoLogging`:
 
 ```csharp
+using System;
 using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Logging;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Fluent;
+using BindOpen.Logging.Logs;
 
-var log = BdoLogging.NewLog()
-    .WithDetail(("environment", DataValueTypes.Text, "production"));
+using var log = BdoLogging.NewLog()
+    .WithTitle("Batch Processing")
+    .WithDetail(("environment", DataValueTypes.Text, "production"))
+    .OnEvent((ev, node, depth) =>
+        Console.WriteLine($"{new string(' ', depth * 2)}[{ev.Kind}] {ev.Title}"));
 
 log.AddMessage("Process started");
-log.AddWarning("Low disk space");
-log.AddError("Operation failed");
+
+var subLog = log.InsertChild(BdoEventKinds.Message, "Step 1: Validation");
+subLog.AddWarning("Low disk space");
+subLog.AddError("Operation failed");
 
 ```
 
 ### Hosting
 
-Bootstrap the application environment, known host paths, and configuration bindings with `BdoHosting`:
+Bootstrap the application environment, known host paths, listeners, and configuration bindings with `BdoHosting`:
 
 ```csharp
+using System.Diagnostics;
 using BindOpen.Hosting;
+using BindOpen.Hosting.Settings;
+using BindOpen.Logging;
 
-var host = BdoHosting.NewHost(
-    options => options.ThrowExceptionOnInitFailure());
+using var host = BdoHosting.NewHost(
+    options => options
+        .SetListener(_ => BdoLogging.NewListener(
+            onEventAdded: (ev, _, depth) => Trace.WriteLine($"[{ev.Kind}] {ev.Title}")))
+        .ThrowExceptionOnInitFailure());
 
 host.Start();
 
@@ -244,7 +261,7 @@ const metaSet: MetaSetDto = {
 
 ## Running Tests
 
-The solution uses **NUnit** across dedicated test projects (`BindOpen.Data.Tests`, `BindOpen.Scoping.Tests`, `BindOpen.Logging.Tests`, `BindOpen.Hosting.Tests`, `BindOpen.Dtos.Tests`, etc.) covering domain creation, JSON/XML round-trip serialization, script evaluation, and relational persistence:
+The solution uses **NUnit** across dedicated test projects (`BindOpen.Data.Tests`, `BindOpen.Scoping.Tests`, `BindOpen.Logging.Tests`, `BindOpen.Hosting.Tests`, `BindOpen.Dtos.Tests`, etc.) covering domain creation, JSON/XML round-trip serialization, script evaluation, real-time log propagation, and relational persistence:
 
 ```bash
 dotnet test

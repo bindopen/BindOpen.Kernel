@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
 using System;
 

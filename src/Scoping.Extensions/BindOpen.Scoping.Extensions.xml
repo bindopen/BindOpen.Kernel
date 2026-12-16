@@ -323,12 +323,12 @@
             The state of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Connectors.BdoConnection.Connect(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Connectors.BdoConnection.Connect(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Connects this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Connectors.BdoConnection.Disconnect(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Connectors.BdoConnection.Disconnect(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Disconnects this instance.
             </summary>
@@ -359,7 +359,7 @@
             The connection string of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Connectors.BdoConnector.NewConnection(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Connectors.BdoConnector.NewConnection(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a new connection.
             </summary>
@@ -430,7 +430,7 @@
             This class provides extension methods for creating and opening connectors within a <see cref="T:BindOpen.Scoping.IBdoScope"/>.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector(BindOpen.Scoping.IBdoScope,BindOpen.Data.Assemblies.IBdoDataType,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector(BindOpen.Scoping.IBdoScope,BindOpen.Data.Assemblies.IBdoDataType,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates an instance of the connector matching the specified data type.
             </summary>
@@ -441,7 +441,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created <see cref="T:BindOpen.Scoping.Connectors.IBdoConnector"/>, or <see langword="null"/> when it cannot be resolved.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoConfiguration,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoConfiguration,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates an instance of the connector described by the specified configuration.
             </summary>
@@ -451,7 +451,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created <see cref="T:BindOpen.Scoping.Connectors.IBdoConnector"/>, or <see langword="null"/> when it cannot be created.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaObject,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaObject,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates an instance of the connector described by the specified meta object.
             </summary>
@@ -461,7 +461,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created <see cref="T:BindOpen.Scoping.Connectors.IBdoConnector"/>, or <see langword="null"/> when it cannot be created.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a strongly-typed connector instance of <typeparamref name="T"/> in O(1)
             without reflection or intermediate <see cref="T:BindOpen.Data.Assemblies.IBdoDataType"/> allocations.
@@ -473,7 +473,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created connector instance, or <see langword="null"/> when the scope is invalid.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a connector instance by its unique definition name in O(1)
             without allocating an intermediate <see cref="T:BindOpen.Data.Assemblies.IBdoDataType"/>.
@@ -485,7 +485,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created <see cref="T:BindOpen.Scoping.Connectors.IBdoConnector"/>, or <see langword="null"/> when it cannot be resolved.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector(BindOpen.Scoping.IBdoScope,BindOpen.Data.Stores.IBdoDatasource,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.CreateConnector(BindOpen.Scoping.IBdoScope,BindOpen.Data.Stores.IBdoDatasource,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a connector instance from the specified data source.
             </summary>
@@ -504,7 +504,7 @@
             <param name="connector">The connector to bind the service to.</param>
             <returns>The created <see cref="T:BindOpen.Scoping.Connectors.IBdoConnected"/> service, or <see langword="null"/> when it cannot be created.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.Open``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaObject,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoConnectorExtensions.Open``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaObject,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates and opens a connection of type <typeparamref name="T"/> from the specified meta object.
             </summary>
@@ -617,7 +617,7 @@
             This class provides extension methods for creating entities within a <see cref="T:BindOpen.Scoping.IBdoScope"/>.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.BdoEntityExtensions.CreateEntity(BindOpen.Scoping.IBdoScope,BindOpen.Data.Assemblies.IBdoDataType,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoEntityExtensions.CreateEntity(BindOpen.Scoping.IBdoScope,BindOpen.Data.Assemblies.IBdoDataType,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates an instance of the entity matching the specified data type.
             </summary>
@@ -628,7 +628,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created <see cref="T:BindOpen.Scoping.Entities.IBdoEntity"/>, or <see langword="null"/> when it cannot be resolved.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoEntityExtensions.CreateEntity(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoConfiguration,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoEntityExtensions.CreateEntity(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoConfiguration,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates an instance of the entity described by the specified configuration.
             </summary>
@@ -638,7 +638,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created <see cref="T:BindOpen.Scoping.Entities.IBdoEntity"/>, or <see langword="null"/> when it cannot be created.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoEntityExtensions.CreateEntity(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaObject,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoEntityExtensions.CreateEntity(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaObject,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates an instance of the entity described by the specified meta object.
             </summary>
@@ -648,7 +648,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created <see cref="T:BindOpen.Scoping.Entities.IBdoEntity"/>, or <see langword="null"/> when it cannot be created.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoEntityExtensions.CreateEntity``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoEntityExtensions.CreateEntity``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a strongly-typed entity instance of <typeparamref name="T"/> in O(1)
             without allocating an intermediate <see cref="T:BindOpen.Data.Assemblies.IBdoDataType"/>.
@@ -660,7 +660,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created entity instance, or <see langword="null"/> when it cannot be created.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoEntityExtensions.CreateEntity(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoEntityExtensions.CreateEntity(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates an entity instance by its unique definition name in O(1)
             without allocating an intermediate <see cref="T:BindOpen.Data.Assemblies.IBdoDataType"/>.
@@ -801,7 +801,7 @@
             Provides high-performance extension methods for resolving and invoking BindOpen script functions within a scope.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.BdoFunctionExtensions.CallFunction(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoFunctionExtensions.CallFunction(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Calls the function with the specified name using the provided parameters.
             </summary>
@@ -812,7 +812,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The result returned by the function, or <see langword="null"/> when it cannot be invoked.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoFunctionExtensions.CallFunction``1(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoFunctionExtensions.CallFunction``1(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Calls the function with the specified name and returns a strongly-typed result.
             </summary>
@@ -824,7 +824,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The result returned by the function as <typeparamref name="T"/>.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoFunctionExtensions.CallFunction(BindOpen.Scoping.IBdoScope,BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoFunctionExtensions.CallFunction(BindOpen.Scoping.IBdoScope,BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Calls the function represented by the specified script word.
             </summary>
@@ -834,7 +834,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The result returned by the function, or <see langword="null"/> when it cannot be invoked.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoFunctionExtensions.CallFunction``1(BindOpen.Scoping.IBdoScope,BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoFunctionExtensions.CallFunction``1(BindOpen.Scoping.IBdoScope,BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Calls the function represented by the specified script word and returns a strongly-typed result.
             </summary>
@@ -892,7 +892,7 @@
             Instantiates a new instance of the BdoTask class.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Tasks.BdoTask.ExecuteAsync(System.Threading.CancellationToken,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.RuntimeModes,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tasks.BdoTask.ExecuteAsync(System.Threading.CancellationToken,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.RuntimeModes,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Executes this instance.
             </summary>
@@ -902,7 +902,7 @@
             <param name="runtimeMode">The runtime mode to consider.</param>
             <returns>Returns the output value of the execution.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Tasks.BdoTask.Execute(System.Threading.CancellationToken,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.RuntimeModes,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tasks.BdoTask.Execute(System.Threading.CancellationToken,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.RuntimeModes,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Executes this instance.
             </summary>
@@ -1011,7 +1011,7 @@
             This class provides extension methods for creating tasks within a <see cref="T:BindOpen.Scoping.IBdoScope"/>.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.BdoTaskExtensions.CreateTask(BindOpen.Scoping.IBdoScope,BindOpen.Data.Assemblies.IBdoDataType,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoTaskExtensions.CreateTask(BindOpen.Scoping.IBdoScope,BindOpen.Data.Assemblies.IBdoDataType,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates an instance of the task matching the specified data type.
             </summary>
@@ -1022,7 +1022,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created <see cref="T:BindOpen.Scoping.Tasks.IBdoTask"/>, or <see langword="null"/> when it cannot be resolved.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoTaskExtensions.CreateTask(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoConfiguration,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoTaskExtensions.CreateTask(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoConfiguration,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates an instance of the task described by the specified configuration.
             </summary>
@@ -1032,7 +1032,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created <see cref="T:BindOpen.Scoping.Tasks.IBdoTask"/>, or <see langword="null"/> when it cannot be created.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoTaskExtensions.CreateTask(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaObject,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoTaskExtensions.CreateTask(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaObject,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates an instance of the task described by the specified meta object.
             </summary>
@@ -1042,7 +1042,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created <see cref="T:BindOpen.Scoping.Tasks.IBdoTask"/>, or <see langword="null"/> when it cannot be created.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoTaskExtensions.CreateTask``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoTaskExtensions.CreateTask``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a strongly-typed task instance of <typeparamref name="T"/> in O(1)
             without allocating an intermediate <see cref="T:BindOpen.Data.Assemblies.IBdoDataType"/>.
@@ -1054,7 +1054,7 @@
             <param name="log">The optional log to report issues to.</param>
             <returns>The created task instance, or <see langword="null"/> when it cannot be created.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.BdoTaskExtensions.CreateTask(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.BdoTaskExtensions.CreateTask(BindOpen.Scoping.IBdoScope,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a task instance by its unique definition name in O(1)
             without allocating an intermediate <see cref="T:BindOpen.Data.Assemblies.IBdoDataType"/>.

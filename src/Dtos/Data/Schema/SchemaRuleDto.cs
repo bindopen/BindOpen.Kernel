@@ -1,7 +1,7 @@
 ﻿using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
-using BindOpen.Logging;
+using BindOpen.Logging.Events;
 using System.ComponentModel;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;

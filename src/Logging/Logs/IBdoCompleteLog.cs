@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data;
 using BindOpen.Logging.Events;
-using BindOpen.Logging.Loggers;
+using BindOpen.Logging.Listeners;
+using BindOpen.Logging.Process;
 using System;
 using System.Collections.Generic;
 
@@ -9,8 +10,13 @@ namespace BindOpen.Logging.Logs;
 /// <summary>
 /// This interface defines a complete log with event management, execution tracking, and logger integration.
 /// </summary>
-public interface IBdoCompleteLog : IBdoLog, IChildClonable<IBdoCompleteLog, IBdoCompleteLog>, IBdoLoggerTracked
+public interface IBdoCompleteLog : IBdoLog, IChildClonable<IBdoCompleteLog, IBdoCompleteLog>
 {
+    /// <summary>
+    /// 
+    /// </summary>
+    List<IBdoLogListener> Listeners { get; set; }
+
     /// <summary>
     /// Gets or sets the predicate used to filter incoming log events.
     /// </summary>

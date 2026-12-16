@@ -2,7 +2,7 @@
 using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 
 namespace BindOpen.Scoping.Script;
 

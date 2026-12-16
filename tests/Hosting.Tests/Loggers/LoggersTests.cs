@@ -1,7 +1,10 @@
 ﻿using BindOpen.Hosting.Settings;
 using BindOpen.Logging;
-using BindOpen.Logging.Loggers;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Process;
 using NUnit.Framework;
+using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace BindOpen.Hosting.Loggers;
 
@@ -25,16 +28,27 @@ public class LoggersTests
 
     /// <summary>
     /// Verifies that a host configured with a <see cref="BdoTraceLogger"/> via <c>SetLogger</c>
-    /// starts properly and reaches the <see cref="ProcessExecutionState.Pending"/> state.
+    /// starts properly and reaches the <see cref="BdoProcessExecutionState.Pending"/> state.
     /// </summary>
     [Test]
     public void DefaultConfigurationTest()
     {
-        var bdoHost = BdoHosting.NewHost(
+        var capturedEvents = new List<(BdoEventKinds Kind, string Title, int Depth)>();
+
+        using var bdoHost = BdoHosting.NewHost(
             options => options
-                .SetLogger(q => BdoLogging.NewLogger<BdoTraceLogger>()));
+                .SetListener(_ => BdoLogging.NewListener(
+                    onEventAdded: (ev, _, depth) =>
+                    {
+                        capturedEvents.Add((ev.Kind, ev.Title, depth));
+                        Trace.WriteLine($"{new string(' ', depth * 2)}[{ev.Kind}] {ev.Title}");
+                    })));
+
         bdoHost.Start();
 
-        Assert.That(bdoHost.State, Is.EqualTo(ProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
+        Assert.That(bdoHost.State, Is.EqualTo(BdoProcessExecutionState.Pending),
+            "Application host failed to reach the expected Pending state.");
+        Assert.That(capturedEvents, Is.Not.Empty,
+            "Host listener should have received real-time lifecycle events during startup.");
     }
 }

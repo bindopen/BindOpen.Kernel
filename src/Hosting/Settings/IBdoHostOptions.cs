@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data.Objects;
 using BindOpen.Data.Stores;
-using BindOpen.Logging.Loggers;
+using BindOpen.Logging;
+using BindOpen.Logging.Listeners;
 using BindOpen.Scoping;
 using System;
 using System.Collections.Generic;
@@ -76,17 +77,17 @@ public interface IBdoHostOptions : IBdoObject
     /// <param name="action">The action to apply on the settings.</param>
     IBdoHostOptions SetSettings<T>(Action<T> action = null) where T : class, IBdoSettings, new();
 
-    // Loggers ----------------------
+    // Listeners ----------------------
 
     /// <summary>
-    /// The logger of this instance.
+    /// Gets or sets the real-time log listener initialization function of this instance.
     /// </summary>
-    public Func<IBdoHost, IBdoLogger> LoggerInit { get; set; }
+    Func<IBdoHost, IBdoLogListener> ListenerInit { get; set; }
 
     // Trigger actions ----------------------
 
     /// <summary>
     /// Gets or sets the actions that are executed when the host events occur.
     /// </summary>
-    public List<(HostBdoEventKinds EventKind, Action<IBdoHost> _Action)> EventActions { get; set; }
+    List<(HostBdoEventKinds EventKind, Action<IBdoHost> _Action)> EventActions { get; set; }
 }

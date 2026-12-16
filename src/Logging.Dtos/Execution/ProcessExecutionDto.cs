@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using BindOpen.Logging.Process;
+using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 
 namespace BindOpen.Logging.Execution;
@@ -48,11 +49,11 @@ public class ProcessExecutionDto : IBdoDto
 
     [JsonPropertyName("date")]
     [XmlElement("date")]
-    public ProcessExecutionState State { get; set; }
+    public BdoProcessExecutionState State { get; set; }
 
     [JsonPropertyName("status")]
     [XmlElement("status")]
-    public ProcessExecutionStatus Status { get; set; }
+    public BdoProcessExecutionStatus Status { get; set; }
 
     #endregion
 

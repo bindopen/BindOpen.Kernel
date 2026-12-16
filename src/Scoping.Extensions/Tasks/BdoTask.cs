@@ -1,5 +1,5 @@
 ﻿using BindOpen.Data.Meta;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 using System.Threading;
 using System.Threading.Tasks;
 

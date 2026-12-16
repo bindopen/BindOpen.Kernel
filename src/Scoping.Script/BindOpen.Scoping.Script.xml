@@ -398,7 +398,7 @@
             <param name="scriptword">The scriptword to be evaluated.</param>
             <param name="log">The optional log for capturing execution events.</param>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScriptDomain.#ctor(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Script.BdoScriptDomain.#ctor(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             This class represents the execution domain for a script.
             </summary>
@@ -522,7 +522,7 @@
             </summary>
             <param name="scope">The application scope used to interpret.</param>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreter.Evaluate(BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreter.Evaluate(BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Evaluates the specified expression.
             </summary>
@@ -531,7 +531,7 @@
             <param name="log">The log to consider.</param>
             <returns>Literal or script value according to the specified expression kind.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreter.Evaluate(BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog,System.Boolean)">
+        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreter.Evaluate(BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog,System.Boolean)">
             <summary>
             Evaluates the specified script word.
             </summary>
@@ -541,7 +541,7 @@
             <param name="root">Indicates whether to start evaluation from the root of the word chain.</param>
             <returns>Returns the result of the evaluation.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreter.Evaluate(BindOpen.Data.Objects.IBdoReference,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreter.Evaluate(BindOpen.Data.Objects.IBdoReference,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Evaluates the specified data reference.
             </summary>
@@ -550,7 +550,7 @@
             <param name="log">The log to populate with execution events.</param>
             <returns>Returns the evaluated value based on the reference kind.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreter.FindNextWord(System.String,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreter.FindNextWord(System.String,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Finds and parses the first script word found in the specified string.
             </summary>
@@ -558,7 +558,7 @@
             <param name="log">The log to populate with any parsing or syntax errors.</param>
             <returns>Returns the identified <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/>; otherwise, returns null.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreter.FindNextWord(System.String,BindOpen.Scoping.Script.IBdoScriptword,System.Int32@,System.Int32,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreter.FindNextWord(System.String,BindOpen.Scoping.Script.IBdoScriptword,System.Int32@,System.Int32,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Finds the next script words at the specified index.
             </summary>
@@ -575,7 +575,7 @@
             This static class provides methods to create script elements.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreterExtension.Evaluate``1(BindOpen.Scoping.Script.IBdoScriptInterpreter,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreterExtension.Evaluate``1(BindOpen.Scoping.Script.IBdoScriptInterpreter,System.String,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Evaluates the specified script statement using the defined script words of the
             specified interpreter.

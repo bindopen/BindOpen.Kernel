@@ -696,7 +696,7 @@
             This static class provides extension of.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.ConfigurationXmlExtensions.LoadXml``2(System.String,BindOpen.Scoping.IBdoScope,BindOpen.Logging.IBdoLog,System.Xml.Schema.XmlSchemaSet,System.Boolean)">
+        <member name="M:BindOpen.Data.ConfigurationXmlExtensions.LoadXml``2(System.String,BindOpen.Scoping.IBdoScope,BindOpen.Logging.Logs.IBdoLog,System.Xml.Schema.XmlSchemaSet,System.Boolean)">
             <summary>
             Instantiates a new instance of Configuration class from a xml file.
             </summary>
@@ -1456,7 +1456,7 @@
             This static class provides methods to serailize and deserialize objects into Json.
             </summary>
         </member>
-        <member name="M:BindOpen.JsonHelper.ToJson``1(``0,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.JsonHelper.ToJson``1(``0,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Converts the specified DTO object to the JSON string.
             </summary>
@@ -1464,7 +1464,7 @@
             <param name="log">The log to update.</param>
             <returns>The Json string of this instance.</returns>
         </member>
-        <member name="M:BindOpen.JsonHelper.SaveJson``1(``0,System.String,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.JsonHelper.SaveJson``1(``0,System.String,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Saves the specified DTO object to the specified file path.
             </summary>
@@ -1473,7 +1473,7 @@
             <param name="log">The log to update.</param>
             <returns>True if the saving operation has been done. False otherwise.</returns>
         </member>
-        <member name="M:BindOpen.JsonHelper.LoadJson``1(System.String,BindOpen.Logging.IBdoLog,System.Boolean)">
+        <member name="M:BindOpen.JsonHelper.LoadJson``1(System.String,BindOpen.Logging.Logs.IBdoLog,System.Boolean)">
             <summary>
             Loads a data item from the specified file path.
             </summary>
@@ -1482,7 +1482,7 @@
             <param name="mustFileExist">Indicates whether the file must exist.</param>
             <returns>The loaded log.</returns>
         </member>
-        <member name="M:BindOpen.JsonHelper.LoadJsonFromString``1(System.String,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.JsonHelper.LoadJsonFromString``1(System.String,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Loads the data item from the specified file path.
             </summary>
@@ -1980,7 +1980,7 @@
             Instantiates a new instance of the BdoTaskDictionaryDto class.
             </summary>
         </member>
-        <member name="M:BindOpen.XmlHelper.ToXml(System.Object,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.XmlHelper.ToXml(System.Object,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Saves the XML string of this instance.
             </summary>
@@ -1988,7 +1988,7 @@
             <param name="log">The saving log to consider.</param>
             <returns>The Xml string of this instance.</returns>
         </member>
-        <member name="M:BindOpen.XmlHelper.SaveXml(System.Object,System.String,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.XmlHelper.SaveXml(System.Object,System.String,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Saves this instance to the specified XML file path.
             </summary>
@@ -1997,7 +1997,7 @@
             <param name="log">The log to consider.</param>
             <returns>True if the saving operation has been done. False otherwise.</returns>
         </member>
-        <member name="M:BindOpen.XmlHelper.LoadXml``1(System.String,BindOpen.Logging.IBdoLog,System.Xml.Schema.XmlSchemaSet,System.Boolean)">
+        <member name="M:BindOpen.XmlHelper.LoadXml``1(System.String,BindOpen.Logging.Logs.IBdoLog,System.Xml.Schema.XmlSchemaSet,System.Boolean)">
             <summary>
             Loads a data item from the specified XML file path.
             </summary>
@@ -2008,7 +2008,7 @@
             <returns>The loaded log.</returns>
             <remarks>If the XML schema set is null then the schema is not checked.</remarks>
         </member>
-        <member name="M:BindOpen.XmlHelper.LoadXmlFromString``1(System.String,BindOpen.Logging.IBdoLog,System.Xml.Schema.XmlSchemaSet)">
+        <member name="M:BindOpen.XmlHelper.LoadXmlFromString``1(System.String,BindOpen.Logging.Logs.IBdoLog,System.Xml.Schema.XmlSchemaSet)">
             <summary>
             Loads the data item from the specified XML file path.
             </summary>

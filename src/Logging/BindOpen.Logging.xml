@@ -6,7 +6,7 @@
     <members>
         <member name="T:BindOpen.Logging.BdoLogging">
             <summary>
-            This static class provides factory methods for logs, events, loggers, and process executions.
+            This static class provides factory methods for logs, events, listeners, and process executions.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewLog">
@@ -73,7 +73,7 @@
             <param name="eventFilter">Optional predicate that filters events.</param>
             <returns>The created log instance.</returns>
         </member>
-        <member name="M:BindOpen.Logging.BdoLogging.NewEvent(BindOpen.Logging.BdoEventKinds,System.Action{BindOpen.Logging.Events.BdoEvent})">
+        <member name="M:BindOpen.Logging.BdoLogging.NewEvent(BindOpen.Logging.Events.BdoEventKinds,System.Action{BindOpen.Logging.Events.BdoEvent})">
             <summary>
             Instantiates a new <see cref="T:BindOpen.Logging.Events.BdoEvent"/> of the specified kind.
             </summary>
@@ -81,7 +81,7 @@
             <param name="updater">Optional action used to configure the event.</param>
             <returns>The created <see cref="T:BindOpen.Logging.Events.BdoEvent"/> instance.</returns>
         </member>
-        <member name="M:BindOpen.Logging.BdoLogging.NewLogEvent(BindOpen.Logging.BdoEventKinds,System.Action{BindOpen.Logging.Events.BdoLogEvent})">
+        <member name="M:BindOpen.Logging.BdoLogging.NewLogEvent(BindOpen.Logging.Events.BdoEventKinds,System.Action{BindOpen.Logging.Events.BdoLogEvent})">
             <summary>
             Instantiates a new <see cref="T:BindOpen.Logging.Events.BdoLogEvent"/> of the specified kind.
             </summary>
@@ -89,7 +89,7 @@
             <param name="updater">Optional action used to configure the log event.</param>
             <returns>The created <see cref="T:BindOpen.Logging.Events.BdoLogEvent"/> instance.</returns>
         </member>
-        <member name="M:BindOpen.Logging.BdoLogging.NewConditionalEvent(BindOpen.Data.Conditions.IBdoCondition,BindOpen.Logging.BdoEventKinds,System.Action{BindOpen.Logging.Events.BdoConditionalEvent})">
+        <member name="M:BindOpen.Logging.BdoLogging.NewConditionalEvent(BindOpen.Data.Conditions.IBdoCondition,BindOpen.Logging.Events.BdoEventKinds,System.Action{BindOpen.Logging.Events.BdoConditionalEvent})">
             <summary>
             Instantiates a new <see cref="T:BindOpen.Logging.Events.BdoConditionalEvent"/> with the specified condition and kind.
             </summary>
@@ -98,7 +98,7 @@
             <param name="updater">Optional action used to configure the conditional event.</param>
             <returns>The created <see cref="T:BindOpen.Logging.Events.BdoConditionalEvent"/> instance.</returns>
         </member>
-        <member name="M:BindOpen.Logging.BdoLogging.NewEvent``1(BindOpen.Logging.BdoEventKinds,System.Action{``0})">
+        <member name="M:BindOpen.Logging.BdoLogging.NewEvent``1(BindOpen.Logging.Events.BdoEventKinds,System.Action{``0})">
             <summary>
             Instantiates a new event of the specified type and kind.
             </summary>
@@ -107,34 +107,33 @@
             <param name="updater">Optional action used to configure the event.</param>
             <returns>The created event instance.</returns>
         </member>
-        <member name="M:BindOpen.Logging.BdoLogging.NewLogger``1">
+        <member name="M:BindOpen.Logging.BdoLogging.NewListener(Microsoft.Extensions.Logging.ILogger,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
             <summary>
-            Creates a new instance of the specified logger type.
-            </summary>
-            <typeparam name="T">The type of logger to instantiate.</typeparam>
-            <returns>The created logger instance.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.BdoLogging.NewLogger``1(Microsoft.Extensions.Logging.ILogger)">
-            <summary>
-            Creates a new external logger wrapping the specified native <see cref="T:Microsoft.Extensions.Logging.ILogger"/> with the given formater type.
-            </summary>
-            <typeparam name="T">The type of logger formater to use.</typeparam>
-            <param name="logger">The native logger to wrap.</param>
-            <returns>The created external logger instance.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.BdoLogging.NewLogger(Microsoft.Extensions.Logging.ILogger)">
-            <summary>
-            Creates a new external logger wrapping the specified native <see cref="T:Microsoft.Extensions.Logging.ILogger"/> with the default snap formater.
+            Creates a new <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> wrapping the specified native <see cref="T:Microsoft.Extensions.Logging.ILogger"/>.
             </summary>
             <param name="logger">The native logger to wrap.</param>
-            <returns>The created external logger instance.</returns>
+            <param name="formatter">Optional formatter used to render events and execution updates.</param>
+            <param name="includeStructuredScope">Indicates whether structured hierarchy scope properties are emitted.</param>
+            <returns>The created <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> instance.</returns>
         </member>
-        <member name="M:BindOpen.Logging.BdoLogging.NewLogger(Microsoft.Extensions.Logging.ILoggerFactory)">
+        <member name="M:BindOpen.Logging.BdoLogging.NewListener(Microsoft.Extensions.Logging.ILoggerFactory,System.String,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
             <summary>
-            Creates a new external logger from the specified <see cref="T:Microsoft.Extensions.Logging.ILoggerFactory"/> using the default snap formater.
+            Creates a new <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> from the specified <see cref="T:Microsoft.Extensions.Logging.ILoggerFactory"/>.
             </summary>
             <param name="factory">The logger factory used to create the underlying logger.</param>
-            <returns>The created external logger instance.</returns>
+            <param name="categoryName">The category name for the created logger.</param>
+            <param name="formatter">Optional formatter used to render events and execution updates.</param>
+            <param name="includeStructuredScope">Indicates whether structured hierarchy scope properties are emitted.</param>
+            <returns>The created <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> instance.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.BdoLogging.NewListener(System.Action{BindOpen.Logging.Events.IBdoEvent,BindOpen.Logging.Logs.IBdoLog,System.Int32},System.Action{BindOpen.Logging.Logs.IBdoLog,System.Int32},System.Action{BindOpen.Logging.Logs.IBdoLog,System.Int32})">
+            <summary>
+            Creates a new <see cref="T:BindOpen.Logging.Listeners.DelegateLogListener"/> invoking the specified callbacks.
+            </summary>
+            <param name="onEventAdded">Callback invoked when an event is added.</param>
+            <param name="onExecutionUpdated">Optional callback invoked when execution state is updated.</param>
+            <param name="onDetailUpdated">Optional callback invoked when detail metadata is updated.</param>
+            <returns>The created <see cref="T:BindOpen.Logging.Listeners.DelegateLogListener"/> instance.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewExecution">
             <summary>
@@ -249,7 +248,7 @@
             Condition script of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Events.BdoConditionalEvent.GetConditionValue(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Logging.Events.BdoConditionalEvent.GetConditionValue(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Evaluates the <see cref="P:BindOpen.Logging.Events.BdoConditionalEvent.Condition"/> of this instance and returns its resulting value.
             </summary>
@@ -366,52 +365,54 @@
         </member>
         <member name="M:BindOpen.Logging.Events.BdoLogEvent.#ctor">
             <summary>
-            This class represents a log event.
+            Instantiates a new instance of the BdoLogEvent class.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.BdoLogEvent.ResultCode">
             <summary>
-            Result code of this instance.
+            Gets or sets the result code of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.BdoLogEvent.Source">
             <summary>
-            Source of this instance.
+            Gets or sets the source of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.BdoLogEvent.StackTraces">
             <summary>
-            Stack traces of this instance.
+            Gets or sets the stack traces of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.BdoLogEvent.Log">
             <summary>
-            The log of this instance.
+            Gets or sets the child log of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.BdoLogEvent.Parent">
             <summary>
-            Parent of this instance.
+            Gets or sets the parent log of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Events.BdoLogEvent.ParentId">
+            <summary>
+            Gets the identifier of the parent log, enabling flat tree reconstruction.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Events.BdoLogEvent.Clone">
             <summary>
             Clones this instance.
             </summary>
-            <returns>Returns a cloned instance.</returns>
         </member>
         <member name="M:BindOpen.Logging.Events.BdoLogEvent.Clone(BindOpen.Logging.Logs.IBdoCompleteLog)">
             <summary>
             Clones this instance.
             </summary>
             <param name="parent">The parent log to assign to the cloned instance. May be <see langword="null"/>.</param>
-            <returns>The cloned <see cref="T:BindOpen.Logging.Events.IBdoLogEvent"/> instance.</returns>
         </member>
         <member name="M:BindOpen.Logging.Events.BdoLogEvent.Dispose(System.Boolean)">
             <summary>
             Releases the managed resources used by this instance, including any nested child log.
             </summary>
-            <param name="isDisposing"><see langword="true"/> when called from <see cref="M:System.IDisposable.Dispose"/>.</param>
         </member>
         <member name="T:BindOpen.Logging.Events.BdoLogEventStackTrace">
             <summary>
@@ -451,31 +452,6 @@
         <member name="T:BindOpen.Logging.Events.IBdoConditionalEvent">
             <summary>
             This interface defines a conditional event.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Logging.Events.IBdoEvent">
-            <summary>
-            This interface defines an event.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Events.IBdoEvent.Criticality">
-            <summary>
-            Gets or sets the criticality of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Events.IBdoEvent.Date">
-            <summary>
-            Gets or sets the date of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Events.IBdoEvent.Kind">
-            <summary>
-            Gets or sets the kind of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Events.IBdoEvent.LongDescription">
-            <summary>
-            Gets or sets the long description of this instance.
             </summary>
         </member>
         <member name="T:BindOpen.Logging.Events.IBdoLogEvent">
@@ -518,7 +494,7 @@
             <param name="isRecursive">Indicates whether the search is recursive.</param>
             <returns>The maximum event kind found in the event's log, or the kind of the event itself.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Events.IBdoLogEventExtensions.GetMaxEventKind``1(``0,System.Boolean,BindOpen.Logging.BdoEventKinds[])">
+        <member name="M:BindOpen.Logging.Events.IBdoLogEventExtensions.GetMaxEventKind``1(``0,System.Boolean,BindOpen.Logging.Events.BdoEventKinds[])">
             <summary>
             Gets the maximum event kind of the specified event filtered by the given kinds.
             </summary>
@@ -563,7 +539,7 @@
             This class represents a log event extension.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.BdoLogEventExtensions.GetEvents(System.Collections.Generic.IList{BindOpen.Logging.Events.IBdoLogEvent},BindOpen.Logging.BdoEventKinds[])">
+        <member name="M:BindOpen.Logging.BdoLogEventExtensions.GetEvents(System.Collections.Generic.IList{BindOpen.Logging.Events.IBdoLogEvent},BindOpen.Logging.Events.BdoEventKinds[])">
             <summary>
             Gets the events of the specified kinds from the given list of log events.
             </summary>
@@ -615,12 +591,12 @@
         </member>
         <member name="M:BindOpen.Logging.BdoLogEventExtensions.GetStatus(System.Collections.Generic.IList{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
-            Determines the <see cref="T:BindOpen.Logging.ProcessExecutionStatus"/> from the specified log events.
+            Determines the <see cref="T:BindOpen.Logging.Process.BdoProcessExecutionStatus"/> from the specified log events.
             </summary>
             <param name="events">The log events to consider. May be <see langword="null"/>.</param>
-            <returns>The resulting <see cref="T:BindOpen.Logging.ProcessExecutionStatus"/>.</returns>
+            <returns>The resulting <see cref="T:BindOpen.Logging.Process.BdoProcessExecutionStatus"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.BdoLogEventExtensions.Has(System.Collections.Generic.IList{BindOpen.Logging.Events.IBdoLogEvent},BindOpen.Logging.BdoEventKinds[])">
+        <member name="M:BindOpen.Logging.BdoLogEventExtensions.Has(System.Collections.Generic.IList{BindOpen.Logging.Events.IBdoLogEvent},BindOpen.Logging.Events.BdoEventKinds[])">
             <summary>
             Indicates whether this instance has the specified events.
             </summary>
@@ -678,14 +654,14 @@
             <param name="ev">The event to consider.</param>
             <returns>The string representation of the specified event, formatted by <typeparamref name="T"/>.</returns>
         </member>
-        <member name="T:BindOpen.Logging.Fluent.EventFluentExtensions">
+        <member name="T:BindOpen.Logging.Fluent.BdoEventFluentExtensions">
             <summary>
             This static class provides fluent extensions to <see cref="T:BindOpen.Logging.Events.IBdoEvent"/> and <see cref="T:BindOpen.Logging.Events.IBdoLogEvent"/>.
             </summary>
             <seealso cref="T:BindOpen.Logging.Events.IBdoEvent"/>
             <seealso cref="T:BindOpen.Logging.Events.IBdoLogEvent"/>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.EventFluentExtensions.WithCriticality``1(``0,BindOpen.Logging.Criticalities)">
+        <member name="M:BindOpen.Logging.Fluent.BdoEventFluentExtensions.WithCriticality``1(``0,BindOpen.Logging.Events.Criticalities)">
             <summary>
             Sets the criticality of the specified event.
             </summary>
@@ -694,7 +670,7 @@
             <param name="criticality">The criticality to consider.</param>
             <returns>Returns the specified event.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.EventFluentExtensions.WithDate``1(``0,System.Nullable{System.DateTime})">
+        <member name="M:BindOpen.Logging.Fluent.BdoEventFluentExtensions.WithDate``1(``0,System.Nullable{System.DateTime})">
             <summary>
             Sets the date of the specified event.
             </summary>
@@ -703,7 +679,7 @@
             <param name="date">The date to consider.</param>
             <returns>Returns the specified event.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.EventFluentExtensions.WithKind``1(``0,BindOpen.Logging.BdoEventKinds)">
+        <member name="M:BindOpen.Logging.Fluent.BdoEventFluentExtensions.WithKind``1(``0,BindOpen.Logging.Events.BdoEventKinds)">
             <summary>
             Sets the kind of the specified event.
             </summary>
@@ -712,7 +688,7 @@
             <param name="kind">The kind to consider.</param>
             <returns>Returns the specified event.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.EventFluentExtensions.WithLongDescription``1(``0,System.String)">
+        <member name="M:BindOpen.Logging.Fluent.BdoEventFluentExtensions.WithLongDescription``1(``0,System.String)">
             <summary>
             Sets the long description of the specified event.
             </summary>
@@ -721,7 +697,7 @@
             <param name="longDescription">The long description to consider.</param>
             <returns>Returns the specified event.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.EventFluentExtensions.WithLog``1(``0,BindOpen.Logging.Logs.IBdoCompleteLog)">
+        <member name="M:BindOpen.Logging.Fluent.BdoEventFluentExtensions.WithLog``1(``0,BindOpen.Logging.Logs.IBdoCompleteLog)">
             <summary>
             Sets the child log of the specified log event.
             </summary>
@@ -730,7 +706,7 @@
             <param name="log">The child log to consider.</param>
             <returns>Returns the specified log event.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.EventFluentExtensions.WithLog``1(``0,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Logging.Fluent.BdoEventFluentExtensions.WithLog``1(``0,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Sets the child log of the specified log event.
             </summary>
@@ -739,7 +715,7 @@
             <param name="log">The log to consider.</param>
             <returns>Returns the specified log event.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.EventFluentExtensions.WithParent``1(``0,BindOpen.Logging.Logs.IBdoCompleteLog)">
+        <member name="M:BindOpen.Logging.Fluent.BdoEventFluentExtensions.WithParent``1(``0,BindOpen.Logging.Logs.IBdoCompleteLog)">
             <summary>
             Sets the parent log of the specified log event.
             </summary>
@@ -748,7 +724,7 @@
             <param name="parent">The parent log to consider.</param>
             <returns>Returns the specified log event.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.EventFluentExtensions.WithResultCode``1(``0,System.String)">
+        <member name="M:BindOpen.Logging.Fluent.BdoEventFluentExtensions.WithResultCode``1(``0,System.String)">
             <summary>
             Sets the result code of the specified log event.
             </summary>
@@ -757,7 +733,7 @@
             <param name="resultCode">The result code to consider.</param>
             <returns>Returns the specified log event.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.EventFluentExtensions.WithSource``1(``0,System.String)">
+        <member name="M:BindOpen.Logging.Fluent.BdoEventFluentExtensions.WithSource``1(``0,System.String)">
             <summary>
             Sets the source of the specified log event.
             </summary>
@@ -766,7 +742,7 @@
             <param name="source">The source to consider.</param>
             <returns>Returns the specified log event.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.EventFluentExtensions.WithStackTraces``1(``0,BindOpen.Logging.Events.IBdoLogEventStackTrace[])">
+        <member name="M:BindOpen.Logging.Fluent.BdoEventFluentExtensions.WithStackTraces``1(``0,BindOpen.Logging.Events.IBdoLogEventStackTrace[])">
             <summary>
             Sets the stack traces of the specified log event.
             </summary>
@@ -775,292 +751,52 @@
             <param name="stackTraces">The stack traces to consider.</param>
             <returns>Returns the specified log event.</returns>
         </member>
-        <member name="T:BindOpen.Logging.Fluent.LogFluentExtensions">
+        <member name="T:BindOpen.Logging.Fluent.BdoLogFluentExtensions">
             <summary>
-            This static class provides fluent extensions to <see cref="T:BindOpen.Logging.IBdoLog"/> and <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
+            This static class provides fluent extensions to <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> and <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
             </summary>
-            <seealso cref="T:BindOpen.Logging.IBdoLog"/>
-            <seealso cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.LogFluentExtensions.WithEventFilter``1(``0,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Fluent.BdoLogFluentExtensions.WithEventFilter``1(``0,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Sets the event filter of the specified log.
             </summary>
-            <typeparam name="T">The type of the log.</typeparam>
-            <param name="log">The log to consider.</param>
-            <param name="filter">The event filter predicate to apply.</param>
-            <returns>Returns the specified log.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.LogFluentExtensions.WithEvents``1(``0,BindOpen.Logging.Events.IBdoLogEvent[])">
+        <member name="M:BindOpen.Logging.Fluent.BdoLogFluentExtensions.WithEvents``1(``0,BindOpen.Logging.Events.IBdoLogEvent[])">
             <summary>
             Replaces the events of the specified log with the given events.
             </summary>
-            <typeparam name="T">The type of the log.</typeparam>
-            <param name="log">The log to consider.</param>
-            <param name="events">The events to add to the log.</param>
-            <returns>Returns the specified log.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Fluent.LogFluentExtensions.WithExecutionAsStarted``1(``0)">
+        <member name="M:BindOpen.Logging.Fluent.BdoLogFluentExtensions.WithExecutionAsStarted``1(``0)">
             <summary>
-            Initializes and marks the execution of the specified log as started.
-            </summary>
-            <typeparam name="T">The type of the log.</typeparam>
-            <param name="log">The log to consider.</param>
-            <returns>Returns the specified log.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Fluent.LogFluentExtensions.WithExecutionAsRestarted``1(``0)">
-            <summary>
-            Initializes and marks the execution of the specified log as restarted.
-            </summary>
-            <typeparam name="T">The type of the log.</typeparam>
-            <param name="log">The log to consider.</param>
-            <returns>Returns the specified log.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Fluent.LogFluentExtensions.WithExecutionAsResumed``1(``0)">
-            <summary>
-            Initializes and marks the execution of the specified log as resumed.
-            </summary>
-            <typeparam name="T">The type of the log.</typeparam>
-            <param name="log">The log to consider.</param>
-            <returns>Returns the specified log.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Fluent.LogFluentExtensions.WithExecutionAsPaused``1(``0)">
-            <summary>
-            Initializes and marks the execution of the specified log as paused.
-            </summary>
-            <typeparam name="T">The type of the log.</typeparam>
-            <param name="log">The log to consider.</param>
-            <returns>Returns the specified log.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Fluent.LogFluentExtensions.WithExecutionAsEnded``1(``0,BindOpen.Logging.ProcessExecutionStatus,System.Nullable{System.Single})">
-            <summary>
-            Initializes and marks the execution of the specified log as ended.
-            </summary>
-            <typeparam name="T">The type of the log.</typeparam>
-            <param name="log">The log to consider.</param>
-            <param name="status">The final execution status.</param>
-            <param name="progressIndex">Optional final progress index.</param>
-            <returns>Returns the specified log.</returns>
-        </member>
-        <member name="T:BindOpen.Logging.Fluent.LoggerFluentExtensions">
-            <summary>
-            This static class provides fluent extensions to <see cref="T:BindOpen.Logging.Loggers.IBdoLoggerTracked"/>.
-            </summary>
-            <seealso cref="T:BindOpen.Logging.Loggers.IBdoLoggerTracked"/>
-        </member>
-        <member name="M:BindOpen.Logging.Fluent.LoggerFluentExtensions.WithLoggers``1(``0,BindOpen.Logging.Loggers.IBdoLogger[])">
-            <summary>
-            Sets the loggers of the specified tracked object.
-            </summary>
-            <typeparam name="T">The type of the tracked object.</typeparam>
-            <param name="tracked">The tracked object to consider.</param>
-            <param name="loggers">The loggers to set.</param>
-            <returns>The tracked object.</returns>
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.BdoConsoleLogger`1">
-            <summary>
-            This class represents a console logger that uses the specified formater.
-            </summary>
-            <typeparam name="T">The type of the logger formater.</typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger`1.#ctor">
-            <summary>
-            This class represents a console logger that uses the specified formater.
-            </summary>
-            <typeparam name="T">The type of the logger formater.</typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger`1.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Logs the specified log item.
-            </summary>
-            <param name="item">The log to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger`1.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the execution of the specified log item.
-            </summary>
-            <param name="item">The log to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger`1.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the detail of the specified log item.
-            </summary>
-            <param name="item">The log to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger`1.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Logs the specified log event.
-            </summary>
-            <param name="item">The event to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger`1.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the detail of the specified log event.
-            </summary>
-            <param name="item">The event to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.BdoConsoleLogger">
-            <summary>
-            This class represents a console logger that uses the default formater.
+            Initializes (if needed) and marks the execution of the specified log as started.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoConsoleLogger.#ctor">
+        <member name="M:BindOpen.Logging.Fluent.BdoLogFluentExtensions.WithExecutionAsRestarted``1(``0)">
             <summary>
-            This class represents a console logger that uses the default formater.
+            Initializes (if needed) and marks the execution of the specified log as restarted.
             </summary>
         </member>
-        <member name="T:BindOpen.Logging.Loggers.BdoExternalLogger`1">
+        <member name="M:BindOpen.Logging.Fluent.BdoLogFluentExtensions.WithExecutionAsResumed``1(``0)">
             <summary>
-            This class represents an external logger that wraps a native logger.
-            </summary>
-            <typeparam name="T">The type of the logger formater.</typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.#ctor">
-            <summary>
-            This class represents an external logger that wraps a native logger.
-            </summary>
-            <typeparam name="T">The type of the logger formater.</typeparam>
-        </member>
-        <member name="P:BindOpen.Logging.Loggers.BdoExternalLogger`1.ExternalLogger">
-            <summary>
-            Gets the underlying native logger.
+            Initializes (if needed) and marks the execution of the specified log as resumed.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.SetExternal(Microsoft.Extensions.Logging.ILogger)">
+        <member name="M:BindOpen.Logging.Fluent.BdoLogFluentExtensions.WithExecutionAsPaused``1(``0)">
             <summary>
-            Sets the native logger.
-            </summary>
-            <param name="nativeLogger">The native logger to consider.</param>
-            <returns>The logger with the native logger set.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.IsEnabled(Microsoft.Extensions.Logging.LogLevel)">
-            <inheritdoc />
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.BeginScope``1(``0)">
-            <inheritdoc />
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.Log``1(Microsoft.Extensions.Logging.LogLevel,Microsoft.Extensions.Logging.EventId,``0,System.Exception,System.Func{``0,System.Exception,System.String})">
-            <inheritdoc />
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Logs the specified log item using the native logger.
-            </summary>
-            <param name="item">The log to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the execution of the specified log item using the native logger.
-            </summary>
-            <param name="item">The log to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the detail of the specified log item using the native logger.
-            </summary>
-            <param name="item">The log to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Logs the specified log event using the native logger.
-            </summary>
-            <param name="ev">The event to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoExternalLogger`1.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the detail of the specified log event using the native logger.
-            </summary>
-            <param name="ev">The event to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.BdoLogger`1">
-            <summary>
-            This class represents a generic logger that uses the specified formater.
-            </summary>
-            <typeparam name="T">The type of the logger formater.</typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.#ctor">
-            <summary>
-            This class represents a generic logger that uses the specified formater.
-            </summary>
-            <typeparam name="T">The type of the logger formater.</typeparam>
-        </member>
-        <member name="P:BindOpen.Logging.Loggers.BdoLogger`1.Formater">
-            <summary>
-            Gets the formater used by this logger.
+            Initializes (if needed) and marks the execution of the specified log as paused.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.Loggers.BdoLogger`1.RootLogId">
+        <member name="M:BindOpen.Logging.Fluent.BdoLogFluentExtensions.WithExecutionAsEnded``1(``0,BindOpen.Logging.Process.BdoProcessExecutionStatus,System.Nullable{System.Single})">
             <summary>
-            Gets or sets the identifier of the root log.
+            Initializes (if needed) and marks the execution of the specified log as ended.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.NewRootLog(System.String)">
-            <summary>
-            Creates a new root log.
-            </summary>
-            <param name="id">The identifier of the root log. May be <see langword="null"/>.</param>
-            <returns>The new root log.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Logs the specified log item.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the execution of the specified log item.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the detail of the specified log item.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Logs the specified log event.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the detail of the specified log event.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.IsEnabled(Microsoft.Extensions.Logging.LogLevel)">
-            <inheritdoc />
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.BeginScope``1(``0)">
-            <inheritdoc />
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoLogger`1.Log``1(Microsoft.Extensions.Logging.LogLevel,Microsoft.Extensions.Logging.EventId,``0,System.Exception,System.Func{``0,System.Exception,System.String})">
-            <inheritdoc />
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.BdoSnapLoggerFormater">
+        <member name="T:BindOpen.Logging.Formatters.BdoSnapLoggerFormatter">
             <summary>
             This class represents a snap logger formater.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.Format(BindOpen.Logging.IBdoLog,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.BdoSnapLoggerFormatter.Format(BindOpen.Logging.Logs.IBdoLog,System.String)">
             <summary>
             Converts the log to a string.
             </summary>
@@ -1068,10 +804,10 @@
             <param name="indent">The indentation prefix to apply. May be empty.</param>
             <returns>The formatted string representation of the specified log, or <see langword="null"/> if <paramref name="log"/> is <see langword="null"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.AppendFormat(System.Text.StringBuilder,BindOpen.Logging.IBdoLog,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.BdoSnapLoggerFormatter.AppendFormat(System.Text.StringBuilder,BindOpen.Logging.Logs.IBdoLog,System.String)">
             <inheritdoc />
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.FormatExecution(BindOpen.Logging.IBdoLog,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.BdoSnapLoggerFormatter.FormatExecution(BindOpen.Logging.Logs.IBdoLog,System.String)">
             <summary>
             Converts the execution of the log to a string.
             </summary>
@@ -1079,10 +815,10 @@
             <param name="indent">The indentation prefix to apply. May be empty.</param>
             <returns>The formatted string representation of the log execution, or <see langword="null"/> if <paramref name="log"/> is <see langword="null"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.AppendFormatExecution(System.Text.StringBuilder,BindOpen.Logging.IBdoLog,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.BdoSnapLoggerFormatter.AppendFormatExecution(System.Text.StringBuilder,BindOpen.Logging.Logs.IBdoLog,System.String)">
             <inheritdoc />
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.FormatDetail(BindOpen.Logging.IBdoLog,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.BdoSnapLoggerFormatter.FormatDetail(BindOpen.Logging.Logs.IBdoLog,System.String)">
             <summary>
             Converts the detail of the log to a string.
             </summary>
@@ -1090,10 +826,10 @@
             <param name="indent">The indentation prefix to apply. May be empty.</param>
             <returns>The formatted string representation of the log detail, or <see langword="null"/> if <paramref name="log"/> is <see langword="null"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.AppendFormatDetail(System.Text.StringBuilder,BindOpen.Logging.IBdoLog,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.BdoSnapLoggerFormatter.AppendFormatDetail(System.Text.StringBuilder,BindOpen.Logging.Logs.IBdoLog,System.String)">
             <inheritdoc />
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.Format(BindOpen.Logging.Events.IBdoLogEvent,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.BdoSnapLoggerFormatter.Format(BindOpen.Logging.Events.IBdoLogEvent,System.String)">
             <summary>
             Converts the log event to a string.
             </summary>
@@ -1101,10 +837,10 @@
             <param name="indent">The indentation prefix to apply. May be empty.</param>
             <returns>The formatted string representation of the specified log event, or <see langword="null"/> if <paramref name="ev"/> is <see langword="null"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.AppendFormat(System.Text.StringBuilder,BindOpen.Logging.Events.IBdoLogEvent,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.BdoSnapLoggerFormatter.AppendFormat(System.Text.StringBuilder,BindOpen.Logging.Events.IBdoLogEvent,System.String)">
             <inheritdoc />
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.FormatDetail(BindOpen.Logging.Events.IBdoLogEvent,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.BdoSnapLoggerFormatter.FormatDetail(BindOpen.Logging.Events.IBdoLogEvent,System.String)">
             <summary>
             Converts the detail of the log event to a string.
             </summary>
@@ -1112,163 +848,15 @@
             <param name="indent">The indentation prefix to apply. May be empty.</param>
             <returns>The formatted string representation of the log event detail, or <see langword="null"/> if <paramref name="ev"/> is <see langword="null"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoSnapLoggerFormater.AppendFormatDetail(System.Text.StringBuilder,BindOpen.Logging.Events.IBdoLogEvent,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.BdoSnapLoggerFormatter.AppendFormatDetail(System.Text.StringBuilder,BindOpen.Logging.Events.IBdoLogEvent,System.String)">
             <inheritdoc />
         </member>
-        <member name="T:BindOpen.Logging.Loggers.BdoTraceLogger`1">
-            <summary>
-            This class represents a trace logger that uses the specified formater.
-            </summary>
-            <typeparam name="T">The type of the logger formater.</typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger`1.#ctor">
-            <summary>
-            This class represents a trace logger that uses the specified formater.
-            </summary>
-            <typeparam name="T">The type of the logger formater.</typeparam>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger`1.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Logs the specified log item.
-            </summary>
-            <param name="item">The log to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger`1.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the execution of the specified log item.
-            </summary>
-            <param name="item">The log to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger`1.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the detail of the specified log item.
-            </summary>
-            <param name="item">The log to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger`1.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Logs the specified log event.
-            </summary>
-            <param name="item">The event to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger`1.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the detail of the specified log event.
-            </summary>
-            <param name="item">The event to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.BdoTraceLogger">
-            <summary>
-            This class represents a trace logger that uses the default formater.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.BdoTraceLogger.#ctor">
-            <summary>
-            This class represents a trace logger that uses the default formater.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.IBdoExternalLogger`1">
-            <summary>
-            This interface defines an external logger that wraps a native logger.
-            </summary>
-            <typeparam name="T">The type of the logger formater.</typeparam>
-        </member>
-        <member name="P:BindOpen.Logging.Loggers.IBdoExternalLogger`1.ExternalLogger">
-            <summary>
-            Gets the underlying native logger.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoExternalLogger`1.SetExternal(Microsoft.Extensions.Logging.ILogger)">
-            <summary>
-            Sets the native logger.
-            </summary>
-            <param name="nativeLogger">The native logger to consider.</param>
-            <returns>The logger with the native logger set.</returns>
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.IBdoLogger`1">
-            <summary>
-            This interface defines a generic logger that uses the specified formater.
-            </summary>
-            <typeparam name="T">The type of the logger formater.</typeparam>
-        </member>
-        <member name="P:BindOpen.Logging.Loggers.IBdoLogger`1.Formater">
-            <summary>
-            Gets the formater used by this logger.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.IBdoLogger">
-            <summary>
-            This interface defines a logger.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Loggers.IBdoLogger.RootLogId">
-            <summary>
-            Gets the identifier of the root log.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLogger.NewRootLog(System.String)">
-            <summary>
-            Creates a new root log.
-            </summary>
-            <param name="id">The identifier of the root log. May be <see langword="null"/>.</param>
-            <returns>The new root log.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLogger.Log(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Logs the specified log item.
-            </summary>
-            <param name="item">The log to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLogger.UpdateExecution(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the execution of the specified log item.
-            </summary>
-            <param name="item">The log to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLogger.UpdateDetail(BindOpen.Logging.IBdoLog,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the detail of the specified log item.
-            </summary>
-            <param name="item">The log to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLogger.LogEvent(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Logs the specified log event.
-            </summary>
-            <param name="ev">The event to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLogger.UpdateEventDetail(BindOpen.Logging.Events.IBdoLogEvent,BindOpen.Logging.IBdoLog)">
-            <summary>
-            Updates the detail of the specified log event.
-            </summary>
-            <param name="ev">The event to consider.</param>
-            <param name="log">The log to consider. May be <see langword="null"/>.</param>
-            <returns>A result item indicating the status of the operation.</returns>
-        </member>
-        <member name="T:BindOpen.Logging.Loggers.IBdoLoggerFormater">
+        <member name="T:BindOpen.Logging.Formatters.IBdoLoggerFormatter">
             <summary>
             This interface defines a logger formater.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.Format(BindOpen.Logging.IBdoLog,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.IBdoLoggerFormatter.Format(BindOpen.Logging.Logs.IBdoLog,System.String)">
             <summary>
             Converts the log to a string.
             </summary>
@@ -1276,7 +864,7 @@
             <param name="indent">The indentation to apply. May be empty.</param>
             <returns>The formatted string representation of the specified log.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.FormatExecution(BindOpen.Logging.IBdoLog,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.IBdoLoggerFormatter.FormatExecution(BindOpen.Logging.Logs.IBdoLog,System.String)">
             <summary>
             Converts the execution of the log to a string.
             </summary>
@@ -1284,7 +872,7 @@
             <param name="indent">The indentation to apply. May be empty.</param>
             <returns>The formatted string representation of the log execution.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.FormatDetail(BindOpen.Logging.IBdoLog,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.IBdoLoggerFormatter.FormatDetail(BindOpen.Logging.Logs.IBdoLog,System.String)">
             <summary>
             Converts the detail of the log to a string.
             </summary>
@@ -1292,7 +880,7 @@
             <param name="indent">The indentation to apply. May be empty.</param>
             <returns>The formatted string representation of the log detail.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.Format(BindOpen.Logging.Events.IBdoLogEvent,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.IBdoLoggerFormatter.Format(BindOpen.Logging.Events.IBdoLogEvent,System.String)">
             <summary>
             Converts the log event to a string.
             </summary>
@@ -1300,7 +888,7 @@
             <param name="indent">The indentation to apply. May be empty.</param>
             <returns>The formatted string representation of the specified log event.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.FormatDetail(BindOpen.Logging.Events.IBdoLogEvent,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.IBdoLoggerFormatter.FormatDetail(BindOpen.Logging.Events.IBdoLogEvent,System.String)">
             <summary>
             Converts the detail of the log event to a string.
             </summary>
@@ -1308,106 +896,116 @@
             <param name="indent">The indentation to apply. May be empty.</param>
             <returns>The formatted string representation of the log event detail.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.AppendFormat(System.Text.StringBuilder,BindOpen.Logging.IBdoLog,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.IBdoLoggerFormatter.AppendFormat(System.Text.StringBuilder,BindOpen.Logging.Logs.IBdoLog,System.String)">
             <summary>
             Appends the formatted log to the specified <see cref="T:System.Text.StringBuilder"/>.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.AppendFormatExecution(System.Text.StringBuilder,BindOpen.Logging.IBdoLog,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.IBdoLoggerFormatter.AppendFormatExecution(System.Text.StringBuilder,BindOpen.Logging.Logs.IBdoLog,System.String)">
             <summary>
             Appends the formatted log execution to the specified <see cref="T:System.Text.StringBuilder"/>.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.AppendFormatDetail(System.Text.StringBuilder,BindOpen.Logging.IBdoLog,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.IBdoLoggerFormatter.AppendFormatDetail(System.Text.StringBuilder,BindOpen.Logging.Logs.IBdoLog,System.String)">
             <summary>
             Appends the formatted log detail to the specified <see cref="T:System.Text.StringBuilder"/>.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.AppendFormat(System.Text.StringBuilder,BindOpen.Logging.Events.IBdoLogEvent,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.IBdoLoggerFormatter.AppendFormat(System.Text.StringBuilder,BindOpen.Logging.Events.IBdoLogEvent,System.String)">
             <summary>
             Appends the formatted log event to the specified <see cref="T:System.Text.StringBuilder"/>.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.IBdoLoggerFormater.AppendFormatDetail(System.Text.StringBuilder,BindOpen.Logging.Events.IBdoLogEvent,System.String)">
+        <member name="M:BindOpen.Logging.Formatters.IBdoLoggerFormatter.AppendFormatDetail(System.Text.StringBuilder,BindOpen.Logging.Events.IBdoLogEvent,System.String)">
             <summary>
             Appends the formatted log event detail to the specified <see cref="T:System.Text.StringBuilder"/>.
             </summary>
         </member>
-        <member name="T:BindOpen.Logging.Loggers.IBdoLoggerTracked">
+        <member name="T:BindOpen.Logging.Listeners.BdoFlatLogEntry">
             <summary>
-            This interface defines an object tracked by loggers.
+            Represents a flat log entry exported from a structured logger (such as Serilog) or persistence store.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.Loggers.IBdoLoggerTracked.Loggers">
+        <member name="M:BindOpen.Logging.Listeners.BdoFlatLogEntry.#ctor(System.String,System.String,System.String,System.String,BindOpen.Logging.Events.BdoEventKinds,System.String,System.String,System.Nullable{System.DateTime},System.String,System.String)">
             <summary>
-            Gets or sets the loggers tracking this instance.
+            Represents a flat log entry exported from a structured logger (such as Serilog) or persistence store.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Logging.Listeners.BdoLogTreeBuilder">
+            <summary>
+            Reconstructs a hierarchical <see cref="T:BindOpen.Logging.Logs.BdoLog"/> tree from flat structured log entries in O(n).
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Listeners.BdoLogTreeBuilder.BuildFromFlat(System.Collections.Generic.IEnumerable{BindOpen.Logging.Listeners.BdoFlatLogEntry},System.String)">
+            <summary>
+            Reconstructs a <see cref="T:BindOpen.Logging.Logs.BdoLog"/> hierarchy from a flat collection of <see cref="T:BindOpen.Logging.Listeners.BdoFlatLogEntry"/>.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Logging.Listeners.DelegateLogListener">
+            <summary>
+            Forwards real-time <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> tree events to delegate callbacks.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Listeners.DelegateLogListener.#ctor(System.Action{BindOpen.Logging.Events.IBdoEvent,BindOpen.Logging.Logs.IBdoLog,System.Int32},System.Action{BindOpen.Logging.Logs.IBdoLog,System.Int32},System.Action{BindOpen.Logging.Logs.IBdoLog,System.Int32})">
+            <summary>
+            Forwards real-time <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> tree events to delegate callbacks.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Logging.Listeners.LogListenerExtensions">
+            <summary>
+            Provides fluent extensions to attach real-time <see cref="T:BindOpen.Logging.Listeners.IBdoLogListener"/> instances to <see cref="T:BindOpen.Logging.Logs.BdoLog"/>.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Listeners.LogListenerExtensions.WithListener``1(``0,BindOpen.Logging.Listeners.IBdoLogListener)">
+            <summary>
+            Attaches a real-time <see cref="T:BindOpen.Logging.Listeners.IBdoLogListener"/> to the specified log.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Listeners.LogListenerExtensions.WithListener``1(``0,Microsoft.Extensions.Logging.ILogger,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
+            <summary>
+            Attaches a <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> wrapping the specified <see cref="T:Microsoft.Extensions.Logging.ILogger"/>.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Listeners.LogListenerExtensions.WithListener``1(``0,Microsoft.Extensions.Logging.ILoggerFactory,System.String,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
+            <summary>
+            Attaches a <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> created from the specified <see cref="T:Microsoft.Extensions.Logging.ILoggerFactory"/>.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Listeners.LogListenerExtensions.OnEvent``1(``0,System.Action{BindOpen.Logging.Events.IBdoEvent,BindOpen.Logging.Logs.IBdoLog,System.Int32})">
+            <summary>
+            Subscribes an inline callback invoked whenever an event is added anywhere under this log node.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Logging.Listeners.NativeLoggerListener">
+            <summary>
+            Forwards real-time <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> tree events to a <see cref="T:Microsoft.Extensions.Logging.ILogger"/>
+            with structured hierarchy scope properties (compatible with Serilog, Seq, OpenTelemetry).
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Listeners.NativeLoggerListener.#ctor(Microsoft.Extensions.Logging.ILogger,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
+            <summary>
+            Forwards real-time <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> tree events to a <see cref="T:Microsoft.Extensions.Logging.ILogger"/>
+            with structured hierarchy scope properties (compatible with Serilog, Seq, OpenTelemetry).
             </summary>
         </member>
         <member name="T:BindOpen.Logging.Logs.BdoLog">
             <summary>
-            This class represents a log of tasks and events.
+            This class represents a thread-safe hierarchical log of tasks and events.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Logs.BdoLog.#ctor">
             <summary>
-            This class represents a log of tasks and events.
+            This class represents a thread-safe hierarchical log of tasks and events.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.Logs.BdoLog.Parent">
+        <member name="P:BindOpen.Logging.Logs.BdoLog._Events">
             <summary>
-            Parent of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Logs.BdoLog.ResultCode">
-            <summary>
-            Result code of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Logs.BdoLog.Execution">
-            <summary>
-            Execution of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Logs.BdoLog.InitExecution">
-            <summary>
-            Initializes the execution of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Logs.BdoLog.TaskConfig">
-            <summary>
-            Task configuration of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Logs.BdoLog.EventFilter">
-            <summary>
-            Function that filters events.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.Logs.BdoLog.Item(System.String)">
-            <summary>
-            Gets the event with the specified identifier.
-            </summary>
-            <param name="id">The identifier of the event.</param>
-        </member>
-        <member name="P:BindOpen.Logging.Logs.BdoLog.Item(System.Int32)">
-            <summary>
-            Gets the event at the specified index.
-            </summary>
-            <param name="index">The zero-based index of the event.</param>
-        </member>
-        <member name="M:BindOpen.Logging.Logs.BdoLog.Sanitize">
-            <summary>
-            Removes checkpoint events when no error, exception, or warning is present.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Logs.BdoLog.Key">
-            <summary>
-            Gets the key identifying this instance.
+            Gets a thread-safe snapshot of the events contained in this log.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Logs.BdoLog.Identifier">
             <summary>
-            Gets or sets the identifier of this instance.
+            Gets or sets the unique identifier of this log node.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Logs.BdoLog.Name">
@@ -1415,9 +1013,9 @@
             Gets or sets the name of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.Logs.BdoLog.Detail">
+        <member name="P:BindOpen.Logging.Logs.BdoLog.Title">
             <summary>
-            Gets or sets the detail of this instance.
+            Gets or sets the title of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Logs.BdoLog.Description">
@@ -1425,26 +1023,84 @@
             Gets or sets the description of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.Logs.BdoLog.Title">
+        <member name="M:BindOpen.Logging.Logs.BdoLog.Key">
             <summary>
-            Gets or sets the title of this instance.
+            Gets the key identifying this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.BdoLog.Clone">
+        <member name="P:BindOpen.Logging.Logs.BdoLog.Parent">
             <summary>
-            Clones this instance.
+            Gets or sets the parent log of this instance.
             </summary>
-            <returns>Returns a cloned instance.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.BdoLog.Dispose(System.Boolean)">
+        <member name="P:BindOpen.Logging.Logs.BdoLog.ParentId">
             <summary>
-            Disposes this instance and all owned events, child logs, metadata, and execution state.
+            Gets the identifier of the parent log, or <see langword="null"/> when this node is the root.
             </summary>
-            <param name="isDisposing">Indicates whether this instance is disposing.</param>
+        </member>
+        <member name="P:BindOpen.Logging.Logs.BdoLog.RootId">
+            <summary>
+            Gets the identifier of the root log in the hierarchy.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Logs.BdoLog.Listeners">
+            <summary>
+            Gets or sets the real-time listeners attached directly to this log node.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Logs.BdoLog.AddListener(BindOpen.Logging.Listeners.IBdoLogListener)">
+            <summary>
+            Attaches a real-time listener to this log node.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Logs.BdoLog.RemoveListener(BindOpen.Logging.Listeners.IBdoLogListener)">
+            <summary>
+            Removes a real-time listener from this log node.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Logs.BdoLog.ResultCode">
+            <summary>
+            Gets or sets the result code of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Logs.BdoLog.Execution">
+            <summary>
+            Gets or sets the execution tracking object of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Logs.BdoLog.InitExecution">
+            <summary>
+            Initializes and assigns a new execution tracker to this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Logs.BdoLog.TaskConfig">
+            <summary>
+            Gets or sets the task configuration of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Logs.BdoLog.Detail">
+            <summary>
+            Gets or sets the detail metadata of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Logs.BdoLog.EventFilter">
+            <summary>
+            Gets or sets the predicate used to filter incoming events.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Logs.BdoLog.Item(System.String)">
+            <summary>
+            Gets the event with the specified identifier.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Logs.BdoLog.Item(System.Int32)">
+            <summary>
+            Gets the event at the specified index.
+            </summary>
         </member>
         <member name="T:BindOpen.Logging.Logs.BdoLogExtensions">
             <summary>
-            This static class provides extensions to <see cref="T:BindOpen.Logging.IBdoLog"/> and <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
+            This static class provides extensions to <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> and <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Logs.BdoLogExtensions.ToString``1(BindOpen.Logging.Logs.IBdoCompleteLog)">
@@ -1455,7 +1111,7 @@
             <param name="log">The log to consider.</param>
             <returns>The string corresponding to the specified log, or <see langword="null"/> if <paramref name="log"/> is <see langword="null"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.BdoLogExtensions.WithParent``1(``0,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Logging.Logs.BdoLogExtensions.WithParent``1(``0,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Sets the parent of the specified log.
             </summary>
@@ -1464,7 +1120,7 @@
             <param name="parent">The parent log to assign.</param>
             <returns>Returns the specified log.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.BdoLogExtensions.WithChildren``1(``0,BindOpen.Logging.IBdoLog[])">
+        <member name="M:BindOpen.Logging.Logs.BdoLogExtensions.WithChildren``1(``0,BindOpen.Logging.Logs.IBdoLog[])">
             <summary>
             Replaces the children of the specified log with the given logs.
             </summary>
@@ -1473,7 +1129,7 @@
             <param name="children">The child logs to assign.</param>
             <returns>Returns the specified log.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.BdoLogExtensions.AddChildren``1(``0,BindOpen.Logging.IBdoLog[])">
+        <member name="M:BindOpen.Logging.Logs.BdoLogExtensions.AddChildren``1(``0,BindOpen.Logging.Logs.IBdoLog[])">
             <summary>
             Adds the specified child logs to the log.
             </summary>
@@ -1482,7 +1138,7 @@
             <param name="children">The child logs to add.</param>
             <returns>Returns the specified log.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.BdoLogExtensions.InsertChild(BindOpen.Logging.IBdoLog,System.Action{BindOpen.Logging.IBdoLog})">
+        <member name="M:BindOpen.Logging.Logs.BdoLogExtensions.InsertChild(BindOpen.Logging.Logs.IBdoLog,System.Action{BindOpen.Logging.Logs.IBdoLog})">
             <summary>
             Inserts a new child log and configures it using the specified updater action.
             </summary>
@@ -1493,6 +1149,11 @@
         <member name="T:BindOpen.Logging.Logs.IBdoCompleteLog">
             <summary>
             This interface defines a complete log with event management, execution tracking, and logger integration.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Logs.IBdoCompleteLog.Listeners">
+            <summary>
+            
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Logs.IBdoCompleteLog.EventFilter">
@@ -1526,7 +1187,7 @@
             <param name="ev">The event to add.</param>
             <returns>The current log instance.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLog.InsertEvent(BindOpen.Logging.BdoEventKinds,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLog.InsertEvent(BindOpen.Logging.Events.BdoEventKinds,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Creates, configures, and inserts a new event into this log.
             </summary>
@@ -1542,7 +1203,7 @@
             <param name="isRecursive">Indicates whether the removal applies recursively to child logs.</param>
             <returns>The number of removed events.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLog.InsertChild(BindOpen.Logging.BdoEventKinds,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLog.InsertChild(BindOpen.Logging.Events.BdoEventKinds,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Inserts a new child log wrapped in an event of the specified kind.
             </summary>
@@ -1573,34 +1234,34 @@
             This static class provides extensions to <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
             </summary>
             <summary>
-            This static class provides event-creation extensions to <see cref="T:BindOpen.Logging.IBdoLog"/> and <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
+            This static class provides event-creation extensions to <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> and <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
             </summary>
             <summary>
-            This static class provides event-insertion extensions to <see cref="T:BindOpen.Logging.IBdoLog"/> and <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
+            This static class provides event-insertion extensions to <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> and <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
             </summary>
             <summary>
-            This static class provides event-querying extensions to <see cref="T:BindOpen.Logging.IBdoLog"/> and <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
+            This static class provides event-querying extensions to <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> and <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
             </summary>
             <summary>
-            This static class provides event-presence extensions to <see cref="T:BindOpen.Logging.IBdoLog"/> and <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
+            This static class provides event-presence extensions to <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> and <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Children``1(``0,System.Predicate{BindOpen.Logging.IBdoLog},System.Boolean)">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Children``1(``0,System.Predicate{BindOpen.Logging.Logs.IBdoLog},System.Boolean)">
             <summary>
             Gets the child logs of the specified log.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Child``1(``0,System.Predicate{BindOpen.Logging.IBdoLog},System.Boolean)">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Child``1(``0,System.Predicate{BindOpen.Logging.Logs.IBdoLog},System.Boolean)">
             <summary>
             Gets the first child log matching the specified filter.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasChild``1(``0,System.Predicate{BindOpen.Logging.IBdoLog},System.Boolean)">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasChild``1(``0,System.Predicate{BindOpen.Logging.Logs.IBdoLog},System.Boolean)">
             <summary>
             Determines whether the specified log has at least one child log matching the filter.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.GetMaxEventKind``1(``0,System.Boolean,System.ReadOnlySpan{BindOpen.Logging.BdoEventKinds})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.GetMaxEventKind``1(``0,System.Boolean,System.ReadOnlySpan{BindOpen.Logging.Events.BdoEventKinds})">
             <summary>
             Gets the maximum event kind present in the specified log.
             </summary>
@@ -1610,7 +1271,7 @@
             Gets the events of the specified log matching the filter.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Events``1(``0,System.Boolean,System.ReadOnlySpan{BindOpen.Logging.BdoEventKinds})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Events``1(``0,System.Boolean,System.ReadOnlySpan{BindOpen.Logging.Events.BdoEventKinds})">
             <summary>
             Gets the events of the specified log matching the given kinds.
             </summary>
@@ -1630,12 +1291,12 @@
             Determines whether the specified log contains at least one event matching the filter.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasEvent``1(``0,System.Boolean,System.ReadOnlySpan{BindOpen.Logging.BdoEventKinds})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasEvent``1(``0,System.Boolean,System.ReadOnlySpan{BindOpen.Logging.Events.BdoEventKinds})">
             <summary>
             Determines whether the specified log contains at least one event of the given kinds.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.AddEvent``1(``0,BindOpen.Logging.BdoEventKinds,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.AddEvent``1(``0,BindOpen.Logging.Events.BdoEventKinds,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Creates, configures, and adds an event of the specified kind to the log.
             </summary>
@@ -1750,7 +1411,7 @@
             <param name="resultCode">Optional result code associated with the warning event.</param>
             <returns>Returns the specified log.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.InsertCheckpoint(BindOpen.Logging.IBdoLog,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.InsertCheckpoint(BindOpen.Logging.Logs.IBdoLog,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Creates, configures, and inserts a checkpoint event into the log.
             </summary>
@@ -1758,7 +1419,7 @@
             <param name="updater">Optional action used to configure the checkpoint event.</param>
             <returns>The inserted checkpoint event, or <see langword="null"/> if <paramref name="log"/> is not an <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.InsertError(BindOpen.Logging.IBdoLog,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.InsertError(BindOpen.Logging.Logs.IBdoLog,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Creates, configures, and inserts an error event into the log.
             </summary>
@@ -1766,7 +1427,7 @@
             <param name="updater">Optional action used to configure the error event.</param>
             <returns>The inserted error event, or <see langword="null"/> if <paramref name="log"/> is not an <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.InsertException(BindOpen.Logging.IBdoLog,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.InsertException(BindOpen.Logging.Logs.IBdoLog,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Creates, configures, and inserts an exception event into the log.
             </summary>
@@ -1774,7 +1435,7 @@
             <param name="updater">Optional action used to configure the exception event.</param>
             <returns>The inserted exception event, or <see langword="null"/> if <paramref name="log"/> is not an <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.InsertMessage(BindOpen.Logging.IBdoLog,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.InsertMessage(BindOpen.Logging.Logs.IBdoLog,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Creates, configures, and inserts a message event into the log.
             </summary>
@@ -1782,7 +1443,7 @@
             <param name="updater">Optional action used to configure the message event.</param>
             <returns>The inserted message event, or <see langword="null"/> if <paramref name="log"/> is not an <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.InsertWarning(BindOpen.Logging.IBdoLog,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.InsertWarning(BindOpen.Logging.Logs.IBdoLog,System.Action{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Creates, configures, and inserts a warning event into the log.
             </summary>
@@ -1790,7 +1451,7 @@
             <param name="updater">Optional action used to configure the warning event.</param>
             <returns>The inserted warning event, or <see langword="null"/> if <paramref name="log"/> is not an <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Checkpoints(BindOpen.Logging.IBdoLog,System.Boolean,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Checkpoints(BindOpen.Logging.Logs.IBdoLog,System.Boolean,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Gets the checkpoint events of the specified log.
             </summary>
@@ -1799,7 +1460,7 @@
             <param name="filter">Optional predicate to further filter the matching events.</param>
             <returns>The matching checkpoint events.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Errors(BindOpen.Logging.IBdoLog,System.Boolean,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Errors(BindOpen.Logging.Logs.IBdoLog,System.Boolean,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Gets the error events of the specified log.
             </summary>
@@ -1808,7 +1469,7 @@
             <param name="filter">Optional predicate to further filter the matching events.</param>
             <returns>The matching error events.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Exceptions(BindOpen.Logging.IBdoLog,System.Boolean,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Exceptions(BindOpen.Logging.Logs.IBdoLog,System.Boolean,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Gets the exception events of the specified log.
             </summary>
@@ -1817,7 +1478,7 @@
             <param name="filter">Optional predicate to further filter the matching events.</param>
             <returns>The matching exception events.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Messages(BindOpen.Logging.IBdoLog,System.Boolean,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Messages(BindOpen.Logging.Logs.IBdoLog,System.Boolean,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Gets the message events of the specified log.
             </summary>
@@ -1826,7 +1487,7 @@
             <param name="filter">Optional predicate to further filter the matching events.</param>
             <returns>The matching message events.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Warnings(BindOpen.Logging.IBdoLog,System.Boolean,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.Warnings(BindOpen.Logging.Logs.IBdoLog,System.Boolean,System.Predicate{BindOpen.Logging.Events.IBdoLogEvent})">
             <summary>
             Gets the warning events of the specified log.
             </summary>
@@ -1835,7 +1496,7 @@
             <param name="filter">Optional predicate to further filter the matching events.</param>
             <returns>The matching warning events.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasEvent(BindOpen.Logging.IBdoLog,System.ReadOnlySpan{BindOpen.Logging.BdoEventKinds})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasEvent(BindOpen.Logging.Logs.IBdoLog,System.ReadOnlySpan{BindOpen.Logging.Events.BdoEventKinds})">
             <summary>
             Determines whether the specified log contains at least one event of the given kinds (non-recursively).
             </summary>
@@ -1843,7 +1504,7 @@
             <param name="kinds">The event kinds to check for.</param>
             <returns><see langword="true"/> if a matching event exists; otherwise, <see langword="false"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasEvent(BindOpen.Logging.IBdoLog,System.Boolean,System.ReadOnlySpan{BindOpen.Logging.BdoEventKinds})">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasEvent(BindOpen.Logging.Logs.IBdoLog,System.Boolean,System.ReadOnlySpan{BindOpen.Logging.Events.BdoEventKinds})">
             <summary>
             Determines whether the specified log contains at least one event of the given kinds.
             </summary>
@@ -1852,37 +1513,37 @@
             <param name="kinds">The event kinds to check for.</param>
             <returns><see langword="true"/> if a matching event exists; otherwise, <see langword="false"/>.</returns>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasCheckpoint(BindOpen.Logging.IBdoLog,System.Boolean)">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasCheckpoint(BindOpen.Logging.Logs.IBdoLog,System.Boolean)">
             <summary>
             Determines whether the specified log contains at least one checkpoint event.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasError(BindOpen.Logging.IBdoLog,System.Boolean)">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasError(BindOpen.Logging.Logs.IBdoLog,System.Boolean)">
             <summary>
             Determines whether the specified log contains at least one error event.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasException(BindOpen.Logging.IBdoLog,System.Boolean)">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasException(BindOpen.Logging.Logs.IBdoLog,System.Boolean)">
             <summary>
             Determines whether the specified log contains at least one exception event.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasMessage(BindOpen.Logging.IBdoLog,System.Boolean)">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasMessage(BindOpen.Logging.Logs.IBdoLog,System.Boolean)">
             <summary>
             Determines whether the specified log contains at least one message event.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasWarning(BindOpen.Logging.IBdoLog,System.Boolean)">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasWarning(BindOpen.Logging.Logs.IBdoLog,System.Boolean)">
             <summary>
             Determines whether the specified log contains at least one warning event.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasErrorOrException(BindOpen.Logging.IBdoLog,System.Boolean)">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasErrorOrException(BindOpen.Logging.Logs.IBdoLog,System.Boolean)">
             <summary>
             Determines whether the specified log contains any error or exception events.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasErrorOrExceptionOrWarning(BindOpen.Logging.IBdoLog,System.Boolean)">
+        <member name="M:BindOpen.Logging.Logs.IBdoCompleteLogExtensions.HasErrorOrExceptionOrWarning(BindOpen.Logging.Logs.IBdoLog,System.Boolean)">
             <summary>
             Determines whether the specified log contains any warning, error, or exception events.
             </summary>

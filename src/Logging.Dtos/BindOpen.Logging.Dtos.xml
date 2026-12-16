@@ -175,7 +175,7 @@
             This class represents a Xml helper.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Execution.ProcessExecutionConverter.ToDto(BindOpen.Logging.IBdoProcessExecution)">
+        <member name="M:BindOpen.Logging.Execution.ProcessExecutionConverter.ToDto(BindOpen.Logging.Process.IBdoProcessExecution)">
             <summary>
             Converts to DTO.
             </summary>

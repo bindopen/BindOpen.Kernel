@@ -1,5 +1,6 @@
 ﻿using BindOpen.Logging.Events;
-using BindOpen.Logging.Loggers;
+using BindOpen.Logging.Formatters;
+using BindOpen.Logging.Process;
 using System;
 using System.Collections.Generic;
 
@@ -10,7 +11,7 @@ namespace BindOpen.Logging;
 /// </summary>
 public static class BdoLogEventExtensions
 {
-    private static class FormatterCache<T> where T : IBdoLoggerFormater, new()
+    private static class FormatterCache<T> where T : IBdoLoggerFormatter, new()
     {
         public static readonly T Instance = new();
     }
@@ -168,15 +169,15 @@ public static class BdoLogEventExtensions
         => GetEventsTriple(logEvents, BdoEventKinds.Warning, BdoEventKinds.Error, BdoEventKinds.Exception);
 
     /// <summary>
-    /// Determines the <see cref="ProcessExecutionStatus"/> from the specified log events.
+    /// Determines the <see cref="BdoProcessExecutionStatus"/> from the specified log events.
     /// </summary>
     /// <param name="events">The log events to consider. May be <see langword="null"/>.</param>
-    /// <returns>The resulting <see cref="ProcessExecutionStatus"/>.</returns>
-    public static ProcessExecutionStatus GetStatus(this IList<IBdoLogEvent> events)
+    /// <returns>The resulting <see cref="BdoProcessExecutionStatus"/>.</returns>
+    public static BdoProcessExecutionStatus GetStatus(this IList<IBdoLogEvent> events)
     {
         if (events == null)
         {
-            return ProcessExecutionStatus.None;
+            return BdoProcessExecutionStatus.None;
         }
 
         var hasError = false;
@@ -185,7 +186,7 @@ public static class BdoLogEventExtensions
             var kind = events[i]?.Kind;
             if (kind == BdoEventKinds.Exception)
             {
-                return ProcessExecutionStatus.Stopped_Exception;
+                return BdoProcessExecutionStatus.Stopped_Exception;
             }
 
             if (kind == BdoEventKinds.Error)
@@ -195,8 +196,8 @@ public static class BdoLogEventExtensions
         }
 
         return hasError
-            ? ProcessExecutionStatus.Stopped_Error
-            : ProcessExecutionStatus.Completed;
+            ? BdoProcessExecutionStatus.Stopped_Error
+            : BdoProcessExecutionStatus.Completed;
     }
 
     // Has --------------------------
@@ -347,7 +348,7 @@ public static class BdoLogEventExtensions
     /// <param name="ev">The event to consider.</param>
     /// <returns>The string representation of the specified event, formatted by <typeparamref name="T"/>.</returns>
     public static string ToString<T>(this IBdoLogEvent ev)
-        where T : IBdoLoggerFormater, new()
+        where T : IBdoLoggerFormatter, new()
     {
         return ev == null ? null : FormatterCache<T>.Instance.Format(ev);
     }

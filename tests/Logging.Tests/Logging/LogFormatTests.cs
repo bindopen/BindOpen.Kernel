@@ -1,5 +1,5 @@
 ﻿using BindOpen.Data.Fluent;
-using BindOpen.Logging.Loggers;
+using BindOpen.Logging.Formatters;
 using BindOpen.Logging.Logs;
 using BindOpen.Logging.Tests;
 using NUnit.Framework;
@@ -9,7 +9,7 @@ namespace BindOpen.Logging;
 
 /// <summary>
 /// Contains unit tests for log and log event formatting using specialized logger formatters
-/// such as <see cref="BdoSnapLoggerFormater"/>.
+/// such as <see cref="BdoSnapLoggerFormatter"/>.
 /// </summary>
 /// <remarks>
 /// These tests verify that hierarchical <see cref="BdoLog"/> structures and individual log events
@@ -56,7 +56,7 @@ public class LogFormatTests
     public void LogToStringTest()
     {
         BdoLog log = _testData.log;
-        var st = log.ToString<BdoSnapLoggerFormater>();
+        var st = log.ToString<BdoSnapLoggerFormatter>();
         var st_expected =
             " - Error: Error0" + Environment.NewLine +
             " - Exception: Exception0" + Environment.NewLine +
@@ -81,7 +81,7 @@ public class LogFormatTests
     {
         BdoLog log = _testData.log;
         var logEvent = log._Events?[0];
-        var st = logEvent.ToString<BdoSnapLoggerFormater>();
+        var st = logEvent.ToString<BdoSnapLoggerFormatter>();
         var st_expected = "- Error: Error0" + Environment.NewLine;
 
         Assert.That(st, Is.EqualTo(st_expected), "The formatted string output for the individual log event did not match the expected result.");
