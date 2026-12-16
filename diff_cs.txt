@@ -1,0 +1,304 @@
+﻿diff --git a/src/Data/Conditions/BdoExpressionCondition.cs b/src/Data/Conditions/BdoExpressionCondition.cs
+index af89a9b2..adfadd07 100644
+--- a/src/Data/Conditions/BdoExpressionCondition.cs
++++ b/src/Data/Conditions/BdoExpressionCondition.cs
+@@ -16,7 +16,6 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
+     /// <summary>
+     /// Instantiates a new instance of the ExpressionCondition class.
+     /// </summary>
+-    /// <param name="trueValue">The true value to consider.</param>
+     /// <param name="exp">The exp to consider.</param>
+     public BdoExpressionCondition(IBdoExpression exp) : base()
+     {
+@@ -27,7 +26,6 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
+     /// Converts from string.
+     /// </summary>
+     /// <param name="condition">The condition parameter.</param>
+-    /// <param name="st">The string to consider.</param>
+     public static explicit operator string(BdoExpressionCondition condition)
+     {
+         return condition?.Expression?.ToString();
+@@ -37,7 +35,6 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
+     /// Converts from string.
+     /// </summary>
+     /// <param name="script">The script parameter.</param>
+-    /// <param name="st">The string to consider.</param>
+     public static explicit operator BdoExpressionCondition(string script)
+     {
+         return BdoData.NewCondition(script);
+@@ -47,7 +44,6 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
+     /// Converts from string.
+     /// </summary>
+     /// <param name="condition">The condition parameter.</param>
+-    /// <param name="st">The string to consider.</param>
+     public static explicit operator BdoExpression(BdoExpressionCondition condition)
+     {
+         return condition?.Expression as BdoExpression;
+@@ -57,7 +53,6 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
+     /// Converts from string.
+     /// </summary>
+     /// <param name="exp">The exp parameter.</param>
+-    /// <param name="st">The string to consider.</param>
+     public static explicit operator BdoExpressionCondition(BdoExpression exp)
+     {
+         return BdoData.NewCondition(exp);
+diff --git a/src/Data/Fluent/SchemaFluentExtensions.cs b/src/Data/Fluent/SchemaFluentExtensions.cs
+index 7a69ab7f..52d186f8 100644
+--- a/src/Data/Fluent/SchemaFluentExtensions.cs
++++ b/src/Data/Fluent/SchemaFluentExtensions.cs
+@@ -13,28 +13,64 @@ namespace BindOpen.Data.Fluent;
+ /// </summary>
+ public static partial class SchemaFluentExtensions
+ {
++    /// <summary>
++    /// Replaces the children of the specified parent with the specified children.
++    /// </summary>
++    /// <typeparam name="T">The definition type to consider.</typeparam>
++    /// <param name="parent">The parent to consider.</param>
++    /// <param name="children">The children to add.</param>
++    /// <returns>Returns the parent.</returns>
+     public static T WithChildren<T>(this T parent, params IBdoDefinition[] children)
+         where T : IBdoDefinition
+     {
+         return parent.WithChildren<T, IBdoDefinition>(children);
+     }
+ 
++    /// <summary>
++    /// Adds the specified children to the children of the specified parent.
++    /// </summary>
++    /// <typeparam name="T">The definition type to consider.</typeparam>
++    /// <param name="parent">The parent to consider.</param>
++    /// <param name="children">The children to add.</param>
++    /// <returns>Returns the parent.</returns>
+     public static T AddChildren<T>(this T parent, params IBdoDefinition[] children) where T : IBdoDefinition
+     {
+         return parent.AddChildren<T, IBdoDefinition>(children);
+     }
+ 
++    /// <summary>
++    /// Replaces the children of the specified parent with the specified children.
++    /// </summary>
++    /// <typeparam name="T">The schema type to consider.</typeparam>
++    /// <param name="parent">The parent to consider.</param>
++    /// <param name="children">The children to add.</param>
++    /// <returns>Returns the parent.</returns>
+     public static T WithChildren<T>(this T parent, params IBdoSchema[] children)
+ where T : IBdoSchema
+     {
+         return parent.WithChildren<T, IBdoSchema>(children);
+     }
+ 
++    /// <summary>
++    /// Adds the specified children to the children of the specified parent.
++    /// </summary>
++    /// <typeparam name="T">The schema type to consider.</typeparam>
++    /// <param name="parent">The parent to consider.</param>
++    /// <param name="children">The children to add.</param>
++    /// <returns>Returns the parent.</returns>
+     public static T AddChildren<T>(this T parent, params IBdoSchema[] children) where T : IBdoSchema
+     {
+         return parent.AddChildren<T, IBdoSchema>(children);
+     }
+ 
++    /// <summary>
++    /// Applies the specified action to the schema of the specified object, creating a new schema of the specified type when required.
++    /// </summary>
++    /// <typeparam name="T">The schematized type to consider.</typeparam>
++    /// <typeparam name="TSchema">The schema type to create when required.</typeparam>
++    /// <param name="obj">The object to consider.</param>
++    /// <param name="action">The action to apply to the schema.</param>
++    /// <returns>Returns the object.</returns>
+     public static T WithSchema<T, TSchema>(
+     this T obj,
+     Action<IBdoSchema> action)
+@@ -50,12 +86,26 @@ where T : IBdoSchema
+         return obj;
+     }
+ 
++    /// <summary>
++    /// Applies the specified action to the schema of the specified object, creating a new schema when required.
++    /// </summary>
++    /// <typeparam name="T">The schematized type to consider.</typeparam>
++    /// <param name="obj">The object to consider.</param>
++    /// <param name="action">The action to apply to the schema.</param>
++    /// <returns>Returns the object.</returns>
+     public static T WithSchema<T>(
+         this T obj,
+         Action<IBdoSchema> action)
+         where T : IBdoSchematized
+         => obj.WithSchema<T, BdoSchema>(action);
+ 
++    /// <summary>
++    /// Replaces the rules of the schema of the specified object with the specified rules.
++    /// </summary>
++    /// <typeparam name="T">The schematized type to consider.</typeparam>
++    /// <param name="obj">The object to consider.</param>
++    /// <param name="rules">The rules to add.</param>
++    /// <returns>Returns the object.</returns>
+     public static T WithSchemaRules<T>(
+         this T obj,
+         params IBdoSchemaRule[] rules)
+@@ -72,7 +122,6 @@ where T : IBdoSchema
+     /// </summary>
+     /// <param name="obj">The obj parameter.</param>
+     /// <param name="rules">The rules parameter.</param>
+-    /// <param name="level"></param>
+     public static T WithSchemaRuleRequirements<T>(
+         this T obj,
+         params (string Reference, object Value, IBdoCondition Condition)[] rules)
+@@ -91,6 +140,13 @@ where T : IBdoSchema
+         return obj;
+     }
+ 
++    /// <summary>
++    /// Adds the specified rule to the schema rule set of the specified object.
++    /// </summary>
++    /// <typeparam name="T">The schematized type to consider.</typeparam>
++    /// <param name="obj">The object to consider.</param>
++    /// <param name="rule">The rule to add.</param>
++    /// <returns>Returns the object.</returns>
+     public static T AddSchemaRule<T>(
+         this T obj,
+         IBdoSchemaRule rule)
+@@ -121,7 +177,6 @@ where T : IBdoSchema
+     /// </summary>
+     /// <param name="pairs">The pairs parameter.</param>
+     /// <param name="set">The set parameter.</param>
+-    /// <param name="text">The text to consider.</param>
+     /// <returns>Returns the added data key value.</returns>
+     public static T With<T>(
+         this T set,
+@@ -145,7 +200,9 @@ where T : IBdoSchema
+     /// <param name="valueType">The valueType parameter.</param>
+     /// <param name="key">The key parameter.</param>
+     /// <param name="set">The set parameter.</param>
+-    /// <param name="items">The items of the item to add.</param>
++    /// <returns>Returns the new item that has been added.</returns>
++    /// <param name="key">The key parameter.</param>
++    /// <param name="set">The set parameter.</param>
+     /// <returns>Returns the new item that has been added.
+     /// Returns null if the new item is null or else its name is null.</returns>
+     /// <remarks>The new item must have a name.</remarks>
+diff --git a/src/Logging/Logs/IBdoCompleteLogExtensions_Has.cs b/src/Logging/Logs/IBdoCompleteLogExtensions_Has.cs
+index 19ee7303..a7671b67 100644
+--- a/src/Logging/Logs/IBdoCompleteLogExtensions_Has.cs
++++ b/src/Logging/Logs/IBdoCompleteLogExtensions_Has.cs
+@@ -68,6 +68,7 @@ public static partial class IBdoCompleteLogExtensions
+     /// <summary>
+     /// Checks this instance has any errors or exceptions.
+     /// </summary>
++    /// <param name="log">The log to check.</param>
+     /// <param name="isRecursive">Indicates whether the search must be recursive.</param>
+     /// <returns>True if this instance has the specified events. False otherwise.</returns>
+     public static bool HasErrorOrException(this IBdoLog log, bool isRecursive = true)
+@@ -78,6 +79,7 @@ public static partial class IBdoCompleteLogExtensions
+     /// <summary>
+     /// Checks this instance has any warnings, errors or exceptions.
+     /// </summary>
++    /// <param name="log">The log to check.</param>
+     /// <param name="isRecursive">Indicates whether the search must be recursive.</param>
+     /// <returns>True if this instance has the specified events. False otherwise.</returns>
+     public static bool HasErrorOrExceptionOrWarning(this IBdoLog log, bool isRecursive = true)
+diff --git a/src/Logging/Logs/ProcessExecution.cs b/src/Logging/Logs/ProcessExecution.cs
+index 62daba6d..c4639ad3 100644
+--- a/src/Logging/Logs/ProcessExecution.cs
++++ b/src/Logging/Logs/ProcessExecution.cs
+@@ -180,6 +180,10 @@ public class ProcessExecution : BdoObject, IBdoProcessExecution
+         base.Dispose(isDisposing);
+     }
+ 
++    /// <summary>
++    /// Gets the key identifying this instance.
++    /// </summary>
++    /// <returns>The key of this instance.</returns>
+     public string Key()
+     {
+         throw new NotImplementedException();
+diff --git a/src/Scoping.Script/BdoScript.cs b/src/Scoping.Script/BdoScript.cs
+index 0ce4465b..f30f0315 100644
+--- a/src/Scoping.Script/BdoScript.cs
++++ b/src/Scoping.Script/BdoScript.cs
+@@ -117,7 +117,7 @@ public static partial class BdoScript
+         => NewWord(ScriptTokenKinds.Variable, name);
+ 
+     /// <summary>
+-    /// Creates a new script variable word (alias for <see cref="Variable"/>).
++    /// Creates a new script variable word (alias for <see cref="Variable(string)"/>).
+     /// </summary>
+     /// <param name="name">The name of the variable.</param>
+     /// <returns>Returns a new script variable word.</returns>
+@@ -148,7 +148,7 @@ public static partial class BdoScript
+         => NewWord<T>(ScriptTokenKinds.Variable, name);
+ 
+     /// <summary>
+-    /// Creates a new strongly-typed script variable word (alias for <see cref="Variable{T}"/>).
++    /// Creates a new strongly-typed script variable word (alias for <see cref="Variable{T}(string)"/>).
+     /// </summary>
+     /// <typeparam name="T">The type of the item associated with the word.</typeparam>
+     /// <param name="name">The name of the variable.</param>
+@@ -216,7 +216,7 @@ public static partial class BdoScript
+     }
+ 
+     /// <summary>
+-    /// Creates a new script function with parameters (alias for <see cref="Function"/>).
++    /// Creates a new script function with parameters (alias for <see cref="Function(string, object[])"/>).
+     /// </summary>
+     /// <param name="name">The name of the function.</param>
+     /// <param name="parameters">The function parameters.</param>
+@@ -225,7 +225,7 @@ public static partial class BdoScript
+         => Function(name, parameters);
+ 
+     /// <summary>
+-    /// Creates a new strongly-typed script function with parameters (alias for <see cref="Function{T}"/>).
++    /// Creates a new strongly-typed script function with parameters (alias for <see cref="Function{T}(string, object[])"/>).
+     /// </summary>
+     /// <typeparam name="T">The type of the item associated with the word.</typeparam>
+     /// <param name="name">The name of the function.</param>
+diff --git a/src/Scoping.Script/BdoScriptInterpreterExtension.cs b/src/Scoping.Script/BdoScriptInterpreterExtension.cs
+index ae01222f..90cf63a1 100644
+--- a/src/Scoping.Script/BdoScriptInterpreterExtension.cs
++++ b/src/Scoping.Script/BdoScriptInterpreterExtension.cs
+@@ -12,13 +12,15 @@ namespace BindOpen.Scoping.Script;
+ public static partial class BdoScriptInterpreterExtension
+ {
+     /// <summary>
+-    /// Evaluates the specified script word using the defined script words of this instance
+-    /// of the specified libraries.
++    /// Evaluates the specified script statement using the defined script words of the
++    /// specified interpreter.
+     /// </summary>
+-    /// <param name="scriptword">The script word to consider.</param>
++    /// <typeparam name="T">The expected type of the returned value.</typeparam>
++    /// <param name="interpreter">The script interpreter used to perform the evaluation.</param>
++    /// <param name="st">The script statement to evaluate.</param>
+     /// <param name="varSet">The variable element set to use.</param>
+     /// <param name="log">The log to consider.</param>
+-    /// <returns>The log of the interpretation task.</returns>
++    /// <returns>The result of the interpretation task.</returns>
+     public static T Evaluate<T>(
+         this IBdoScriptInterpreter interpreter,
+         string st,
+diff --git a/src/Scoping.Script/Stores/FunctionStore.cs b/src/Scoping.Script/Stores/FunctionStore.cs
+index 4a075d51..483262f9 100644
+--- a/src/Scoping.Script/Stores/FunctionStore.cs
++++ b/src/Scoping.Script/Stores/FunctionStore.cs
+@@ -26,7 +26,7 @@ public static partial class FunctionStore
+     /// <summary>
+     /// Retrieves a specific descendant from a metadata set based on a path of tokens.
+     /// </summary>
+-    /// <param name="set">The metadata set to search.</param>
++    /// <param name="meta">The metadata element to search.</param>
+     /// <param name="tokens">The path tokens (names or indexes) identifying the descendant.</param>
+     /// <returns>Returns the found <see cref="IBdoMetaData"/>; otherwise, null.</returns>
+     [BdoFunction("descendant")]
+@@ -44,8 +44,8 @@ public static partial class FunctionStore
+     /// <summary>
+     /// Checks for the existence of a descendant within a metadata set.
+     /// </summary>
+-    /// <param name="set">The metadata set to check.</param>
+-    /// <param name="tokens">The path tokens identifying the potential descendant.</param>
++    /// <param name="meta">The metadata element to check.</param>
++    /// <param name="key">The key identifying the potential descendant.</param>
+     /// <returns>Returns <c>true</c> if the descendant exists; otherwise, <c>false</c>.</returns>
+     [BdoFunction("has")]
+     public static bool Has(

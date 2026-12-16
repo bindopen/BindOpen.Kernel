@@ -26,7 +26,7 @@ public static partial class FunctionStore
     /// <summary>
     /// Retrieves a specific descendant from a metadata set based on a path of tokens.
     /// </summary>
-    /// <param name="set">The metadata set to search.</param>
+    /// <param name="meta">The metadata element to search.</param>
     /// <param name="tokens">The path tokens (names or indexes) identifying the descendant.</param>
     /// <returns>Returns the found <see cref="IBdoMetaData"/>; otherwise, null.</returns>
     [BdoFunction("descendant")]
@@ -44,8 +44,8 @@ public static partial class FunctionStore
     /// <summary>
     /// Checks for the existence of a descendant within a metadata set.
     /// </summary>
-    /// <param name="set">The metadata set to check.</param>
-    /// <param name="tokens">The path tokens identifying the potential descendant.</param>
+    /// <param name="meta">The metadata element to check.</param>
+    /// <param name="key">The key identifying the potential descendant.</param>
     /// <returns>Returns <c>true</c> if the descendant exists; otherwise, <c>false</c>.</returns>
     [BdoFunction("has")]
     public static bool Has(

@@ -37,8 +37,18 @@ public partial class BdoSchema : BdoObject, IBdoSchema
 
     protected IBdoSet<IBdoSchema> _children = null;
 
+    /// <summary>
+    /// Gets or sets the child schema entries of this schema.
+    /// </summary>
+    /// <value>The child schema entries.</value>
     public IBdoSet<IBdoSchema> _Children { get => _children; set { _children = value; } }
 
+    /// <summary>
+    /// Inserts a new child schema of the specified type and applies the given updater.
+    /// </summary>
+    /// <typeparam name="Q">The type of the child schema.</typeparam>
+    /// <param name="updater">The action used to configure the new child.</param>
+    /// <returns>The newly created child schema.</returns>
     public Q InsertChild<Q>(Action<Q> updater) where Q : IBdoSchema, new()
     {
         var child = BdoData.NewSchema<Q>();
@@ -49,6 +59,11 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         return child;
     }
 
+    /// <summary>
+    /// Removes child schemas that match the given filter.
+    /// </summary>
+    /// <param name="filter">The predicate used to match children for removal.</param>
+    /// <param name="isRecursive">Whether to also remove children of removed children.</param>
     public void RemoveChildren(Predicate<IBdoSchema> filter = null, bool isRecursive = false)
     {
         _children?.Remove(filter);
@@ -87,6 +102,10 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     /// </summary>
     public AccessibilityLevels AccessibilityLevel { get; set; } = AccessibilityLevels.Public;
 
+    /// <summary>
+    /// Gets or sets the parent schema of this schema.
+    /// </summary>
+    /// <value>The parent schema.</value>
     public IBdoSchema Parent { get; set; }
 
     /// <summary>
@@ -124,6 +143,10 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     /// </summary>
     public IBdoMetaSet Detail { get; set; }
 
+    /// <summary>
+    /// Gets or sets the set of item schemas defined for this schema.
+    /// </summary>
+    /// <value>The item schema set.</value>
     public IBdoSchemaSet ItemSet { get; set; }
 
     /// <summary>
@@ -166,6 +189,15 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     /// </summary>
     public bool IsValueList => MaxDataItemNumber == null || MaxDataItemNumber > 1;
 
+    /// <summary>
+    /// Gets the first schema rule for the given group and kind whose condition is satisfied.
+    /// </summary>
+    /// <param name="groupId">The group identifier the rule belongs to.</param>
+    /// <param name="ruleKind">The kind of the rule to look for.</param>
+    /// <param name="scope">The scope used to evaluate rule conditions.</param>
+    /// <param name="varSet">The variable set used to evaluate rule conditions.</param>
+    /// <param name="log">The log to write events to.</param>
+    /// <returns>The matching rule, or <c>null</c> if none is found.</returns>
     public IBdoSchemaRule GetRule(string groupId, BdoSchemaRuleKinds ruleKind, IBdoScope scope = null, IBdoMetaSet varSet = null, IBdoLog log = null)
     {
         var rules = RuleSet?.Where(q => q.OfGroup(groupId) && (ruleKind == BdoSchemaRuleKinds.Any || q.Kind == ruleKind));
@@ -183,6 +215,15 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         return rules.FirstOrDefault(q => q.Condition == null);
     }
 
+    /// <summary>
+    /// Gets the value of the first schema rule for the given group and kind whose condition is satisfied.
+    /// </summary>
+    /// <param name="groupId">The group identifier the rule belongs to.</param>
+    /// <param name="ruleKind">The kind of the rule to look for.</param>
+    /// <param name="scope">The scope used to evaluate rule conditions.</param>
+    /// <param name="varSet">The variable set used to evaluate rule conditions.</param>
+    /// <param name="log">The log to write events to.</param>
+    /// <returns>The value of the matching rule, or <c>null</c> if none is found.</returns>
     public object GetRuleValue(string groupId, BdoSchemaRuleKinds ruleKind, IBdoScope scope = null, IBdoMetaSet varSet = null, IBdoLog log = null)
     {
         var rule = GetRule(groupId, ruleKind, scope, varSet, log);
@@ -257,6 +298,13 @@ public partial class BdoSchema : BdoObject, IBdoSchema
         base.Dispose(isDisposing);
     }
 
+    /// <summary>
+    /// Updates this schema with the values from the given source item.
+    /// </summary>
+    /// <param name="item">The source item to copy values from.</param>
+    /// <param name="areas">Optional list of areas to update.</param>
+    /// <param name="updateModes">Optional update modes to apply.</param>
+    /// <param name="log">The log to write events to.</param>
     public void Update(
         object item,
         string[] areas = null,

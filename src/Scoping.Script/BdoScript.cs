@@ -117,7 +117,7 @@ public static partial class BdoScript
         => NewWord(ScriptTokenKinds.Variable, name);
 
     /// <summary>
-    /// Creates a new script variable word (alias for <see cref="Variable"/>).
+    /// Creates a new script variable word (alias for <see cref="Variable(string)"/>).
     /// </summary>
     /// <param name="name">The name of the variable.</param>
     /// <returns>Returns a new script variable word.</returns>
@@ -148,7 +148,7 @@ public static partial class BdoScript
         => NewWord<T>(ScriptTokenKinds.Variable, name);
 
     /// <summary>
-    /// Creates a new strongly-typed script variable word (alias for <see cref="Variable{T}"/>).
+    /// Creates a new strongly-typed script variable word (alias for <see cref="Variable{T}(string)"/>).
     /// </summary>
     /// <typeparam name="T">The type of the item associated with the word.</typeparam>
     /// <param name="name">The name of the variable.</param>
@@ -216,7 +216,7 @@ public static partial class BdoScript
     }
 
     /// <summary>
-    /// Creates a new script function with parameters (alias for <see cref="Function"/>).
+    /// Creates a new script function with parameters (alias for <see cref="Function(string, object[])"/>).
     /// </summary>
     /// <param name="name">The name of the function.</param>
     /// <param name="parameters">The function parameters.</param>
@@ -225,7 +225,7 @@ public static partial class BdoScript
         => Function(name, parameters);
 
     /// <summary>
-    /// Creates a new strongly-typed script function with parameters (alias for <see cref="Function{T}"/>).
+    /// Creates a new strongly-typed script function with parameters (alias for <see cref="Function{T}(string, object[])"/>).
     /// </summary>
     /// <typeparam name="T">The type of the item associated with the word.</typeparam>
     /// <param name="name">The name of the function.</param>

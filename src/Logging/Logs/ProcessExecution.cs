@@ -180,6 +180,10 @@ public class ProcessExecution : BdoObject, IBdoProcessExecution
         base.Dispose(isDisposing);
     }
 
+    /// <summary>
+    /// Gets the key identifying this instance.
+    /// </summary>
+    /// <returns>The key of this instance.</returns>
     public string Key()
     {
         throw new NotImplementedException();

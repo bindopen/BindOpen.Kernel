@@ -68,6 +68,7 @@ public static partial class IBdoCompleteLogExtensions
     /// <summary>
     /// Checks this instance has any errors or exceptions.
     /// </summary>
+    /// <param name="log">The log to check.</param>
     /// <param name="isRecursive">Indicates whether the search must be recursive.</param>
     /// <returns>True if this instance has the specified events. False otherwise.</returns>
     public static bool HasErrorOrException(this IBdoLog log, bool isRecursive = true)
@@ -78,6 +79,7 @@ public static partial class IBdoCompleteLogExtensions
     /// <summary>
     /// Checks this instance has any warnings, errors or exceptions.
     /// </summary>
+    /// <param name="log">The log to check.</param>
     /// <param name="isRecursive">Indicates whether the search must be recursive.</param>
     /// <returns>True if this instance has the specified events. False otherwise.</returns>
     public static bool HasErrorOrExceptionOrWarning(this IBdoLog log, bool isRecursive = true)

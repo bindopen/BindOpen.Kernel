@@ -24,7 +24,7 @@ public static partial class ObjectHelper
     /// Values already assignable to the target type are returned unchanged.
     /// String values are converted through the target's <see cref="System.IParsable{T}"/>
     /// implementation when one is available; all other cases fall back to
-    /// <see cref="Convert.ChangeType"/>.
+    /// <see cref="System.Convert.ChangeType(System.Object, System.Type, System.IFormatProvider)"/>.
     /// </remarks>
     public static object ConvertValue(
         object value,

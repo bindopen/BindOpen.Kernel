@@ -81,9 +81,9 @@
             Initializes test parameters before any tests in this fixture are executed.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Loggers.ExternalLoggerTests.Test(BindOpen.Logging.IBdoCompleteLog)">
+        <member name="M:BindOpen.Logging.Loggers.ExternalLoggerTests.Test(BindOpen.Logging.Logs.IBdoCompleteLog)">
             <summary>
-            Validates that the specified <see cref="T:BindOpen.Logging.IBdoCompleteLog"/> contains the expected number
+            Validates that the specified <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/> contains the expected number
             of errors, exceptions, messages, warnings, and child log entries.
             </summary>
             <param name="log">The complete log instance to validate.</param>
@@ -100,20 +100,20 @@
             such as <see cref="T:BindOpen.Logging.Loggers.BdoSnapLoggerFormater"/>.
             </summary>
             <remarks>
-            These tests verify that hierarchical <see cref="T:BindOpen.Logging.BdoLog"/> structures and individual log events
+            These tests verify that hierarchical <see cref="T:BindOpen.Logging.Logs.BdoLog"/> structures and individual log events
             render their textual representations accurately according to the configured formatter.
             </remarks>
         </member>
         <member name="M:BindOpen.Logging.LogFormatTests.OneTimeSetUp">
             <summary>
-            Initializes a structured <see cref="T:BindOpen.Logging.BdoLog"/> containing errors, exceptions, messages,
+            Initializes a structured <see cref="T:BindOpen.Logging.Logs.BdoLog"/> containing errors, exceptions, messages,
             warnings, and nested sub-logs before any tests in this fixture are executed.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.LogFormatTests.LogToStringTest">
             <summary>
             Verifies that <c>ToString&lt;BdoSnapLoggerFormater&gt;()</c> formats a complete multi-item
-            <see cref="T:BindOpen.Logging.BdoLog"/> hierarchy into the expected indented string output.
+            <see cref="T:BindOpen.Logging.Logs.BdoLog"/> hierarchy into the expected indented string output.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.LogFormatTests.LogEventToStringTest">

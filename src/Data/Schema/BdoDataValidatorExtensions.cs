@@ -5,22 +5,22 @@ using BindOpen.Scoping;
 namespace BindOpen.Data.Schema;
 
 /// <summary>
-/// 
+/// Provides extension methods for validating BDO data against schemas.
 /// </summary>
 public static partial class BdoDataValidatorExtensions
 {
     /// <summary>
-    /// Checks this instance.
+    /// Checks a schemaified object against the given schema using the specified validator.
     /// </summary>
-    /// <param name="schemaified">The schemaified parameter.</param>
+    /// <typeparam name="TValidator">The validator type.</typeparam>
+    /// <typeparam name="TSchemaified">The schemaified type.</typeparam>
+    /// <typeparam name="TSchema">The schema type.</typeparam>
     /// <param name="scope">The scope of this instance.</param>
+    /// <param name="schemaified">The object to validate.</param>
+    /// <param name="defaultSchema">The schema to validate against.</param>
     /// <param name="varSet">The variable set used for rule evaluation.</param>
-    /// <param name="defaultSchema">The schema to consider.</param>
-    /// <param name="paramSet">The set of options to consider.</param>
-    /// <param name="optionSet">The set of option schemas to consider.</param>
-    /// <param name="allowMissingItems">Indicates whether the items can be missing.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <returns>Returns the log of check.</returns>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>True if the data is valid; otherwise, false.</returns>
     public static bool Check<TValidator, TSchemaified, TSchema>(
         this IBdoScope scope,
         TSchemaified schemaified,
@@ -38,6 +38,17 @@ public static partial class BdoDataValidatorExtensions
         return valid;
     }
 
+    /// <summary>
+    /// Checks a schemaified object using the default schema.
+    /// </summary>
+    /// <typeparam name="TValidator">The validator type.</typeparam>
+    /// <typeparam name="TSchemaified">The schemaified type.</typeparam>
+    /// <typeparam name="TSchema">The schema type.</typeparam>
+    /// <param name="scope">The scope of this instance.</param>
+    /// <param name="schemaified">The object to validate.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>True if the data is valid; otherwise, false.</returns>
     public static bool Check<TValidator, TSchemaified, TSchema>(
         this IBdoScope scope,
         TSchemaified schemaified,
@@ -52,6 +63,15 @@ public static partial class BdoDataValidatorExtensions
         return valid;
     }
 
+    /// <summary>
+    /// Checks BDO meta data against the given schema.
+    /// </summary>
+    /// <param name="scope">The scope of this instance.</param>
+    /// <param name="meta">The meta data to validate.</param>
+    /// <param name="defaultSchema">The schema to validate against.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>True if the data is valid; otherwise, false.</returns>
     public static bool Check(
         this IBdoScope scope, 
         IBdoMetaData meta,
@@ -62,6 +82,14 @@ public static partial class BdoDataValidatorExtensions
         return scope.Check<BdoDataValidator, IBdoMetaData, IBdoSchema>(meta, defaultSchema, varSet, log);
     }
 
+    /// <summary>
+    /// Checks BDO meta data using the default schema.
+    /// </summary>
+    /// <param name="scope">The scope of this instance.</param>
+    /// <param name="meta">The meta data to validate.</param>
+    /// <param name="varSet">The variable set used for rule evaluation.</param>
+    /// <param name="log">The log to populate.</param>
+    /// <returns>True if the data is valid; otherwise, false.</returns>
     public static bool Check(
         this IBdoScope scope, 
         IBdoMetaData meta,        

@@ -39,21 +39,6 @@
             Instantiates a new instance of the AssemblyReferenceDto class.
             </summary>
         </member>
-        <member name="T:BindOpen.Data.Assemblies.ClassReferenceDto">
-            <summary>
-            This class represents a class reference DTO.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDto.ClassName">
-            <summary>
-            The class name of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDto.#ctor">
-            <summary>
-            Instantiates a new instance of the ClassReferenceDto class.
-            </summary>
-        </member>
         <member name="T:BindOpen.Data.Assemblies.AssemblyReferenceIOConverter">
             <summary>
             This class represents a IO converter of assembly references.
@@ -88,6 +73,21 @@
             <param name="poco">The poco to update.</param>
             <param name="dto">The DTO to consider.</param>
             <returns>Returns the specified poco.</returns>
+        </member>
+        <member name="T:BindOpen.Data.Assemblies.ClassReferenceDto">
+            <summary>
+            This class represents a class reference DTO.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDto.ClassName">
+            <summary>
+            The class name of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDto.#ctor">
+            <summary>
+            Instantiates a new instance of the ClassReferenceDto class.
+            </summary>
         </member>
         <member name="T:BindOpen.Data.Assemblies.ClassReferenceIOConverter">
             <summary>
@@ -127,7 +127,7 @@
         <member name="T:BindOpen.Data.Conditions.BasicConditionDto">
             <summary>
             This class represents a basic condition DTO.
-            A basic condition compares two metadata arguments with a <see cref="T:BindOpen.Data.DataOperators"/> operator.
+            A basic condition compares two metadata arguments with a <see cref="T:BindOpen.Data.Conditions.DataOperators"/> operator.
             </summary>
         </member>
         <member name="P:BindOpen.Data.Conditions.BasicConditionDto.ArgumentMetaData1">
@@ -148,71 +148,6 @@
         <member name="M:BindOpen.Data.Conditions.BasicConditionDto.#ctor">
             <summary>
             Instantiates a new instance of the <see cref="T:BindOpen.Data.Conditions.BasicConditionDto"/> class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Conditions.CompositeConditionDto">
-            <summary>
-            This class represents a composite condition DTO.
-            A composite condition combines several nested <see cref="T:BindOpen.Data.Conditions.ConditionDto"/> instances.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.CompositeConditionDto.CompositionKind">
-            <summary>
-            The composition kind of this instance, defining how the child conditions are combined:
-            all (<see cref="F:BindOpen.Data.BdoCompositeConditionKind.And"/>) or at least one (<see cref="F:BindOpen.Data.BdoCompositeConditionKind.Or"/>).
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.CompositeConditionDto.Children">
-            <summary>
-            The child conditions of this instance, combined according to <see cref="P:BindOpen.Data.Conditions.CompositeConditionDto.CompositionKind"/>.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Conditions.CompositeConditionDto.#ctor">
-            <summary>
-            Instantiates a new instance of the <see cref="T:BindOpen.Data.Conditions.CompositeConditionDto"/> class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Conditions.ConditionDto">
-            <summary>
-            This class represents a condition DTO.
-            This is the base class of the condition hierarchy:
-            <see cref="T:BindOpen.Data.Conditions.BasicConditionDto"/>, <see cref="T:BindOpen.Data.Conditions.CompositeConditionDto"/> and <see cref="T:BindOpen.Data.Conditions.ExpressionConditionDto"/>.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDto.Identifier">
-            <summary>
-            The identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDto.Name">
-            <summary>
-            The name of this instance, unique within the scope of its parent.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDto.ParentId">
-            <summary>
-            The identifier of the parent condition, if this condition is nested, otherwise null.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Conditions.ConditionDto.#ctor">
-            <summary>
-            Instantiates a new instance of the <see cref="T:BindOpen.Data.Conditions.ConditionDto"/> class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Conditions.ExpressionConditionDto">
-            <summary>
-            This class represents an expression condition DTO.
-            An expression condition is evaluated from a single <see cref="T:BindOpen.Data.ExpressionDto"/>.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ExpressionConditionDto.ExpressionItem">
-            <summary>
-            The expression to evaluate for this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Conditions.ExpressionConditionDto.#ctor">
-            <summary>
-            Instantiates a new instance of the <see cref="T:BindOpen.Data.Conditions.ExpressionConditionDto"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Conditions.BasicConditionIOConverter">
@@ -250,6 +185,28 @@
             <param name="dto"></param>
             <returns></returns>
         </member>
+        <member name="T:BindOpen.Data.Conditions.CompositeConditionDto">
+            <summary>
+            This class represents a composite condition DTO.
+            A composite condition combines several nested <see cref="T:BindOpen.Data.Conditions.ConditionDto"/> instances.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.CompositeConditionDto.CompositionKind">
+            <summary>
+            The composition kind of this instance, defining how the child conditions are combined:
+            all (<see cref="F:BindOpen.Data.Conditions.BdoCompositeConditionKind.And"/>) or at least one (<see cref="F:BindOpen.Data.Conditions.BdoCompositeConditionKind.Or"/>).
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.CompositeConditionDto.Children">
+            <summary>
+            The child conditions of this instance, combined according to <see cref="P:BindOpen.Data.Conditions.CompositeConditionDto.CompositionKind"/>.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.CompositeConditionDto.#ctor">
+            <summary>
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Conditions.CompositeConditionDto"/> class.
+            </summary>
+        </member>
         <member name="T:BindOpen.Data.Conditions.CompositeConditionIOConverter">
             <summary>
             This class represents a IO converter of assembly references.
@@ -285,6 +242,33 @@
             <param name="dto"></param>
             <returns></returns>
         </member>
+        <member name="T:BindOpen.Data.Conditions.ConditionDto">
+            <summary>
+            This class represents a condition DTO.
+            This is the base class of the condition hierarchy:
+            <see cref="T:BindOpen.Data.Conditions.BasicConditionDto"/>, <see cref="T:BindOpen.Data.Conditions.CompositeConditionDto"/> and <see cref="T:BindOpen.Data.Conditions.ExpressionConditionDto"/>.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDto.Identifier">
+            <summary>
+            The identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDto.Name">
+            <summary>
+            The name of this instance, unique within the scope of its parent.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDto.ParentId">
+            <summary>
+            The identifier of the parent condition, if this condition is nested, otherwise null.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.ConditionDto.#ctor">
+            <summary>
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Conditions.ConditionDto"/> class.
+            </summary>
+        </member>
         <member name="T:BindOpen.Data.Conditions.ConditionIOConverter">
             <summary>
             This abstract class represents a IO converter of conditions.
@@ -311,6 +295,22 @@
             <param name="poco"></param>
             <param name="dto"></param>
             <returns></returns>
+        </member>
+        <member name="T:BindOpen.Data.Conditions.ExpressionConditionDto">
+            <summary>
+            This class represents an expression condition DTO.
+            An expression condition is evaluated from a single <see cref="T:BindOpen.Data.Objects.ExpressionDto"/>.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ExpressionConditionDto.ExpressionItem">
+            <summary>
+            The expression to evaluate for this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.ExpressionConditionDto.#ctor">
+            <summary>
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Conditions.ExpressionConditionDto"/> class.
+            </summary>
         </member>
         <member name="T:BindOpen.Data.Conditions.ExpressionConditionIOConverter">
             <summary>
@@ -402,117 +402,6 @@
             Instantiates a new instance of the BdoBaseConfigurationDto class.
             </summary>
         </member>
-        <member name="T:BindOpen.Data.Meta.MetaDataDto">
-            <summary>
-            This abstract class represents a metadata item.
-            Derived types include <see cref="T:BindOpen.Data.Meta.MetaSetDto"/>, <see cref="T:BindOpen.Data.Meta.MetaObjectDto"/>, <see cref="T:BindOpen.Data.Meta.MetaScalarDto"/> and <see cref="T:BindOpen.Scoping.Script.ScriptwordDto"/>.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaDataDto.Identifier">
-            <summary>
-            The unique identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaDataDto.Name">
-            <summary>
-            The name of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaDataDto.Index">
-            <summary>
-            The index of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaDataDto.IndexSpecified">
-            <summary>
-            Indicates whether the <see cref="P:BindOpen.Data.Meta.MetaDataDto.Index"/> property is set.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaDataDto.Reference">
-            <summary>
-            The reference to the data item this instance points to.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaDataDto.Schema">
-            <summary>
-            The schema applied to this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaDataDto.ValueType">
-            <summary>
-            The value type of this instance, as defined by <see cref="T:BindOpen.Data.DataValueTypes"/>.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaDataDto.DefinitionUniqueName">
-            <summary>
-            The unique name of the definition this instance belongs to.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaDataDto.ClassReference">
-            <summary>
-            The class reference of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaDataDto.#ctor">
-            <summary>
-            Initializes a new instance of the <see cref="T:BindOpen.Data.Meta.MetaDataDto"/> class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Meta.MetaObjectDto">
-            <summary>
-            This class represents a metadata object, whose items are nested metadata sets and objects.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaObjectDto.#ctor">
-            <summary>
-            Initializes a new instance of the <see cref="T:BindOpen.Data.Meta.MetaObjectDto"/> class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Meta.MetaScalarDto">
-            <summary>
-            This class represents a scalar metadata item, holding a single value or a collection of values.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaScalarDto.Item">
-            <summary>
-            The single value of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaScalarDto.Items">
-            <summary>
-            The collection of values of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaScalarDto.ItemsSpecified">
-            <summary>
-            Indicates whether the <see cref="P:BindOpen.Data.Meta.MetaScalarDto.Items"/> property is set.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaScalarDto.#ctor">
-            <summary>
-            Initializes a new instance of the <see cref="T:BindOpen.Data.Meta.MetaScalarDto"/> class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Meta.MetaSetDto">
-            <summary>
-            This class represents a meta set DTO.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaSetDto.MetaItems">
-            <summary>
-            The meta items contained in this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaSetDto.MetaItemsSpecified">
-            <summary>
-            Indicates whether the <see cref="P:BindOpen.Data.Meta.MetaSetDto.MetaItems"/> property is set.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaSetDto.#ctor">
-            <summary>
-            Instantiates a new instance of the <see cref="T:BindOpen.Data.Meta.MetaSetDto"/> class.
-            </summary>
-        </member>
         <member name="T:BindOpen.Data.Meta.ConfigurationIOConverter">
             <summary>
             This class represents a IO converter of configurations.
@@ -583,6 +472,62 @@
             <param name="dto"></param>
             <returns></returns>
         </member>
+        <member name="T:BindOpen.Data.Meta.MetaDataDto">
+            <summary>
+            This abstract class represents a metadata item.
+            Derived types include <see cref="T:BindOpen.Data.Meta.MetaSetDto"/>, <see cref="T:BindOpen.Data.Meta.MetaObjectDto"/>, <see cref="T:BindOpen.Data.Meta.MetaScalarDto"/> and <see cref="T:BindOpen.Scoping.Script.ScriptwordDto"/>.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaDataDto.Identifier">
+            <summary>
+            The unique identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaDataDto.Name">
+            <summary>
+            The name of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaDataDto.Index">
+            <summary>
+            The index of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaDataDto.IndexSpecified">
+            <summary>
+            Indicates whether the <see cref="P:BindOpen.Data.Meta.MetaDataDto.Index"/> property is set.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaDataDto.Reference">
+            <summary>
+            The reference to the data item this instance points to.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaDataDto.Schema">
+            <summary>
+            The schema applied to this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaDataDto.ValueType">
+            <summary>
+            The value type of this instance, as defined by <see cref="T:BindOpen.Data.DataValueTypes"/>.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaDataDto.DefinitionUniqueName">
+            <summary>
+            The unique name of the definition this instance belongs to.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaDataDto.ClassReference">
+            <summary>
+            The class reference of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaDataDto.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:BindOpen.Data.Meta.MetaDataDto"/> class.
+            </summary>
+        </member>
         <member name="T:BindOpen.Data.Meta.MetaObjectConverter">
             <summary>
             Provides extension methods for converting between <see cref="T:BindOpen.Data.Meta.IBdoMetaObject"/> domain instances
@@ -621,6 +566,16 @@
             <param name="dto">The source <see cref="T:BindOpen.Data.Meta.MetaObjectDto"/> instance.</param>
             <returns>The updated <see cref="T:BindOpen.Data.Meta.IBdoMetaObject"/>, or <c>null</c> if <paramref name="poco"/> is <c>null</c>.</returns>
         </member>
+        <member name="T:BindOpen.Data.Meta.MetaObjectDto">
+            <summary>
+            This class represents a metadata object, whose items are nested metadata sets and objects.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaObjectDto.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:BindOpen.Data.Meta.MetaObjectDto"/> class.
+            </summary>
+        </member>
         <member name="T:BindOpen.Data.Meta.MetaScalarConverter">
             <summary>
             This class represents a IO converter of meta scalars.
@@ -655,6 +610,31 @@
             <param name="poco"></param>
             <param name="dto"></param>
             <returns></returns>
+        </member>
+        <member name="T:BindOpen.Data.Meta.MetaScalarDto">
+            <summary>
+            This class represents a scalar metadata item, holding a single value or a collection of values.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaScalarDto.Item">
+            <summary>
+            The single value of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaScalarDto.Items">
+            <summary>
+            The collection of values of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaScalarDto.ItemsSpecified">
+            <summary>
+            Indicates whether the <see cref="P:BindOpen.Data.Meta.MetaScalarDto.Items"/> property is set.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaScalarDto.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:BindOpen.Data.Meta.MetaScalarDto"/> class.
+            </summary>
         </member>
         <member name="T:BindOpen.Data.Meta.MetaSetConverter">
             <summary>
@@ -691,6 +671,26 @@
             <param name="dto"></param>
             <returns></returns>
         </member>
+        <member name="T:BindOpen.Data.Meta.MetaSetDto">
+            <summary>
+            This class represents a meta set DTO.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaSetDto.MetaItems">
+            <summary>
+            The meta items contained in this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.MetaSetDto.MetaItemsSpecified">
+            <summary>
+            Indicates whether the <see cref="P:BindOpen.Data.Meta.MetaSetDto.MetaItems"/> property is set.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaSetDto.#ctor">
+            <summary>
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Meta.MetaSetDto"/> class.
+            </summary>
+        </member>
         <member name="T:BindOpen.Data.ConfigurationXmlExtensions">
             <summary>
             This static class provides extension of.
@@ -707,145 +707,49 @@
             <param name="mustFileExist">Indicates whether the file must exist.</param>
             <returns>The Xml operation project defined in the Xml file.</returns>
         </member>
-        <member name="T:BindOpen.Data.KeyValuePairDto">
-            <summary>
-            This class represents a key value pair DTO.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.KeyValuePairDto.Key">
-            <summary>
-            The key of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.KeyValuePairDto.Value">
-            <summary>
-            The value of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.KeyValuePairDto.#ctor">
-            <summary>
-            Instantiates a new instance of KeyValuePairDto class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.StringDictionaryDto">
-            <summary>
-            This class represents a string dictionary item.
-            </summary>
-            <example>Titles, Descriptions.</example>
-            <seealso cref="T:BindOpen.Data.KeyValuePairDto"/>
-        </member>
-        <member name="P:BindOpen.Data.StringDictionaryDto.Identifier">
-            <summary>
-            The expression of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.StringDictionaryDto.Values">
-            <summary>
-            The values of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.StringDictionaryDto.#ctor">
-            <summary>
-            Instantiates a new instance of the StringDictionaryDto class. 
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.KeyValuePairIOConverter">
-            <summary>
-            This class represents a IO converter of key value pairs.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.KeyValuePairIOConverter.ToDto``1(System.Collections.Generic.KeyValuePair{System.String,``0})">
-            <summary>
-            Converts an assembly reference poco into a DTO one.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The DTO object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.KeyValuePairIOConverter.ToPoco``1(BindOpen.Data.KeyValuePairDto)">
-            <summary>
-            Converts an assembly reference DTO into a poco one.
-            </summary>
-            <param name="dto">The DTO to consider.</param>
-            <returns>The poco object.</returns>
-        </member>
-        <member name="T:BindOpen.Data.StringDictionaryIOConverter">
-            <summary>
-            This class represents a IO converter of dictionaries.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.StringDictionaryIOConverter.ToDto``1(BindOpen.Data.Objects.IBdoDictionary{``0})">
-            <summary>
-            Converts an assembly reference poco into a DTO one.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The DTO object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.StringDictionaryIOConverter.UpdateFromPoco``1(BindOpen.Data.StringDictionaryDto,BindOpen.Data.Objects.IBdoDictionary{``0})">
-            <summary>
-            
-            </summary>
-            <param name="dto"></param>
-            <param name="poco"></param>
-            <returns></returns>
-        </member>
-        <member name="M:BindOpen.Data.StringDictionaryIOConverter.ToPoco``1(BindOpen.Data.StringDictionaryDto)">
-            <summary>
-            Converts an assembly reference DTO into a poco one.
-            </summary>
-            <param name="dto">The DTO to consider.</param>
-            <returns>The poco object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.StringDictionaryIOConverter.UpdateFromDto``1(BindOpen.Data.Objects.IBdoDictionary{``0},BindOpen.Data.StringDictionaryDto)">
-            <summary>
-            
-            </summary>
-            <param name="poco"></param>
-            <param name="dto"></param>
-            <returns></returns>
-        </member>
-        <member name="T:BindOpen.Data.ExpressionDto">
+        <member name="T:BindOpen.Data.Objects.ExpressionDto">
             <summary>
             This class represents an expression DTO.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.ExpressionDto.Identifier">
+        <member name="P:BindOpen.Data.Objects.ExpressionDto.Identifier">
             <summary>
             The expression of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.ExpressionDto.Text">
+        <member name="P:BindOpen.Data.Objects.ExpressionDto.Text">
             <summary>
             The text of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.ExpressionDto.ExpressionKind">
+        <member name="P:BindOpen.Data.Objects.ExpressionDto.ExpressionKind">
             <summary>
             The kind of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.ExpressionDto.Scriptword">
+        <member name="P:BindOpen.Data.Objects.ExpressionDto.Scriptword">
             <summary>
             The script word of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.ExpressionDto.#ctor">
+        <member name="M:BindOpen.Data.Objects.ExpressionDto.#ctor">
             <summary>
             Instantiates a new instance of ExpressionDto class.
             </summary>
         </member>
-        <member name="T:BindOpen.Data.ExpressionIOConverter">
+        <member name="T:BindOpen.Data.Objects.ExpressionIOConverter">
             <summary>
             This class represents a IO converter of expressions.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.ExpressionIOConverter.ToDto(BindOpen.Data.Objects.IBdoExpression)">
+        <member name="M:BindOpen.Data.Objects.ExpressionIOConverter.ToDto(BindOpen.Data.Objects.IBdoExpression)">
             <summary>
             Converts an assembly reference poco into a DTO one.
             </summary>
             <param name="poco">The poco to consider.</param>
             <returns>The DTO object.</returns>
         </member>
-        <member name="M:BindOpen.Data.ExpressionIOConverter.UpdateFromPoco(BindOpen.Data.ExpressionDto,BindOpen.Data.Objects.IBdoExpression)">
+        <member name="M:BindOpen.Data.Objects.ExpressionIOConverter.UpdateFromPoco(BindOpen.Data.Objects.ExpressionDto,BindOpen.Data.Objects.IBdoExpression)">
             <summary>
             
             </summary>
@@ -853,14 +757,14 @@
             <param name="poco"></param>
             <returns></returns>
         </member>
-        <member name="M:BindOpen.Data.ExpressionIOConverter.ToPoco(BindOpen.Data.ExpressionDto)">
+        <member name="M:BindOpen.Data.Objects.ExpressionIOConverter.ToPoco(BindOpen.Data.Objects.ExpressionDto)">
             <summary>
             Converts an assembly reference DTO into a poco one.
             </summary>
             <param name="dto">The DTO to consider.</param>
             <returns>The poco object.</returns>
         </member>
-        <member name="M:BindOpen.Data.ExpressionIOConverter.UpdateFromDto(BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.ExpressionDto)">
+        <member name="M:BindOpen.Data.Objects.ExpressionIOConverter.UpdateFromDto(BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.Objects.ExpressionDto)">
             <summary>
             
             </summary>
@@ -868,46 +772,85 @@
             <param name="dto"></param>
             <returns></returns>
         </member>
-        <member name="T:BindOpen.Data.MergerDto">
+        <member name="T:BindOpen.Data.Objects.KeyValuePairDto">
+            <summary>
+            This class represents a key value pair DTO.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.KeyValuePairDto.Key">
+            <summary>
+            The key of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.KeyValuePairDto.Value">
+            <summary>
+            The value of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Objects.KeyValuePairDto.#ctor">
+            <summary>
+            Instantiates a new instance of KeyValuePairDto class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Objects.KeyValuePairIOConverter">
+            <summary>
+            This class represents a IO converter of key value pairs.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Objects.KeyValuePairIOConverter.ToDto``1(System.Collections.Generic.KeyValuePair{System.String,``0})">
+            <summary>
+            Converts an assembly reference poco into a DTO one.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The DTO object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Objects.KeyValuePairIOConverter.ToPoco``1(BindOpen.Data.Objects.KeyValuePairDto)">
+            <summary>
+            Converts an assembly reference DTO into a poco one.
+            </summary>
+            <param name="dto">The DTO to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
+        <member name="T:BindOpen.Data.Objects.MergerDto">
             <summary>
             This class specifies a merger DTO.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.MergerDto.Identifier">
+        <member name="P:BindOpen.Data.Objects.MergerDto.Identifier">
             <summary>
             The expression of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.MergerDto.AddedValues">
+        <member name="P:BindOpen.Data.Objects.MergerDto.AddedValues">
             <summary>
             The added values of this instance.
             </summary>
             <remarks>If empty then all the values are added.</remarks>
         </member>
-        <member name="P:BindOpen.Data.MergerDto.RemovedValues">
+        <member name="P:BindOpen.Data.Objects.MergerDto.RemovedValues">
             <summary>
             The removed values of this instance.
             </summary>
             <remarks>If empty then no value is removed.</remarks>
         </member>
-        <member name="M:BindOpen.Data.MergerDto.#ctor">
+        <member name="M:BindOpen.Data.Objects.MergerDto.#ctor">
             <summary>
             Instantiates a new instance of the MergerDto class.
             </summary>
         </member>
-        <member name="T:BindOpen.Data.MergerIOConverter">
+        <member name="T:BindOpen.Data.Objects.MergerIOConverter">
             <summary>
             This class represents a IO converter of mergers.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.MergerIOConverter.ToDto(BindOpen.Data.Objects.IBdoMerger)">
+        <member name="M:BindOpen.Data.Objects.MergerIOConverter.ToDto(BindOpen.Data.Objects.IBdoMerger)">
             <summary>
             Converts an assembly reference poco into a DTO one.
             </summary>
             <param name="poco">The poco to consider.</param>
             <returns>The DTO object.</returns>
         </member>
-        <member name="M:BindOpen.Data.MergerIOConverter.UpdateFromPoco(BindOpen.Data.MergerDto,BindOpen.Data.Objects.IBdoMerger)">
+        <member name="M:BindOpen.Data.Objects.MergerIOConverter.UpdateFromPoco(BindOpen.Data.Objects.MergerDto,BindOpen.Data.Objects.IBdoMerger)">
             <summary>
             
             </summary>
@@ -915,14 +858,14 @@
             <param name="poco"></param>
             <returns></returns>
         </member>
-        <member name="M:BindOpen.Data.MergerIOConverter.ToPoco(BindOpen.Data.MergerDto)">
+        <member name="M:BindOpen.Data.Objects.MergerIOConverter.ToPoco(BindOpen.Data.Objects.MergerDto)">
             <summary>
             Converts an assembly reference DTO into a poco one.
             </summary>
             <param name="dto">The DTO to consider.</param>
             <returns>The poco object.</returns>
         </member>
-        <member name="M:BindOpen.Data.MergerIOConverter.UpdateFromDto(BindOpen.Data.Objects.IBdoMerger,BindOpen.Data.MergerDto)">
+        <member name="M:BindOpen.Data.Objects.MergerIOConverter.UpdateFromDto(BindOpen.Data.Objects.IBdoMerger,BindOpen.Data.Objects.MergerDto)">
             <summary>
             
             </summary>
@@ -930,49 +873,49 @@
             <param name="dto"></param>
             <returns></returns>
         </member>
-        <member name="T:BindOpen.Data.ReferenceDto">
+        <member name="T:BindOpen.Data.Objects.ReferenceDto">
             <summary>
             This class represents a reference DTO.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.ReferenceDto.Identifier">
+        <member name="P:BindOpen.Data.Objects.ReferenceDto.Identifier">
             <summary>
             The expression of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.ReferenceDto.Kind">
+        <member name="P:BindOpen.Data.Objects.ReferenceDto.Kind">
             <summary>
             The kind of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.ReferenceDto.Expression">
+        <member name="P:BindOpen.Data.Objects.ReferenceDto.Expression">
             <summary>
             The expression of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.ReferenceDto.MetaData">
+        <member name="P:BindOpen.Data.Objects.ReferenceDto.MetaData">
             <summary>
             The meta data  of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.ReferenceDto.#ctor">
+        <member name="M:BindOpen.Data.Objects.ReferenceDto.#ctor">
             <summary>
             Instantiates a new instance of ReferenceDto class.
             </summary>
         </member>
-        <member name="T:BindOpen.Data.ReferenceIOConverter">
+        <member name="T:BindOpen.Data.Objects.ReferenceIOConverter">
             <summary>
             This class represents a IO converter of references.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.ReferenceIOConverter.ToDto(BindOpen.Data.IBdoReference)">
+        <member name="M:BindOpen.Data.Objects.ReferenceIOConverter.ToDto(BindOpen.Data.Objects.IBdoReference)">
             <summary>
             Converts an assembly reference poco into a DTO one.
             </summary>
             <param name="poco">The poco to consider.</param>
             <returns>The DTO object.</returns>
         </member>
-        <member name="M:BindOpen.Data.ReferenceIOConverter.UpdateFromPoco(BindOpen.Data.ReferenceDto,BindOpen.Data.IBdoReference)">
+        <member name="M:BindOpen.Data.Objects.ReferenceIOConverter.UpdateFromPoco(BindOpen.Data.Objects.ReferenceDto,BindOpen.Data.Objects.IBdoReference)">
             <summary>
             
             </summary>
@@ -980,14 +923,71 @@
             <param name="poco"></param>
             <returns></returns>
         </member>
-        <member name="M:BindOpen.Data.ReferenceIOConverter.ToPoco(BindOpen.Data.ReferenceDto)">
+        <member name="M:BindOpen.Data.Objects.ReferenceIOConverter.ToPoco(BindOpen.Data.Objects.ReferenceDto)">
             <summary>
             Converts an assembly reference DTO into a poco one.
             </summary>
             <param name="dto">The DTO to consider.</param>
             <returns>The poco object.</returns>
         </member>
-        <member name="M:BindOpen.Data.ReferenceIOConverter.UpdateFromDto(BindOpen.Data.IBdoReference,BindOpen.Data.ReferenceDto)">
+        <member name="M:BindOpen.Data.Objects.ReferenceIOConverter.UpdateFromDto(BindOpen.Data.Objects.IBdoReference,BindOpen.Data.Objects.ReferenceDto)">
+            <summary>
+            
+            </summary>
+            <param name="poco"></param>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="T:BindOpen.Data.Objects.StringDictionaryDto">
+            <summary>
+            This class represents a string dictionary item.
+            </summary>
+            <example>Titles, Descriptions.</example>
+            <seealso cref="T:BindOpen.Data.Objects.KeyValuePairDto"/>
+        </member>
+        <member name="P:BindOpen.Data.Objects.StringDictionaryDto.Identifier">
+            <summary>
+            The expression of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.StringDictionaryDto.Values">
+            <summary>
+            The values of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Objects.StringDictionaryDto.#ctor">
+            <summary>
+            Instantiates a new instance of the StringDictionaryDto class. 
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Objects.StringDictionaryIOConverter">
+            <summary>
+            This class represents a IO converter of dictionaries.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Objects.StringDictionaryIOConverter.ToDto``1(BindOpen.Data.Objects.IBdoDictionary{``0})">
+            <summary>
+            Converts an assembly reference poco into a DTO one.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The DTO object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Objects.StringDictionaryIOConverter.UpdateFromPoco``1(BindOpen.Data.Objects.StringDictionaryDto,BindOpen.Data.Objects.IBdoDictionary{``0})">
+            <summary>
+            
+            </summary>
+            <param name="dto"></param>
+            <param name="poco"></param>
+            <returns></returns>
+        </member>
+        <member name="M:BindOpen.Data.Objects.StringDictionaryIOConverter.ToPoco``1(BindOpen.Data.Objects.StringDictionaryDto)">
+            <summary>
+            Converts an assembly reference DTO into a poco one.
+            </summary>
+            <param name="dto">The DTO to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Objects.StringDictionaryIOConverter.UpdateFromDto``1(BindOpen.Data.Objects.IBdoDictionary{``0},BindOpen.Data.Objects.StringDictionaryDto)">
             <summary>
             
             </summary>
@@ -1049,6 +1049,41 @@
             <summary>
             Instantiates a new instance of the <see cref="T:BindOpen.Data.Schema.DefinitionDto"/> class.
             </summary>
+        </member>
+        <member name="T:BindOpen.Data.Schema.DefinitionIOConverter">
+            <summary>
+            This class represents a IO converter of definitions.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Schema.DefinitionIOConverter.ToDto(BindOpen.Data.Schema.IBdoDefinition)">
+            <summary>
+            Converts an assembly reference poco into a DTO one.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The DTO object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.DefinitionIOConverter.UpdateFromPoco(BindOpen.Data.Schema.DefinitionDto,BindOpen.Data.Schema.IBdoDefinition)">
+            <summary>
+            
+            </summary>
+            <param name="dto"></param>
+            <param name="poco"></param>
+            <returns></returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.DefinitionIOConverter.ToPoco(BindOpen.Data.Schema.DefinitionDto)">
+            <summary>
+            Converts an assembly reference DTO into a poco one.
+            </summary>
+            <param name="dto">The DTO to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.DefinitionIOConverter.UpdateFromDto(BindOpen.Data.Schema.IBdoDefinition,BindOpen.Data.Schema.DefinitionDto)">
+            <summary>
+            
+            </summary>
+            <param name="poco"></param>
+            <param name="dto"></param>
+            <returns></returns>
         </member>
         <member name="T:BindOpen.Data.Schema.SchemaDto">
             <summary>
@@ -1220,6 +1255,41 @@
             Initializes a new instance of the SchemaDto class.
             </summary>
         </member>
+        <member name="T:BindOpen.Data.Schema.SchemaIOConverter">
+            <summary>
+            This class represents a IO converter of schemas.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Schema.SchemaIOConverter.ToDto(BindOpen.Data.Schema.IBdoSchema)">
+            <summary>
+            Converts an assembly reference poco into a DTO one.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The DTO object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.SchemaIOConverter.UpdateFromPoco(BindOpen.Data.Schema.SchemaDto,BindOpen.Data.Schema.IBdoSchema)">
+            <summary>
+            
+            </summary>
+            <param name="dto"></param>
+            <param name="poco"></param>
+            <returns></returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.SchemaIOConverter.ToPoco(BindOpen.Data.Schema.SchemaDto)">
+            <summary>
+            Converts an assembly reference DTO into a poco one.
+            </summary>
+            <param name="dto">The DTO to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.SchemaIOConverter.UpdateFromDto(BindOpen.Data.Schema.IBdoSchema,BindOpen.Data.Schema.SchemaDto)">
+            <summary>
+            
+            </summary>
+            <param name="poco"></param>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
         <member name="T:BindOpen.Data.Schema.SchemaRuleDto">
             <summary>
             This class represents a schema rule.
@@ -1281,101 +1351,6 @@
             Instantiates a new instance of the <see cref="T:BindOpen.Data.Schema.SchemaRuleDto"/> class.
             </summary>
         </member>
-        <member name="T:BindOpen.Data.Schema.SchemaSetDto">
-            <summary>
-            This class represents a set of data element schemas.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Schema.SchemaSetDto.Identifier">
-            <summary>
-            The unique identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Schema.SchemaSetDto.Name">
-            <summary>
-            The name of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Schema.SchemaSetDto.Items">
-            <summary>
-            The data element schemas contained in this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Schema.SchemaSetDto.#ctor">
-            <summary>
-            Instantiates a new instance of the <see cref="T:BindOpen.Data.Schema.SchemaSetDto"/> class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Schema.DefinitionIOConverter">
-            <summary>
-            This class represents a IO converter of definitions.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Schema.DefinitionIOConverter.ToDto(BindOpen.Data.Schema.IBdoDefinition)">
-            <summary>
-            Converts an assembly reference poco into a DTO one.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The DTO object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Schema.DefinitionIOConverter.UpdateFromPoco(BindOpen.Data.Schema.DefinitionDto,BindOpen.Data.Schema.IBdoDefinition)">
-            <summary>
-            
-            </summary>
-            <param name="dto"></param>
-            <param name="poco"></param>
-            <returns></returns>
-        </member>
-        <member name="M:BindOpen.Data.Schema.DefinitionIOConverter.ToPoco(BindOpen.Data.Schema.DefinitionDto)">
-            <summary>
-            Converts an assembly reference DTO into a poco one.
-            </summary>
-            <param name="dto">The DTO to consider.</param>
-            <returns>The poco object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Schema.DefinitionIOConverter.UpdateFromDto(BindOpen.Data.Schema.IBdoDefinition,BindOpen.Data.Schema.DefinitionDto)">
-            <summary>
-            
-            </summary>
-            <param name="poco"></param>
-            <param name="dto"></param>
-            <returns></returns>
-        </member>
-        <member name="T:BindOpen.Data.Schema.SchemaIOConverter">
-            <summary>
-            This class represents a IO converter of schemas.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Schema.SchemaIOConverter.ToDto(BindOpen.Data.Schema.IBdoSchema)">
-            <summary>
-            Converts an assembly reference poco into a DTO one.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The DTO object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Schema.SchemaIOConverter.UpdateFromPoco(BindOpen.Data.Schema.SchemaDto,BindOpen.Data.Schema.IBdoSchema)">
-            <summary>
-            
-            </summary>
-            <param name="dto"></param>
-            <param name="poco"></param>
-            <returns></returns>
-        </member>
-        <member name="M:BindOpen.Data.Schema.SchemaIOConverter.ToPoco(BindOpen.Data.Schema.SchemaDto)">
-            <summary>
-            Converts an assembly reference DTO into a poco one.
-            </summary>
-            <param name="dto">The DTO to consider.</param>
-            <returns>The poco object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Schema.SchemaIOConverter.UpdateFromDto(BindOpen.Data.Schema.IBdoSchema,BindOpen.Data.Schema.SchemaDto)">
-            <summary>
-            
-            </summary>
-            <param name="poco"></param>
-            <param name="dto"></param>
-            <returns></returns>
-        </member>
         <member name="T:BindOpen.Data.Schema.SchemaRuleIOConverter">
             <summary>
             This class represents a rule converter.
@@ -1410,6 +1385,31 @@
             <param name="poco"></param>
             <param name="dto"></param>
             <returns></returns>
+        </member>
+        <member name="T:BindOpen.Data.Schema.SchemaSetDto">
+            <summary>
+            This class represents a set of data element schemas.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Schema.SchemaSetDto.Identifier">
+            <summary>
+            The unique identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Schema.SchemaSetDto.Name">
+            <summary>
+            The name of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Schema.SchemaSetDto.Items">
+            <summary>
+            The data element schemas contained in this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Schema.SchemaSetDto.#ctor">
+            <summary>
+            Instantiates a new instance of the <see cref="T:BindOpen.Data.Schema.SchemaSetDto"/> class.
+            </summary>
         </member>
         <member name="T:BindOpen.Data.Schema.SchemaSetIOConverter">
             <summary>
@@ -1446,12 +1446,17 @@
             <param name="dto"></param>
             <returns></returns>
         </member>
-        <member name="T:BindOpen.Data.JsonHelper">
+        <member name="T:BindOpen.IBdoDto">
+            <summary>
+            This interface defines a BindOpen DTO object.
+            </summary>
+        </member>
+        <member name="T:BindOpen.JsonHelper">
             <summary>
             This static class provides methods to serailize and deserialize objects into Json.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.JsonHelper.ToJson``1(``0,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.JsonHelper.ToJson``1(``0,BindOpen.Logging.IBdoLog)">
             <summary>
             Converts the specified DTO object to the JSON string.
             </summary>
@@ -1459,7 +1464,7 @@
             <param name="log">The log to update.</param>
             <returns>The Json string of this instance.</returns>
         </member>
-        <member name="M:BindOpen.Data.JsonHelper.SaveJson``1(``0,System.String,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.JsonHelper.SaveJson``1(``0,System.String,BindOpen.Logging.IBdoLog)">
             <summary>
             Saves the specified DTO object to the specified file path.
             </summary>
@@ -1468,7 +1473,7 @@
             <param name="log">The log to update.</param>
             <returns>True if the saving operation has been done. False otherwise.</returns>
         </member>
-        <member name="M:BindOpen.Data.JsonHelper.LoadJson``1(System.String,BindOpen.Logging.IBdoLog,System.Boolean)">
+        <member name="M:BindOpen.JsonHelper.LoadJson``1(System.String,BindOpen.Logging.IBdoLog,System.Boolean)">
             <summary>
             Loads a data item from the specified file path.
             </summary>
@@ -1477,7 +1482,7 @@
             <param name="mustFileExist">Indicates whether the file must exist.</param>
             <returns>The loaded log.</returns>
         </member>
-        <member name="M:BindOpen.Data.JsonHelper.LoadJsonFromString``1(System.String,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.JsonHelper.LoadJsonFromString``1(System.String,BindOpen.Logging.IBdoLog)">
             <summary>
             Loads the data item from the specified file path.
             </summary>
@@ -1487,57 +1492,40 @@
             <returns>The loaded log.</returns>
             <remarks>If the XML schema set is null then the schema is not checked.</remarks>
         </member>
-        <member name="M:BindOpen.Data.XmlHelper.ToXml(System.Object,BindOpen.Logging.IBdoLog)">
+        <member name="T:BindOpen.Scoping.BdoExtensionDictionaryDto`1">
             <summary>
-            Saves the XML string of this instance.
+            This class represents a BindOpen extension dico.
             </summary>
-            <param name="dto">The DTO to save.</param>
-            <param name="log">The saving log to consider.</param>
-            <returns>The Xml string of this instance.</returns>
+            <typeparam name="T">The class of extension item definition to consider.</typeparam>
         </member>
-        <member name="M:BindOpen.Data.XmlHelper.SaveXml(System.Object,System.String,BindOpen.Logging.IBdoLog)">
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.Identifier">
             <summary>
-            Saves this instance to the specified XML file path.
+            The expression of this instance.
             </summary>
-            <param name="dto">The DTO to save.</param>
-            <param name="filePath">Path of the file to save.</param>
-            <param name="log">The log to consider.</param>
-            <returns>True if the saving operation has been done. False otherwise.</returns>
         </member>
-        <member name="M:BindOpen.Data.XmlHelper.LoadXml``1(System.String,BindOpen.Logging.IBdoLog,System.Xml.Schema.XmlSchemaSet,System.Boolean)">
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.CreationDate">
             <summary>
-            Loads a data item from the specified XML file path.
+            Creation date of this instance.
             </summary>
-            <param name="filePath">The path of the file to load.</param>
-            <param name="log">The output log of the method.</param>
-            <param name="xmlSchemaSet">The XML schema set to consider for checking.</param>
-            <param name="mustFileExist">Indicates whether the file must exist.</param>
-            <returns>The loaded log.</returns>
-            <remarks>If the XML schema set is null then the schema is not checked.</remarks>
         </member>
-        <member name="M:BindOpen.Data.XmlHelper.LoadXmlFromString``1(System.String,BindOpen.Logging.IBdoLog,System.Xml.Schema.XmlSchemaSet)">
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.LastModificationDate">
             <summary>
-            Loads the data item from the specified XML file path.
+            Last modification date of this instance.
             </summary>
-            <typeparam name="T">The data item class to consider.</typeparam>
-            <param name="xmlString">The XML string to load.</param>
-            <param name="log">The output log of the load method.</param>
-            <param name="xmlSchemaSet">The XML schema set to consider for checking.</param>
-            <returns>The loaded log.</returns>
-            <remarks>If the XML schema set is null then the schema is not checked.</remarks>
         </member>
-        <member name="M:BindOpen.Data.XmlHelper.LoadXmlSchemaSet(System.Xml.Schema.XmlSchemaSet,System.Reflection.Assembly,System.Collections.Generic.List{System.String})">
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.LibraryId">
             <summary>
-            Loads the specified XML schema set.
+            ID of the library of this instance.
             </summary>
-            <param name="xmlSchemaSet">The XML schema set to consider.</param>
-            <param name="assembly">The assembly to consider.</param>
-            <param name="xsdResources">The XSD resources to consider.</param>
-            <returns>The XML schema set.</returns>
         </member>
-        <member name="T:BindOpen.IBdoDto">
+        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.LibraryName">
             <summary>
-            This interface defines a BindOpen DTO object.
+            Name of the library of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.BdoExtensionDictionaryDto`1.#ctor">
+            <summary>
+            Instantiates a new instance of the TBdoExtensionDictionaryDto class.
             </summary>
         </member>
         <member name="T:BindOpen.Scoping.Connectors.ConnectorDefinitionDto">
@@ -1623,6 +1611,71 @@
         <member name="M:BindOpen.Scoping.Entities.EntityDictionaryDto.#ctor">
             <summary>
             Instantiates a new instance of the BdoEntityDictionaryDto class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Scoping.ExtensionDefinitionDto">
+            <summary>
+            This class represents the definition of BindOpen extension item.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.ExtensionDefinitionDto.Index">
+            <summary>
+            The index of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.ExtensionDefinitionDto.ImageUri">
+            <summary>
+            Uri of the image representing this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.ExtensionDefinitionDto.IsEditable">
+            <summary>
+            Indicates whether this instance is editable.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.ExtensionDefinitionDto.IsIndexed">
+            <summary>
+            Indicates whether this instance is indexed.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.ExtensionDefinitionDto.Groups">
+            <summary>
+            Groups of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.ExtensionDefinitionDto.#ctor">
+            <summary>
+            Instantiates a new instance of the BdoExtensionDefinitionDto class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Scoping.ExtensionGroupDto">
+            <summary>
+            This class represents the group of BindOpen extension items.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.ExtensionGroupDto.Identifier">
+            <summary>
+            The expression of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.ExtensionGroupDto.Description">
+            <summary>
+            Description of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.ExtensionGroupDto.DescriptionStringDictionaryId">
+            <summary>
+            The class name of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.ExtensionGroupDto.SubGroups">
+            <summary>
+            Sub groups of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.ExtensionGroupDto.#ctor">
+            <summary>
+            Instantiates a new instance of the BdoExtensionGroupDto class.
             </summary>
         </member>
         <member name="T:BindOpen.Scoping.Functions.FunctionDefinitionDto">
@@ -1731,9 +1784,79 @@
             Instantiates a new instance of the BdoFunctionDictionaryDto class.
             </summary>
         </member>
+        <member name="T:BindOpen.Scoping.PackageDefinitionDto">
+            <summary>
+            This class represents the definition of a library.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.PackageDefinitionDto.Identifier">
+            <summary>
+            The expression of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.PackageDefinitionDto.Description">
+            <summary>
+            Description of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.PackageDefinitionDto.DescriptionStringDictionaryId">
+            <summary>
+            The class name of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.PackageDefinitionDto.GroupName">
+            <summary>
+            Name of the group of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.PackageDefinitionDto.AssemblyName">
+            <summary>
+            Name of the assembly where the library can be loaded.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.PackageDefinitionDto.RootNamespace">
+            <summary>
+            Root name space of this intance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.PackageDefinitionDto.FileName">
+            <summary>
+            File name of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.PackageDefinitionDto.Alias">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.PackageDefinitionDto.UsingAssemblyFileNames">
+            <summary>
+            Names of the using assembly files of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.PackageDefinitionDto.ItemIndexFullNameDictionary">
+            <summary>
+            Dictionary full names of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.PackageDefinitionDto.ItemIndexFullNameDictionaryId">
+            <summary>
+            The class name of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.PackageDefinitionDto.#ctor">
+            <summary>
+            Instantiates a new instance of BdoPackageDefinitionDto class.
+            </summary>
+        </member>
         <member name="T:BindOpen.Scoping.Script.ScriptwordDto">
             <summary>
             This class represents a script word DTO.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Scoping.Script.ScriptwordDto.TokenKind">
+            <summary>
+            The token kind of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Scoping.Script.ScriptwordDto.Child">
@@ -1857,171 +1980,53 @@
             Instantiates a new instance of the BdoTaskDictionaryDto class.
             </summary>
         </member>
-        <member name="T:BindOpen.Scoping.BdoExtensionDictionaryDto`1">
+        <member name="M:BindOpen.XmlHelper.ToXml(System.Object,BindOpen.Logging.IBdoLog)">
             <summary>
-            This class represents a BindOpen extension dico.
+            Saves the XML string of this instance.
             </summary>
-            <typeparam name="T">The class of extension item definition to consider.</typeparam>
+            <param name="dto">The DTO to save.</param>
+            <param name="log">The saving log to consider.</param>
+            <returns>The Xml string of this instance.</returns>
         </member>
-        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.Identifier">
+        <member name="M:BindOpen.XmlHelper.SaveXml(System.Object,System.String,BindOpen.Logging.IBdoLog)">
             <summary>
-            The expression of this instance.
+            Saves this instance to the specified XML file path.
             </summary>
+            <param name="dto">The DTO to save.</param>
+            <param name="filePath">Path of the file to save.</param>
+            <param name="log">The log to consider.</param>
+            <returns>True if the saving operation has been done. False otherwise.</returns>
         </member>
-        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.CreationDate">
+        <member name="M:BindOpen.XmlHelper.LoadXml``1(System.String,BindOpen.Logging.IBdoLog,System.Xml.Schema.XmlSchemaSet,System.Boolean)">
             <summary>
-            Creation date of this instance.
+            Loads a data item from the specified XML file path.
             </summary>
+            <param name="filePath">The path of the file to load.</param>
+            <param name="log">The output log of the method.</param>
+            <param name="xmlSchemaSet">The XML schema set to consider for checking.</param>
+            <param name="mustFileExist">Indicates whether the file must exist.</param>
+            <returns>The loaded log.</returns>
+            <remarks>If the XML schema set is null then the schema is not checked.</remarks>
         </member>
-        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.LastModificationDate">
+        <member name="M:BindOpen.XmlHelper.LoadXmlFromString``1(System.String,BindOpen.Logging.IBdoLog,System.Xml.Schema.XmlSchemaSet)">
             <summary>
-            Last modification date of this instance.
+            Loads the data item from the specified XML file path.
             </summary>
+            <typeparam name="T">The data item class to consider.</typeparam>
+            <param name="xmlString">The XML string to load.</param>
+            <param name="log">The output log of the load method.</param>
+            <param name="xmlSchemaSet">The XML schema set to consider for checking.</param>
+            <returns>The loaded log.</returns>
+            <remarks>If the XML schema set is null then the schema is not checked.</remarks>
         </member>
-        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.LibraryId">
+        <member name="M:BindOpen.XmlHelper.LoadXmlSchemaSet(System.Xml.Schema.XmlSchemaSet,System.Reflection.Assembly,System.Collections.Generic.List{System.String})">
             <summary>
-            ID of the library of this instance.
+            Loads the specified XML schema set.
             </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.BdoExtensionDictionaryDto`1.LibraryName">
-            <summary>
-            Name of the library of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Scoping.BdoExtensionDictionaryDto`1.#ctor">
-            <summary>
-            Instantiates a new instance of the TBdoExtensionDictionaryDto class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Scoping.ExtensionDefinitionDto">
-            <summary>
-            This class represents the definition of BindOpen extension item.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.ExtensionDefinitionDto.Index">
-            <summary>
-            The index of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.ExtensionDefinitionDto.ImageUri">
-            <summary>
-            Uri of the image representing this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.ExtensionDefinitionDto.IsEditable">
-            <summary>
-            Indicates whether this instance is editable.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.ExtensionDefinitionDto.IsIndexed">
-            <summary>
-            Indicates whether this instance is indexed.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.ExtensionDefinitionDto.Groups">
-            <summary>
-            Groups of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Scoping.ExtensionDefinitionDto.#ctor">
-            <summary>
-            Instantiates a new instance of the BdoExtensionDefinitionDto class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Scoping.ExtensionGroupDto">
-            <summary>
-            This class represents the group of BindOpen extension items.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.ExtensionGroupDto.Identifier">
-            <summary>
-            The expression of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.ExtensionGroupDto.Description">
-            <summary>
-            Description of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.ExtensionGroupDto.DescriptionStringDictionaryId">
-            <summary>
-            The class name of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.ExtensionGroupDto.SubGroups">
-            <summary>
-            Sub groups of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Scoping.ExtensionGroupDto.#ctor">
-            <summary>
-            Instantiates a new instance of the BdoExtensionGroupDto class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Scoping.PackageDefinitionDto">
-            <summary>
-            This class represents the definition of a library.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.PackageDefinitionDto.Identifier">
-            <summary>
-            The expression of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.PackageDefinitionDto.Description">
-            <summary>
-            Description of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.PackageDefinitionDto.DescriptionStringDictionaryId">
-            <summary>
-            The class name of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.PackageDefinitionDto.GroupName">
-            <summary>
-            Name of the group of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.PackageDefinitionDto.AssemblyName">
-            <summary>
-            Name of the assembly where the library can be loaded.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.PackageDefinitionDto.RootNamespace">
-            <summary>
-            Root name space of this intance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.PackageDefinitionDto.FileName">
-            <summary>
-            File name of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.PackageDefinitionDto.Alias">
-            <summary>
-            
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.PackageDefinitionDto.UsingAssemblyFileNames">
-            <summary>
-            Names of the using assembly files of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.PackageDefinitionDto.ItemIndexFullNameDictionary">
-            <summary>
-            Dictionary full names of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Scoping.PackageDefinitionDto.ItemIndexFullNameDictionaryId">
-            <summary>
-            The class name of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Scoping.PackageDefinitionDto.#ctor">
-            <summary>
-            Instantiates a new instance of BdoPackageDefinitionDto class.
-            </summary>
+            <param name="xmlSchemaSet">The XML schema set to consider.</param>
+            <param name="assembly">The assembly to consider.</param>
+            <param name="xsdResources">The XSD resources to consider.</param>
+            <returns>The XML schema set.</returns>
         </member>
     </members>
 </doc>

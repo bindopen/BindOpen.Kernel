@@ -348,19 +348,66 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
 
     // Items ----------------------------------------------
 
+    /// <summary>
+    /// Gets or sets the data mode of the set.
+    /// </summary>
+    /// <value>The data mode.</value>
     public DataMode DataMode { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the set can be repeated.
+    /// </summary>
+    /// <value><c>true</c> if the set can be repeated; otherwise, <c>false</c>.</value>
     public bool IsRepeated { get; set; }
+
+    /// <summary>
+    /// Gets or sets the display label of the set.
+    /// </summary>
+    /// <value>The label.</value>
     public string Label { get; set; }
+
+    /// <summary>
+    /// Gets the kind of the meta data; always <see cref="BdoMetaDataKind.Set"/>.
+    /// </summary>
+    /// <value>The kind of the meta data.</value>
     public BdoMetaDataKind MetaDataKind => BdoMetaDataKind.Set;
+
+    /// <summary>
+    /// Gets or sets the parent meta data of the set.
+    /// </summary>
+    /// <value>The parent meta data.</value>
     public IBdoMetaData Parent { get; set; }
+
+    /// <summary>
+    /// Gets or sets the reference for resolving the set's value.
+    /// </summary>
+    /// <value>The reference.</value>
     public IBdoReference Reference { get; set; }
+
+    /// <summary>
+    /// Gets or sets the group identifier of the set.
+    /// </summary>
+    /// <value>The group identifier.</value>
     public string GroupId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the data type associated with the set.
+    /// </summary>
+    /// <value>The data type.</value>
     public IBdoDataType DataType { get; set; }
 
     // Specification --------------------------------------
 
+    /// <summary>
+    /// Gets or sets the schema that describes the set.
+    /// </summary>
+    /// <value>The schema.</value>
     public IBdoSchema Schema { get; set; }
 
+    /// <summary>
+    /// Sets the initial data value of the set.
+    /// </summary>
+    /// <param name="obj">The object to set.</param>
     public virtual void SetData(object obj)
     {
         if (obj is IBdoReference reference)
@@ -369,28 +416,63 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         }
     }
 
+    /// <summary>
+    /// Gets the data value of the set.
+    /// </summary>
+    /// <param name="scope">The scope to use.</param>
+    /// <param name="varSet">The variable set to use.</param>
+    /// <param name="log">The log to write events to.</param>
+    /// <returns>The data value.</returns>
     public object GetData(
         IBdoScope scope,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
         => DataObject(scope, varSet, log);
 
+    /// <summary>
+    /// Gets the data value of the set using the current scope.
+    /// </summary>
+    /// <param name="varSet">The variable set to use.</param>
+    /// <param name="log">The log to write events to.</param>
+    /// <returns>The data value.</returns>
     public object GetData(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
         => DataObject(Scope, varSet, log);
 
+    /// <summary>
+    /// Gets the data value of the set as the specified type.
+    /// </summary>
+    /// <typeparam name="Q">The target type.</typeparam>
+    /// <param name="scope">The scope to use.</param>
+    /// <param name="varSet">The variable set to use.</param>
+    /// <param name="log">The log to write events to.</param>
+    /// <returns>The data value.</returns>
     public Q GetData<Q>(
         IBdoScope scope,
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
         => DataObject(scope, varSet, log).As<Q>();
 
+    /// <summary>
+    /// Gets the data value of the set as the specified type, using the current scope.
+    /// </summary>
+    /// <typeparam name="Q">The target type.</typeparam>
+    /// <param name="varSet">The variable set to use.</param>
+    /// <param name="log">The log to write events to.</param>
+    /// <returns>The data value.</returns>
     public Q GetData<Q>(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
         => DataObject(Scope, varSet, log).As<Q>();
 
+    /// <summary>
+    /// Gets the list of data values contained in the set.
+    /// </summary>
+    /// <param name="scope">The scope to use.</param>
+    /// <param name="varSet">The variable set to use.</param>
+    /// <param name="log">The log to write events to.</param>
+    /// <returns>The list of data values.</returns>
     public IList<object> GetDataList(
         IBdoScope scope,
         IBdoMetaSet varSet = null,
@@ -423,11 +505,25 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         return list;
     }
 
+    /// <summary>
+    /// Gets the list of data values contained in the set, using the current scope.
+    /// </summary>
+    /// <param name="varSet">The variable set to use.</param>
+    /// <param name="log">The log to write events to.</param>
+    /// <returns>The list of data values.</returns>
     public IList<object> GetDataList(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
         => GetDataList(Scope, varSet, log);
 
+    /// <summary>
+    /// Gets the list of data values contained in the set as the specified type.
+    /// </summary>
+    /// <typeparam name="Q">The target type of the values.</typeparam>
+    /// <param name="scope">The scope to use.</param>
+    /// <param name="varSet">The variable set to use.</param>
+    /// <param name="log">The log to write events to.</param>
+    /// <returns>The list of data values.</returns>
     public IList<Q> GetDataList<Q>(
         IBdoScope scope,
         IBdoMetaSet varSet = null,
@@ -460,6 +556,13 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
         return list;
     }
 
+    /// <summary>
+    /// Gets the list of data values contained in the set as the specified type, using the current scope.
+    /// </summary>
+    /// <typeparam name="Q">The target type of the values.</typeparam>
+    /// <param name="varSet">The variable set to use.</param>
+    /// <param name="log">The log to write events to.</param>
+    /// <returns>The list of data values.</returns>
     public IList<Q> GetDataList<Q>(
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
@@ -467,9 +570,17 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
 
     // Accessors ------------------------------------------
 
+    /// <summary>
+    /// Returns a string representation of the set; always an empty string.
+    /// </summary>
+    /// <returns>An empty string.</returns>
     public override string ToString()
         => string.Empty;
 
+    /// <summary>
+    /// Creates a shallow copy of the set.
+    /// </summary>
+    /// <returns>A clone of this set.</returns>
     public override object Clone()
         => base.Clone().As<BdoMetaSet>();
 }

@@ -12,6 +12,12 @@ namespace BindOpen.Data.Schema;
 /// </summary>
 public static partial class BdoSchemaExtensions
 {
+    /// <summary>
+    /// Updates the schema from the given property attribute.
+    /// </summary>
+    /// <param name="schema">The schema to update.</param>
+    /// <param name="att">The property attribute to apply.</param>
+    /// <returns>True if the schema was modified; otherwise, false.</returns>
     public static bool UpdateFrom(
         this IBdoSchema schema,
         BdoPropertyAttribute att)
@@ -103,6 +109,13 @@ public static partial class BdoSchemaExtensions
         return change;
     }
 
+    /// <summary>
+    /// Updates the schema from the given property info using the specified attribute type.
+    /// </summary>
+    /// <typeparam name="TAtt">The attribute type to apply.</typeparam>
+    /// <param name="schema">The schema to update.</param>
+    /// <param name="info">The property info to apply.</param>
+    /// <returns>True if the schema was modified; otherwise, false.</returns>
     public static bool UpdateFrom<TAtt>(
         this IBdoSchema schema,
         PropertyInfo info)
@@ -111,6 +124,13 @@ public static partial class BdoSchemaExtensions
         return UpdateFrom(schema, info, typeof(TAtt));
     }
 
+    /// <summary>
+    /// Updates the schema from the given property info and attribute type.
+    /// </summary>
+    /// <param name="schema">The schema to update.</param>
+    /// <param name="info">The property info to apply.</param>
+    /// <param name="attributeType">The attribute type to apply.</param>
+    /// <returns>True if the schema was modified; otherwise, false.</returns>
     public static bool UpdateFrom(
         this IBdoSchema schema,
         PropertyInfo info,
@@ -142,6 +162,13 @@ public static partial class BdoSchemaExtensions
         return change;
     }
 
+    /// <summary>
+    /// Updates the schema from the given parameter info and attribute type.
+    /// </summary>
+    /// <param name="schema">The schema to update.</param>
+    /// <param name="info">The parameter info to apply.</param>
+    /// <param name="attributeType">The attribute type to apply.</param>
+    /// <returns>The updated schema.</returns>
     public static IBdoSchema UpdateFrom(
         this IBdoSchema schema,
         ParameterInfo info,

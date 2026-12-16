@@ -46,8 +46,8 @@ public abstract class BdoDepot<T> : BdoSet<T>, IBdoDepot<T>
     /// Add the items from the specified assembly.
     /// </summary>
     /// <param name="reference">The reference parameter.</param>
-    /// <param name="assemblyName">The name of the assembly.</param>
     /// <param name="log">The log to append.</param>
+    /// <returns>The updated depot.</returns>
     public virtual IBdoDepot AddFromAssembly(
         IBdoAssemblyReference reference,
         IBdoLog log = null) => this;
