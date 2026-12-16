@@ -1,5 +1,4 @@
 ﻿using BindOpen.Data;
-using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using System;
@@ -9,54 +8,36 @@ namespace BindOpen.Logging.Events;
 /// <summary>
 /// This class represents an event.
 /// </summary>
-public class BdoEvent : BdoObject, IBdoEvent
+public class BdoEvent() : BdoObject(), IBdoEvent
 {
+    private bool _isDisposed;
+
     // ------------------------------------------
     // CONVERTERS
     // ------------------------------------------
-
-    #region Converters
 
     /// <summary>
     /// Converts from string.
     /// </summary>
     /// <param name="st">The string to consider.</param>
     public static implicit operator BdoEvent(string st)
-    {
-        return BdoLogging.NewEvent(BdoEventKinds.Message).WithTitle(st) as BdoEvent;
-    }
+        => st is not null
+            ? new BdoEvent
+            {
+                Kind = BdoEventKinds.Message,
+                Title = st
+            }
+            : null;
 
     /// <summary>
     /// Converts to string.
     /// </summary>
     /// <param name="ev">The event to consider.</param>
-    public static implicit operator string(BdoEvent ev)
-    {
-        return ev?.Title;
-    }
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the BdoEvent class.
-    /// </summary>
-    public BdoEvent()
-    {
-    }
-
-    #endregion
+    public static implicit operator string(BdoEvent ev) => ev?.Title;
 
     // ------------------------------------------
     // IReferenced Implementation
     // ------------------------------------------
-
-    #region IReferenced
 
     /// <summary>
     /// Gets the key identifying this instance.
@@ -64,109 +45,84 @@ public class BdoEvent : BdoObject, IBdoEvent
     /// <returns>The key of this instance.</returns>
     public string Key() => Identifier;
 
-    #endregion
-
     // ------------------------------------------
     // IIdentifiedPoco Implementation
     // ------------------------------------------
 
-    #region IIdentifiedPoco
-
     /// <summary>
-    /// The identifier of this instance.
+    /// Gets or sets the identifier of this instance.
     /// </summary>
     public string Identifier { get; set; }
-
-    #endregion
 
     // ------------------------------------------
     // INamedPoco Implementation
     // ------------------------------------------
 
-    #region INamedPoco
-
     /// <summary>
-    /// The name of this instance.
+    /// Gets or sets the name of this instance.
     /// </summary>
     public string Name { get; set; }
 
-    #endregion
-
     // ------------------------------------------
-    // IBdoEvent implementation
+    // IBdoEvent Implementation
     // ------------------------------------------
-
-    #region IBdoEvent
-
-    // General ----------------------------------
 
     /// <summary>
-    /// The display name of this instance.
+    /// Gets or sets the display name of this instance.
     /// </summary>
     public string Title { get; set; }
 
     /// <summary>
-    /// The description of this instance.
+    /// Gets or sets the description of this instance.
     /// </summary>
     public string Description { get; set; }
 
     /// <summary>
-    /// Kind of this instance.
+    /// Gets or sets the kind of this instance.
     /// </summary>
     public BdoEventKinds Kind { get; set; } = BdoEventKinds.None;
 
     /// <summary>
-    /// Creation date of this instance.
+    /// Gets or sets the creation date of this instance.
     /// </summary>
     public DateTime? Date
     {
-        get { return CreationDate; }
-        set
-        {
-            CreationDate = value;
-        }
+        get => CreationDate;
+        set => CreationDate = value;
     }
 
     /// <summary>
-    /// Creation date of this instance.
+    /// Gets or sets the creation date of this instance.
     /// </summary>
     public DateTime? CreationDate { get; set; }
 
     /// <summary>
-    /// Last modification date of this instance.
+    /// Gets or sets the last modification date of this instance.
     /// </summary>
     public DateTime? LastModificationDate { get; set; }
 
     /// <summary>
-    /// Long description of this instance.
+    /// Gets or sets the long description of this instance.
     /// </summary>
     public string LongDescription { get; set; }
 
     /// <summary>
-    /// Criticality of this instance.
+    /// Gets or sets the criticality of this instance.
     /// </summary>
     public Criticalities Criticality { get; set; } = Criticalities.None;
 
-    #endregion
-
     // ------------------------------------------
-    // IDetailedDataItem implementation
+    // IDetailedDataItem Implementation
     // ------------------------------------------
-
-    #region IDetailedDataItem
 
     /// <summary>
-    /// Detail of this instance.
+    /// Gets or sets the detail of this instance.
     /// </summary>
     public IBdoMetaSet Detail { get; set; }
 
-    #endregion
-
     // ------------------------------------------
-    // IBdoObject interface
+    // IBdoObject & IDisposable Implementation
     // ------------------------------------------
-
-    #region IBdoObject
 
     /// <summary>
     /// Clones this instance.
@@ -175,11 +131,33 @@ public class BdoEvent : BdoObject, IBdoEvent
     public override object Clone()
     {
         var cloned = base.Clone<BdoEvent>();
-
-        cloned.Detail = Detail?.Clone<BdoMetaSet>();
+        if (cloned is not null)
+        {
+            cloned.Detail = Detail?.Clone<BdoMetaSet>();
+        }
 
         return cloned;
     }
 
-    #endregion
+    /// <summary>
+    /// Releases the managed resources used by this instance.
+    /// </summary>
+    /// <param name="isDisposing"><see langword="true"/> when called from <see cref="IDisposable.Dispose"/>.</param>
+    protected override void Dispose(bool isDisposing)
+    {
+        if (_isDisposed)
+        {
+            return;
+        }
+
+        _isDisposed = true;
+
+        if (isDisposing)
+        {
+            Detail?.Dispose();
+            Detail = null;
+        }
+
+        base.Dispose(isDisposing);
+    }
 }

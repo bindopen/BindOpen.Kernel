@@ -12,27 +12,25 @@ namespace BindOpen.Logging.Loggers;
 /// This class represents a generic logger that uses the specified formater.
 /// </summary>
 /// <typeparam name="T">The type of the logger formater.</typeparam>
-public abstract class BdoLogger<T> : BdoObject, IBdoLogger<T>
+public abstract class BdoLogger<T>() : BdoObject(), IBdoLogger<T>
     where T : IBdoLoggerFormater, new()
 {
-    protected T _formater;
+    protected readonly T _formater = new();
+    protected string _rootLogId;
 
     /// <summary>
-    /// Initializes a new instance of the BdoLogger class.
+    /// Gets the formater used by this logger.
     /// </summary>
     public T Formater => _formater;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="BdoLogger{T}"/> class.
+    /// Gets or sets the identifier of the root log.
     /// </summary>
-    public BdoLogger()
+    public string RootLogId
     {
-        _formater = new T();
+        get => _rootLogId;
+        protected set => _rootLogId = value;
     }
-
-    public string _rootLogId;
-
-    public string RootLogId { get => _rootLogId; protected set => _rootLogId = value; }
 
     /// <summary>
     /// Creates a new root log.
@@ -43,8 +41,8 @@ public abstract class BdoLogger<T> : BdoObject, IBdoLogger<T>
     {
         id ??= _rootLogId;
 
-        var rootLog = BdoData.New<BdoLog>().WithId(id).WithLoggers(this);
-        _rootLogId = rootLog?.Identifier;
+        var rootLog = new BdoLog().WithId(id).WithLoggers(this);
+        _rootLogId = rootLog.Identifier;
 
         return rootLog;
     }
@@ -52,45 +50,80 @@ public abstract class BdoLogger<T> : BdoObject, IBdoLogger<T>
     /// <summary>
     /// Logs the specified log item.
     /// </summary>
-    /// <param name="item">The log to consider.</param>
-    /// <param name="log">The log to consider. May be <see langword="null"/>.</param>
-    /// <returns>A result item indicating the status of the operation.</returns>
     public abstract IResultItem Log(IBdoLog item, IBdoLog log = null);
 
     /// <summary>
     /// Updates the execution of the specified log item.
     /// </summary>
-    /// <param name="item">The log to consider.</param>
-    /// <param name="log">The log to consider. May be <see langword="null"/>.</param>
-    /// <returns>A result item indicating the status of the operation.</returns>
     public abstract IResultItem UpdateExecution(IBdoLog item, IBdoLog log = null);
 
     /// <summary>
     /// Updates the detail of the specified log item.
     /// </summary>
-    /// <param name="item">The log to consider.</param>
-    /// <param name="log">The log to consider. May be <see langword="null"/>.</param>
-    /// <returns>A result item indicating the status of the operation.</returns>
     public abstract IResultItem UpdateDetail(IBdoLog item, IBdoLog log = null);
 
     /// <summary>
     /// Logs the specified log event.
     /// </summary>
-    /// <param name="ev">The event to consider.</param>
-    /// <param name="log">The log to consider. May be <see langword="null"/>.</param>
-    /// <returns>A result item indicating the status of the operation.</returns>
     public abstract IResultItem LogEvent(IBdoLogEvent ev, IBdoLog log = null);
 
     /// <summary>
     /// Updates the detail of the specified log event.
     /// </summary>
-    /// <param name="ev">The event to consider.</param>
-    /// <param name="log">The log to consider. May be <see langword="null"/>.</param>
-    /// <returns>A result item indicating the status of the operation.</returns>
     public abstract IResultItem UpdateEventDetail(IBdoLogEvent ev, IBdoLog log = null);
 
-    public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception exception, Func<TState, Exception, string> formatter)
+    /// <inheritdoc />
+    public virtual bool IsEnabled(LogLevel logLevel)
+        => logLevel is not LogLevel.None;
+
+    /// <inheritdoc />
+    public virtual IDisposable BeginScope<TState>(TState state) where TState : notnull
+        => NullScope.Instance;
+
+    /// <inheritdoc />
+    public virtual void Log<TState>(
+        LogLevel logLevel,
+        EventId eventId,
+        TState state,
+        Exception exception,
+        Func<TState, Exception, string> formatter)
     {
-        throw new NotImplementedException();
+        if (!IsEnabled(logLevel) || formatter is null)
+        {
+            return;
+        }
+
+        var message = formatter(state, exception);
+        if (string.IsNullOrEmpty(message) && exception is null)
+        {
+            return;
+        }
+
+        var logEvent = new BdoLogEvent
+        {
+            Kind = MapEventKind(logLevel, exception),
+            Title = message,
+            Description = exception?.Message,
+            ResultCode = eventId.Id is not 0 ? eventId.Id.ToString() : null,
+            Source = eventId.Name
+        };
+
+        LogEvent(logEvent);
+    }
+
+    private static BdoEventKinds MapEventKind(LogLevel logLevel, Exception exception)
+        => (exception, logLevel) switch
+        {
+            (not null, _) or (_, LogLevel.Critical) => BdoEventKinds.Exception,
+            (_, LogLevel.Trace or LogLevel.Debug) => BdoEventKinds.Checkpoint,
+            (_, LogLevel.Warning) => BdoEventKinds.Warning,
+            (_, LogLevel.Error) => BdoEventKinds.Error,
+            _ => BdoEventKinds.Message
+        };
+
+    private sealed class NullScope : IDisposable
+    {
+        public static readonly NullScope Instance = new();
+        public void Dispose() { }
     }
 }

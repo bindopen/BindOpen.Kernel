@@ -10,22 +10,22 @@ namespace BindOpen.Logging.Events;
 public interface IBdoLogEvent : IBdoEvent, IChild<IBdoCompleteLog>, IChildClonable<IBdoLogEvent, IBdoCompleteLog>
 {
     /// <summary>
-    /// The log.
+    /// Gets or sets the child log of this instance.
     /// </summary>
     IBdoCompleteLog Log { get; set; }
 
     /// <summary>
-    /// The result code.
+    /// Gets or sets the result code of this instance.
     /// </summary>
     string ResultCode { get; set; }
 
     /// <summary>
-    /// The source.
+    /// Gets or sets the source of this instance.
     /// </summary>
     string Source { get; set; }
 
     /// <summary>
-    /// The stack traces.
+    /// Gets or sets the stack traces of this instance.
     /// </summary>
     IList<IBdoLogEventStackTrace> StackTraces { get; set; }
 }

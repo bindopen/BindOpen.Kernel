@@ -1,139 +1,192 @@
 ﻿using BindOpen.Logging.Events;
-using BindOpen.Logging.Loggers;
 using BindOpen.Logging.Logs;
 using System;
+
 namespace BindOpen.Logging.Fluent;
 
 /// <summary>
-/// This class represents an extension of the <see cref="IBdoLoggerTracked"/> interface.
+/// This static class provides fluent extensions to <see cref="IBdoLog"/> and <see cref="IBdoCompleteLog"/>.
 /// </summary>
+/// <seealso cref="IBdoLog"/>
+/// <seealso cref="IBdoCompleteLog"/>
 public static class LogFluentExtensions
 {
-
     /// <summary>
-    /// 
+    /// Sets the event filter of the specified log.
     /// </summary>
-    /// <param name="execution"></param>
-    /// <returns></returns>
+    /// <typeparam name="T">The type of the log.</typeparam>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="filter">The event filter predicate to apply.</param>
+    /// <returns>Returns the specified log.</returns>
     public static T WithEventFilter<T>(
         this T log,
         Predicate<IBdoLogEvent> filter)
         where T : IBdoLog
     {
-        if (log is IBdoCompleteLog dynamicLog)
+        if (log is IBdoCompleteLog completeLog)
         {
-            dynamicLog.EventFilter = filter;
+            completeLog.EventFilter = filter;
         }
 
         return log;
     }
 
-    // Events
+    // Events -----------------------
 
     /// <summary>
-    /// 
+    /// Replaces the events of the specified log with the given events.
     /// </summary>
-    /// <param name="execution"></param>
-    /// <returns></returns>
+    /// <typeparam name="T">The type of the log.</typeparam>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="events">The events to add to the log.</param>
+    /// <returns>Returns the specified log.</returns>
     public static T WithEvents<T>(
         this T log,
         params IBdoLogEvent[] events)
         where T : IBdoLog
     {
-        if (log is IBdoCompleteLog dynamicLog && events != null)
+        if (log is IBdoCompleteLog completeLog && events != null)
         {
-            dynamicLog.RemoveEvents();
+            completeLog.RemoveEvents();
 
-            foreach (var ev in events)
+            for (var i = 0; i < events.Length; i++)
             {
-                dynamicLog.AddEvent(ev);
+                completeLog.AddEvent(events[i]);
             }
         }
 
         return log;
     }
 
-    // Execution
+    // Execution --------------------
 
-    public static IBdoCompleteLog WithExecution(this IBdoCompleteLog log, IBdoProcessExecution execution)
+    /// <summary>
+    /// Initializes and marks the execution of the specified log as started.
+    /// </summary>
+    /// <typeparam name="T">The type of the log.</typeparam>
+    /// <param name="log">The log to consider.</param>
+    /// <returns>Returns the specified log.</returns>
+    public static T WithExecutionAsStarted<T>(this T log)
+        where T : IBdoCompleteLog
     {
-        if (log != null)
+        if (log == null)
         {
-            log.Execution = execution;
-
-            log.Loggers?
-                .ForEach(q => q?.UpdateExecution(log));
+            return default;
         }
+
+        log.InitExecution();
+        log.Execution.SetAsStarted();
+        NotifyExecutionUpdated(log);
 
         return log;
     }
 
-    public static void WithExecutionAsStarted(this IBdoCompleteLog log)
-    {
-        if (log == null) return;
-
-        log.InitExecution();
-
-        log.Execution.SetAsStarted();
-
-        log.WithExecution(log.Execution);
-    }
-
     /// <summary>
-    /// Restarts this instance.
+    /// Initializes and marks the execution of the specified log as restarted.
     /// </summary>
-    public static void WithExecutionAsRestarted(this IBdoCompleteLog log)
+    /// <typeparam name="T">The type of the log.</typeparam>
+    /// <param name="log">The log to consider.</param>
+    /// <returns>Returns the specified log.</returns>
+    public static T WithExecutionAsRestarted<T>(this T log)
+        where T : IBdoCompleteLog
     {
-        if (log == null) return;
+        if (log == null)
+        {
+            return default;
+        }
 
         log.InitExecution();
-
         log.Execution.SetAsRestarted();
+        NotifyExecutionUpdated(log);
 
-        log.WithExecution(log.Execution);
+        return log;
     }
 
     /// <summary>
-    /// Resumes this instance.
+    /// Initializes and marks the execution of the specified log as resumed.
     /// </summary>
-    public static void WithExecutionAsResumed(this IBdoCompleteLog log)
+    /// <typeparam name="T">The type of the log.</typeparam>
+    /// <param name="log">The log to consider.</param>
+    /// <returns>Returns the specified log.</returns>
+    public static T WithExecutionAsResumed<T>(this T log)
+        where T : IBdoCompleteLog
     {
-        if (log == null) return;
+        if (log == null)
+        {
+            return default;
+        }
 
         log.InitExecution();
-
         log.Execution.SetAsResumed();
+        NotifyExecutionUpdated(log);
 
-        log.WithExecution(log.Execution);
+        return log;
     }
 
     /// <summary>
-    /// Resumes this instance.
+    /// Initializes and marks the execution of the specified log as paused.
     /// </summary>
-    public static void WithExecutionAsPaused(this IBdoCompleteLog log)
+    /// <typeparam name="T">The type of the log.</typeparam>
+    /// <param name="log">The log to consider.</param>
+    /// <returns>Returns the specified log.</returns>
+    public static T WithExecutionAsPaused<T>(this T log)
+        where T : IBdoCompleteLog
     {
-        if (log == null) return;
+        if (log == null)
+        {
+            return default;
+        }
 
         log.InitExecution();
-
         log.Execution.SetAsPaused();
+        NotifyExecutionUpdated(log);
 
-        log.WithExecution(log.Execution);
+        return log;
     }
 
-    public static void WithExecutionAsEnded(
-        this IBdoCompleteLog log,
+    /// <summary>
+    /// Initializes and marks the execution of the specified log as ended.
+    /// </summary>
+    /// <typeparam name="T">The type of the log.</typeparam>
+    /// <param name="log">The log to consider.</param>
+    /// <param name="status">The final execution status.</param>
+    /// <param name="progressIndex">Optional final progress index.</param>
+    /// <returns>Returns the specified log.</returns>
+    public static T WithExecutionAsEnded<T>(
+        this T log,
         ProcessExecutionStatus status = ProcessExecutionStatus.Completed,
         float? progressIndex = null)
+        where T : IBdoCompleteLog
     {
-        if (log == null) return;
+        if (log == null)
+        {
+            return default;
+        }
 
         log.InitExecution();
-
         log.Execution.SetAsEnded(status);
 
-        if (progressIndex != null) log?.Execution.WithProgressIndex(progressIndex.Value);
+        if (progressIndex.HasValue)
+        {
+            log.Execution.WithProgressIndex(progressIndex.Value);
+        }
 
-        log.WithExecution(log.Execution);
+        NotifyExecutionUpdated(log);
+
+        return log;
+    }
+
+    private static void NotifyExecutionUpdated(IBdoCompleteLog log)
+    {
+        var loggers = log.Loggers;
+        if (loggers == null)
+        {
+            return;
+        }
+
+        for (var i = 0; i < loggers.Count; i++)
+        {
+            loggers[i]?.UpdateExecution(log);
+        }
     }
 }

@@ -8,7 +8,7 @@ public interface IBdoLogger<T> : IBdoLogger
     where T : IBdoLoggerFormater, new()
 {
     /// <summary>
-    /// Initializes a new instance of the BdoLogger class.
+    /// Gets the formater used by this logger.
     /// </summary>
-    public T Formater { get; }
+    T Formater { get; }
 }

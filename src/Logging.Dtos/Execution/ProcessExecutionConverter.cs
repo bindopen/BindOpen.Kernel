@@ -45,7 +45,7 @@ public static class ProcessExecutionConverter
     {
         if (dto == null) return null;
 
-        ProcessExecution poco = new()
+        BdoProcessExecution poco = new()
         {
             CustomStatus = dto.CustomStatus,
             EndDate = dto.EndDate.ToDateTime(),

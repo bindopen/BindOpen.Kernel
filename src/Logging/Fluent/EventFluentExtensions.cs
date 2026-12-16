@@ -1,126 +1,26 @@
 ﻿using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
 using System;
+using System.Collections.Generic;
 
 namespace BindOpen.Logging.Fluent;
 
 /// <summary>
-/// This static class provides extensions to IBdoLogEvent class.
+/// This static class provides fluent extensions to <see cref="IBdoEvent"/> and <see cref="IBdoLogEvent"/>.
 /// </summary>
+/// <seealso cref="IBdoEvent"/>
 /// <seealso cref="IBdoLogEvent"/>
 public static class EventFluentExtensions
 {
-    /// <summary>
-    /// Sets the log of the specified event.
-    /// </summary>
-    /// <typeparam name="T">The type of the log event.</typeparam>
-    /// <param name="ev">The event to consider.</param>
-    /// <param name="log">The log to consider.</param>
-    /// <returns>Returns the specified object.</returns>
-    public static T WithLog<T>(
-        this T ev,
-        IBdoLog log)
-        where T : IBdoLogEvent
-    {
-        ArgumentNullException.ThrowIfNull(ev);
-        ev.Log = log as IBdoCompleteLog;
-
-        return ev;
-    }
+    // IBdoEvent --------------------
 
     /// <summary>
-    /// Sets the parent of the specified event.
-    /// </summary>
-    /// <typeparam name="T">The type of the log event.</typeparam>
-    /// <param name="ev">The event to consider.</param>
-    /// <param name="parent">The parent log to consider.</param>
-    /// <returns>Returns the specified object.</returns>
-    public static T WithParent<T>(
-        this T ev,
-        IBdoCompleteLog parent)
-        where T : IBdoLogEvent
-    {
-        ArgumentNullException.ThrowIfNull(ev);
-        ev.Parent = parent;
-
-        return ev;
-    }
-
-
-
-    /// <summary>
-    /// Sets the source of the specified object.
-    /// </summary>
-    /// <typeparam name="T">The type of the log event.</typeparam>
-    /// <param name="ev">The event to consider.</param>
-    /// <param name="source">The source to consider.</param>
-    /// <returns>Returns the specified object.</returns>
-    public static T WithSource<T>(
-        this T ev,
-        string source)
-        where T : IBdoLogEvent
-    {
-        ArgumentNullException.ThrowIfNull(ev);
-        ev.Source = source;
-
-        return ev;
-    }
-
-
-    /// <summary>
-    /// Sets the stack traces of the specified event.
-    /// </summary>
-    /// <typeparam name="T">The type of the log event.</typeparam>
-    /// <param name="ev">The event to consider.</param>
-    /// <param name="stackTraces">The stack traces to consider.</param>
-    /// <returns>Returns the specified object.</returns>
-    public static T WithStackTraces<T>(
-        this T ev,
-        params IBdoLogEventStackTrace[] stackTraces)
-        where T : IBdoLogEvent
-    {
-        ArgumentNullException.ThrowIfNull(ev);
-        ev.StackTraces = stackTraces;
-
-        return ev;
-    }
-
-    /// <summary>
-    /// Gets the maximum event kind of the specified event.
-    /// </summary>
-    /// <typeparam name="T">The type of the log event.</typeparam>
-    /// <param name="ev">The event to consider.</param>
-    /// <param name="isRecursive">Indicates whether the search is recursive.</param>
-    /// <param name="kinds">The kinds to consider. When empty, all kinds are considered.</param>
-    /// <returns>The maximum event kind found in the event's log, or the kind of the event itself.</returns>
-    public static BdoEventKinds GetMaxEventKind<T>(
-        this T ev,
-        bool isRecursive = true,
-        params BdoEventKinds[] kinds)
-        where T : IBdoLogEvent
-    {
-        BdoEventKinds eventKind = BdoEventKinds.None;
-
-        if (ev?.Log != null)
-        {
-            eventKind = ev.Log.GetMaxEventKind(isRecursive, kinds);
-        }
-
-        if (eventKind == BdoEventKinds.None)
-        {
-            eventKind = ev?.Kind ?? BdoEventKinds.None;
-        }
-
-        return eventKind;
-    }
-
-    /// <summary>
-    /// Sets the criticality of the specified object.
+    /// Sets the criticality of the specified event.
     /// </summary>
     /// <typeparam name="T">The type of the event.</typeparam>
     /// <param name="ev">The event to consider.</param>
     /// <param name="criticality">The criticality to consider.</param>
-    /// <returns>Returns the specified object.</returns>
+    /// <returns>Returns the specified event.</returns>
     public static T WithCriticality<T>(
         this T ev,
         Criticalities criticality)
@@ -133,12 +33,12 @@ public static class EventFluentExtensions
     }
 
     /// <summary>
-    /// Sets the date of the specified object.
+    /// Sets the date of the specified event.
     /// </summary>
     /// <typeparam name="T">The type of the event.</typeparam>
     /// <param name="ev">The event to consider.</param>
     /// <param name="date">The date to consider.</param>
-    /// <returns>Returns the specified object.</returns>
+    /// <returns>Returns the specified event.</returns>
     public static T WithDate<T>(
         this T ev,
         DateTime? date)
@@ -151,12 +51,12 @@ public static class EventFluentExtensions
     }
 
     /// <summary>
-    /// Sets the kind of the specified object.
+    /// Sets the kind of the specified event.
     /// </summary>
     /// <typeparam name="T">The type of the event.</typeparam>
     /// <param name="ev">The event to consider.</param>
     /// <param name="kind">The kind to consider.</param>
-    /// <returns>Returns the specified object.</returns>
+    /// <returns>Returns the specified event.</returns>
     public static T WithKind<T>(
         this T ev,
         BdoEventKinds kind)
@@ -169,12 +69,12 @@ public static class EventFluentExtensions
     }
 
     /// <summary>
-    /// Sets the long description of the specified object.
+    /// Sets the long description of the specified event.
     /// </summary>
     /// <typeparam name="T">The type of the event.</typeparam>
     /// <param name="ev">The event to consider.</param>
     /// <param name="longDescription">The long description to consider.</param>
-    /// <returns>Returns the specified object.</returns>
+    /// <returns>Returns the specified event.</returns>
     public static T WithLongDescription<T>(
         this T ev,
         string longDescription)
@@ -186,9 +86,69 @@ public static class EventFluentExtensions
         return ev;
     }
 
+    // IBdoLogEvent -----------------
+
     /// <summary>
-    /// Sets the result code for the specified log.
+    /// Sets the child log of the specified log event.
     /// </summary>
+    /// <typeparam name="T">The type of the log event.</typeparam>
+    /// <param name="ev">The log event to consider.</param>
+    /// <param name="log">The child log to consider.</param>
+    /// <returns>Returns the specified log event.</returns>
+    public static T WithLog<T>(
+        this T ev,
+        IBdoCompleteLog log)
+        where T : IBdoLogEvent
+    {
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.Log = log;
+
+        return ev;
+    }
+
+    /// <summary>
+    /// Sets the child log of the specified log event.
+    /// </summary>
+    /// <typeparam name="T">The type of the log event.</typeparam>
+    /// <param name="ev">The log event to consider.</param>
+    /// <param name="log">The log to consider.</param>
+    /// <returns>Returns the specified log event.</returns>
+    public static T WithLog<T>(
+        this T ev,
+        IBdoLog log)
+        where T : IBdoLogEvent
+    {
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.Log = log as IBdoCompleteLog;
+
+        return ev;
+    }
+
+    /// <summary>
+    /// Sets the parent log of the specified log event.
+    /// </summary>
+    /// <typeparam name="T">The type of the log event.</typeparam>
+    /// <param name="ev">The log event to consider.</param>
+    /// <param name="parent">The parent log to consider.</param>
+    /// <returns>Returns the specified log event.</returns>
+    public static T WithParent<T>(
+        this T ev,
+        IBdoCompleteLog parent)
+        where T : IBdoLogEvent
+    {
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.Parent = parent;
+
+        return ev;
+    }
+
+    /// <summary>
+    /// Sets the result code of the specified log event.
+    /// </summary>
+    /// <typeparam name="T">The type of the log event.</typeparam>
+    /// <param name="ev">The log event to consider.</param>
+    /// <param name="resultCode">The result code to consider.</param>
+    /// <returns>Returns the specified log event.</returns>
     public static T WithResultCode<T>(
         this T ev,
         string resultCode)
@@ -196,6 +156,45 @@ public static class EventFluentExtensions
     {
         ArgumentNullException.ThrowIfNull(ev);
         ev.ResultCode = resultCode;
+
+        return ev;
+    }
+
+    /// <summary>
+    /// Sets the source of the specified log event.
+    /// </summary>
+    /// <typeparam name="T">The type of the log event.</typeparam>
+    /// <param name="ev">The log event to consider.</param>
+    /// <param name="source">The source to consider.</param>
+    /// <returns>Returns the specified log event.</returns>
+    public static T WithSource<T>(
+        this T ev,
+        string source)
+        where T : IBdoLogEvent
+    {
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.Source = source;
+
+        return ev;
+    }
+
+    /// <summary>
+    /// Sets the stack traces of the specified log event.
+    /// </summary>
+    /// <typeparam name="T">The type of the log event.</typeparam>
+    /// <param name="ev">The log event to consider.</param>
+    /// <param name="stackTraces">The stack traces to consider.</param>
+    /// <returns>Returns the specified log event.</returns>
+    public static T WithStackTraces<T>(
+        this T ev,
+        params IBdoLogEventStackTrace[] stackTraces)
+        where T : IBdoLogEvent
+    {
+        ArgumentNullException.ThrowIfNull(ev);
+        ev.StackTraces = stackTraces is { Length: > 0 }
+            ? new List<IBdoLogEventStackTrace>(stackTraces)
+            : null;
+
         return ev;
     }
 }

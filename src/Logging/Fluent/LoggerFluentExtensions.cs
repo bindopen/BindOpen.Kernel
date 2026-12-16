@@ -1,10 +1,13 @@
 ﻿using BindOpen.Logging.Loggers;
 using System;
+using System.Collections.Generic;
+
 namespace BindOpen.Logging.Fluent;
 
 /// <summary>
-/// This class represents an extension of the <see cref="IBdoLoggerTracked"/> interface.
+/// This static class provides fluent extensions to <see cref="IBdoLoggerTracked"/>.
 /// </summary>
+/// <seealso cref="IBdoLoggerTracked"/>
 public static class LoggerFluentExtensions
 {
     /// <summary>
@@ -20,7 +23,10 @@ public static class LoggerFluentExtensions
         where T : IBdoLoggerTracked
     {
         ArgumentNullException.ThrowIfNull(tracked);
-        tracked.Loggers = [.. loggers];
+
+        tracked.Loggers = loggers is { Length: > 0 }
+            ? new List<IBdoLogger>(loggers)
+            : null;
 
         return tracked;
     }

@@ -2,16 +2,17 @@
 using BindOpen.Data.Objects;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
+using Microsoft.Extensions.Logging;
 
 namespace BindOpen.Logging.Loggers;
 
 /// <summary>
 /// This interface defines a logger.
 /// </summary>
-public partial interface IBdoLogger : IBdoObject
+public partial interface IBdoLogger : IBdoObject, ILogger
 {
     /// <summary>
-    /// The identifier of the root log.
+    /// Gets the identifier of the root log.
     /// </summary>
     string RootLogId { get; }
 

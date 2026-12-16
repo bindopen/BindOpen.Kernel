@@ -3,12 +3,12 @@
 namespace BindOpen.Logging.Loggers;
 
 /// <summary>
-/// This interface defines an object tracked by logger.
+/// This interface defines an object tracked by loggers.
 /// </summary>
 public interface IBdoLoggerTracked
 {
     /// <summary>
-    /// The logger.
+    /// Gets or sets the loggers tracking this instance.
     /// </summary>
     List<IBdoLogger> Loggers { get; set; }
 }

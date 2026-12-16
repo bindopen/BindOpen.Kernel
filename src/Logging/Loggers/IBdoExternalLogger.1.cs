@@ -10,9 +10,14 @@ public interface IBdoExternalLogger<T> : IBdoLogger<T>
     where T : IBdoLoggerFormater, new()
 {
     /// <summary>
+    /// Gets the underlying native logger.
+    /// </summary>
+    ILogger ExternalLogger { get; }
+
+    /// <summary>
     /// Sets the native logger.
     /// </summary>
     /// <param name="nativeLogger">The native logger to consider.</param>
     /// <returns>The logger with the native logger set.</returns>
-    IBdoLogger SetExternal(ILogger nativeLogger);
+    IBdoExternalLogger<T> SetExternal(ILogger nativeLogger);
 }

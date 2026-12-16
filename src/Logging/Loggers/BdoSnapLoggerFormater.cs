@@ -1,147 +1,313 @@
-﻿using BindOpen.Data;
-using BindOpen.Data.Helpers;
+﻿using BindOpen.Data.Helpers;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
 using System;
+using System.Text;
 
 namespace BindOpen.Logging.Loggers;
 
 /// <summary>
-/// This class represents a logger format.
+/// This class represents a snap logger formater.
 /// </summary>
 public class BdoSnapLoggerFormater : IBdoLoggerFormater
 {
-    // Log
+    // Log --------------------------
 
     /// <summary>
-    /// Converts the log to the string.
+    /// Converts the log to a string.
     /// </summary>
     /// <param name="log">The log to consider.</param>
-    /// <returns>Returns the string that converts the specified log.</returns>
+    /// <param name="indent">The indentation prefix to apply. May be empty.</param>
+    /// <returns>The formatted string representation of the specified log, or <see langword="null"/> if <paramref name="log"/> is <see langword="null"/>.</returns>
     public string Format(IBdoLog log, string indent = "")
     {
-        if (log != null)
+        if (log == null)
         {
-            var st = log.Title + (!string.IsNullOrEmpty(log.Description) ? " | " + log.Description : "");
-
-            st = string.IsNullOrEmpty(st) ? "" : indent + "o " + st + Environment.NewLine;
-
-            if (log is IBdoCompleteLog dynamicLog && dynamicLog._Events != null)
-            {
-                foreach (var ev in dynamicLog._Events)
-                {
-                    var stEv = Format(ev, indent + " ");
-                    st += string.IsNullOrEmpty(stEv) ? "" : stEv;
-                }
-            }
-
-            return st;
+            return null;
         }
 
-        return null;
+        var sb = new StringBuilder();
+        AppendLog(sb, log, indent ?? string.Empty, 0);
+        return sb.ToString();
+    }
+
+    /// <inheritdoc />
+    public void AppendFormat(StringBuilder sb, IBdoLog log, string indent = "")
+    {
+        if (sb != null && log != null)
+        {
+            AppendLog(sb, log, indent ?? string.Empty, 0);
+        }
     }
 
     /// <summary>
-    /// Converts the execution of the log to the string.
+    /// Converts the execution of the log to a string.
     /// </summary>
     /// <param name="log">The log to consider.</param>
-    /// <param name="indent">The indentation to apply. May be empty.</param>
-    /// <returns>Returns the string that converts the execution of the specified log.</returns>
+    /// <param name="indent">The indentation prefix to apply. May be empty.</param>
+    /// <returns>The formatted string representation of the log execution, or <see langword="null"/> if <paramref name="log"/> is <see langword="null"/>.</returns>
     public string FormatExecution(IBdoLog log, string indent = "")
     {
-        if (log != null)
+        if (log == null)
         {
-            var st = log?.Execution?.Status.ToString();
-
-            st = string.IsNullOrEmpty(st) ? "" : indent + "o (Log ID=" + log?.Identifier + ")" + st + Environment.NewLine;
-
-            return st;
+            return null;
         }
 
-        return null;
+        var status = log.Execution?.Status.ToString();
+        if (string.IsNullOrEmpty(status))
+        {
+            return string.Empty;
+        }
+
+        var sb = new StringBuilder();
+        AppendFormatExecution(sb, log, indent);
+        return sb.ToString();
+    }
+
+    /// <inheritdoc />
+    public void AppendFormatExecution(StringBuilder sb, IBdoLog log, string indent = "")
+    {
+        if (sb == null || log == null)
+        {
+            return;
+        }
+
+        var status = log.Execution?.Status.ToString();
+        if (!string.IsNullOrEmpty(status))
+        {
+            sb.Append(indent)
+              .Append("o (Log ID=")
+              .Append(log.Identifier)
+              .Append(')')
+              .Append(status)
+              .AppendLine();
+        }
     }
 
     /// <summary>
-    /// Converts the detail of the log to the string.
+    /// Converts the detail of the log to a string.
     /// </summary>
     /// <param name="log">The log to consider.</param>
-    /// <param name="indent">The indentation to apply. May be empty.</param>
-    /// <returns>Returns the string that converts the detail of the specified log.</returns>
+    /// <param name="indent">The indentation prefix to apply. May be empty.</param>
+    /// <returns>The formatted string representation of the log detail, or <see langword="null"/> if <paramref name="log"/> is <see langword="null"/>.</returns>
     public string FormatDetail(IBdoLog log, string indent = "")
     {
-        if (log != null)
+        if (log == null)
         {
-            var st = log?.Detail?.ToString();
-
-            st = string.IsNullOrEmpty(st) ? "" : indent + "o (Log ID=" + log?.Identifier + ")" + st + Environment.NewLine;
-
-            return st;
+            return null;
         }
 
-        return null;
+        var detail = log.Detail?.ToString();
+        if (string.IsNullOrEmpty(detail))
+        {
+            return string.Empty;
+        }
+
+        var sb = new StringBuilder();
+        AppendFormatDetail(sb, log, indent);
+        return sb.ToString();
     }
 
-    // Event
+    /// <inheritdoc />
+    public void AppendFormatDetail(StringBuilder sb, IBdoLog log, string indent = "")
+    {
+        if (sb == null || log == null)
+        {
+            return;
+        }
+
+        var detail = log.Detail?.ToString();
+        if (!string.IsNullOrEmpty(detail))
+        {
+            sb.Append(indent)
+              .Append("o (Log ID=")
+              .Append(log.Identifier)
+              .Append(')')
+              .Append(detail)
+              .AppendLine();
+        }
+    }
+
+    // Event ------------------------
 
     /// <summary>
-    /// Converts the log event to the string.
+    /// Converts the log event to a string.
     /// </summary>
     /// <param name="ev">The event to consider.</param>
-    /// <param name="indent">The indentation to apply. May be empty.</param>
-    /// <returns>Returns the string that converts the specified log event.</returns>
+    /// <param name="indent">The indentation prefix to apply. May be empty.</param>
+    /// <returns>The formatted string representation of the specified log event, or <see langword="null"/> if <paramref name="ev"/> is <see langword="null"/>.</returns>
     public string Format(IBdoLogEvent ev, string indent = "")
     {
-        if (ev != null)
+        if (ev == null)
         {
-            var title = ev.Title ?? ev.Log?.Title;
-            var description = ev.Description ?? ev.Log?.Description;
-            
-            var st = StringHelper.ToString(ev.Date) ?? "";
-            st += ev.Kind == BdoEventKinds.Any ? "" : ev.Kind.ToString() + ": ";
-            st += string.IsNullOrEmpty(title) ? "" : title;
-            st += description == null ? "" : (string.IsNullOrEmpty(title) ? "" : " | ") + description;
-
-            if (ev.Log != null)
-            {
-                st = string.IsNullOrEmpty(st) ? "" : indent + "o " + st + Environment.NewLine;
-
-                if (ev.Log is IBdoCompleteLog dynamicLog && dynamicLog._Events != null)
-                {
-                    foreach (var childEv in dynamicLog._Events)
-                    {
-                        var stEv = Format(childEv, indent + " ");
-                        st += string.IsNullOrEmpty(stEv) ? "" : stEv;
-                    }
-                }
-            }
-            else
-            {
-                st = string.IsNullOrEmpty(st) ? "" : indent + "- " + st + Environment.NewLine;
-            }
-
-            return st;
+            return null;
         }
 
-        return null;
+        var sb = new StringBuilder();
+        AppendEvent(sb, ev, indent ?? string.Empty, 0);
+        return sb.ToString();
+    }
+
+    /// <inheritdoc />
+    public void AppendFormat(StringBuilder sb, IBdoLogEvent ev, string indent = "")
+    {
+        if (sb != null && ev != null)
+        {
+            AppendEvent(sb, ev, indent ?? string.Empty, 0);
+        }
     }
 
     /// <summary>
-    /// Converts the detail of the log event to the string.
+    /// Converts the detail of the log event to a string.
     /// </summary>
     /// <param name="ev">The event to consider.</param>
-    /// <param name="indent">The indentation to apply. May be empty.</param>
-    /// <returns>Returns the string that converts the detail of the specified log event.</returns>
+    /// <param name="indent">The indentation prefix to apply. May be empty.</param>
+    /// <returns>The formatted string representation of the log event detail, or <see langword="null"/> if <paramref name="ev"/> is <see langword="null"/>.</returns>
     public string FormatDetail(IBdoLogEvent ev, string indent = "")
     {
-        if (ev != null)
+        if (ev == null)
         {
-            var st = ev?.Detail.ToString();
-
-            st = string.IsNullOrEmpty(st) ? "" : indent + "o (Event ID=" + ev?.Identifier + ")" + st + Environment.NewLine;
-
-            return st;
+            return null;
         }
 
-        return null;
+        var detail = ev.Detail?.ToString();
+        if (string.IsNullOrEmpty(detail))
+        {
+            return string.Empty;
+        }
+
+        var sb = new StringBuilder();
+        AppendFormatDetail(sb, ev, indent);
+        return sb.ToString();
+    }
+
+    /// <inheritdoc />
+    public void AppendFormatDetail(StringBuilder sb, IBdoLogEvent ev, string indent = "")
+    {
+        if (sb == null || ev == null)
+        {
+            return;
+        }
+
+        var detail = ev.Detail?.ToString();
+        if (!string.IsNullOrEmpty(detail))
+        {
+            sb.Append(indent)
+              .Append("o (Event ID=")
+              .Append(ev.Identifier)
+              .Append(')')
+              .Append(detail)
+              .AppendLine();
+        }
+    }
+
+    // Helpers ----------------------
+
+    private static void AppendLog(StringBuilder sb, IBdoLog log, string baseIndent, int depth)
+    {
+        var hasTitle = !string.IsNullOrEmpty(log.Title);
+        var hasDescription = !string.IsNullOrEmpty(log.Description);
+
+        if (hasTitle || hasDescription)
+        {
+            sb.Append(baseIndent);
+            if (depth > 0)
+            {
+                sb.Append(' ', depth);
+            }
+
+            sb.Append("o ");
+
+            if (hasTitle)
+            {
+                sb.Append(log.Title);
+            }
+
+            if (hasDescription)
+            {
+                if (hasTitle)
+                {
+                    sb.Append(" | ");
+                }
+
+                sb.Append(log.Description);
+            }
+
+            sb.AppendLine();
+        }
+
+        if (log is IBdoCompleteLog dynamicLog && dynamicLog._Events != null)
+        {
+            for (var i = 0; i < dynamicLog._Events.Count; i++)
+            {
+                var ev = dynamicLog._Events[i];
+                if (ev != null)
+                {
+                    AppendEvent(sb, ev, baseIndent, depth + 1);
+                }
+            }
+        }
+    }
+
+    private static void AppendEvent(StringBuilder sb, IBdoLogEvent ev, string baseIndent, int depth)
+    {
+        var title = ev.Title ?? ev.Log?.Title;
+        var description = ev.Description ?? ev.Log?.Description;
+        var dateText = StringHelper.ToString(ev.Date);
+
+        var hasDate = !string.IsNullOrEmpty(dateText);
+        var hasKind = ev.Kind != BdoEventKinds.Any;
+        var hasTitle = !string.IsNullOrEmpty(title);
+        var hasDescription = !string.IsNullOrEmpty(description);
+
+        if (hasDate || hasKind || hasTitle || hasDescription)
+        {
+            sb.Append(baseIndent);
+            if (depth > 0)
+            {
+                sb.Append(' ', depth);
+            }
+
+            sb.Append(ev.Log != null ? "o " : "- ");
+
+            if (hasDate)
+            {
+                sb.Append(dateText);
+            }
+
+            if (hasKind)
+            {
+                sb.Append(ev.Kind).Append(": ");
+            }
+
+            if (hasTitle)
+            {
+                sb.Append(title);
+            }
+
+            if (hasDescription)
+            {
+                if (hasTitle)
+                {
+                    sb.Append(" | ");
+                }
+
+                sb.Append(description);
+            }
+
+            sb.AppendLine();
+        }
+
+        if (ev.Log is IBdoCompleteLog dynamicLog && dynamicLog._Events != null)
+        {
+            for (var i = 0; i < dynamicLog._Events.Count; i++)
+            {
+                var childEv = dynamicLog._Events[i];
+                if (childEv != null)
+                {
+                    AppendEvent(sb, childEv, baseIndent, depth + 1);
+                }
+            }
+        }
     }
 }

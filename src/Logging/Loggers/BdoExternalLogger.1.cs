@@ -2,6 +2,7 @@
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
 using Microsoft.Extensions.Logging;
+using System;
 
 namespace BindOpen.Logging.Loggers;
 
@@ -9,33 +10,44 @@ namespace BindOpen.Logging.Loggers;
 /// This class represents an external logger that wraps a native logger.
 /// </summary>
 /// <typeparam name="T">The type of the logger formater.</typeparam>
-public class BdoExternalLogger<T> : BdoLogger<T>, IBdoExternalLogger<T>
+public class BdoExternalLogger<T>() : BdoLogger<T>(), IBdoExternalLogger<T>
     where T : IBdoLoggerFormater, new()
 {
     protected ILogger _nativeLogger;
 
     /// <summary>
-    /// The native logger.
+    /// Gets the underlying native logger.
     /// </summary>
     public ILogger ExternalLogger => _nativeLogger;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="BdoExternalLogger{T}"/> class.
-    /// </summary>
-    public BdoExternalLogger() : base()
-    {
-    }
 
     /// <summary>
     /// Sets the native logger.
     /// </summary>
     /// <param name="nativeLogger">The native logger to consider.</param>
     /// <returns>The logger with the native logger set.</returns>
-    public IBdoLogger SetExternal(ILogger nativeLogger)
+    public IBdoExternalLogger<T> SetExternal(ILogger nativeLogger)
     {
         _nativeLogger = nativeLogger;
-
         return this;
+    }
+
+    /// <inheritdoc />
+    public override bool IsEnabled(LogLevel logLevel)
+        => logLevel != LogLevel.None && (_nativeLogger?.IsEnabled(logLevel) ?? false);
+
+    /// <inheritdoc />
+    public override IDisposable BeginScope<TState>(TState state)
+        => _nativeLogger?.BeginScope(state);
+
+    /// <inheritdoc />
+    public override void Log<TState>(
+        LogLevel logLevel,
+        EventId eventId,
+        TState state,
+        Exception exception,
+        Func<TState, Exception, string> formatter)
+    {
+        _nativeLogger?.Log(logLevel, eventId, state, exception, formatter);
     }
 
     /// <summary>
@@ -46,53 +58,28 @@ public class BdoExternalLogger<T> : BdoLogger<T>, IBdoExternalLogger<T>
     /// <returns>A result item indicating the status of the operation.</returns>
     public override IResultItem Log(IBdoLog item, IBdoLog log = null)
     {
-        if (item is IBdoCompleteLog dynamicLog && _nativeLogger != null)
+        if (item is not IBdoCompleteLog dynamicLog || _nativeLogger == null)
         {
-            string st = _formater?.Format(item);
-
-            var kind = dynamicLog.GetMaxEventKind();
-
-            LogExternal(kind, st);
-
-            var events = item.Events();
-
-            if (events != null)
-            {
-                foreach (IBdoLogEvent ev in events)
-                {
-                    LogEvent(ev);
-                }
-            }
-
-            return BdoData.NewResultItem(ResourceStatus.Created);
+            return BdoData.NewResultItem(ResourceStatus.None);
         }
 
-        return BdoData.NewResultItem(ResourceStatus.None);
-    }
-
-    private void LogExternal(BdoEventKinds kind, string st)
-    {
-        if (!string.IsNullOrEmpty(st))
+        var kind = dynamicLog.GetMaxEventKind();
+        var level = MapLogLevel(kind);
+        if (_nativeLogger.IsEnabled(level))
         {
-            switch (kind)
+            WriteExternal(level, _formater?.Format(item));
+        }
+
+        var events = item.Events();
+        if (events != null)
+        {
+            foreach (var ev in events)
             {
-                case BdoEventKinds.Checkpoint:
-                    _nativeLogger.LogTrace(st);
-                    break;
-                case BdoEventKinds.Error:
-                    _nativeLogger.LogError(st);
-                    break;
-                case BdoEventKinds.Exception:
-                    _nativeLogger.LogCritical(st);
-                    break;
-                case BdoEventKinds.Warning:
-                    _nativeLogger.LogWarning(st);
-                    break;
-                default:
-                    _nativeLogger.LogInformation(st);
-                    break;
+                LogEvent(ev);
             }
         }
+
+        return BdoData.NewResultItem(ResourceStatus.Created);
     }
 
     /// <summary>
@@ -103,16 +90,17 @@ public class BdoExternalLogger<T> : BdoLogger<T>, IBdoExternalLogger<T>
     /// <returns>A result item indicating the status of the operation.</returns>
     public override IResultItem UpdateExecution(IBdoLog item, IBdoLog log = null)
     {
-        if (item != null && _nativeLogger != null)
+        if (item?.Execution == null || _nativeLogger == null)
         {
-            string st = _formater?.FormatExecution(item);
-
-            LogExternal(BdoEventKinds.Message, st);
-
-            return BdoData.NewResultItem(ResourceStatus.Created);
+            return BdoData.NewResultItem(ResourceStatus.None);
         }
 
-        return BdoData.NewResultItem(ResourceStatus.None);
+        if (_nativeLogger.IsEnabled(LogLevel.Information))
+        {
+            WriteExternal(LogLevel.Information, _formater?.FormatExecution(item));
+        }
+
+        return BdoData.NewResultItem(ResourceStatus.Created);
     }
 
     /// <summary>
@@ -123,16 +111,17 @@ public class BdoExternalLogger<T> : BdoLogger<T>, IBdoExternalLogger<T>
     /// <returns>A result item indicating the status of the operation.</returns>
     public override IResultItem UpdateDetail(IBdoLog item, IBdoLog log = null)
     {
-        if (item != null && _nativeLogger != null)
+        if (item?.Detail == null || _nativeLogger == null)
         {
-            string st = _formater?.FormatDetail(item);
-
-            LogExternal(BdoEventKinds.Message, st);
-
-            return BdoData.NewResultItem(ResourceStatus.Created);
+            return BdoData.NewResultItem(ResourceStatus.None);
         }
 
-        return BdoData.NewResultItem(ResourceStatus.None);
+        if (_nativeLogger.IsEnabled(LogLevel.Information))
+        {
+            WriteExternal(LogLevel.Information, _formater?.FormatDetail(item));
+        }
+
+        return BdoData.NewResultItem(ResourceStatus.Created);
     }
 
     /// <summary>
@@ -143,21 +132,23 @@ public class BdoExternalLogger<T> : BdoLogger<T>, IBdoExternalLogger<T>
     /// <returns>A result item indicating the status of the operation.</returns>
     public override IResultItem LogEvent(IBdoLogEvent ev, IBdoLog log = null)
     {
-        if (ev != null && _nativeLogger != null)
+        if (ev == null || _nativeLogger == null)
         {
-            string st = _formater?.Format(ev);
-
-            LogExternal(ev.Kind, st);
-
-            if (ev.Log != null)
-            {
-                Log(ev.Log);
-            }
-
-            return BdoData.NewResultItem(ResourceStatus.Created);
+            return BdoData.NewResultItem(ResourceStatus.None);
         }
 
-        return BdoData.NewResultItem(ResourceStatus.None);
+        var level = MapLogLevel(ev.Kind);
+        if (_nativeLogger.IsEnabled(level))
+        {
+            WriteExternal(level, _formater?.Format(ev));
+        }
+
+        if (ev.Log != null)
+        {
+            Log(ev.Log);
+        }
+
+        return BdoData.NewResultItem(ResourceStatus.Created);
     }
 
     /// <summary>
@@ -168,20 +159,39 @@ public class BdoExternalLogger<T> : BdoLogger<T>, IBdoExternalLogger<T>
     /// <returns>A result item indicating the status of the operation.</returns>
     public override IResultItem UpdateEventDetail(IBdoLogEvent ev, IBdoLog log = null)
     {
-        if (ev != null && _nativeLogger != null)
+        if (ev?.Detail == null || _nativeLogger == null)
         {
-            string st = _formater?.FormatDetail(ev);
-
-            LogExternal(ev.Kind, st);
-
-            if (ev.Log != null)
-            {
-                Log(ev.Log);
-            }
-
-            return BdoData.NewResultItem(ResourceStatus.Created);
+            return BdoData.NewResultItem(ResourceStatus.None);
         }
 
-        return BdoData.NewResultItem(ResourceStatus.None);
+        var level = MapLogLevel(ev.Kind);
+        if (_nativeLogger.IsEnabled(level))
+        {
+            WriteExternal(level, _formater?.FormatDetail(ev));
+        }
+
+        if (ev.Log != null)
+        {
+            Log(ev.Log);
+        }
+
+        return BdoData.NewResultItem(ResourceStatus.Created);
+    }
+
+    private static LogLevel MapLogLevel(BdoEventKinds kind) => kind switch
+    {
+        BdoEventKinds.Checkpoint => LogLevel.Trace,
+        BdoEventKinds.Warning => LogLevel.Warning,
+        BdoEventKinds.Error => LogLevel.Error,
+        BdoEventKinds.Exception => LogLevel.Critical,
+        _ => LogLevel.Information
+    };
+
+    private void WriteExternal(LogLevel level, string message)
+    {
+        if (!string.IsNullOrEmpty(message))
+        {
+            _nativeLogger.Log(level, default, message, null, static (state, _) => state);
+        }
     }
 }
