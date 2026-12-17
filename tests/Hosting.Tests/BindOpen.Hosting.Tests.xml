@@ -10,7 +10,7 @@
             </summary>
             <remarks>
             These tests verify that both the global application host and newly instantiated host instances
-            initialize and transition to the expected <see cref="T:BindOpen.Logging.ProcessExecutionState"/>.
+            initialize and transition to the expected <see cref="T:BindOpen.Logging.Process.BdoProcessExecutionState"/>.
             </remarks>
         </member>
         <member name="M:BindOpen.Hosting.AppHostTests.Setup">
@@ -21,13 +21,13 @@
         <member name="M:BindOpen.Hosting.AppHostTests.TestAppHost">
             <summary>
             Verifies that the global application host (<see cref="P:BindOpen.Hosting.Tests.GlobalVariables.AppHost"/>)
-            is initialized in the <see cref="F:BindOpen.Logging.ProcessExecutionState.Pending"/> state.
+            is initialized in the <see cref="F:BindOpen.Logging.Process.BdoProcessExecutionState.Pending"/> state.
             </summary>
         </member>
         <member name="M:BindOpen.Hosting.AppHostTests.TestAppHostWithNoOptions">
             <summary>
             Verifies that a host instantiated without explicit options via <see cref="M:BindOpen.Hosting.BdoHosting.NewHost(System.Action{BindOpen.Hosting.Settings.IBdoHostOptions})"/>
-            starts cleanly and reaches the <see cref="F:BindOpen.Logging.ProcessExecutionState.Pending"/> state.
+            starts cleanly and reaches the <see cref="F:BindOpen.Logging.Process.BdoProcessExecutionState.Pending"/> state.
             </summary>
         </member>
         <member name="T:BindOpen.Hosting.ConfigurationTests">
@@ -108,7 +108,7 @@
             </summary>
             <remarks>
             These tests verify that host instances can be configured with custom or built-in
-            <see cref="T:BindOpen.Logging.Loggers.IBdoLogger"/> implementations and start without initialization errors.
+            <see cref="!:IBdoLogger"/> implementations and start without initialization errors.
             </remarks>
         </member>
         <member name="M:BindOpen.Hosting.Loggers.LoggersTests.Setup">
@@ -118,8 +118,8 @@
         </member>
         <member name="M:BindOpen.Hosting.Loggers.LoggersTests.DefaultConfigurationTest">
             <summary>
-            Verifies that a host configured with a <see cref="T:BindOpen.Logging.Loggers.BdoTraceLogger"/> via <c>SetLogger</c>
-            starts properly and reaches the <see cref="F:BindOpen.Logging.ProcessExecutionState.Pending"/> state.
+            Verifies that a host configured with a <see cref="!:BdoTraceLogger"/> via <c>SetLogger</c>
+            starts properly and reaches the <see cref="F:BindOpen.Logging.Process.BdoProcessExecutionState.Pending"/> state.
             </summary>
         </member>
         <member name="T:BindOpen.Hosting.Settings.PathTests">
