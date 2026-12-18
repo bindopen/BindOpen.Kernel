@@ -1,9 +1,4 @@
-﻿using BindOpen.Data.Assemblies;
-using BindOpen.Data.Objects;
-using BindOpen.Data.Schema;
-using System.Linq;
-
-namespace BindOpen.Data.Meta;
+﻿namespace BindOpen.Data.Meta;
 
 /// <summary>
 /// Provides conversion extensions between <see cref="IBdoMetaObject"/> domain instances
@@ -45,20 +40,8 @@ public static class MetaObjectConverter
             return dto;
         }
 
-        dto.ClassReference = poco.DataType.IsSpecified() ? poco.DataType.ToDto() : null;
-        dto.DefinitionUniqueName = poco.DataType?.DefinitionUniqueName;
-        dto.Index = poco.Index;
-        dto.Identifier = poco.Identifier;
-        dto.MetaItems = poco.Detail is null ? null : [.. poco.Detail.Select(q => q.ToDto())];
-        dto.Name = poco.Name;
-        dto.Reference = poco.Reference.ToDto();
-        dto.Schema = poco.Schema.ToDto();
-        dto.ValueType = poco.DataType?.ValueType ?? DataValueTypes.Any;
-
-        if (poco.Schema?.DataType?.ValueType == poco.DataType?.ValueType)
-        {
-            dto.ValueType = DataValueTypes.Any;
-        }
+        dto.MapBaseToDto(poco);
+        dto.MetaItems = MetaDataConverter.ToDtoList(poco.Detail?.Items);
 
         return dto;
     }
@@ -97,18 +80,13 @@ public static class MetaObjectConverter
             return poco;
         }
 
-        poco.DataType = new BdoDataType(dto.ClassReference?.ToPoco())
+        poco.MapBaseToPoco(dto);
+
+        var items = MetaDataConverter.ToPocoArray(dto.MetaItems);
+        if (items is not null)
         {
-            DefinitionUniqueName = dto.DefinitionUniqueName,
-            Identifier = dto.Identifier,
-            ValueType = dto.ValueType
-        };
-        poco.Index = dto.Index;
-        poco.Identifier = dto.Identifier;
-        poco.Name = dto.Name;
-        poco.Reference = dto.Reference.ToPoco();
-        poco.Schema = dto.Schema.ToPoco();
-        poco.AddItems(dto.MetaItems?.Select(q => q.ToPoco()).ToArray());
+            poco.AddItems(items);
+        }
 
         poco.UpdateObjectData();
 

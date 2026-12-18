@@ -1,7 +1,7 @@
 ﻿using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
 using BindOpen.Data.Objects;
-using System.Linq;
+using System.Collections.Generic;
 
 namespace BindOpen.Data.Schema;
 
@@ -44,15 +44,44 @@ public static class DefinitionIOConverter
             return dto;
         }
 
-        dto.Children = poco._Children is null ? null : [.. poco._Children.Select(q => q.ToDto())];
+        if (poco._Children is { Count: > 0 } children)
+        {
+            List<DefinitionDto> childDtos = new(children.Count);
+            foreach (var child in children)
+            {
+                childDtos.Add(child.ToDto());
+            }
+
+            dto.Children = childDtos;
+        }
+        else
+        {
+            dto.Children = null;
+        }
+
         dto.CreationDate = StringHelper.ToString(poco.CreationDate);
         dto.Description = poco.Description.ToDto();
         dto.Identifier = poco.Identifier;
-        dto.Items = poco.Items is null ? null : [.. poco.Items.Select(q => q.ToDto())];
+
+        if (poco.Items is { Count: > 0 } items)
+        {
+            List<SchemaDto> itemDtos = new(items.Count);
+            foreach (var item in items)
+            {
+                itemDtos.Add(item.ToDto());
+            }
+
+            dto.Items = itemDtos;
+        }
+        else
+        {
+            dto.Items = null;
+        }
+
         dto.LastModificationDate = StringHelper.ToString(poco.LastModificationDate);
         dto.Name = poco.Name;
         dto.Title = poco.Title.ToDto();
-        dto.UsedItemIds = poco.UsedItemIds is null ? null : [.. poco.UsedItemIds];
+        dto.UsedItemIds = poco.UsedItemIds is { Count: > 0 } usedIds ? new List<string>(usedIds) : null;
 
         return dto;
     }
@@ -96,9 +125,29 @@ public static class DefinitionIOConverter
         poco.LastModificationDate = StringHelper.ToDateTime(dto.LastModificationDate);
         poco.Name = dto.Name;
         poco.Title = dto.Title.ToPoco<string>();
-        poco.UsedItemIds = dto.UsedItemIds is null ? null : [.. dto.UsedItemIds];
-        poco.WithChildren(dto.Children?.Select(q => q.ToPoco()).ToArray());
-        BdoSetExtensions.AddItems(poco, dto.Items?.Select(q => q.ToPoco()).ToArray());
+        poco.UsedItemIds = dto.UsedItemIds is { Count: > 0 } usedIds ? new List<string>(usedIds) : null;
+
+        if (dto.Children is { Count: > 0 } children)
+        {
+            var childPocos = new IBdoDefinition[children.Count];
+            for (var i = 0; i < children.Count; i++)
+            {
+                childPocos[i] = children[i].ToPoco();
+            }
+
+            poco.WithChildren(childPocos);
+        }
+
+        if (dto.Items is { Count: > 0 } items)
+        {
+            var itemPocos = new IBdoSchema[items.Count];
+            for (var i = 0; i < items.Count; i++)
+            {
+                itemPocos[i] = items[i].ToPoco();
+            }
+
+            BdoSetExtensions.AddItems(poco, itemPocos);
+        }
 
         return poco;
     }

@@ -1,5 +1,5 @@
 ﻿using BindOpen.Data.Objects;
-using System.Linq;
+using System.Collections.Generic;
 
 namespace BindOpen.Data.Schema;
 
@@ -44,7 +44,21 @@ public static class SchemaSetIOConverter
 
         dto.Name = poco.Name;
         dto.Identifier = poco.Identifier;
-        dto.Items = poco.Items is null ? null : [.. poco.Items.Select(q => q.ToDto())];
+
+        if (poco.Items is { Count: > 0 } items)
+        {
+            List<SchemaDto> itemDtos = new(items.Count);
+            foreach (var item in items)
+            {
+                itemDtos.Add(item.ToDto());
+            }
+
+            dto.Items = itemDtos;
+        }
+        else
+        {
+            dto.Items = null;
+        }
 
         return dto;
     }
@@ -84,7 +98,17 @@ public static class SchemaSetIOConverter
 
         poco.Name = dto.Name;
         poco.Identifier = dto.Identifier;
-        BdoSetExtensions.AddItems(poco, dto.Items?.Select(q => q.ToPoco()).ToArray());
+
+        if (dto.Items is { Count: > 0 } dtoItems)
+        {
+            var items = new IBdoSchema[dtoItems.Count];
+            for (var i = 0; i < dtoItems.Count; i++)
+            {
+                items[i] = dtoItems[i].ToPoco();
+            }
+
+            BdoSetExtensions.AddItems(poco, items);
+        }
 
         return poco;
     }

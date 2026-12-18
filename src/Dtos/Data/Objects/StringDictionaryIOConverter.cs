@@ -1,5 +1,5 @@
 ﻿using BindOpen.Data.Fluent;
-using System.Linq;
+using System.Collections.Generic;
 
 namespace BindOpen.Data.Objects;
 
@@ -43,7 +43,21 @@ public static class StringDictionaryIOConverter
         }
 
         dto.Identifier = poco.Identifier;
-        dto.Values = [.. poco.Select(value => value.ToDto())];
+
+        if (poco.Count > 0)
+        {
+            List<KeyValuePairDto> values = new(poco.Count);
+            foreach (var value in poco)
+            {
+                values.Add(value.ToDto());
+            }
+
+            dto.Values = values;
+        }
+        else
+        {
+            dto.Values = null;
+        }
 
         return dto;
     }
@@ -81,9 +95,18 @@ public static class StringDictionaryIOConverter
             return poco;
         }
 
-        poco
-            .With(dto.Values?.Select(q => q.ToPoco<TItem>()).ToArray())
-            .WithId(dto.Identifier);
+        if (dto.Values is { Count: > 0 } dtoValues)
+        {
+            var items = new KeyValuePair<string, TItem>[dtoValues.Count];
+            for (var i = 0; i < dtoValues.Count; i++)
+            {
+                items[i] = dtoValues[i].ToPoco<TItem>();
+            }
+
+            poco.With(items);
+        }
+
+        poco.WithId(dto.Identifier);
 
         return poco;
     }

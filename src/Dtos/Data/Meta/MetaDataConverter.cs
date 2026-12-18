@@ -1,9 +1,14 @@
-﻿using BindOpen.Scoping.Script;
+﻿using BindOpen.Data.Assemblies;
+using BindOpen.Data.Objects;
+using BindOpen.Data.Schema;
+using BindOpen.Scoping.Script;
+using System.Collections.Generic;
 
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// Provides polymorphic conversion extensions between <see cref="IBdoMetaData"/> domain objects and <see cref="MetaDataDto"/> instances.
+/// Provides polymorphic conversion extensions and shared mapping helpers between
+/// <see cref="IBdoMetaData"/> domain objects and <see cref="MetaDataDto"/> instances.
 /// </summary>
 public static class MetaDataConverter
 {
@@ -105,5 +110,99 @@ public static class MetaDataConverter
         }
 
         return poco;
+    }
+
+    /// <summary>
+    /// Maps common metadata properties from a domain object to a DTO.
+    /// </summary>
+    internal static void MapBaseToDto(
+        this MetaDataDto dto,
+        IBdoMetaData poco,
+        bool isSpecifiedOnly = false)
+    {
+        dto.ClassReference = (isSpecifiedOnly
+            ? poco.DataType?.IsSpecified() == true
+            : poco.DataType.IsSpecified())
+            ? poco.DataType.ToDto()
+            : null;
+        dto.DefinitionUniqueName = poco.DataType?.DefinitionUniqueName;
+        dto.Index = poco.Index;
+        dto.Identifier = poco.Identifier;
+        dto.Name = poco.Name;
+        dto.Reference = poco.Reference.ToDto();
+        dto.Schema = poco.Schema.ToDto();
+
+        var valueType = poco.DataType?.ValueType ?? DataValueTypes.Any;
+        dto.ValueType = poco.Schema?.DataType?.ValueType == poco.DataType?.ValueType
+            ? DataValueTypes.Any
+            : valueType;
+    }
+
+    /// <summary>
+    /// Maps common metadata properties from a DTO to a domain object.
+    /// </summary>
+    internal static void MapBaseToPoco(
+        this IBdoMetaData poco,
+        MetaDataDto dto,
+        DataValueTypes? forcedValueType = null,
+        bool nullDataTypeIfNoClassRef = false)
+    {
+        if (nullDataTypeIfNoClassRef && dto.ClassReference is null)
+        {
+            poco.DataType = null;
+        }
+        else
+        {
+            poco.DataType = new BdoDataType(dto.ClassReference?.ToPoco())
+            {
+                DefinitionUniqueName = dto.DefinitionUniqueName,
+                Identifier = dto.Identifier,
+                ValueType = forcedValueType ?? dto.ValueType
+            };
+        }
+
+        poco.Index = dto.Index;
+        poco.Identifier = dto.Identifier;
+        poco.Name = dto.Name;
+        poco.Reference = dto.Reference.ToPoco();
+        poco.Schema = dto.Schema.ToPoco();
+    }
+
+    /// <summary>
+    /// Converts a collection of <see cref="IBdoMetaData"/> items to a pre-allocated list of DTOs.
+    /// </summary>
+    internal static List<MetaDataDto> ToDtoList(ICollection<IBdoMetaData> items)
+    {
+        if (items is not { Count: > 0 })
+        {
+            return null;
+        }
+
+        List<MetaDataDto> dtos = new(items.Count);
+        foreach (var item in items)
+        {
+            dtos.Add(item.ToDto());
+        }
+
+        return dtos;
+    }
+
+    /// <summary>
+    /// Converts a list of <see cref="MetaDataDto"/> items to a pre-allocated array of domain objects.
+    /// </summary>
+    internal static IBdoMetaData[] ToPocoArray(IList<MetaDataDto> dtoItems)
+    {
+        if (dtoItems is not { Count: > 0 })
+        {
+            return null;
+        }
+
+        var items = new IBdoMetaData[dtoItems.Count];
+        for (var i = 0; i < dtoItems.Count; i++)
+        {
+            items[i] = dtoItems[i].ToPoco();
+        }
+
+        return items;
     }
 }

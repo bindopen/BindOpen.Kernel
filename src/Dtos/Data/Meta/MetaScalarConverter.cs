@@ -1,9 +1,6 @@
-﻿using BindOpen.Data.Assemblies;
-using BindOpen.Data.Fluent;
+﻿using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
-using BindOpen.Data.Objects;
-using BindOpen.Data.Schema;
-using System.Linq;
+using System.Collections.Generic;
 
 namespace BindOpen.Data.Meta;
 
@@ -46,27 +43,32 @@ public static class MetaScalarConverter
             return dto;
         }
 
+        dto.MapBaseToDto(poco);
+
         var valueType = poco.DataType?.ValueType ?? DataValueTypes.Any;
-
-        dto.ClassReference = poco.DataType.IsSpecified() ? poco.DataType.ToDto() : null;
-        dto.DefinitionUniqueName = poco.DataType?.DefinitionUniqueName;
-        dto.Index = poco.Index;
-        dto.Identifier = poco.Identifier;
-        dto.Name = poco.Name;
-        dto.Reference = poco.Reference.ToDto();
-        dto.Schema = poco.Schema.ToDto();
-        dto.ValueType = poco.Schema?.DataType?.ValueType == poco.DataType?.ValueType
-            ? DataValueTypes.Any
-            : valueType;
-
-        var dataList = poco.GetDataList<object>()?.Select(q => q.ToBdoString(valueType)).ToList();
-        if (dataList?.Count > 1)
+        if (poco.GetDataList<object>() is { Count: > 0 } rawList)
         {
-            dto.Items = dataList;
+            if (rawList.Count == 1)
+            {
+                dto.Item = rawList[0].ToBdoString(valueType);
+                dto.Items = null;
+            }
+            else
+            {
+                List<string> items = new(rawList.Count);
+                for (var i = 0; i < rawList.Count; i++)
+                {
+                    items.Add(rawList[i].ToBdoString(valueType));
+                }
+
+                dto.Items = items;
+                dto.Item = null;
+            }
         }
         else
         {
-            dto.Item = dataList?.FirstOrDefault();
+            dto.Item = null;
+            dto.Items = null;
         }
 
         return dto;
@@ -105,26 +107,25 @@ public static class MetaScalarConverter
             return poco;
         }
 
-        poco.DataType = new BdoDataType(dto.ClassReference?.ToPoco())
-        {
-            DefinitionUniqueName = dto.DefinitionUniqueName,
-            Identifier = dto.Identifier,
-            ValueType = dto.ValueType
-        };
-        poco.Index = dto.Index;
-        poco.Identifier = dto.Identifier;
-        poco.Name = dto.Name;
-        poco.Reference = dto.Reference.ToPoco();
-        poco.Schema = dto.Schema.ToPoco();
+        poco.MapBaseToPoco(dto);
 
         if (!string.IsNullOrEmpty(dto.Item))
         {
             poco.WithData(dto.Item.ToObject(poco.DataType.ValueType));
         }
+        else if (dto.Items is { Count: > 0 } dtoItems)
+        {
+            List<object> objects = new(dtoItems.Count);
+            for (var i = 0; i < dtoItems.Count; i++)
+            {
+                objects.Add(dtoItems[i].ToObject(poco.DataType.ValueType));
+            }
+
+            poco.WithData(objects);
+        }
         else
         {
-            var objects = dto.Items?.Select(q => q.ToObject(poco.DataType.ValueType)).ToList();
-            poco.WithData(objects);
+            poco.WithData((List<object>)null);
         }
 
         return poco;

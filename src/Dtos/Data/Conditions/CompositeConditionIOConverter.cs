@@ -1,5 +1,5 @@
 ﻿using BindOpen.Data.Objects;
-using System.Linq;
+using System.Collections.Generic;
 
 namespace BindOpen.Data.Conditions;
 
@@ -42,7 +42,22 @@ public static class CompositeConditionIOConverter
         }
 
         dto.CompositionKind = poco.CompositionKind;
-        dto.Children = poco._Children is null ? null : [.. poco._Children.Select(q => q.ToDto())];
+
+        if (poco._Children is { Count: > 0 } children)
+        {
+            List<ConditionDto> items = new(children.Count);
+            foreach (var child in children)
+            {
+                items.Add(child.ToDto());
+            }
+
+            dto.Children = items;
+        }
+        else
+        {
+            dto.Children = null;
+        }
+
         dto.Identifier = poco.Identifier;
         dto.Name = poco.Name;
         dto.ParentId = poco.Parent?.Identifier;
@@ -84,9 +99,22 @@ public static class CompositeConditionIOConverter
         }
 
         poco.CompositionKind = dto.CompositionKind;
-        poco._Children = dto.Children is null
-            ? new BdoSet<IBdoCondition>()
-            : new BdoSet<IBdoCondition>(dto.Children.Select(q => q.ToPoco()));
+
+        if (dto.Children is { Count: > 0 } children)
+        {
+            var items = new IBdoCondition[children.Count];
+            for (var i = 0; i < children.Count; i++)
+            {
+                items[i] = children[i].ToPoco();
+            }
+
+            poco._Children = new BdoSet<IBdoCondition>(items);
+        }
+        else
+        {
+            poco._Children = new BdoSet<IBdoCondition>();
+        }
+
         poco.Identifier = dto.Identifier;
         poco.Name = dto.Name;
         poco.Parent = null;

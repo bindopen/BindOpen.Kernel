@@ -1,10 +1,6 @@
 ﻿using BindOpen.Data;
-using BindOpen.Data.Assemblies;
 using BindOpen.Data.Meta;
-using BindOpen.Data.Objects;
-using BindOpen.Data.Schema;
 using BindOpen.Scoping.Fluent;
-using System.Linq;
 
 namespace BindOpen.Scoping.Script;
 
@@ -47,15 +43,9 @@ public static class ScriptwordIOConverter
             return dto;
         }
 
+        dto.MapBaseToDto(poco);
         dto.Child = poco.Child.ToDto();
-        dto.ClassReference = poco.DataType.IsSpecified() ? poco.DataType.ToDto() : null;
-        dto.DefinitionUniqueName = poco.DataType?.DefinitionUniqueName;
-        dto.Index = poco.Index;
-        dto.Identifier = poco.Identifier;
-        dto.MetaItems = poco.Detail is null ? null : [.. poco.Detail.Select(q => q.ToDto())];
-        dto.Name = poco.Name;
-        dto.Reference = poco.Reference.ToDto();
-        dto.Schema = poco.Schema.ToDto();
+        dto.MetaItems = MetaDataConverter.ToDtoList(poco.Detail?.Items);
         dto.ValueType = DataValueTypes.Any;
         dto.Text = poco.Text;
         dto.TokenKind = poco.TokenKind;
@@ -96,21 +86,16 @@ public static class ScriptwordIOConverter
             return poco;
         }
 
-        poco.DataType = new BdoDataType(dto.ClassReference?.ToPoco())
-        {
-            DefinitionUniqueName = dto.DefinitionUniqueName,
-            Identifier = dto.Identifier,
-            ValueType = DataValueTypes.Scriptword
-        };
-        poco.Index = dto.Index;
-        poco.Identifier = dto.Identifier;
-        poco.Name = dto.Name;
-        poco.Reference = dto.Reference.ToPoco();
-        poco.Schema = dto.Schema.ToPoco();
+        poco.MapBaseToPoco(dto, forcedValueType: DataValueTypes.Scriptword);
         poco.Text = dto.Text;
         poco.TokenKind = dto.TokenKind;
         poco.WithChild(dto.Child.ToPoco());
-        poco.AddItems(dto.MetaItems?.Select(q => q.ToPoco()).ToArray());
+
+        var items = MetaDataConverter.ToPocoArray(dto.MetaItems);
+        if (items is not null)
+        {
+            poco.AddItems(items);
+        }
 
         return poco;
     }

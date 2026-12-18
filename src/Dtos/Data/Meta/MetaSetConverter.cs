@@ -1,9 +1,4 @@
-﻿using BindOpen.Data.Assemblies;
-using BindOpen.Data.Objects;
-using BindOpen.Data.Schema;
-using System.Linq;
-
-namespace BindOpen.Data.Meta;
+﻿namespace BindOpen.Data.Meta;
 
 /// <summary>
 /// Provides conversion extensions between <see cref="IBdoMetaSet"/> domain instances
@@ -44,20 +39,8 @@ public static class MetaSetConverter
             return dto;
         }
 
-        dto.ClassReference = poco.DataType?.IsSpecified() == true ? poco.DataType.ToDto() : null;
-        dto.DefinitionUniqueName = poco.DataType?.DefinitionUniqueName;
-        dto.Index = poco.Index;
-        dto.Identifier = poco.Identifier;
-        dto.MetaItems = poco.Items is null ? null : [.. poco.Items.Select(q => q.ToDto())];
-        dto.Name = poco.Name;
-        dto.Reference = poco.Reference.ToDto();
-        dto.Schema = poco.Schema.ToDto();
-        dto.ValueType = poco.DataType?.ValueType ?? DataValueTypes.Any;
-
-        if (poco.Schema?.DataType?.ValueType == poco.DataType?.ValueType)
-        {
-            dto.ValueType = DataValueTypes.Any;
-        }
+        dto.MapBaseToDto(poco, isSpecifiedOnly: true);
+        dto.MetaItems = MetaDataConverter.ToDtoList(poco.Items);
 
         return dto;
     }
@@ -95,20 +78,13 @@ public static class MetaSetConverter
             return poco;
         }
 
-        poco.DataType = dto.ClassReference is null
-            ? null
-            : new BdoDataType(dto.ClassReference.ToPoco())
-            {
-                DefinitionUniqueName = dto.DefinitionUniqueName,
-                Identifier = dto.Identifier,
-                ValueType = dto.ValueType
-            };
-        poco.Index = dto.Index;
-        poco.Identifier = dto.Identifier;
-        poco.Name = dto.Name;
-        poco.Reference = dto.Reference.ToPoco();
-        poco.Schema = dto.Schema.ToPoco();
-        poco.AddItems(dto.MetaItems?.Select(q => q.ToPoco()).ToArray());
+        poco.MapBaseToPoco(dto, nullDataTypeIfNoClassRef: true);
+
+        var items = MetaDataConverter.ToPocoArray(dto.MetaItems);
+        if (items is not null)
+        {
+            poco.AddItems(items);
+        }
 
         return poco;
     }

@@ -4,7 +4,7 @@ using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Meta.Reflection;
 using BindOpen.Data.Objects;
-using System.Linq;
+using System.Collections.Generic;
 
 namespace BindOpen.Data.Schema;
 
@@ -47,19 +47,64 @@ public static class SchemaIOConverter
             return dto;
         }
 
-        dto.Aliases = poco.Aliases is null ? null : [.. poco.Aliases];
-        dto.AvailableDataModes = poco.AvailableDataModes is null ? null : [.. poco.AvailableDataModes];
-        dto.Children = poco._Children is null ? null : [.. poco._Children.Select(q => q.ToDto())];
+        dto.Aliases = poco.Aliases is { Count: > 0 } aliases ? new List<string>(aliases) : null;
+        dto.AvailableDataModes = poco.AvailableDataModes is { Count: > 0 } modes ? new List<DataMode>(modes) : null;
+
+        if (poco._Children is { Count: > 0 } children)
+        {
+            List<SchemaDto> childDtos = new(children.Count);
+            foreach (var child in children)
+            {
+                childDtos.Add(child.ToDto());
+            }
+
+            dto.Children = childDtos;
+        }
+        else
+        {
+            dto.Children = null;
+        }
+
         dto.ClassReference = poco.DataType.IsSpecified() ? poco.DataType.ToDto() : null;
         dto.DefinitionUniqueName = poco.DataType?.DefinitionUniqueName;
         dto.Description = poco.Description.ToDto();
-        dto.DefaultItems = poco.DefaultData?.ToObjectList()?.Select(q => q?.ToMeta().ToDto()).ToList();
+
+        if (poco.DefaultData?.ToObjectList() is { Count: > 0 } defaultList)
+        {
+            List<MetaDataDto> defaultItems = new(defaultList.Count);
+            for (var i = 0; i < defaultList.Count; i++)
+            {
+                defaultItems.Add(defaultList[i]?.ToMeta().ToDto());
+            }
+
+            dto.DefaultItems = defaultItems;
+        }
+        else
+        {
+            dto.DefaultItems = null;
+        }
+
         dto.Index = poco.Index == -1 ? null : poco.Index;
         dto.Identifier = poco.Identifier;
         dto.MaxDataItemNumber = poco.MaxDataItemNumber == -1 ? null : (int?)poco.MaxDataItemNumber;
         dto.MinDataItemNumber = poco.MinDataItemNumber == 0 ? null : (int?)poco.MinDataItemNumber; dto.Name = poco.Name;
         dto.Reference = poco.Reference.ToDto();
-        dto.Rules = poco.RuleSet is null ? null : [.. poco.RuleSet.Select(q => q.ToDto())];
+
+        if (poco.RuleSet is { Count: > 0 } ruleSet)
+        {
+            List<SchemaRuleDto> ruleDtos = new(ruleSet.Count);
+            foreach (var rule in ruleSet)
+            {
+                ruleDtos.Add(rule.ToDto());
+            }
+
+            dto.Rules = ruleDtos;
+        }
+        else
+        {
+            dto.Rules = null;
+        }
+
         dto.Title = poco.Title.ToDto();
         dto.ValueType = poco.DataType?.ValueType ?? DataValueTypes.Any;
 
@@ -99,14 +144,38 @@ public static class SchemaIOConverter
             return poco;
         }
 
-        var aliases = dto.Aliases?.Count > 0 ? dto.Aliases.ToArray() : null;
-        var availableDataModes = dto.AvailableDataModes?.Count > 0 ? dto.AvailableDataModes.ToArray() : null;
-        var children = dto.Children?.Count > 0 ? dto.Children.Select(q => q.ToPoco()).ToArray() : null;
-        var items = dto.Items?.Count > 0 ? dto.Items.Select(q => q.ToPoco()).ToArray() : null;
-        var rules = dto.Rules?.Count > 0 ? dto.Rules.Select(q => q.ToPoco()).ToArray() : null;
+        IBdoSchema[] children = null;
+        if (dto.Children is { Count: > 0 } dtoChildren)
+        {
+            children = new IBdoSchema[dtoChildren.Count];
+            for (var i = 0; i < dtoChildren.Count; i++)
+            {
+                children[i] = dtoChildren[i].ToPoco();
+            }
+        }
 
-        poco.Aliases = aliases;
-        poco.AvailableDataModes = availableDataModes;
+        IBdoSchema[] items = null;
+        if (dto.Items is { Count: > 0 } dtoItems)
+        {
+            items = new IBdoSchema[dtoItems.Count];
+            for (var i = 0; i < dtoItems.Count; i++)
+            {
+                items[i] = dtoItems[i].ToPoco();
+            }
+        }
+
+        IBdoSchemaRule[] rules = null;
+        if (dto.Rules is { Count: > 0 } dtoRules)
+        {
+            rules = new IBdoSchemaRule[dtoRules.Count];
+            for (var i = 0; i < dtoRules.Count; i++)
+            {
+                rules[i] = dtoRules[i].ToPoco();
+            }
+        }
+
+        poco.Aliases = dto.Aliases is { Count: > 0 } dtoAliases ? dtoAliases.ToArray() : null;
+        poco.AvailableDataModes = dto.AvailableDataModes is { Count: > 0 } dtoModes ? dtoModes.ToArray() : null;
         poco.DataType = new BdoDataType(dto.ClassReference?.ToPoco())
         {
             DefinitionUniqueName = dto.DefinitionUniqueName,
