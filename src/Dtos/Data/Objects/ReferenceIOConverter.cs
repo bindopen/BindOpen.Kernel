@@ -1,53 +1,56 @@
-﻿using BindOpen.Data.Conditions;
-using BindOpen.Data.Meta;
-using BindOpen.Data.Objects;
-using BindOpen.Scoping.Script;
+﻿using BindOpen.Data.Meta;
 
 namespace BindOpen.Data.Objects;
 
 /// <summary>
-/// This class represents a IO converter of references.
+/// Provides conversion extensions between <see cref="IBdoReference"/> domain instances
+/// and <see cref="ReferenceDto"/> data transfer objects.
 /// </summary>
 public static class ReferenceIOConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a DTO one.
+    /// Converts a reference domain object into a DTO.
     /// </summary>
-    /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The <see cref="IBdoReference"/> instance to convert.</param>
+    /// <returns>The converted <see cref="ReferenceDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
     public static ReferenceDto ToDto(this IBdoReference poco)
     {
-        if (poco == null) return null;
+        if (poco is null)
+        {
+            return null;
+        }
 
         ReferenceDto dto = new();
-        dto.UpdateFromPoco(poco);
-
-        return dto;
+        return dto.UpdateFromPoco(poco);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified reference DTO from the given domain object.
     /// </summary>
-    /// <param name="dto"></param>
-    /// <param name="poco"></param>
-    /// <returns></returns>
-    public static ReferenceDto UpdateFromPoco(
-        this ReferenceDto dto,
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="dto">The target <see cref="ReferenceDto"/> to update.</param>
+    /// <param name="poco">The source <see cref="IBdoReference"/> instance.</param>
+    /// <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromPoco<T>(
+        this T dto,
         IBdoReference poco)
+        where T : ReferenceDto
     {
-        if (dto == null) return null;
+        if (dto is null || poco is null)
+        {
+            return dto;
+        }
 
-        if (poco == null) return dto;
-
-        if (dto.Expression?.Identifier != poco?.Identifier)
+        if (dto.Expression?.Identifier != poco.Expression?.Identifier)
         {
             dto.Expression = poco.Expression.ToDto();
         }
-        else if (poco.Expression != null)
+        else if (poco.Expression is not null)
         {
             dto.Expression ??= new();
             dto.Expression.UpdateFromPoco(poco.Expression);
         }
+
         dto.Identifier = poco.Identifier;
         dto.Kind = poco.Kind;
         dto.MetaData = poco.MetaData.ToDto();
@@ -56,34 +59,37 @@ public static class ReferenceIOConverter
     }
 
     /// <summary>
-    /// Converts an assembly reference DTO into a poco one.
+    /// Converts a reference DTO into a domain object.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <returns>The poco object.</returns>
-    public static IBdoReference ToPoco(
-        this ReferenceDto dto)
+    /// <param name="dto">The <see cref="ReferenceDto"/> instance to convert.</param>
+    /// <returns>The converted <see cref="IBdoReference"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static IBdoReference ToPoco(this ReferenceDto dto)
     {
-        if (dto == null) return null;
+        if (dto is null)
+        {
+            return null;
+        }
 
         BdoReference poco = new();
-        poco.UpdateFromDto(dto);
-
-        return poco;
+        return poco.UpdateFromDto(dto);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified reference domain object from the given DTO.
     /// </summary>
-    /// <param name="poco"></param>
-    /// <param name="dto"></param>
-    /// <returns></returns>
-    public static IBdoReference UpdateFromDto(
-        this IBdoReference poco,
+    /// <typeparam name="T">The domain object type.</typeparam>
+    /// <param name="poco">The target <see cref="IBdoReference"/> to update.</param>
+    /// <param name="dto">The source <see cref="ReferenceDto"/> instance.</param>
+    /// <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromDto<T>(
+        this T poco,
         ReferenceDto dto)
+        where T : class, IBdoReference
     {
-        if (poco == null) return null;
-
-        if (dto == null) return poco;
+        if (poco is null || dto is null)
+        {
+            return poco;
+        }
 
         poco.Identifier = dto.Identifier;
         poco.Expression = dto.Expression.ToPoco();

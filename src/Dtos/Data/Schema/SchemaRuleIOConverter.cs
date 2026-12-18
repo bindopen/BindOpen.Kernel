@@ -1,44 +1,47 @@
-﻿using BindOpen.Data.Assemblies;
-using BindOpen.Data.Conditions;
+﻿using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
-using BindOpen.Data.Schema;
 
 namespace BindOpen.Data.Schema;
 
 /// <summary>
-/// This class represents a rule converter.
+/// Provides conversion extensions between <see cref="IBdoSchemaRule"/> domain instances
+/// and <see cref="SchemaRuleDto"/> data transfer objects.
 /// </summary>
 public static class SchemaRuleIOConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a DTO one.
+    /// Converts a schema rule domain object into a DTO.
     /// </summary>
-    /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The <see cref="IBdoSchemaRule"/> instance to convert.</param>
+    /// <returns>The converted <see cref="SchemaRuleDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
     public static SchemaRuleDto ToDto(this IBdoSchemaRule poco)
     {
-        if (poco == null) return null;
+        if (poco is null)
+        {
+            return null;
+        }
 
         SchemaRuleDto dto = new();
-        dto.UpdateFromPoco(poco);
-
-        return dto;
+        return dto.UpdateFromPoco(poco);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified schema rule DTO from the given domain object.
     /// </summary>
-    /// <param name="dto"></param>
-    /// <param name="poco"></param>
-    /// <returns></returns>
-    public static SchemaRuleDto UpdateFromPoco(
-        this SchemaRuleDto dto,
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="dto">The target <see cref="SchemaRuleDto"/> to update.</param>
+    /// <param name="poco">The source <see cref="IBdoSchemaRule"/> instance.</param>
+    /// <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromPoco<T>(
+        this T dto,
         IBdoSchemaRule poco)
+        where T : SchemaRuleDto
     {
-        if (dto == null) return null;
-
-        if (poco == null) return dto;
+        if (dto is null || poco is null)
+        {
+            return dto;
+        }
 
         dto.Condition = poco.Condition.ToDto();
         dto.GroupId = poco.GroupId;
@@ -55,45 +58,48 @@ public static class SchemaRuleIOConverter
     }
 
     /// <summary>
-    /// Converts an assembly reference DTO into a poco one.
+    /// Converts a schema rule DTO into a domain object.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <returns>The poco object.</returns>
-    public static IBdoSchemaRule ToPoco(
-        this SchemaRuleDto dto)
+    /// <param name="dto">The <see cref="SchemaRuleDto"/> instance to convert.</param>
+    /// <returns>The converted <see cref="IBdoSchemaRule"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static IBdoSchemaRule ToPoco(this SchemaRuleDto dto)
     {
-        if (dto == null) return null;
+        if (dto is null)
+        {
+            return null;
+        }
 
         BdoSchemaRule poco = new();
-        poco.UpdateFromDto(dto);
-
-        return poco;
+        return poco.UpdateFromDto(dto);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified schema rule domain object from the given DTO.
     /// </summary>
-    /// <param name="poco"></param>
-    /// <param name="dto"></param>
-    /// <returns></returns>
-    public static IBdoSchemaRule UpdateFromDto(
-        this IBdoSchemaRule poco,
+    /// <typeparam name="T">The domain object type.</typeparam>
+    /// <param name="poco">The target <see cref="IBdoSchemaRule"/> to update.</param>
+    /// <param name="dto">The source <see cref="SchemaRuleDto"/> instance.</param>
+    /// <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromDto<T>(
+        this T poco,
         SchemaRuleDto dto)
+        where T : class, IBdoSchemaRule
     {
-        if (poco == null) return null;
-
-        if (dto == null) return poco;
+        if (poco is null || dto is null)
+        {
+            return poco;
+        }
 
         poco.Condition = dto.Condition.ToPoco();
         poco.GroupId = dto.GroupId;
-        poco.Kind = dto.Kind;
         poco.Identifier = dto.Identifier;
+        poco.Kind = dto.Kind;
         poco.Reference = dto.Reference.ToPoco();
         poco.ResultCode = dto.ResultCode;
         poco.ResultDescription = dto.ResultDescription;
         poco.ResultEventLevel = dto.ResultEventLevel;
         poco.ResultTitle = dto.ResultTitle;
-        poco.Value = dto.Value;
+        poco.Value = dto.Value?.ToPoco();
 
         return poco;
     }

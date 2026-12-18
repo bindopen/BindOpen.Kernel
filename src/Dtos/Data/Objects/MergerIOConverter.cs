@@ -1,81 +1,87 @@
-﻿using System.Collections.Generic;
-
-namespace BindOpen.Data.Objects;
+﻿namespace BindOpen.Data.Objects;
 
 /// <summary>
-/// This class represents a IO converter of mergers.
+/// Provides conversion extensions between <see cref="IBdoMerger"/> domain instances
+/// and <see cref="MergerDto"/> data transfer objects.
 /// </summary>
 public static class MergerIOConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a DTO one.
+    /// Converts a merger domain object into a DTO.
     /// </summary>
-    /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The <see cref="IBdoMerger"/> instance to convert.</param>
+    /// <returns>The converted <see cref="MergerDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
     public static MergerDto ToDto(this IBdoMerger poco)
     {
-        if (poco == null) return null;
+        if (poco is null)
+        {
+            return null;
+        }
 
         MergerDto dto = new();
-        dto.UpdateFromPoco(poco);
-
-        return dto;
+        return dto.UpdateFromPoco(poco);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified merger DTO from the given domain object.
     /// </summary>
-    /// <param name="dto"></param>
-    /// <param name="poco"></param>
-    /// <returns></returns>
-    public static MergerDto UpdateFromPoco(
-        this MergerDto dto,
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="dto">The target <see cref="MergerDto"/> to update.</param>
+    /// <param name="poco">The source <see cref="IBdoMerger"/> instance.</param>
+    /// <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromPoco<T>(
+        this T dto,
         IBdoMerger poco)
+        where T : MergerDto
     {
-        if (dto == null) return null;
-
-        if (poco == null) return dto;
+        if (dto is null || poco is null)
+        {
+            return dto;
+        }
 
         dto.Identifier = poco.Identifier;
-        dto.AddedValues = poco.AddedValues == null ? null : [.. poco.AddedValues];
-        dto.RemovedValues = poco.RemovedValues == null ? null : [.. poco.RemovedValues];
+        dto.AddedValues = poco.AddedValues is null ? null : [.. poco.AddedValues];
+        dto.RemovedValues = poco.RemovedValues is null ? null : [.. poco.RemovedValues];
 
         return dto;
     }
 
     /// <summary>
-    /// Converts an assembly reference DTO into a poco one.
+    /// Converts a merger DTO into a domain object.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <returns>The poco object.</returns>
-    public static IBdoMerger ToPoco(
-        this MergerDto dto)
+    /// <param name="dto">The <see cref="MergerDto"/> instance to convert.</param>
+    /// <returns>The converted <see cref="IBdoMerger"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static IBdoMerger ToPoco(this MergerDto dto)
     {
-        if (dto == null) return null;
+        if (dto is null)
+        {
+            return null;
+        }
 
         BdoMerger poco = new();
-        poco.UpdateFromDto(dto);
-
-        return poco;
+        return poco.UpdateFromDto(dto);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified merger domain object from the given DTO.
     /// </summary>
-    /// <param name="poco"></param>
-    /// <param name="dto"></param>
-    /// <returns></returns>
-    public static IBdoMerger UpdateFromDto(
-        this IBdoMerger poco,
+    /// <typeparam name="T">The domain object type.</typeparam>
+    /// <param name="poco">The target <see cref="IBdoMerger"/> to update.</param>
+    /// <param name="dto">The source <see cref="MergerDto"/> instance.</param>
+    /// <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromDto<T>(
+        this T poco,
         MergerDto dto)
+        where T : class, IBdoMerger
     {
-        if (poco == null) return null;
-
-        if (dto == null) return poco;
+        if (poco is null || dto is null)
+        {
+            return poco;
+        }
 
         poco.Identifier = dto.Identifier;
-        poco.AddedValues = dto.AddedValues == null ? null : new List<string>(dto.AddedValues);
-        poco.RemovedValues = dto.RemovedValues == null ? null : new List<string>(dto.RemovedValues);
+        poco.AddedValues = dto.AddedValues is null ? null : [.. dto.AddedValues];
+        poco.RemovedValues = dto.RemovedValues is null ? null : [.. dto.RemovedValues];
 
         return poco;
     }

@@ -1,80 +1,86 @@
-﻿using BindOpen.Data.Meta;
-using BindOpen.Data.Objects;
-using BindOpen.Data.Schema;
+﻿using BindOpen.Data.Objects;
 using System.Linq;
 
 namespace BindOpen.Data.Schema;
 
 /// <summary>
-/// This class represents a IO converter of schema sets.
+/// Provides conversion extensions between <see cref="IBdoSchemaSet"/> domain instances
+/// and <see cref="SchemaSetDto"/> data transfer objects.
 /// </summary>
 public static class SchemaSetIOConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a DTO one.
+    /// Converts a schema set domain object into a DTO.
     /// </summary>
-    /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The <see cref="IBdoSchemaSet"/> instance to convert.</param>
+    /// <returns>The converted <see cref="SchemaSetDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
     public static SchemaSetDto ToDto(this IBdoSchemaSet poco)
     {
-        if (poco == null) return null;
+        if (poco is null)
+        {
+            return null;
+        }
 
         SchemaSetDto dto = new();
-        dto.UpdateFromPoco(poco);
-
-        return dto;
+        return dto.UpdateFromPoco(poco);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified schema set DTO from the given domain object.
     /// </summary>
-    /// <param name="dto"></param>
-    /// <param name="poco"></param>
-    /// <returns></returns>
-    public static SchemaSetDto UpdateFromPoco(
-        this SchemaSetDto dto,
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="dto">The target <see cref="SchemaSetDto"/> to update.</param>
+    /// <param name="poco">The source <see cref="IBdoSchemaSet"/> instance.</param>
+    /// <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromPoco<T>(
+        this T dto,
         IBdoSchemaSet poco)
+        where T : SchemaSetDto
     {
-        if (dto == null) return null;
-
-        if (poco == null) return dto;
+        if (dto is null || poco is null)
+        {
+            return dto;
+        }
 
         dto.Name = poco.Name;
         dto.Identifier = poco.Identifier;
-        dto.Items = poco.Items?.Select(q => q.ToDto()).ToList();
+        dto.Items = poco.Items is null ? null : [.. poco.Items.Select(q => q.ToDto())];
 
         return dto;
     }
 
     /// <summary>
-    /// Converts an assembly reference DTO into a poco one.
+    /// Converts a schema set DTO into a domain object.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <returns>The poco object.</returns>
-    public static IBdoSchemaSet ToPoco(
-        this SchemaSetDto dto)
+    /// <param name="dto">The <see cref="SchemaSetDto"/> instance to convert.</param>
+    /// <returns>The converted <see cref="IBdoSchemaSet"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static IBdoSchemaSet ToPoco(this SchemaSetDto dto)
     {
-        if (dto == null) return null;
+        if (dto is null)
+        {
+            return null;
+        }
 
         BdoSchemaSet poco = new();
-        poco.UpdateFromDto(dto);
-
-        return poco;
+        return poco.UpdateFromDto(dto);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified schema set domain object from the given DTO.
     /// </summary>
-    /// <param name="poco"></param>
-    /// <param name="dto"></param>
-    /// <returns></returns>
-    public static IBdoSchemaSet UpdateFromDto(
-        this IBdoSchemaSet poco,
+    /// <typeparam name="T">The domain object type.</typeparam>
+    /// <param name="poco">The target <see cref="IBdoSchemaSet"/> to update.</param>
+    /// <param name="dto">The source <see cref="SchemaSetDto"/> instance.</param>
+    /// <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromDto<T>(
+        this T poco,
         SchemaSetDto dto)
+        where T : class, IBdoSchemaSet
     {
-        if (poco == null) return null;
-
-        if (dto == null) return poco;
+        if (poco is null || dto is null)
+        {
+            return poco;
+        }
 
         poco.Name = dto.Name;
         poco.Identifier = dto.Identifier;

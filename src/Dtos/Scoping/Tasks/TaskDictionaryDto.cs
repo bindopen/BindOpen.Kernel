@@ -5,40 +5,17 @@ using System.Xml.Serialization;
 namespace BindOpen.Scoping.Tasks;
 
 /// <summary>
-/// This class represents a DTO task dico.
+/// Represents a task dictionary DTO.
 /// </summary>
 [XmlType("TaskDictionary", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "task.dico", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
-public class TaskDictionaryDto : BdoExtensionDictionaryDto<TaskDefinitionDto>
+public class TaskDictionaryDto() : BdoExtensionDictionaryDto<TaskDefinitionDto>()
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     /// <summary>
-    /// Definitions of this instance.
+    /// Gets or sets the task definitions of this instance.
     /// </summary>
     [JsonPropertyName("definitions")]
     [XmlArray("definitions")]
     [XmlArrayItem("add.definition")]
     public List<TaskDefinitionDto> Definitions { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the BdoTaskDictionaryDto class.
-    /// </summary>
-    public TaskDictionaryDto()
-    {
-    }
-
-    #endregion
 }

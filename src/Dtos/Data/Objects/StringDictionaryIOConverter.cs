@@ -4,74 +4,82 @@ using System.Linq;
 namespace BindOpen.Data.Objects;
 
 /// <summary>
-/// This class represents a IO converter of dictionaries.
+/// Provides conversion extensions between <see cref="IBdoDictionary{TItem}"/> domain instances
+/// and <see cref="StringDictionaryDto"/> data transfer objects.
 /// </summary>
 public static class StringDictionaryIOConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a DTO one.
+    /// Converts a dictionary domain object into a DTO.
     /// </summary>
-    /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <typeparam name="TItem">The type of the dictionary values.</typeparam>
+    /// <param name="poco">The <see cref="IBdoDictionary{TItem}"/> instance to convert.</param>
+    /// <returns>The converted <see cref="StringDictionaryDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
     public static StringDictionaryDto ToDto<TItem>(this IBdoDictionary<TItem> poco)
     {
-        if (poco == null) return null;
+        if (poco is null)
+        {
+            return null;
+        }
 
         StringDictionaryDto dto = new();
-        dto.UpdateFromPoco(poco);
-
-        return dto;
+        return dto.UpdateFromPoco(poco);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified dictionary DTO from the given domain object.
     /// </summary>
-    /// <param name="dto"></param>
-    /// <param name="poco"></param>
-    /// <returns></returns>
+    /// <typeparam name="TItem">The type of the dictionary values.</typeparam>
+    /// <param name="dto">The target <see cref="StringDictionaryDto"/> to update.</param>
+    /// <param name="poco">The source <see cref="IBdoDictionary{TItem}"/> instance.</param>
+    /// <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
     public static StringDictionaryDto UpdateFromPoco<TItem>(
         this StringDictionaryDto dto,
         IBdoDictionary<TItem> poco)
     {
-        if (dto == null) return null;
-
-        if (poco == null) return dto;
+        if (dto is null || poco is null)
+        {
+            return dto;
+        }
 
         dto.Identifier = poco.Identifier;
-        dto.Values = poco?.Select(value => value.ToDto()).ToList();
+        dto.Values = [.. poco.Select(value => value.ToDto())];
 
         return dto;
     }
 
     /// <summary>
-    /// Converts an assembly reference DTO into a poco one.
+    /// Converts a dictionary DTO into a domain object.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <returns>The poco object.</returns>
-    public static IBdoDictionary<TItem> ToPoco<TItem>(
-        this StringDictionaryDto dto)
+    /// <typeparam name="TItem">The type of the dictionary values.</typeparam>
+    /// <param name="dto">The <see cref="StringDictionaryDto"/> instance to convert.</param>
+    /// <returns>The converted <see cref="IBdoDictionary{TItem}"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static IBdoDictionary<TItem> ToPoco<TItem>(this StringDictionaryDto dto)
     {
-        if (dto == null) return null;
+        if (dto is null)
+        {
+            return null;
+        }
 
-        var poco = new BdoDictionary<TItem>();
-        poco.UpdateFromDto(dto);
-
-        return poco;
+        BdoDictionary<TItem> poco = new();
+        return poco.UpdateFromDto(dto);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified dictionary domain object from the given DTO.
     /// </summary>
-    /// <param name="poco"></param>
-    /// <param name="dto"></param>
-    /// <returns></returns>
+    /// <typeparam name="TItem">The type of the dictionary values.</typeparam>
+    /// <param name="poco">The target <see cref="IBdoDictionary{TItem}"/> to update.</param>
+    /// <param name="dto">The source <see cref="StringDictionaryDto"/> instance.</param>
+    /// <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
     public static IBdoDictionary<TItem> UpdateFromDto<TItem>(
         this IBdoDictionary<TItem> poco,
         StringDictionaryDto dto)
     {
-        if (poco == null) return null;
-
-        if (dto == null) return poco;
+        if (poco is null || dto is null)
+        {
+            return poco;
+        }
 
         poco
             .With(dto.Values?.Select(q => q.ToPoco<TItem>()).ToArray())

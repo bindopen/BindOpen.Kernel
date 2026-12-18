@@ -1,46 +1,48 @@
-﻿using BindOpen.Data;
-using BindOpen.Data.Conditions;
-using BindOpen.Data.Objects;
+﻿using BindOpen.Data.Objects;
 using System.Linq;
 
 namespace BindOpen.Data.Conditions;
 
 /// <summary>
-/// This class represents a IO converter of assembly references.
+/// Provides conversion extensions between <see cref="IBdoCompositeCondition"/> domain objects and <see cref="CompositeConditionDto"/> instances.
 /// </summary>
 public static class CompositeConditionIOConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a DTO one.
+    /// Converts a composite condition domain object into a DTO.
     /// </summary>
-    /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The composite condition to convert.</param>
+    /// <returns>The converted <see cref="CompositeConditionDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
     public static CompositeConditionDto ToDto(this IBdoCompositeCondition poco)
     {
-        if (poco == null) return null;
+        if (poco is null)
+        {
+            return null;
+        }
 
         CompositeConditionDto dto = new();
-        dto.UpdateFromPoco(poco);
-
-        return dto;
+        return dto.UpdateFromPoco(poco);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified composite condition DTO from the given domain object.
     /// </summary>
-    /// <param name="dto"></param>
-    /// <param name="poco"></param>
-    /// <returns></returns>
-    public static CompositeConditionDto UpdateFromPoco(
-        this CompositeConditionDto dto,
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="dto">The DTO to update.</param>
+    /// <param name="poco">The source composite condition.</param>
+    /// <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromPoco<T>(
+        this T dto,
         IBdoCompositeCondition poco)
+        where T : CompositeConditionDto
     {
-        if (dto == null) return null;
-
-        if (poco == null) return dto;
+        if (dto is null || poco is null)
+        {
+            return dto;
+        }
 
         dto.CompositionKind = poco.CompositionKind;
-        dto.Children = [.. poco._Children.Select(q => q.ToDto())];
+        dto.Children = poco._Children is null ? null : [.. poco._Children.Select(q => q.ToDto())];
         dto.Identifier = poco.Identifier;
         dto.Name = poco.Name;
         dto.ParentId = poco.Parent?.Identifier;
@@ -49,37 +51,42 @@ public static class CompositeConditionIOConverter
     }
 
     /// <summary>
-    /// Converts an assembly reference DTO into a poco one.
+    /// Converts a composite condition DTO into a domain object.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <returns>The poco object.</returns>
-    public static IBdoCompositeCondition ToPoco(
-        this CompositeConditionDto dto)
+    /// <param name="dto">The DTO to convert.</param>
+    /// <returns>The converted <see cref="IBdoCompositeCondition"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static IBdoCompositeCondition ToPoco(this CompositeConditionDto dto)
     {
-        if (dto == null) return null;
+        if (dto is null)
+        {
+            return null;
+        }
 
         BdoCompositeCondition poco = new();
-        poco.UpdateFromDto(dto);
-
-        return poco;
+        return poco.UpdateFromDto(dto);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified composite condition domain object from the given DTO.
     /// </summary>
-    /// <param name="poco"></param>
-    /// <param name="dto"></param>
-    /// <returns></returns>
-    public static IBdoCompositeCondition UpdateFromDto(
-        this IBdoCompositeCondition poco,
+    /// <typeparam name="T">The domain object type.</typeparam>
+    /// <param name="poco">The composite condition to update.</param>
+    /// <param name="dto">The source DTO.</param>
+    /// <returns>The updated composite condition instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromDto<T>(
+        this T poco,
         CompositeConditionDto dto)
+        where T : class, IBdoCompositeCondition
     {
-        if (poco == null) return null;
-
-        if (dto == null) return poco;
+        if (poco is null || dto is null)
+        {
+            return poco;
+        }
 
         poco.CompositionKind = dto.CompositionKind;
-        poco._Children = new BdoSet<IBdoCondition>(dto.Children.Select(q => q.ToPoco()));
+        poco._Children = dto.Children is null
+            ? new BdoSet<IBdoCondition>()
+            : new BdoSet<IBdoCondition>(dto.Children.Select(q => q.ToPoco()));
         poco.Identifier = dto.Identifier;
         poco.Name = dto.Name;
         poco.Parent = null;

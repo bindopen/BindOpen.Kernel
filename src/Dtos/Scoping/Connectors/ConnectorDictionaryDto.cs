@@ -5,41 +5,17 @@ using System.Xml.Serialization;
 namespace BindOpen.Scoping.Connectors;
 
 /// <summary>
-/// This class represents a DTO connector dico.
+/// Represents a connector dictionary DTO.
 /// </summary>
 [XmlType("ConnectorDictionary", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "connector.dico", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
-public class ConnectorDictionaryDto
-    : BdoExtensionDictionaryDto<ConnectorDefinitionDto>
+public class ConnectorDictionaryDto() : BdoExtensionDictionaryDto<ConnectorDefinitionDto>()
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     /// <summary>
-    /// Definitions of this instance.
+    /// Gets or sets the connector definitions of this instance.
     /// </summary>
     [JsonPropertyName("definitions")]
     [XmlArray("definitions")]
     [XmlArrayItem("add.definition")]
     public List<ConnectorDefinitionDto> Definitions { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the BdoConnectorDictionaryDto class.
-    /// </summary>
-    public ConnectorDictionaryDto() : base()
-    {
-    }
-
-    #endregion
 }

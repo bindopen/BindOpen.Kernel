@@ -1,54 +1,65 @@
 ﻿using BindOpen.Data.Assemblies;
 using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
-using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
-using BindOpen.Scoping.Script;
 using System.Linq;
 
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// This class represents a IO converter of meta scalars.
+/// Provides conversion extensions between <see cref="IBdoMetaScalar"/> domain instances
+/// and <see cref="MetaScalarDto"/> data transfer objects.
 /// </summary>
 public static class MetaScalarConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a DTO one.
+    /// Converts a meta scalar domain object into a DTO.
     /// </summary>
-    /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The <see cref="IBdoMetaScalar"/> instance to convert.</param>
+    /// <returns>The converted <see cref="MetaScalarDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
     public static MetaScalarDto ToDto(this IBdoMetaScalar poco)
     {
-        if (poco == null) return null;
+        if (poco is null)
+        {
+            return null;
+        }
 
         MetaScalarDto dto = new();
-        dto.UpdateFromPoco(poco);
-
-        return dto;
+        return dto.UpdateFromPoco(poco);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified meta scalar DTO from the given domain object.
     /// </summary>
-    /// <param name="dto"></param>
-    /// <param name="poco"></param>
-    /// <returns></returns>
-    public static MetaScalarDto UpdateFromPoco(
-        this MetaScalarDto dto,
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="dto">The target <see cref="MetaScalarDto"/> to update.</param>
+    /// <param name="poco">The source <see cref="IBdoMetaScalar"/> instance.</param>
+    /// <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromPoco<T>(
+        this T dto,
         IBdoMetaScalar poco)
+        where T : MetaScalarDto
     {
-        if (dto == null) return null;
+        if (dto is null || poco is null)
+        {
+            return dto;
+        }
 
-        if (poco == null) return dto;
+        var valueType = poco.DataType?.ValueType ?? DataValueTypes.Any;
 
         dto.ClassReference = poco.DataType.IsSpecified() ? poco.DataType.ToDto() : null;
-        dto.DefinitionUniqueName = poco?.DataType?.DefinitionUniqueName;
+        dto.DefinitionUniqueName = poco.DataType?.DefinitionUniqueName;
         dto.Index = poco.Index;
         dto.Identifier = poco.Identifier;
+        dto.Name = poco.Name;
+        dto.Reference = poco.Reference.ToDto();
+        dto.Schema = poco.Schema.ToDto();
+        dto.ValueType = poco.Schema?.DataType?.ValueType == poco.DataType?.ValueType
+            ? DataValueTypes.Any
+            : valueType;
 
-        var dataList = poco.GetDataList<object>()?.Select(q => q.ToBdoString(dto.ValueType)).ToList();
+        var dataList = poco.GetDataList<object>()?.Select(q => q.ToBdoString(valueType)).ToList();
         if (dataList?.Count > 1)
         {
             dto.Items = dataList;
@@ -58,49 +69,43 @@ public static class MetaScalarConverter
             dto.Item = dataList?.FirstOrDefault();
         }
 
-        dto.Name = poco.Name;
-        dto.Reference = poco.Reference.ToDto();
-        dto.Schema = poco.Schema.ToDto();
-        dto.ValueType = poco?.DataType.ValueType ?? DataValueTypes.Any;
-        if (poco.Schema?.DataType.ValueType == poco.DataType?.ValueType)
-        {
-            dto.ValueType = DataValueTypes.Any;
-        }
-
         return dto;
     }
 
     /// <summary>
-    /// Converts an assembly reference DTO into a poco one.
+    /// Converts a meta scalar DTO into a domain object.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <returns>The poco object.</returns>
-    public static IBdoMetaScalar ToPoco(
-        this MetaScalarDto dto)
+    /// <param name="dto">The <see cref="MetaScalarDto"/> instance to convert.</param>
+    /// <returns>The converted <see cref="IBdoMetaScalar"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static IBdoMetaScalar ToPoco(this MetaScalarDto dto)
     {
-        if (dto == null) return null;
+        if (dto is null)
+        {
+            return null;
+        }
 
         BdoMetaScalar poco = new();
-        poco.UpdateFromDto(dto);
-
-        return poco;
+        return poco.UpdateFromDto(dto);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified meta scalar domain object from the given DTO.
     /// </summary>
-    /// <param name="poco"></param>
-    /// <param name="dto"></param>
-    /// <returns></returns>
-    public static IBdoMetaScalar UpdateFromDto(
-        this IBdoMetaScalar poco,
+    /// <typeparam name="T">The domain object type.</typeparam>
+    /// <param name="poco">The target <see cref="IBdoMetaScalar"/> to update.</param>
+    /// <param name="dto">The source <see cref="MetaScalarDto"/> instance.</param>
+    /// <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromDto<T>(
+        this T poco,
         MetaScalarDto dto)
+        where T : class, IBdoMetaScalar
     {
-        if (poco == null) return null;
+        if (poco is null || dto is null)
+        {
+            return poco;
+        }
 
-        if (dto == null) return poco;
-
-        poco.DataType = new BdoDataType(dto?.ClassReference?.ToPoco())
+        poco.DataType = new BdoDataType(dto.ClassReference?.ToPoco())
         {
             DefinitionUniqueName = dto.DefinitionUniqueName,
             Identifier = dto.Identifier,

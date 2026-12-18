@@ -7,27 +7,21 @@ using System.Xml.Serialization;
 namespace BindOpen.Data.Objects;
 
 /// <summary>
-/// This class represents a reference DTO.
+/// Represents a reference DTO.
 /// </summary>
 [XmlType("Reference", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "reference", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
-public class ReferenceDto : IBdoDto
+public class ReferenceDto() : IBdoDto
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     /// <summary>
-    /// The expression of this instance.
+    /// Gets or sets the unique identifier of this instance.
     /// </summary>
     [JsonPropertyName("id")]
     [XmlAttribute("id")]
     public string Identifier { get; set; }
 
     /// <summary>
-    /// The kind of this instance.
+    /// Gets or sets the kind of this instance.
     /// </summary>
     [JsonPropertyName("kind")]
     [XmlAttribute("kind")]
@@ -35,14 +29,14 @@ public class ReferenceDto : IBdoDto
     public BdoReferenceKind Kind { get; set; } = BdoReferenceKind.Expression;
 
     /// <summary>
-    /// The expression of this instance.
+    /// Gets or sets the expression of this instance.
     /// </summary>
     [JsonPropertyName("expression")]
     [XmlElement("expression")]
     public ExpressionDto Expression { get; set; }
 
     /// <summary>
-    /// The meta data  of this instance.
+    /// Gets or sets the metadata of this instance.
     /// </summary>
     [JsonPropertyName("meta")]
     [XmlElement("set", Type = typeof(MetaSetDto))]
@@ -50,21 +44,4 @@ public class ReferenceDto : IBdoDto
     [XmlElement("scalar", Type = typeof(MetaScalarDto))]
     [XmlElement("scriptword", Type = typeof(ScriptwordDto))]
     public MetaDataDto MetaData { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of ReferenceDto class.
-    /// </summary>
-    public ReferenceDto()
-    {
-    }
-
-    #endregion
 }
