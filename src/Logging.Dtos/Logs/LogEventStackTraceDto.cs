@@ -4,63 +4,43 @@ using System.Xml.Serialization;
 namespace BindOpen.Logging.Logs;
 
 /// <summary>
-/// This structures defines the stack trace of a task result.
+/// Represents a stack trace entry for a log event data transfer object.
 /// </summary>
 [XmlType("LogEventStackTrace", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 public class LogEventStackTraceDto : IBdoDto
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     /// <summary>
-    /// The name of the full class.
+    /// Gets or sets the full name of the class.
     /// </summary>
     [JsonPropertyName("fullClassName")]
     [XmlElement("fullClassName")]
-    public string FullClassName;
+    public string FullClassName { get; set; }
 
     /// <summary>
-    /// The name of the called method.
+    /// Gets or sets the name of the called method.
     /// </summary>
     [JsonPropertyName("methodName")]
     [XmlElement("methodName")]
-    public string MethodName;
+    public string MethodName { get; set; }
 
     /// <summary>
-    /// Parameters of the called method.
+    /// Gets or sets the parameters of the called method.
     /// </summary>
     [JsonPropertyName("methodParams")]
     [XmlElement("methodParams")]
-    public string MethodParams;
+    public string MethodParams { get; set; }
 
     /// <summary>
-    /// Path of the called file.
+    /// Gets or sets the path of the source file.
     /// </summary>
     [JsonPropertyName("filePath")]
     [XmlElement("filePath")]
-    public string FilePath;
+    public string FilePath { get; set; }
 
     /// <summary>
-    /// Called line number.
+    /// Gets or sets the called line number.
     /// </summary>
     [JsonPropertyName("lineNumber")]
     [XmlElement("lineNumber")]
-    public string LineNumber;
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
-    public LogEventStackTraceDto()
-    {
-    }
-
-    #endregion
+    public string LineNumber { get; set; }
 }

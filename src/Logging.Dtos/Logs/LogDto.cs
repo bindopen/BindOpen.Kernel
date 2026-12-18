@@ -3,97 +3,57 @@ using BindOpen.Logging.Events;
 using BindOpen.Logging.Execution;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using System.Xml;
 using System.Xml.Serialization;
 
 namespace BindOpen.Logging.Logs;
 
 /// <summary>
-/// This class represents a logger of tasks.
+/// Represents a task log data transfer object.
 /// </summary>
 [XmlType("Log", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "log", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class LogDto : IBdoDto
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
-    // General ----------------------------------
-
     /// <summary>
-    /// The display name of this instance.
+    /// Gets or sets the display name of this instance.
     /// </summary>
     [JsonPropertyName("title")]
     [XmlElement("title")]
     public string Title { get; set; }
 
     /// <summary>
-    /// The description of this instance.
+    /// Gets or sets the description of this instance.
     /// </summary>
     [JsonPropertyName("description")]
     [XmlElement("description")]
     public string Description { get; set; }
 
-    // Execution ----------------------------------
-
     /// <summary>
-    /// The execution of this instance.
+    /// Gets or sets the execution of this instance.
     /// </summary>
     [JsonPropertyName("execution")]
     [XmlElement("execution")]
     public ProcessExecutionDto Execution { get; set; }
 
-    // Task ----------------------------------
-
     /// <summary>
-    /// The task of this instance.
+    /// Gets or sets the task configuration of this instance.
     /// </summary>
     [JsonPropertyName("task")]
     [XmlElement("task")]
     public ConfigurationDto Task { get; set; }
 
-    // Detail ----------------------------------
-
     /// <summary>
-    /// Detail of this instance.
+    /// Gets or sets the detail of this instance.
     /// </summary>
     [JsonPropertyName("detail")]
     [XmlElement("detail")]
     public MetaSetDto Detail { get; set; }
 
-    // Events ----------------------------------
-
     /// <summary>
-    /// Events of this instance.
+    /// Gets or sets the events of this instance.
     /// </summary>
-    /// <seealso cref="Errors"/>
-    /// <seealso cref="Warnings"/>
-    /// <seealso cref="Messages"/>
-    /// <seealso cref="Exceptions"/>
-    /// <seealso cref="Checkpoints"/>
-    /// <seealso cref="SubLogs"/>
     [JsonPropertyName("events")]
     [XmlArray("events")]
     [XmlArrayItem("event")]
     public List<LogEventDto> Events { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the BdoLogDto class.
-    /// </summary>
-    public LogDto()
-    {
-    }
-
-    #endregion
 }

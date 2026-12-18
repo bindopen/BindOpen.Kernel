@@ -2,28 +2,19 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text.Json.Serialization;
-using System.Xml;
 using System.Xml.Serialization;
 
 namespace BindOpen.Logging.Events;
 
 /// <summary>
-/// This class represents a log event.
+/// Represents a log event data transfer object.
 /// </summary>
 [XmlType("LogEvent", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "logEvent", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
 public class LogEventDto : EventDto
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
-    // ----------------------------------
-
     /// <summary>
-    /// Result code of this instance.
+    /// Gets or sets the result code of this instance.
     /// </summary>
     [JsonPropertyName("resultCode")]
     [XmlElement("resultCode")]
@@ -31,14 +22,14 @@ public class LogEventDto : EventDto
     public string ResultCode { get; set; }
 
     /// <summary>
-    /// Source of this instance.
+    /// Gets or sets the source of this instance.
     /// </summary>
     [JsonPropertyName("source")]
     [XmlElement("source")]
     public string Source { get; set; }
 
     /// <summary>
-    /// Stack traces of this instance.
+    /// Gets or sets the stack traces of this instance.
     /// </summary>
     [JsonPropertyName("stack.trace")]
     [XmlArray("stack.traces")]
@@ -46,26 +37,9 @@ public class LogEventDto : EventDto
     public List<LogEventStackTraceDto> StackTraces { get; set; }
 
     /// <summary>
-    /// The log of this instance.
+    /// Gets or sets the log of this instance.
     /// </summary>
     [JsonPropertyName("log")]
     [XmlElement("log")]
     public LogDto Log { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the BdoLogEventDto class.
-    /// </summary>
-    public LogEventDto()
-    {
-    }
-
-    #endregion
 }

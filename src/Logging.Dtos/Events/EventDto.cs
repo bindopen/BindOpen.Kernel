@@ -1,43 +1,34 @@
 ﻿using BindOpen.Data.Meta;
 using System.ComponentModel;
 using System.Text.Json.Serialization;
-using System.Xml;
 using System.Xml.Serialization;
 
 namespace BindOpen.Logging.Events;
 
 /// <summary>
-/// This class represents an event.
+/// Represents an event data transfer object.
 /// </summary>
 [XmlType("Event", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "event", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
 [XmlInclude(typeof(ConditionalEventDto))]
 public class EventDto : IBdoDto
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
-    // General ----------------------------------
-
     /// <summary>
-    /// The title of this instance.
+    /// Gets or sets the title of this instance.
     /// </summary>
     [JsonPropertyName("title")]
     [XmlElement("title")]
     public string Title { get; set; }
 
     /// <summary>
-    /// The description of this instance.
+    /// Gets or sets the description of this instance.
     /// </summary>
     [JsonPropertyName("description")]
     [XmlElement("description")]
     public string Description { get; set; }
 
     /// <summary>
-    /// Kind of this instance.
+    /// Gets or sets the kind of this instance.
     /// </summary>
     [JsonPropertyName("kind")]
     [XmlAttribute("kind")]
@@ -45,7 +36,7 @@ public class EventDto : IBdoDto
     public BdoEventKinds Kind { get; set; } = BdoEventKinds.Other;
 
     /// <summary>
-    /// Creation date of this instance.
+    /// Gets or sets the creation date of this instance.
     /// </summary>
     [JsonPropertyName("date")]
     [XmlAttribute("date")]
@@ -53,41 +44,24 @@ public class EventDto : IBdoDto
     public string Date { get; set; }
 
     /// <summary>
-    /// Long description of this instance.
+    /// Gets or sets the long description of this instance.
     /// </summary>
     [JsonPropertyName("longDescription")]
     [XmlElement("longDescription")]
     public string LongDescription { get; set; }
 
     /// <summary>
-    /// Detail of this instance.
+    /// Gets or sets the detail of this instance.
     /// </summary>
     [JsonPropertyName("detail")]
     [XmlElement("detail")]
     public MetaSetDto Detail { get; set; }
 
     /// <summary>
-    /// Criticality of this instance.
+    /// Gets or sets the criticality of this instance.
     /// </summary>
     [JsonPropertyName("criticality")]
     [XmlElement("criticality")]
     [DefaultValue(Criticalities.None)]
     public Criticalities Criticality { get; set; } = Criticalities.None;
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the BdoEventDto class.
-    /// </summary>
-    public EventDto()
-    {
-    }
-
-    #endregion
 }
