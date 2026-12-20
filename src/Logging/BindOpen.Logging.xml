@@ -109,31 +109,31 @@
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewListener(Microsoft.Extensions.Logging.ILogger,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
             <summary>
-            Creates a new <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> wrapping the specified native <see cref="T:Microsoft.Extensions.Logging.ILogger"/>.
+            Creates a new <see cref="T:BindOpen.Logging.NativeLoggerListener"/> wrapping the specified native <see cref="T:Microsoft.Extensions.Logging.ILogger"/>.
             </summary>
             <param name="logger">The native logger to wrap.</param>
             <param name="formatter">Optional formatter used to render events and execution updates.</param>
             <param name="includeStructuredScope">Indicates whether structured hierarchy scope properties are emitted.</param>
-            <returns>The created <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> instance.</returns>
+            <returns>The created <see cref="T:BindOpen.Logging.NativeLoggerListener"/> instance.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewListener(Microsoft.Extensions.Logging.ILoggerFactory,System.String,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
             <summary>
-            Creates a new <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> from the specified <see cref="T:Microsoft.Extensions.Logging.ILoggerFactory"/>.
+            Creates a new <see cref="T:BindOpen.Logging.NativeLoggerListener"/> from the specified <see cref="T:Microsoft.Extensions.Logging.ILoggerFactory"/>.
             </summary>
             <param name="factory">The logger factory used to create the underlying logger.</param>
             <param name="categoryName">The category name for the created logger.</param>
             <param name="formatter">Optional formatter used to render events and execution updates.</param>
             <param name="includeStructuredScope">Indicates whether structured hierarchy scope properties are emitted.</param>
-            <returns>The created <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> instance.</returns>
+            <returns>The created <see cref="T:BindOpen.Logging.NativeLoggerListener"/> instance.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewListener(System.Action{BindOpen.Logging.Events.IBdoEvent,BindOpen.Logging.Logs.IBdoLog,System.Int32},System.Action{BindOpen.Logging.Logs.IBdoLog,System.Int32},System.Action{BindOpen.Logging.Logs.IBdoLog,System.Int32})">
             <summary>
-            Creates a new <see cref="T:BindOpen.Logging.Listeners.DelegateLogListener"/> invoking the specified callbacks.
+            Creates a new <see cref="T:BindOpen.Logging.DelegateLogListener"/> invoking the specified callbacks.
             </summary>
             <param name="onEventAdded">Callback invoked when an event is added.</param>
             <param name="onExecutionUpdated">Optional callback invoked when execution state is updated.</param>
             <param name="onDetailUpdated">Optional callback invoked when detail metadata is updated.</param>
-            <returns>The created <see cref="T:BindOpen.Logging.Listeners.DelegateLogListener"/> instance.</returns>
+            <returns>The created <see cref="T:BindOpen.Logging.DelegateLogListener"/> instance.</returns>
         </member>
         <member name="M:BindOpen.Logging.BdoLogging.NewExecution">
             <summary>
@@ -941,16 +941,6 @@
             Reconstructs a <see cref="T:BindOpen.Logging.Logs.BdoLog"/> hierarchy from a flat collection of <see cref="T:BindOpen.Logging.Listeners.BdoFlatLogEntry"/>.
             </summary>
         </member>
-        <member name="T:BindOpen.Logging.Listeners.DelegateLogListener">
-            <summary>
-            Forwards real-time <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> tree events to delegate callbacks.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Listeners.DelegateLogListener.#ctor(System.Action{BindOpen.Logging.Events.IBdoEvent,BindOpen.Logging.Logs.IBdoLog,System.Int32},System.Action{BindOpen.Logging.Logs.IBdoLog,System.Int32},System.Action{BindOpen.Logging.Logs.IBdoLog,System.Int32})">
-            <summary>
-            Forwards real-time <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> tree events to delegate callbacks.
-            </summary>
-        </member>
         <member name="T:BindOpen.Logging.Listeners.LogListenerExtensions">
             <summary>
             Provides fluent extensions to attach real-time <see cref="T:BindOpen.Logging.Listeners.IBdoLogListener"/> instances to <see cref="T:BindOpen.Logging.Logs.BdoLog"/>.
@@ -963,12 +953,12 @@
         </member>
         <member name="M:BindOpen.Logging.Listeners.LogListenerExtensions.WithListener``1(``0,Microsoft.Extensions.Logging.ILogger,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
             <summary>
-            Attaches a <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> wrapping the specified <see cref="T:Microsoft.Extensions.Logging.ILogger"/>.
+            Attaches a <see cref="T:BindOpen.Logging.NativeLoggerListener"/> wrapping the specified <see cref="T:Microsoft.Extensions.Logging.ILogger"/>.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Listeners.LogListenerExtensions.WithListener``1(``0,Microsoft.Extensions.Logging.ILoggerFactory,System.String,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
             <summary>
-            Attaches a <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> created from the specified <see cref="T:Microsoft.Extensions.Logging.ILoggerFactory"/>.
+            Attaches a <see cref="T:BindOpen.Logging.NativeLoggerListener"/> created from the specified <see cref="T:Microsoft.Extensions.Logging.ILoggerFactory"/>.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Listeners.LogListenerExtensions.OnEvent``1(``0,System.Action{BindOpen.Logging.Events.IBdoEvent,BindOpen.Logging.Logs.IBdoLog,System.Int32})">
@@ -976,15 +966,25 @@
             Subscribes an inline callback invoked whenever an event is added anywhere under this log node.
             </summary>
         </member>
-        <member name="T:BindOpen.Logging.Listeners.NativeLoggerListener">
+        <member name="T:BindOpen.Logging.DelegateLogListener">
             <summary>
-            Forwards real-time <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> tree events to a <see cref="T:Microsoft.Extensions.Logging.ILogger"/>
+            Forwards real-time <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> tree events to delegate callbacks.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.DelegateLogListener.#ctor(System.Action{BindOpen.Logging.Events.IBdoEvent,BindOpen.Logging.Logs.IBdoLog,System.Int32},System.Action{BindOpen.Logging.Logs.IBdoLog,System.Int32},System.Action{BindOpen.Logging.Logs.IBdoLog,System.Int32})">
+            <summary>
+            Forwards real-time <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> tree events to delegate callbacks.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Logging.NativeLoggerListener">
+            <summary>
+            Forwards real-time <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> tree events to an <see cref="T:Microsoft.Extensions.Logging.ILogger"/>
             with structured hierarchy scope properties (compatible with Serilog, Seq, OpenTelemetry).
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Listeners.NativeLoggerListener.#ctor(Microsoft.Extensions.Logging.ILogger,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
+        <member name="M:BindOpen.Logging.NativeLoggerListener.#ctor(Microsoft.Extensions.Logging.ILogger,BindOpen.Logging.Formatters.IBdoLoggerFormatter,System.Boolean)">
             <summary>
-            Forwards real-time <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> tree events to a <see cref="T:Microsoft.Extensions.Logging.ILogger"/>
+            Forwards real-time <see cref="T:BindOpen.Logging.Logs.IBdoLog"/> tree events to an <see cref="T:Microsoft.Extensions.Logging.ILogger"/>
             with structured hierarchy scope properties (compatible with Serilog, Seq, OpenTelemetry).
             </summary>
         </member>

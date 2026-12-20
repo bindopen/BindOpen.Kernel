@@ -6,41 +6,79 @@
     <members>
         <member name="T:BindOpen.Logging.Events.BdoConditionalEventConverter">
             <summary>
-            This class represents a Xml helper.
+            Provides conversion extensions between <see cref="T:BindOpen.Logging.Events.IBdoConditionalEvent"/> domain instances
+            and <see cref="T:BindOpen.Logging.Events.ConditionalEventDto"/> data transfer objects.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Events.BdoConditionalEventConverter.ToDto(BindOpen.Logging.Events.IBdoConditionalEvent)">
             <summary>
-            Converts to DTO.
+            Converts a conditional event domain object into a DTO.
             </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The DTO object.</returns>
+            <param name="poco">The <see cref="T:BindOpen.Logging.Events.IBdoConditionalEvent"/> instance to convert.</param>
+            <returns>The converted <see cref="T:BindOpen.Logging.Events.ConditionalEventDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Events.BdoConditionalEventConverter.UpdateFromPoco``1(``0,BindOpen.Logging.Events.IBdoConditionalEvent)">
+            <summary>
+            Updates the specified conditional event DTO from the given domain object.
+            </summary>
+            <typeparam name="T">The DTO type.</typeparam>
+            <param name="dto">The target <see cref="T:BindOpen.Logging.Events.ConditionalEventDto"/> to update.</param>
+            <param name="poco">The source <see cref="T:BindOpen.Logging.Events.IBdoConditionalEvent"/> instance.</param>
+            <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.Events.BdoConditionalEventConverter.ToPoco(BindOpen.Logging.Events.ConditionalEventDto)">
             <summary>
-            Converts to POCO.
+            Converts a conditional event DTO into a domain object.
             </summary>
-            <param name="dto">The dto to consider.</param>
-            <returns>The POCO object.</returns>
+            <param name="dto">The <see cref="T:BindOpen.Logging.Events.ConditionalEventDto"/> instance to convert.</param>
+            <returns>The converted <see cref="T:BindOpen.Logging.Events.IBdoConditionalEvent"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Events.BdoConditionalEventConverter.UpdateFromDto``1(``0,BindOpen.Logging.Events.ConditionalEventDto)">
+            <summary>
+            Updates the specified conditional event domain object from the given DTO.
+            </summary>
+            <typeparam name="T">The domain object type.</typeparam>
+            <param name="poco">The target <see cref="T:BindOpen.Logging.Events.IBdoConditionalEvent"/> to update.</param>
+            <param name="dto">The source <see cref="T:BindOpen.Logging.Events.ConditionalEventDto"/> instance.</param>
+            <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
         </member>
         <member name="T:BindOpen.Logging.Events.BdoEventConverter">
             <summary>
-            This class represents a Xml helper.
+            Provides conversion extensions between <see cref="T:BindOpen.Logging.Events.IBdoEvent"/> domain instances
+            and <see cref="T:BindOpen.Logging.Events.EventDto"/> data transfer objects.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Events.BdoEventConverter.ToDto(BindOpen.Logging.Events.IBdoEvent)">
             <summary>
-            Converts to DTO.
+            Converts an event domain object into a DTO.
             </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The DTO object.</returns>
+            <param name="poco">The <see cref="T:BindOpen.Logging.Events.IBdoEvent"/> instance to convert.</param>
+            <returns>The converted <see cref="T:BindOpen.Logging.Events.EventDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Events.BdoEventConverter.UpdateFromPoco``1(``0,BindOpen.Logging.Events.IBdoEvent)">
+            <summary>
+            Updates the specified event DTO from the given domain object.
+            </summary>
+            <typeparam name="T">The DTO type.</typeparam>
+            <param name="dto">The target <see cref="T:BindOpen.Logging.Events.EventDto"/> to update.</param>
+            <param name="poco">The source <see cref="T:BindOpen.Logging.Events.IBdoEvent"/> instance.</param>
+            <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.Events.BdoEventConverter.ToPoco(BindOpen.Logging.Events.EventDto)">
             <summary>
-            Converts to POCO.
+            Converts an event DTO into a domain object.
             </summary>
-            <param name="dto">The dto to consider.</param>
-            <returns>The POCO object.</returns>
+            <param name="dto">The <see cref="T:BindOpen.Logging.Events.EventDto"/> instance to convert.</param>
+            <returns>The converted <see cref="T:BindOpen.Logging.Events.IBdoEvent"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Events.BdoEventConverter.UpdateFromDto``1(``0,BindOpen.Logging.Events.EventDto)">
+            <summary>
+            Updates the specified event domain object from the given DTO.
+            </summary>
+            <typeparam name="T">The domain object type.</typeparam>
+            <param name="poco">The target <see cref="T:BindOpen.Logging.Events.IBdoEvent"/> to update.</param>
+            <param name="dto">The source <see cref="T:BindOpen.Logging.Events.EventDto"/> instance.</param>
+            <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
         </member>
         <member name="T:BindOpen.Logging.Events.BdoLogEventConverter">
             <summary>
@@ -63,235 +101,311 @@
         </member>
         <member name="T:BindOpen.Logging.Events.BdoLogEventStackTraceConverter">
             <summary>
-            This class represents a Xml helper.
+            Provides conversion extensions between <see cref="T:BindOpen.Logging.Events.IBdoLogEventStackTrace"/> domain instances
+            and <see cref="T:BindOpen.Logging.Logs.LogEventStackTraceDto"/> data transfer objects.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Events.BdoLogEventStackTraceConverter.ToDto(BindOpen.Logging.Events.IBdoLogEventStackTrace)">
             <summary>
-            Converts to DTO.
+            Converts a log event stack trace domain object into a DTO.
             </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The DTO object.</returns>
+            <param name="poco">The <see cref="T:BindOpen.Logging.Events.IBdoLogEventStackTrace"/> instance to convert.</param>
+            <returns>The converted <see cref="T:BindOpen.Logging.Logs.LogEventStackTraceDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Events.BdoLogEventStackTraceConverter.UpdateFromPoco``1(``0,BindOpen.Logging.Events.IBdoLogEventStackTrace)">
+            <summary>
+            Updates the specified log event stack trace DTO from the given domain object.
+            </summary>
+            <typeparam name="T">The DTO type.</typeparam>
+            <param name="dto">The target <see cref="T:BindOpen.Logging.Logs.LogEventStackTraceDto"/> to update.</param>
+            <param name="poco">The source <see cref="T:BindOpen.Logging.Events.IBdoLogEventStackTrace"/> instance.</param>
+            <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.Events.BdoLogEventStackTraceConverter.ToPoco(BindOpen.Logging.Logs.LogEventStackTraceDto)">
             <summary>
-            Converts to POCO.
+            Converts a log event stack trace DTO into a domain object.
             </summary>
-            <param name="dto">The dto to consider.</param>
-            <returns>The POCO object.</returns>
+            <param name="dto">The <see cref="T:BindOpen.Logging.Logs.LogEventStackTraceDto"/> instance to convert.</param>
+            <returns>The converted <see cref="T:BindOpen.Logging.Events.IBdoLogEventStackTrace"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Events.BdoLogEventStackTraceConverter.UpdateFromDto``1(``0,BindOpen.Logging.Logs.LogEventStackTraceDto)">
+            <summary>
+            Updates the specified log event stack trace domain object from the given DTO.
+            </summary>
+            <typeparam name="T">The domain object type.</typeparam>
+            <param name="poco">The target <see cref="T:BindOpen.Logging.Events.IBdoLogEventStackTrace"/> to update.</param>
+            <param name="dto">The source <see cref="T:BindOpen.Logging.Logs.LogEventStackTraceDto"/> instance.</param>
+            <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
         </member>
         <member name="T:BindOpen.Logging.Events.ConditionalEventDto">
             <summary>
-            This class represents a conditional event.
+            Represents a conditional event data transfer object.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.ConditionalEventDto.ConditionScript">
             <summary>
-            Condition script of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Events.ConditionalEventDto.#ctor">
-            <summary>
-            Instantiates a new instance of the BdoConditionalEventDto class.
+            Gets or sets the condition script of this instance.
             </summary>
         </member>
         <member name="T:BindOpen.Logging.Events.EventDto">
             <summary>
-            This class represents an event.
+            Represents an event data transfer object.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.EventDto.Title">
             <summary>
-            The title of this instance.
+            Gets or sets the title of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.EventDto.Description">
             <summary>
-            The description of this instance.
+            Gets or sets the description of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.EventDto.Kind">
             <summary>
-            Kind of this instance.
+            Gets or sets the kind of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.EventDto.Date">
             <summary>
-            Creation date of this instance.
+            Gets or sets the creation date of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.EventDto.LongDescription">
             <summary>
-            Long description of this instance.
+            Gets or sets the long description of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.EventDto.Detail">
             <summary>
-            Detail of this instance.
+            Gets or sets the detail of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.EventDto.Criticality">
             <summary>
-            Criticality of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Events.EventDto.#ctor">
-            <summary>
-            Instantiates a new instance of the BdoEventDto class.
+            Gets or sets the criticality of this instance.
             </summary>
         </member>
         <member name="T:BindOpen.Logging.Events.LogEventDto">
             <summary>
-            This class represents a log event.
+            Represents a log event data transfer object.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.LogEventDto.ResultCode">
             <summary>
-            Result code of this instance.
+            Gets or sets the result code of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.LogEventDto.Source">
             <summary>
-            Source of this instance.
+            Gets or sets the source of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.LogEventDto.StackTraces">
             <summary>
-            Stack traces of this instance.
+            Gets or sets the stack traces of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Events.LogEventDto.Log">
             <summary>
-            The log of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.Events.LogEventDto.#ctor">
-            <summary>
-            Instantiates a new instance of the BdoLogEventDto class.
+            Gets or sets the log of this instance.
             </summary>
         </member>
         <member name="T:BindOpen.Logging.Execution.ProcessExecutionConverter">
             <summary>
-            This class represents a Xml helper.
+            Provides conversion extensions between <see cref="T:BindOpen.Logging.Process.IBdoProcessExecution"/> domain instances
+            and <see cref="T:BindOpen.Logging.Execution.ProcessExecutionDto"/> data transfer objects.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Execution.ProcessExecutionConverter.ToDto(BindOpen.Logging.Process.IBdoProcessExecution)">
             <summary>
-            Converts to DTO.
+            Converts a process execution domain object into a DTO.
             </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The DTO object.</returns>
+            <param name="poco">The <see cref="T:BindOpen.Logging.Process.IBdoProcessExecution"/> instance to convert.</param>
+            <returns>The converted <see cref="T:BindOpen.Logging.Execution.ProcessExecutionDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Execution.ProcessExecutionConverter.UpdateFromPoco``1(``0,BindOpen.Logging.Process.IBdoProcessExecution)">
+            <summary>
+            Updates the specified process execution DTO from the given domain object.
+            </summary>
+            <typeparam name="T">The DTO type.</typeparam>
+            <param name="dto">The target <see cref="T:BindOpen.Logging.Execution.ProcessExecutionDto"/> to update.</param>
+            <param name="poco">The source <see cref="T:BindOpen.Logging.Process.IBdoProcessExecution"/> instance.</param>
+            <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.Execution.ProcessExecutionConverter.ToPoco(BindOpen.Logging.Execution.ProcessExecutionDto)">
             <summary>
-            Converts to POCO.
+            Converts a process execution DTO into a domain object.
             </summary>
-            <param name="dto">The dto to consider.</param>
-            <returns>The POCO object.</returns>
+            <param name="dto">The <see cref="T:BindOpen.Logging.Execution.ProcessExecutionDto"/> instance to convert.</param>
+            <returns>The converted <see cref="T:BindOpen.Logging.Process.IBdoProcessExecution"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Execution.ProcessExecutionConverter.UpdateFromDto``1(``0,BindOpen.Logging.Execution.ProcessExecutionDto)">
+            <summary>
+            Updates the specified process execution domain object from the given DTO.
+            </summary>
+            <typeparam name="T">The domain object type.</typeparam>
+            <param name="poco">The target <see cref="T:BindOpen.Logging.Process.IBdoProcessExecution"/> to update.</param>
+            <param name="dto">The source <see cref="T:BindOpen.Logging.Execution.ProcessExecutionDto"/> instance.</param>
+            <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
         </member>
         <member name="T:BindOpen.Logging.Execution.ProcessExecutionDto">
             <summary>
-            This class represents a job.
+            Represents a process execution data transfer object.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.Execution.ProcessExecutionDto.#ctor">
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDto.CustomStatus">
             <summary>
-            Instantiates a new instance of the ProcessExecutionDto class.
+            Gets or sets the custom status of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDto.EndDate">
+            <summary>
+            Gets or sets the end date of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDto.Location">
+            <summary>
+            Gets or sets the location of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDto.ProgressIndex">
+            <summary>
+            Gets or sets the current progress index of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDto.ProgressMax">
+            <summary>
+            Gets or sets the maximum progress value of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDto.RestartDate">
+            <summary>
+            Gets or sets the restart date of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDto.ResultLevel">
+            <summary>
+            Gets or sets the result level of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDto.StartDate">
+            <summary>
+            Gets or sets the start date of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDto.State">
+            <summary>
+            Gets or sets the execution state of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDto.Status">
+            <summary>
+            Gets or sets the execution status of this instance.
             </summary>
         </member>
         <member name="T:BindOpen.Logging.Logs.BdoLogConverter">
             <summary>
-            This class represents a Xml helper.
+            Provides conversion extensions between <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/> domain instances
+            and <see cref="T:BindOpen.Logging.Logs.LogDto"/> data transfer objects.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Logs.BdoLogConverter.ToDto(BindOpen.Logging.Logs.IBdoCompleteLog)">
             <summary>
-            Converts to DTO.
+            Converts a log domain object into a DTO.
             </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The DTO object.</returns>
+            <param name="poco">The <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/> instance to convert.</param>
+            <returns>The converted <see cref="T:BindOpen.Logging.Logs.LogDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Logs.BdoLogConverter.UpdateFromPoco``1(``0,BindOpen.Logging.Logs.IBdoCompleteLog)">
+            <summary>
+            Updates the specified log DTO from the given domain object.
+            </summary>
+            <typeparam name="T">The DTO type.</typeparam>
+            <param name="dto">The target <see cref="T:BindOpen.Logging.Logs.LogDto"/> to update.</param>
+            <param name="poco">The source <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/> instance.</param>
+            <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
         </member>
         <member name="M:BindOpen.Logging.Logs.BdoLogConverter.ToPoco(BindOpen.Logging.Logs.LogDto)">
             <summary>
-            Converts to POCO.
+            Converts a log DTO into a domain object.
             </summary>
-            <param name="dto">The dto to consider.</param>
-            <returns>The POCO object.</returns>
+            <param name="dto">The <see cref="T:BindOpen.Logging.Logs.LogDto"/> instance to convert.</param>
+            <returns>The converted <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Logs.BdoLogConverter.UpdateFromDto``1(``0,BindOpen.Logging.Logs.LogDto)">
+            <summary>
+            Updates the specified log domain object from the given DTO.
+            </summary>
+            <typeparam name="T">The domain object type.</typeparam>
+            <param name="poco">The target <see cref="T:BindOpen.Logging.Logs.IBdoCompleteLog"/> to update.</param>
+            <param name="dto">The source <see cref="T:BindOpen.Logging.Logs.LogDto"/> instance.</param>
+            <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
         </member>
         <member name="T:BindOpen.Logging.Logs.LogDto">
             <summary>
-            This class represents a logger of tasks.
+            Represents a task log data transfer object.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Logs.LogDto.Title">
             <summary>
-            The display name of this instance.
+            Gets or sets the display name of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Logs.LogDto.Description">
             <summary>
-            The description of this instance.
+            Gets or sets the description of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Logs.LogDto.Execution">
             <summary>
-            The execution of this instance.
+            Gets or sets the execution of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Logs.LogDto.Task">
             <summary>
-            The task of this instance.
+            Gets or sets the task configuration of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Logs.LogDto.Detail">
             <summary>
-            Detail of this instance.
+            Gets or sets the detail of this instance.
             </summary>
         </member>
         <member name="P:BindOpen.Logging.Logs.LogDto.Events">
             <summary>
-            Events of this instance.
-            </summary>
-            <seealso cref="!:Errors"/>
-            <seealso cref="!:Warnings"/>
-            <seealso cref="!:Messages"/>
-            <seealso cref="!:Exceptions"/>
-            <seealso cref="!:Checkpoints"/>
-            <seealso cref="!:SubLogs"/>
-        </member>
-        <member name="M:BindOpen.Logging.Logs.LogDto.#ctor">
-            <summary>
-            Instantiates a new instance of the BdoLogDto class.
+            Gets or sets the events of this instance.
             </summary>
         </member>
         <member name="T:BindOpen.Logging.Logs.LogEventStackTraceDto">
             <summary>
-            This structures defines the stack trace of a task result.
+            Represents a stack trace entry for a log event data transfer object.
             </summary>
         </member>
-        <member name="F:BindOpen.Logging.Logs.LogEventStackTraceDto.FullClassName">
+        <member name="P:BindOpen.Logging.Logs.LogEventStackTraceDto.FullClassName">
             <summary>
-            The name of the full class.
+            Gets or sets the full name of the class.
             </summary>
         </member>
-        <member name="F:BindOpen.Logging.Logs.LogEventStackTraceDto.MethodName">
+        <member name="P:BindOpen.Logging.Logs.LogEventStackTraceDto.MethodName">
             <summary>
-            The name of the called method.
+            Gets or sets the name of the called method.
             </summary>
         </member>
-        <member name="F:BindOpen.Logging.Logs.LogEventStackTraceDto.MethodParams">
+        <member name="P:BindOpen.Logging.Logs.LogEventStackTraceDto.MethodParams">
             <summary>
-            Parameters of the called method.
+            Gets or sets the parameters of the called method.
             </summary>
         </member>
-        <member name="F:BindOpen.Logging.Logs.LogEventStackTraceDto.FilePath">
+        <member name="P:BindOpen.Logging.Logs.LogEventStackTraceDto.FilePath">
             <summary>
-            Path of the called file.
+            Gets or sets the path of the source file.
             </summary>
         </member>
-        <member name="F:BindOpen.Logging.Logs.LogEventStackTraceDto.LineNumber">
+        <member name="P:BindOpen.Logging.Logs.LogEventStackTraceDto.LineNumber">
             <summary>
-            Called line number.
+            Gets or sets the called line number.
             </summary>
         </member>
     </members>
