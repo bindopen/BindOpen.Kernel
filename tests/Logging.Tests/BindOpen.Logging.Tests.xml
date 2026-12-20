@@ -7,7 +7,7 @@
         <member name="T:BindOpen.Logging.Tests.LogListenerTests">
             <summary>
             Contains unit tests for real-time <see cref="T:BindOpen.Logging.Listeners.IBdoLogListener"/> propagation,
-            <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> structured scopes, flat tree reconstruction,
+            <see cref="T:BindOpen.Logging.NativeLoggerListener"/> structured scopes, flat tree reconstruction,
             and thread-safe high-volume hierarchical log population.
             </summary>
         </member>
@@ -19,7 +19,7 @@
         </member>
         <member name="M:BindOpen.Logging.Tests.LogListenerTests.NativeLoggerStructuredScopeAndReconstructionTest">
             <summary>
-            Verifies that <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> forwards events to <see cref="T:Microsoft.Extensions.Logging.ILogger"/>
+            Verifies that <see cref="T:BindOpen.Logging.NativeLoggerListener"/> forwards events to <see cref="T:Microsoft.Extensions.Logging.ILogger"/>
             with structured hierarchy scope properties enabling flat-to-tree reconstruction.
             </summary>
         </member>
@@ -50,19 +50,19 @@
         <member name="T:BindOpen.Logging.Tests.ExternalLoggerTests">
             <summary>
             Contains unit tests for external logging framework integration (Microsoft.Extensions.Logging and Serilog)
-            via <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> within BindOpen Logging.
+            via <see cref="T:BindOpen.Logging.NativeLoggerListener"/> within BindOpen Logging.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Tests.ExternalLoggerTests.SerilogRealTimeForwardingTest">
             <summary>
             Verifies that a <see cref="T:BindOpen.Logging.Logs.BdoLog"/> configured with a Serilog-backed <see cref="T:Microsoft.Extensions.Logging.ILoggerFactory"/>
-            via <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> forwards 1,000 entries of each event category and child log
+            via <see cref="T:BindOpen.Logging.NativeLoggerListener"/> forwards 1,000 entries of each event category and child log
             in real time while preserving the in-memory tree integrity.
             </summary>
         </member>
         <member name="M:BindOpen.Logging.Tests.ExternalLoggerTests.SerilogRoundTripTreeReconstructionTest">
             <summary>
-            Verifies that Serilog flat log events enriched via <see cref="T:BindOpen.Logging.Listeners.NativeLoggerListener"/> scopes
+            Verifies that Serilog flat log events enriched via <see cref="T:BindOpen.Logging.NativeLoggerListener"/> scopes
             can be reconstructed back into a multi-level <see cref="T:BindOpen.Logging.Logs.BdoLog"/> tree using <see cref="T:BindOpen.Logging.Listeners.BdoLogTreeBuilder"/>.
             </summary>
         </member>
