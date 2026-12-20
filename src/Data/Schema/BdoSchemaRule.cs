@@ -1,7 +1,8 @@
 ﻿using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
-using BindOpen.Logging;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
 
 namespace BindOpen.Data.Schema;
@@ -31,10 +32,19 @@ public class BdoSchemaRule : BdoObject, IBdoSchemaRule
     /// </summary>
     public string ResultCode { get; set; }
 
+    /// <summary>
+    /// The result event level.
+    /// </summary>
     public BdoEventKinds ResultEventLevel { get; set; }
 
+    /// <summary>
+    /// The result title.
+    /// </summary>
     public string ResultTitle { get; set; }
 
+    /// <summary>
+    /// The result description.
+    /// </summary>
     public string ResultDescription { get; set; }
 
     /// <summary>
@@ -42,6 +52,11 @@ public class BdoSchemaRule : BdoObject, IBdoSchemaRule
     /// </summary>
     public object Value { get; set; }
 
+    /// <summary>
+    /// Implicitly converts a reference/value/condition tuple to a <see cref="BdoSchemaRule"/>.
+    /// </summary>
+    /// <param name="item">The tuple containing the reference, value and condition.</param>
+    /// <returns>A new schema rule built from the tuple.</returns>
     public static implicit operator BdoSchemaRule((string Reference, object Value, IBdoCondition Condition) item)
     {
         var rule = BdoData.NewRequirement(item.Reference, item.Value, item.Condition);

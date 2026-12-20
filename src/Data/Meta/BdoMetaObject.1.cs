@@ -1,4 +1,4 @@
-﻿using BindOpen.Logging;
+﻿using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
 
 namespace BindOpen.Data.Meta;

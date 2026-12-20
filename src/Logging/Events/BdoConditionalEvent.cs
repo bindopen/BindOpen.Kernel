@@ -1,40 +1,31 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
+using System;
 
 namespace BindOpen.Logging.Events;
 
 /// <summary>
 /// This class represents a conditional event.
 /// </summary>
-public class BdoConditionalEvent : BdoEvent, IBdoConditionalEvent
+public class BdoConditionalEvent() : BdoEvent(), IBdoConditionalEvent
 {
+    private bool _isDisposed;
+
     // ------------------------------------------
     // PROPERTIES
     // ------------------------------------------
-
-    #region Properties
 
     /// <summary>
     /// Condition script of this instance.
     /// </summary>
     public IBdoCondition Condition { get; set; }
 
-    #endregion
-
     // ------------------------------------------
-    // CONSTRUCTORS
+    // METHODS
     // ------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the BdoConditionalEvent class.
-    /// </summary>
-    public BdoConditionalEvent()
-    {
-    }
 
     /// <summary>
     /// Evaluates the <see cref="Condition"/> of this instance and returns its resulting value.
@@ -48,18 +39,44 @@ public class BdoConditionalEvent : BdoEvent, IBdoConditionalEvent
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        if (Condition != null)
+        if (Condition == null)
         {
-            var localVarSet = BdoData.NewSet().AddItems(BdoData.__VarName_This, this);
-            localVarSet.AddItems(varSet?.ToArray());
-
-            var b = scope?.Interpreter?.Evaluate(Condition, localVarSet, log) == true;
-
-            return b;
+            return true;
         }
 
-        return true;
+        var interpreter = scope?.Interpreter;
+        if (interpreter == null)
+        {
+            return false;
+        }
+
+        using var localVarSet = BdoData.NewSet()
+            .AddItems(BdoData.__VarName_This, this);
+
+        localVarSet.AddItems(varSet?.ToArray());
+
+        return interpreter.Evaluate(Condition, localVarSet, log) == true;
     }
 
-    #endregion
+    /// <summary>
+    /// Releases the managed resources used by this instance.
+    /// </summary>
+    /// <param name="isDisposing"><see langword="true"/> when called from <see cref="IDisposable.Dispose"/>.</param>
+    protected override void Dispose(bool isDisposing)
+    {
+        if (_isDisposed)
+        {
+            return;
+        }
+
+        _isDisposed = true;
+
+        if (isDisposing)
+        {
+            Condition?.Dispose();
+            Condition = null;
+        }
+
+        base.Dispose(isDisposing);
+    }
 }

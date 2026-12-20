@@ -1,98 +1,153 @@
 ﻿using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
-using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
-using BindOpen.Data.Schema;
-using System.Linq;
+using System.Collections.Generic;
 
 namespace BindOpen.Data.Schema;
 
 /// <summary>
-/// This class represents a IO converter of definitions.
+/// Provides conversion extensions between <see cref="IBdoDefinition"/> domain instances
+/// and <see cref="DefinitionDto"/> data transfer objects.
 /// </summary>
 public static class DefinitionIOConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a DTO one.
+    /// Converts a definition domain object into a DTO.
     /// </summary>
-    /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The <see cref="IBdoDefinition"/> instance to convert.</param>
+    /// <returns>The converted <see cref="DefinitionDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
     public static DefinitionDto ToDto(this IBdoDefinition poco)
     {
-        if (poco == null) return null;
+        if (poco is null)
+        {
+            return null;
+        }
 
         DefinitionDto dto = new();
-        dto.UpdateFromPoco(poco);
-
-        return dto;
+        return dto.UpdateFromPoco(poco);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified definition DTO from the given domain object.
     /// </summary>
-    /// <param name="dto"></param>
-    /// <param name="poco"></param>
-    /// <returns></returns>
-    public static DefinitionDto UpdateFromPoco(
-        this DefinitionDto dto,
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="dto">The target <see cref="DefinitionDto"/> to update.</param>
+    /// <param name="poco">The source <see cref="IBdoDefinition"/> instance.</param>
+    /// <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromPoco<T>(
+        this T dto,
         IBdoDefinition poco)
+        where T : DefinitionDto
     {
-        if (dto == null) return null;
+        if (dto is null || poco is null)
+        {
+            return dto;
+        }
 
-        if (poco == null) return dto;
+        if (poco._Children is { Count: > 0 } children)
+        {
+            List<DefinitionDto> childDtos = new(children.Count);
+            foreach (var child in children)
+            {
+                childDtos.Add(child.ToDto());
+            }
 
-        dto.Children = poco._Children?.Select(q => q.ToDto()).ToList();
+            dto.Children = childDtos;
+        }
+        else
+        {
+            dto.Children = null;
+        }
+
         dto.CreationDate = StringHelper.ToString(poco.CreationDate);
         dto.Description = poco.Description.ToDto();
         dto.Identifier = poco.Identifier;
-        dto.Items = poco.Items?.Select(q => q.ToDto()).ToList();
-        dto.LastModificationDate = StringHelper.ToString(poco.CreationDate);
+
+        if (poco.Items is { Count: > 0 } items)
+        {
+            List<SchemaDto> itemDtos = new(items.Count);
+            foreach (var item in items)
+            {
+                itemDtos.Add(item.ToDto());
+            }
+
+            dto.Items = itemDtos;
+        }
+        else
+        {
+            dto.Items = null;
+        }
+
+        dto.LastModificationDate = StringHelper.ToString(poco.LastModificationDate);
         dto.Name = poco.Name;
         dto.Title = poco.Title.ToDto();
-        dto.UsedItemIds = poco.UsedItemIds == null ? null : [.. poco.UsedItemIds];
+        dto.UsedItemIds = poco.UsedItemIds is { Count: > 0 } usedIds ? new List<string>(usedIds) : null;
 
         return dto;
     }
 
     /// <summary>
-    /// Converts an assembly reference DTO into a poco one.
+    /// Converts a definition DTO into a domain object.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <returns>The poco object.</returns>
-    public static IBdoDefinition ToPoco(
-        this DefinitionDto dto)
+    /// <param name="dto">The <see cref="DefinitionDto"/> instance to convert.</param>
+    /// <returns>The converted <see cref="IBdoDefinition"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static IBdoDefinition ToPoco(this DefinitionDto dto)
     {
-        if (dto == null) return null;
+        if (dto is null)
+        {
+            return null;
+        }
 
         BdoDefinition poco = [];
-        poco.UpdateFromDto(dto);
-
-        return poco;
+        return poco.UpdateFromDto(dto);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified definition domain object from the given DTO.
     /// </summary>
-    /// <param name="poco"></param>
-    /// <param name="dto"></param>
-    /// <returns></returns>
-    public static IBdoDefinition UpdateFromDto(
-        this IBdoDefinition poco,
+    /// <typeparam name="T">The domain object type.</typeparam>
+    /// <param name="poco">The target <see cref="IBdoDefinition"/> to update.</param>
+    /// <param name="dto">The source <see cref="DefinitionDto"/> instance.</param>
+    /// <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromDto<T>(
+        this T poco,
         DefinitionDto dto)
+        where T : class, IBdoDefinition
     {
-        if (poco == null) return null;
-
-        if (dto == null) return poco;
+        if (poco is null || dto is null)
+        {
+            return poco;
+        }
 
         poco.CreationDate = StringHelper.ToDateTime(dto.CreationDate);
         poco.Description = dto.Description.ToPoco<string>();
         poco.Identifier = dto.Identifier;
-        poco.LastModificationDate = StringHelper.ToDateTime(dto.CreationDate);
+        poco.LastModificationDate = StringHelper.ToDateTime(dto.LastModificationDate);
         poco.Name = dto.Name;
         poco.Title = dto.Title.ToPoco<string>();
-        poco.UsedItemIds = dto.UsedItemIds;
-        poco.WithChildren(dto.Children?.Select(q => q.ToPoco()).ToArray());
-        BdoSetExtensions.AddItems(poco, dto.Items?.Select(q => q.ToPoco()).ToArray());
+        poco.UsedItemIds = dto.UsedItemIds is { Count: > 0 } usedIds ? new List<string>(usedIds) : null;
+
+        if (dto.Children is { Count: > 0 } children)
+        {
+            var childPocos = new IBdoDefinition[children.Count];
+            for (var i = 0; i < children.Count; i++)
+            {
+                childPocos[i] = children[i].ToPoco();
+            }
+
+            poco.WithChildren(childPocos);
+        }
+
+        if (dto.Items is { Count: > 0 } items)
+        {
+            var itemPocos = new IBdoSchema[items.Count];
+            for (var i = 0; i < items.Count; i++)
+            {
+                itemPocos[i] = items[i].ToPoco();
+            }
+
+            BdoSetExtensions.AddItems(poco, itemPocos);
+        }
 
         return poco;
     }

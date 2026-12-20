@@ -7,27 +7,21 @@ using System.Xml.Serialization;
 namespace BindOpen.Data.Schema;
 
 /// <summary>
-/// This class represents a set of data element schemas.
+/// Represents a set of data element schemas DTO.
 /// </summary>
 [XmlType("SchemaSet", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [XmlRoot("schemaSet", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
-public class SchemaSetDto : IBdoDto
+public class SchemaSetDto() : IBdoDto
 {
-    // -------------------------------------------------------
-    // PROPERTIES
-    // -------------------------------------------------------
-
-    #region Properties
-
     /// <summary>
-    /// The unique identifier of this instance.
+    /// Gets or sets the unique identifier of this instance.
     /// </summary>
     [JsonPropertyName("id")]
     [XmlAttribute("id")]
     public string Identifier { get; set; }
 
     /// <summary>
-    /// The name of this instance.
+    /// Gets or sets the name of this instance.
     /// </summary>
     [JsonPropertyName("name")]
     [XmlAttribute("name")]
@@ -35,27 +29,10 @@ public class SchemaSetDto : IBdoDto
     public string Name { get; set; }
 
     /// <summary>
-    /// The data element schemas contained in this instance.
+    /// Gets or sets the data element schemas contained in this instance.
     /// </summary>
     [NotMapped]
     [JsonPropertyName("items")]
     [XmlElement("schema", Type = typeof(SchemaDto))]
     public List<SchemaDto> Items { get; set; }
-
-    #endregion
-
-    // -------------------------------------------------------------
-    // CONSTRUCTORS
-    // -------------------------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the <see cref="SchemaSetDto"/> class.
-    /// </summary>
-    public SchemaSetDto() : base()
-    {
-    }
-
-    #endregion
 }

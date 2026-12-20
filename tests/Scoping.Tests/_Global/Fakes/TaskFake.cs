@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Meta;
-using BindOpen.Logging;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping.Tasks;
 using System.Diagnostics;
 using System.Threading;

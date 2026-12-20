@@ -1,60 +1,214 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Helpers;
-using BindOpen.Data.Meta;
 using BindOpen.Logging.Events;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace BindOpen.Logging.Logs;
 
 /// <summary>
-/// 
+/// This static class provides extensions to <see cref="IBdoCompleteLog"/>.
 /// </summary>
 public static partial class IBdoCompleteLogExtensions
 {
+    // Children ---------------------
+
+    /// <summary>
+    /// Gets the child logs of the specified log.
+    /// </summary>
     public static IEnumerable<IBdoLog> Children<T>(
-        this T log, Predicate<IBdoLog> filter = null, bool isRecursive = false)
+        this T log,
+        Predicate<IBdoLog> filter = null,
+        bool isRecursive = false)
         where T : IBdoLog
     {
-        if (log is IBdoCompleteLog dynamicLog)
+        if (log is not IBdoCompleteLog dynamicLog)
         {
-            var children = (dynamicLog._Events?.Where(p => p.Log != null && filter?.Invoke(p.Log) != false).Select(p => p.Log).Cast<IBdoLog>() ?? []).ToList();
+            return null;
+        }
+
+        var result = new List<IBdoLog>();
+        CollectChildren(dynamicLog, filter, isRecursive, result);
+        return result;
+    }
+
+    /// <summary>
+    /// Gets the first child log matching the specified filter.
+    /// </summary>
+    public static IBdoLog Child<T>(
+        this T log,
+        Predicate<IBdoLog> filter = null,
+        bool isRecursive = false)
+        where T : IBdoLog
+    {
+        if (log is not IBdoCompleteLog dynamicLog || dynamicLog._Events == null)
+        {
+            return null;
+        }
+
+        var events = dynamicLog._Events;
+        for (var i = 0; i < events.Count; i++)
+        {
+            var childLog = events[i]?.Log;
+            if (childLog == null)
+            {
+                continue;
+            }
+
+            if (filter == null || filter(childLog))
+            {
+                return childLog;
+            }
 
             if (isRecursive)
             {
-                var thisChildren = dynamicLog._Children;
-                foreach (var child in thisChildren)
+                var subChild = childLog.Child(filter, true);
+                if (subChild != null)
                 {
-                    children.AddRange(child?.Children(filter, isRecursive));
+                    return subChild;
                 }
             }
-
-            return children;
         }
 
         return null;
     }
 
-    public static IBdoLog Child<T>(
-        this T log, Predicate<IBdoLog> filter = null, bool isRecursive = false)
+    /// <summary>
+    /// Determines whether the specified log has at least one child log matching the filter.
+    /// </summary>
+    public static bool HasChild<T>(
+        this T log,
+        Predicate<IBdoLog> filter = null,
+        bool isRecursive = false)
         where T : IBdoLog
     {
-        if (log is IBdoCompleteLog dynamicLog)
+        if (log is not IBdoCompleteLog dynamicLog || dynamicLog._Events == null)
         {
-            var children = dynamicLog._Children;
+            return false;
+        }
 
-            if (children != null)
+        var events = dynamicLog._Events;
+        for (var i = 0; i < events.Count; i++)
+        {
+            var childLog = events[i]?.Log;
+            if (childLog == null)
             {
-                foreach (var child in children)
-                {
-                    if (filter?.Invoke(child) != false)
-                        return child;
+                continue;
+            }
 
-                    if (isRecursive)
+            if (filter == null || filter(childLog))
+            {
+                return true;
+            }
+
+            if (isRecursive && childLog.HasChild(filter, true))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Events -----------------------
+
+    /// <summary>
+    /// Gets the maximum event kind present in the specified log.
+    /// </summary>
+    public static BdoEventKinds GetMaxEventKind<T>(
+        this T log,
+        bool isRecursive = true,
+        params ReadOnlySpan<BdoEventKinds> kinds)
+        where T : IBdoCompleteLog
+    {
+        if (log == null)
+        {
+            return BdoEventKinds.None;
+        }
+
+        var maxKind = BdoEventKinds.None;
+        ComputeMaxEventKind(log, isRecursive, kinds, ref maxKind);
+        return maxKind;
+    }
+
+    /// <summary>
+    /// Gets the events of the specified log matching the filter.
+    /// </summary>
+    public static IEnumerable<IBdoLogEvent> Events<T>(
+        this T log,
+        Predicate<IBdoLogEvent> filter = null,
+        bool isRecursive = true)
+        where T : IBdoLog
+    {
+        if (log is not IBdoCompleteLog dynamicLog)
+        {
+            return [];
+        }
+
+        var result = new List<IBdoLogEvent>();
+        CollectEvents(dynamicLog, filter, isRecursive, result);
+        return result;
+    }
+
+    /// <summary>
+    /// Gets the events of the specified log matching the given kinds.
+    /// </summary>
+    public static IEnumerable<IBdoLogEvent> Events<T>(
+        this T log,
+        bool isRecursive = true,
+        params ReadOnlySpan<BdoEventKinds> kinds)
+        where T : IBdoLog
+    {
+        if (log is not IBdoCompleteLog dynamicLog)
+        {
+            return null;
+        }
+
+        if (kinds.IsEmpty)
+        {
+            return dynamicLog.Events(null, isRecursive);
+        }
+
+        var result = new List<IBdoLogEvent>();
+        CollectEventsByKinds(dynamicLog, kinds, isRecursive, result);
+        return result;
+    }
+
+    /// <summary>
+    /// Returns the first event of this instance matching the specified filter.
+    /// </summary>
+    public static IBdoLogEvent Event<T>(
+        this T log,
+        Predicate<IBdoLogEvent> filter = null,
+        bool isRecursive = false)
+        where T : IBdoLog
+    {
+        if (log is not IBdoCompleteLog dynamicLog || dynamicLog._Events == null)
+        {
+            return null;
+        }
+
+        var events = dynamicLog._Events;
+        for (var i = 0; i < events.Count; i++)
+        {
+            var ev = events[i];
+            if (ev != null && (filter == null || filter(ev)))
+            {
+                return ev;
+            }
+        }
+
+        if (isRecursive)
+        {
+            for (var i = 0; i < events.Count; i++)
+            {
+                var childLog = events[i]?.Log;
+                if (childLog != null)
+                {
+                    var childEvent = childLog.Event(filter, true);
+                    if (childEvent != null)
                     {
-                        var subChild = child?.Child(filter, true);
-                        if (subChild != null) return subChild;
+                        return childEvent;
                     }
                 }
             }
@@ -63,148 +217,208 @@ public static partial class IBdoCompleteLogExtensions
         return null;
     }
 
-    public static bool HasChild<T>(
-        this T log, Predicate<IBdoLog> filter = null, bool isRecursive = false)
-        where T : IBdoLog
-    {
-        if (log is IBdoCompleteLog dynamicLog)
-        {
-            return dynamicLog._Events?.Any(q => q.Log != null && filter?.Invoke(q.Log) != false || (isRecursive && (q.Log?.HasChild(filter, true) == true))) == true;
-        }
-
-        return false;
-    }
-
-    public static BdoEventKinds GetMaxEventKind<T>(
-        this T log,
-        bool isRecursive = true,
-        params BdoEventKinds[] kinds)
-        where T : IBdoCompleteLog
-    {
-        return log?.Events(isRecursive, kinds).Select(p => p.Kind).ToList().Max() ?? BdoEventKinds.None;
-    }
-
-
-    public static IEnumerable<IBdoLogEvent> Events<T>(
-        this T log,
-        Predicate<IBdoLogEvent> filter = null,
-        bool isRecursive = true)
-        where T : IBdoLog
-    {
-        if (log is IBdoCompleteLog dynamicLog)
-        {
-            var events = dynamicLog._Events?.Where(q => filter == null || filter?.Invoke(q) == true).ToList() ?? [];
-
-            if (dynamicLog._Children != null && isRecursive)
-            {
-                foreach (var child in dynamicLog._Children)
-                {
-                    events.AddRange((child as IBdoCompleteLog)?.Events(filter, isRecursive));
-                }
-            }
-
-            return events;
-        }
-
-        return [];
-    }
-
-    public static IEnumerable<IBdoLogEvent> Events<T>(
-        this T log,
-        bool isRecursive = true,
-        params BdoEventKinds[] kinds)
-        where T : IBdoLog
-    {
-        if (log is IBdoCompleteLog dynamicLog)
-        {
-            return dynamicLog.Events(q => kinds.Has(q.Kind), isRecursive);
-        }
-
-        return null;
-    }
-
     /// <summary>
-    /// Returns the event of this instance with the specified ID.
+    /// Returns the event of this instance with the specified identifier.
     /// </summary>
-    /// <param name="id">The ID of the event to return.</param>
-    /// <param name="isRecursive">Indicate whether the search is recursive.</param>
-    /// <returns>The event of this instance with the specified ID.</returns>
-    public static IBdoLogEvent Event<T>(
-        this T log,
-        Predicate<IBdoLogEvent> filter = null,
-        bool isRecursive = false)
-        where T : IBdoLog
-    {
-        if (log is IBdoCompleteLog dynamicLog)
-        {
-            IBdoLogEvent ev = dynamicLog._Events?.FirstOrDefault(q => filter == null || filter?.Invoke(q) != false);
-
-            if (isRecursive)
-            {
-                foreach (var child in dynamicLog._Children)
-                {
-                    ev = (child as IBdoCompleteLog)?.Event(filter, true);
-                    if (ev != null) return ev;
-                }
-            }
-
-            return ev;
-        }
-
-        return null;
-    }
-
-    /// <summary>
-    /// Returns the event of this instance with the specified ID.
-    /// </summary>
-    /// <param name="id">The ID of the event to return.</param>
-    /// <param name="isRecursive">Indicate whether the search is recursive.</param>
-    /// <returns>The event of this instance with the specified ID.</returns>
     public static IBdoLogEvent Event<T>(
         this T log,
         string id,
         bool isRecursive = false)
         where T : IBdoLog
     {
-        if (!string.IsNullOrEmpty(id) && log is IBdoCompleteLog dynamicLog)
+        if (string.IsNullOrEmpty(id) || log is not IBdoCompleteLog dynamicLog)
         {
-            return dynamicLog.Event(q => q.BdoKeyEquals(id), isRecursive);
+            return null;
         }
 
-        return null;
+        return dynamicLog.Event(q => q.BdoKeyEquals(id), isRecursive);
     }
 
+    /// <summary>
+    /// Determines whether the specified log contains at least one event matching the filter.
+    /// </summary>
     public static bool HasEvent<T>(
         this T log,
         Predicate<IBdoLogEvent> filter = null,
         bool isRecursive = true)
         where T : IBdoLog
     {
-        if (log is IBdoCompleteLog dynamicLog)
+        if (log is not IBdoCompleteLog dynamicLog || dynamicLog._Events == null)
         {
-            bool hasEvent = dynamicLog._Events?.Any(q => filter == null || filter?.Invoke(q) != false) == true;
+            return false;
+        }
 
-            if (!hasEvent && isRecursive && dynamicLog._Children != null)
+        var events = dynamicLog._Events;
+        for (var i = 0; i < events.Count; i++)
+        {
+            var ev = events[i];
+            if (ev != null && (filter == null || filter(ev)))
             {
-                foreach (var child in dynamicLog._Children)
+                return true;
+            }
+        }
+
+        if (isRecursive)
+        {
+            for (var i = 0; i < events.Count; i++)
+            {
+                var childLog = events[i]?.Log;
+                if (childLog != null && childLog.HasEvent(filter, true))
                 {
-                    if (hasEvent = (child as IBdoCompleteLog)?.HasEvent(filter, isRecursive) ?? false)
-                    {
-                        return true;
-                    }
+                    return true;
                 }
             }
-
-            return hasEvent;
         }
 
         return false;
     }
 
+    /// <summary>
+    /// Determines whether the specified log contains at least one event of the given kinds.
+    /// </summary>
     public static bool HasEvent<T>(
         this T log,
         bool isRecursive = true,
-        params BdoEventKinds[] kinds)
+        params ReadOnlySpan<BdoEventKinds> kinds)
         where T : IBdoLog
-        => log.HasEvent(q => kinds.Has(q.Kind), isRecursive);
+    {
+        if (log is not IBdoCompleteLog dynamicLog || kinds.IsEmpty)
+        {
+            return false;
+        }
+
+        return HasSpanEventKind(dynamicLog, isRecursive, kinds);
+    }
+
+    // Helpers ----------------------
+
+    private static void CollectChildren(
+        IBdoCompleteLog log,
+        Predicate<IBdoLog> filter,
+        bool isRecursive,
+        List<IBdoLog> result)
+    {
+        var events = log._Events;
+        if (events == null)
+        {
+            return;
+        }
+
+        for (var i = 0; i < events.Count; i++)
+        {
+            var childLog = events[i]?.Log;
+            if (childLog == null)
+            {
+                continue;
+            }
+
+            if (filter == null || filter(childLog))
+            {
+                result.Add(childLog);
+            }
+
+            if (isRecursive)
+            {
+                CollectChildren(childLog, filter, true, result);
+            }
+        }
+    }
+
+    private static void CollectEvents(
+        IBdoCompleteLog log,
+        Predicate<IBdoLogEvent> filter,
+        bool isRecursive,
+        List<IBdoLogEvent> result)
+    {
+        var events = log._Events;
+        if (events == null)
+        {
+            return;
+        }
+
+        for (var i = 0; i < events.Count; i++)
+        {
+            var ev = events[i];
+            if (ev == null)
+            {
+                continue;
+            }
+
+            if (filter == null || filter(ev))
+            {
+                result.Add(ev);
+            }
+
+            if (isRecursive && ev.Log != null)
+            {
+                CollectEvents(ev.Log, filter, true, result);
+            }
+        }
+    }
+
+    private static void CollectEventsByKinds(
+        IBdoCompleteLog log,
+        ReadOnlySpan<BdoEventKinds> kinds,
+        bool isRecursive,
+        List<IBdoLogEvent> result)
+    {
+        var events = log._Events;
+        if (events == null)
+        {
+            return;
+        }
+
+        for (var i = 0; i < events.Count; i++)
+        {
+            var ev = events[i];
+            if (ev == null)
+            {
+                continue;
+            }
+
+            if (kinds.Contains(ev.Kind))
+            {
+                result.Add(ev);
+            }
+
+            if (isRecursive && ev.Log != null)
+            {
+                CollectEventsByKinds(ev.Log, kinds, true, result);
+            }
+        }
+    }
+
+    private static void ComputeMaxEventKind(
+        IBdoCompleteLog log,
+        bool isRecursive,
+        ReadOnlySpan<BdoEventKinds> kinds,
+        ref BdoEventKinds maxKind)
+    {
+        var events = log._Events;
+        if (events == null)
+        {
+            return;
+        }
+
+        var hasKindFilter = !kinds.IsEmpty;
+        for (var i = 0; i < events.Count; i++)
+        {
+            var ev = events[i];
+            if (ev == null)
+            {
+                continue;
+            }
+
+            var kind = ev.Kind;
+            if (kind > maxKind && (!hasKindFilter || kinds.Contains(kind)))
+            {
+                maxKind = kind;
+            }
+
+            if (isRecursive && ev.Log != null)
+            {
+                ComputeMaxEventKind(ev.Log, true, kinds, ref maxKind);
+            }
+        }
+    }
 }

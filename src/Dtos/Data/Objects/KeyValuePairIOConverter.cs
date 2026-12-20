@@ -4,42 +4,44 @@ using System.Collections.Generic;
 namespace BindOpen.Data.Objects;
 
 /// <summary>
-/// This class represents a IO converter of key value pairs.
+/// Provides conversion extensions between <see cref="KeyValuePair{TKey, TValue}"/> instances
+/// and <see cref="KeyValuePairDto"/> data transfer objects.
 /// </summary>
 public static class KeyValuePairIOConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a DTO one.
+    /// Converts a key-value pair into a <see cref="KeyValuePairDto"/>.
     /// </summary>
-    /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <typeparam name="TItem">The type of the value.</typeparam>
+    /// <param name="poco">The key-value pair to convert.</param>
+    /// <returns>The converted <see cref="KeyValuePairDto"/>.</returns>
     public static KeyValuePairDto ToDto<TItem>(this KeyValuePair<string, TItem> poco)
     {
         var valueType = typeof(TItem).GetValueType();
 
-        var dto = new KeyValuePairDto()
+        return new KeyValuePairDto
         {
-            Value = poco.Value.ToBdoString(valueType),
-            Key = poco.Key
+            Key = poco.Key,
+            Value = poco.Value.ToBdoString(valueType)
         };
-
-        return dto;
     }
 
     /// <summary>
-    /// Converts an assembly reference DTO into a poco one.
+    /// Converts a <see cref="KeyValuePairDto"/> into a key-value pair.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <returns>The poco object.</returns>
-    public static KeyValuePair<string, TItem> ToPoco<TItem>(
-        this KeyValuePairDto dto)
+    /// <typeparam name="TItem">The target type of the value.</typeparam>
+    /// <param name="dto">The DTO to convert.</param>
+    /// <returns>The converted <see cref="KeyValuePair{TKey, TValue}"/>.</returns>
+    public static KeyValuePair<string, TItem> ToPoco<TItem>(this KeyValuePairDto dto)
     {
+        if (dto is null)
+        {
+            return default;
+        }
+
         var valueType = typeof(TItem).GetValueType();
+        var item = dto.Value.ToObject(valueType).As<TItem>();
 
-        TItem item = dto == null ? default : dto.Value.ToObject(valueType).As<TItem>();
-
-        KeyValuePair<string, TItem> poco = new(dto?.Key, item);
-
-        return poco;
+        return new KeyValuePair<string, TItem>(dto.Key, item);
     }
 }

@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Meta;
 using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 
 namespace BindOpen.Data.Objects;
 

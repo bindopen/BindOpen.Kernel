@@ -1,6 +1,9 @@
-﻿using BindOpen.Data.Meta;
+﻿using BindOpen.Data;
+using BindOpen.Data.Helpers;
 using BindOpen.Logging.Logs;
+using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace BindOpen.Logging.Events;
 
@@ -9,88 +12,119 @@ namespace BindOpen.Logging.Events;
 /// </summary>
 public class BdoLogEvent : BdoEvent, IBdoLogEvent
 {
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
+    private bool _isDisposed;
 
     /// <summary>
-    /// Instantiates a new instance of the <see cref="BdoLogEvent"/> class.
+    /// Instantiates a new instance of the BdoLogEvent class.
     /// </summary>
     public BdoLogEvent() : base()
     {
+        Identifier = GlobalHelpers.NewGuid();
     }
 
-    #endregion
-
-    // ------------------------------------------
-    // IBdoLogEvent Implementation
-    // ------------------------------------------
-
-    #region IBdoLogEvent
-
-    // Properties
-
     /// <summary>
-    /// Result code of this instance.
+    /// Gets or sets the result code of this instance.
     /// </summary>
     public string ResultCode { get; set; }
 
     /// <summary>
-    /// Source of this instance.
+    /// Gets or sets the source of this instance.
     /// </summary>
     public string Source { get; set; }
 
     /// <summary>
-    /// Dto detail of this instance.
+    /// Gets or sets the stack traces of this instance.
     /// </summary>
     public IList<IBdoLogEventStackTrace> StackTraces { get; set; }
 
-    // Tree ----------------------------------
-
     /// <summary>
-    /// The log of this instance.
+    /// Gets or sets the child log of this instance.
     /// </summary>
     public IBdoCompleteLog Log { get; set; }
 
     /// <summary>
-    /// Parent of this instance.
+    /// Gets or sets the parent log of this instance.
     /// </summary>
+    [JsonIgnore]
     public IBdoCompleteLog Parent { get; set; }
 
-    #endregion
-
-    // ------------------------------------------
-    // IBdoChildClonable interface
-    // ------------------------------------------
-
-    #region IBdoObject
+    /// <summary>
+    /// Gets the identifier of the parent log, enabling flat tree reconstruction.
+    /// </summary>
+    public string ParentId => Parent?.Identifier;
 
     /// <summary>
     /// Clones this instance.
     /// </summary>
-    /// <returns>Returns a cloned instance.</returns>
-    public override object Clone()
-    {
-        return Clone(null);
-    }
+    public override object Clone() => Clone(null);
 
     /// <summary>
     /// Clones this instance.
     /// </summary>
     /// <param name="parent">The parent log to assign to the cloned instance. May be <see langword="null"/>.</param>
-    /// <returns>The cloned <see cref="IBdoLogEvent"/> instance.</returns>
     public IBdoLogEvent Clone(IBdoCompleteLog parent)
     {
-        var cloned = base.Clone() as BdoLogEvent;
+        if (base.Clone() is not BdoLogEvent cloned)
+        {
+            return null;
+        }
 
+        cloned.Identifier = Identifier;
         cloned.Parent = parent;
-        cloned.Log = Log?.Clone(parent) as BdoLog;
-        cloned.Detail = Detail?.Clone<BdoMetaSet>();
+        cloned.Log = Log?.Clone(parent);
+
+        if (StackTraces is not null)
+        {
+            var clonedTraces = new List<IBdoLogEventStackTrace>(StackTraces.Count);
+            for (var i = 0; i < StackTraces.Count; i++)
+            {
+                if (StackTraces[i]?.Clone() is IBdoLogEventStackTrace clonedTrace)
+                {
+                    clonedTraces.Add(clonedTrace);
+                }
+            }
+
+            cloned.StackTraces = clonedTraces;
+        }
 
         return cloned;
     }
 
-    #endregion
+    /// <summary>
+    /// Releases the managed resources used by this instance, including any nested child log.
+    /// </summary>
+    protected override void Dispose(bool isDisposing)
+    {
+        if (_isDisposed)
+        {
+            return;
+        }
+
+        _isDisposed = true;
+
+        if (isDisposing)
+        {
+            if (Log is not null && !ReferenceEquals(Log, Parent))
+            {
+                Log.Dispose();
+            }
+
+            Log = null;
+
+            if (StackTraces is not null)
+            {
+                for (var i = 0; i < StackTraces.Count; i++)
+                {
+                    StackTraces[i]?.Dispose();
+                }
+
+                StackTraces.Clear();
+                StackTraces = null;
+            }
+
+            Parent = null;
+        }
+
+        base.Dispose(isDisposing);
+    }
 }

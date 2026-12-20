@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Fluent;
-using BindOpen.Logging;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
 using System;
 namespace BindOpen.Data.Stores;
@@ -84,10 +85,9 @@ public static class BdoDatasourceDepotExtensions
     /// <summary>
     /// Adds sources from connection strings.
     /// </summary>
-    /// <param name="source">The source parameter.</param>
     /// <param name="depot">The datasource depot to consider.</param>
-    /// <param name="config">The config to consider.</param>
-    /// <param name="keyName">The key name to consider.</param>
+    /// <param name="source">The datasource to add.</param>
+    /// <returns>The updated depot.</returns>
     public static IBdoDatasourceDepot Add<T>(
         this T depot,
         IBdoDatasource source)

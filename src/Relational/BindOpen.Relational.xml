@@ -4,6 +4,197 @@
         <name>BindOpen.Relational</name>
     </assembly>
     <members>
+        <member name="T:BindOpen.Data.Assemblies.ClassReferenceDb">
+            <summary>
+            This class represents a class reference database entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.Identifier">
+            <summary>
+            The class name of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.AssemblyName">
+            <summary>
+            The assembly name of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.AssemblyVersion">
+            <summary>
+            The assembly version of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.AssemblyFileName">
+            <summary>
+            The assembly file name of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.ClassName">
+            <summary>
+            The class name of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.Alias">
+            <summary>
+            The alias of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.MetaData">
+            <summary>
+            The associated meta data entity of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.MetaDataId">
+            <summary>
+            The identifier of the associated meta data entity.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDb.#ctor">
+            <summary>
+            Instantiates a new instance of the ClassReferenceDb class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Assemblies.ClassReferenceDbConverter">
+            <summary>
+            This class represents a Db converter of assembly references.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDbConverter.ToDb(BindOpen.Data.Assemblies.IBdoClassReference)">
+            <summary>
+            Converts an assembly reference poco into a database entity one.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDbConverter.UpdateFromPoco(BindOpen.Data.Assemblies.ClassReferenceDb,BindOpen.Data.Assemblies.IBdoClassReference)">
+            <summary>
+            Updates an assembly reference database entity from a poco.
+            </summary>
+            <param name="dbItem">The database entity to update.</param>
+            <param name="poco">The poco to consider.</param>
+            <returns>The updated database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDbConverter.ToPoco(BindOpen.Data.Assemblies.ClassReferenceDb)">
+            <summary>
+            Converts an assembly reference database entity into a poco one.
+            </summary>
+            <param name="dbItem">The database entity to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
+        <member name="T:BindOpen.Data.Assemblies.ClassReferenceProfile">
+            <summary>
+            This class represents a ClassReference mapping profile.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Assemblies.ClassReferenceProfile.#ctor">
+            <summary>
+            Instantiates a new instance of the ClassReferenceProfile class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Conditions.ConditionDb">
+            <summary>
+            This class represents a condition database entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.Identifier">
+            <summary>
+            The identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.Kind">
+            <summary>
+            The kind of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.Name">
+            <summary>
+            The name of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.ParentId">
+            <summary>
+            The parent identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.ArgumentMetaData1">
+            <summary>
+            The first argument meta data entity of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.ArgumentMetaData1Id">
+            <summary>
+            The identifier of the first argument meta data entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.Operator">
+            <summary>
+            The operator of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.ArgumentMetaData2">
+            <summary>
+            The second argument meta data entity of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.ArgumentMetaData2Id">
+            <summary>
+            The identifier of the second argument meta data entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.CompositionKind">
+            <summary>
+            The composite kind of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.Conditions">
+            <summary>
+            The sub-conditions of this instance, for composite conditions.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.ExpressionItem">
+            <summary>
+            The associated expression item entity, for expression conditions.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Conditions.ConditionDb.ExpressionItemId">
+            <summary>
+            The identifier of the associated expression item.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.ConditionDb.#ctor">
+            <summary>
+            Instantiates a new instance of the ConditionDb class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Conditions.ConditionDbConverter">
+            <summary>
+            This class represents a Db converter of basic conditions.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.ConditionDbConverter.ToDb(BindOpen.Data.Conditions.IBdoCondition,BindOpen.Data.DataDbContext)">
+            <summary>
+            Converts a condition poco into a database entity one.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <param name="context">The database context to use.</param>
+            <returns>The database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.ConditionDbConverter.UpdateFromPoco(BindOpen.Data.Conditions.ConditionDb,BindOpen.Data.Conditions.IBdoCondition,BindOpen.Data.DataDbContext)">
+            <summary>
+            Updates a condition database entity from a poco.
+            </summary>
+            <param name="dbItem">The database entity to update.</param>
+            <param name="poco">The poco to consider.</param>
+            <param name="context">The database context to use.</param>
+            <returns>The updated database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Conditions.ConditionDbConverter.ToPoco(BindOpen.Data.Conditions.ConditionDb)">
+            <summary>
+            Converts a condition database entity into a poco one.
+            </summary>
+            <param name="dbItem">The database entity to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
         <member name="T:BindOpen.Data.DataDbContext">
             <summary>
             This class provides the relational database context of BindOpen.
@@ -179,6 +370,41 @@
             <param name="removeItems">True to also remove the items of the configuration.</param>
             <returns>The poco, or null if none was provided.</returns>
         </member>
+        <member name="M:BindOpen.Data.DataDbContext.GetExpression(System.String)">
+            <summary>
+            Gets the expression entity by its identifier, including its script word.
+            </summary>
+            <param name="identifier">The identifier to look for.</param>
+            <returns>The expression entity, or null if not found.</returns>
+        </member>
+        <member name="M:BindOpen.Data.DataDbContext.Upsert(BindOpen.Data.Objects.IBdoExpression)">
+            <summary>
+            Inserts or updates an expression entity from a poco.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The resulting expression entity.</returns>
+        </member>
+        <member name="M:BindOpen.Data.DataDbContext.Delete(BindOpen.Data.Objects.IBdoExpression)">
+            <summary>
+            Deletes an expression entity from the database.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The deleted expression entity, or null if none was found.</returns>
+        </member>
+        <member name="M:BindOpen.Data.DataDbContext.GetMerger(System.String)">
+            <summary>
+            Gets the merger entity by its identifier.
+            </summary>
+            <param name="identifier">The identifier to look for.</param>
+            <returns>The merger entity, or null if not found.</returns>
+        </member>
+        <member name="M:BindOpen.Data.DataDbContext.Upsert(BindOpen.Data.Objects.IBdoMerger)">
+            <summary>
+            Inserts or updates a merger entity from a poco.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The resulting merger entity.</returns>
+        </member>
         <member name="M:BindOpen.Data.DataDbContext.GetMetaData(System.String)">
             <summary>
             Gets the data element entity by its identifier, including related entities.
@@ -222,41 +448,6 @@
             <param name="removeItems">True to also remove the items of the set.</param>
             <returns>The poco, or null if none was provided.</returns>
         </member>
-        <member name="M:BindOpen.Data.DataDbContext.GetExpression(System.String)">
-            <summary>
-            Gets the expression entity by its identifier, including its script word.
-            </summary>
-            <param name="identifier">The identifier to look for.</param>
-            <returns>The expression entity, or null if not found.</returns>
-        </member>
-        <member name="M:BindOpen.Data.DataDbContext.Upsert(BindOpen.Data.Objects.IBdoExpression)">
-            <summary>
-            Inserts or updates an expression entity from a poco.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The resulting expression entity.</returns>
-        </member>
-        <member name="M:BindOpen.Data.DataDbContext.Delete(BindOpen.Data.Objects.IBdoExpression)">
-            <summary>
-            Deletes an expression entity from the database.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The deleted expression entity, or null if none was found.</returns>
-        </member>
-        <member name="M:BindOpen.Data.DataDbContext.GetMerger(System.String)">
-            <summary>
-            Gets the merger entity by its identifier.
-            </summary>
-            <param name="identifier">The identifier to look for.</param>
-            <returns>The merger entity, or null if not found.</returns>
-        </member>
-        <member name="M:BindOpen.Data.DataDbContext.Upsert(BindOpen.Data.Objects.IBdoMerger)">
-            <summary>
-            Inserts or updates a merger entity from a poco.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The resulting merger entity.</returns>
-        </member>
         <member name="M:BindOpen.Data.DataDbContext.GetReference(System.String)">
             <summary>
             Gets the reference entity by its identifier, including its expression and meta data.
@@ -264,19 +455,33 @@
             <param name="identifier">The identifier to look for.</param>
             <returns>The reference entity, or null if not found.</returns>
         </member>
-        <member name="M:BindOpen.Data.DataDbContext.Upsert(BindOpen.Data.IBdoReference)">
+        <member name="M:BindOpen.Data.DataDbContext.Upsert(BindOpen.Data.Objects.IBdoReference)">
             <summary>
             Inserts or updates a reference entity from a poco.
             </summary>
             <param name="poco">The poco to consider.</param>
             <returns>The resulting reference entity.</returns>
         </member>
-        <member name="M:BindOpen.Data.DataDbContext.Delete(BindOpen.Data.IBdoReference)">
+        <member name="M:BindOpen.Data.DataDbContext.Delete(BindOpen.Data.Objects.IBdoReference)">
             <summary>
             Deletes a reference entity from the database.
             </summary>
             <param name="poco">The poco to consider.</param>
             <returns>The deleted reference poco.</returns>
+        </member>
+        <member name="M:BindOpen.Data.DataDbContext.GetScriptword(System.String)">
+            <summary>
+            Gets the scriptword matching the specified identifier, including its related items.
+            </summary>
+            <param name="identifier">The identifier to consider.</param>
+            <returns>The scriptword database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.DataDbContext.Upsert(BindOpen.Scoping.Script.IBdoScriptword)">
+            <summary>
+            Adds or updates the scriptword from the specified poco.
+            </summary>
+            <param name="poco">The scriptword poco to consider.</param>
+            <returns>The scriptword database entity object.</returns>
         </member>
         <member name="M:BindOpen.Data.DataDbContext.GetStringDictionary(System.String)">
             <summary>
@@ -299,211 +504,6 @@
             </summary>
             <param name="poco">The poco to consider.</param>
             <returns>The deleted string dictionary entity, or null if none was found.</returns>
-        </member>
-        <member name="M:BindOpen.Data.DataDbContext.GetScriptword(System.String)">
-            <summary>
-            Gets the scriptword matching the specified identifier, including its related items.
-            </summary>
-            <param name="identifier">The identifier to consider.</param>
-            <returns>The scriptword database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.DataDbContext.Upsert(BindOpen.Scoping.Script.IBdoScriptword)">
-            <summary>
-            Adds or updates the scriptword from the specified poco.
-            </summary>
-            <param name="poco">The scriptword poco to consider.</param>
-            <returns>The scriptword database entity object.</returns>
-        </member>
-        <member name="T:BindOpen.Data.Assemblies.ClassReferenceDb">
-            <summary>
-            This class represents a class reference database entity.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.Identifier">
-            <summary>
-            The class name of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.AssemblyName">
-            <summary>
-            The assembly name of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.AssemblyVersion">
-            <summary>
-            The assembly version of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.AssemblyFileName">
-            <summary>
-            The assembly file name of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.ClassName">
-            <summary>
-            The class name of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.Alias">
-            <summary>
-            The alias of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.MetaData">
-            <summary>
-            The associated meta data entity of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Assemblies.ClassReferenceDb.MetaDataId">
-            <summary>
-            The identifier of the associated meta data entity.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDb.#ctor">
-            <summary>
-            Instantiates a new instance of the ClassReferenceDb class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Assemblies.ClassReferenceProfile">
-            <summary>
-            This class represents a ClassReference mapping profile.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Assemblies.ClassReferenceProfile.#ctor">
-            <summary>
-            Instantiates a new instance of the ClassReferenceProfile class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Assemblies.ClassReferenceDbConverter">
-            <summary>
-            This class represents a Db converter of assembly references.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDbConverter.ToDb(BindOpen.Data.Assemblies.IBdoClassReference)">
-            <summary>
-            Converts an assembly reference poco into a database entity one.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDbConverter.UpdateFromPoco(BindOpen.Data.Assemblies.ClassReferenceDb,BindOpen.Data.Assemblies.IBdoClassReference)">
-            <summary>
-            Updates an assembly reference database entity from a poco.
-            </summary>
-            <param name="dbItem">The database entity to update.</param>
-            <param name="poco">The poco to consider.</param>
-            <returns>The updated database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Assemblies.ClassReferenceDbConverter.ToPoco(BindOpen.Data.Assemblies.ClassReferenceDb)">
-            <summary>
-            Converts an assembly reference database entity into a poco one.
-            </summary>
-            <param name="dbItem">The database entity to consider.</param>
-            <returns>The poco object.</returns>
-        </member>
-        <member name="T:BindOpen.Data.Conditions.ConditionDb">
-            <summary>
-            This class represents a condition database entity.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.Identifier">
-            <summary>
-            The identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.Kind">
-            <summary>
-            The kind of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.Name">
-            <summary>
-            The name of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.ParentId">
-            <summary>
-            The parent identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.ArgumentMetaData1">
-            <summary>
-            The first argument meta data entity of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.ArgumentMetaData1Id">
-            <summary>
-            The identifier of the first argument meta data entity.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.Operator">
-            <summary>
-            The operator of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.ArgumentMetaData2">
-            <summary>
-            The second argument meta data entity of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.ArgumentMetaData2Id">
-            <summary>
-            The identifier of the second argument meta data entity.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.CompositionKind">
-            <summary>
-            The composite kind of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.Conditions">
-            <summary>
-            The sub-conditions of this instance, for composite conditions.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.ExpressionItem">
-            <summary>
-            The associated expression item entity, for expression conditions.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Conditions.ConditionDb.ExpressionItemId">
-            <summary>
-            The identifier of the associated expression item.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Conditions.ConditionDb.#ctor">
-            <summary>
-            Instantiates a new instance of the ConditionDb class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Conditions.ConditionDbConverter">
-            <summary>
-            This class represents a Db converter of basic conditions.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Conditions.ConditionDbConverter.ToDb(BindOpen.Data.Conditions.IBdoCondition,BindOpen.Data.DataDbContext)">
-            <summary>
-            Converts a condition poco into a database entity one.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <param name="context">The database context to use.</param>
-            <returns>The database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Conditions.ConditionDbConverter.UpdateFromPoco(BindOpen.Data.Conditions.ConditionDb,BindOpen.Data.Conditions.IBdoCondition,BindOpen.Data.DataDbContext)">
-            <summary>
-            Updates a condition database entity from a poco.
-            </summary>
-            <param name="dbItem">The database entity to update.</param>
-            <param name="poco">The poco to consider.</param>
-            <param name="context">The database context to use.</param>
-            <returns>The updated database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Conditions.ConditionDbConverter.ToPoco(BindOpen.Data.Conditions.ConditionDb)">
-            <summary>
-            Converts a condition database entity into a poco one.
-            </summary>
-            <param name="dbItem">The database entity to consider.</param>
-            <returns>The poco object.</returns>
         </member>
         <member name="T:BindOpen.Data.Meta.ConfigurationDb">
             <summary>
@@ -684,31 +684,6 @@
             Initializes a new database entity data element.
             </summary>
         </member>
-        <member name="T:BindOpen.Data.Meta.MetaSetDb">
-            <summary>
-            This class represents a meta set database entity.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaSetDb.Identifier">
-            <summary>
-            The identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaSetDb.Name">
-            <summary>
-            The name of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.MetaSetDb.MetaItems">
-            <summary>
-            The data elements of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaSetDb.#ctor">
-            <summary>
-            Instantiates a new instance of the MetaSetDb class.
-            </summary>
-        </member>
         <member name="T:BindOpen.Data.Meta.MetaDataDbConverter">
             <summary>
             This class represents a Db converter of meta data items.
@@ -777,64 +752,131 @@
             <param name="dbItem">The database entity to consider.</param>
             <returns>The poco object.</returns>
         </member>
-        <member name="T:BindOpen.Data.KeyValuePairDb">
+        <member name="T:BindOpen.Data.Meta.MetaSetDb">
             <summary>
-            This class represents a key value pair database entity.
+            This class represents a meta set database entity.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.KeyValuePairDb.Key">
+        <member name="P:BindOpen.Data.Meta.MetaSetDb.Identifier">
             <summary>
-            The key of this instance.
+            The identifier of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.KeyValuePairDb.StringDictionaryId">
+        <member name="P:BindOpen.Data.Meta.MetaSetDb.Name">
             <summary>
-            The identifier of the associated string dictionary entity.
+            The name of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.KeyValuePairDb.StringDictionary">
+        <member name="P:BindOpen.Data.Meta.MetaSetDb.MetaItems">
             <summary>
-            The associated string dictionary entity.
+            The data elements of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.KeyValuePairDb.Value">
+        <member name="M:BindOpen.Data.Meta.MetaSetDb.#ctor">
             <summary>
-            The value of this instance.
+            Instantiates a new instance of the MetaSetDb class.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.KeyValuePairDb.#ctor">
+        <member name="T:BindOpen.Data.Objects.ExpressionDb">
             <summary>
-            Instantiates a new instance of KeyValuePairDb class.
+            This class represents an expression database entity.
             </summary>
         </member>
-        <member name="T:BindOpen.Data.StringDictionaryDb">
-            <summary>
-            This class represents a string dictionary database entity.
-            </summary>
-            <example>Titles, Descriptions.</example>
-            <seealso cref="T:BindOpen.Data.KeyValuePairDb"/>
-        </member>
-        <member name="P:BindOpen.Data.StringDictionaryDb.Identifier">
+        <member name="P:BindOpen.Data.Objects.ExpressionDb.Identifier">
             <summary>
             The unique identifier of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Data.StringDictionaryDb.Values">
+        <member name="P:BindOpen.Data.Objects.ExpressionDb.Text">
             <summary>
-            The key value pairs of this instance.
+            The text of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.StringDictionaryDb.#ctor">
+        <member name="P:BindOpen.Data.Objects.ExpressionDb.ExpressionKind">
             <summary>
-            Instantiates a new instance of the StringDictionaryDb class. 
+            The kind of this instance.
             </summary>
         </member>
-        <member name="T:BindOpen.Data.KeyValuePairDbConverter">
+        <member name="P:BindOpen.Data.Objects.ExpressionDb.Reference">
+            <summary>
+            The reference of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.ExpressionDb.Scriptword">
+            <summary>
+            The script word of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Objects.ExpressionDb.#ctor">
+            <summary>
+            Instantiates a new instance of ExpressionDb class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Objects.ExpressionDbConverter">
+            <summary>
+            This class represents a Db converter of expressions.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Objects.ExpressionDbConverter.ToDb(BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.DataDbContext)">
+            <summary>
+            Converts an expression poco into a database entity one.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <param name="context">The database context to use.</param>
+            <returns>The database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Objects.ExpressionDbConverter.UpdateFromPoco(BindOpen.Data.Objects.ExpressionDb,BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.DataDbContext)">
+            <summary>
+            Updates an expression database entity from a poco.
+            </summary>
+            <param name="dbItem">The database entity to update.</param>
+            <param name="poco">The poco to consider.</param>
+            <param name="context">The database context to use.</param>
+            <returns>The updated database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Objects.ExpressionDbConverter.ToPoco(BindOpen.Data.Objects.ExpressionDb)">
+            <summary>
+            Converts an expression database entity into a poco one.
+            </summary>
+            <param name="dbItem">The database entity to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
+        <member name="T:BindOpen.Data.Objects.KeyValuePairDb">
+            <summary>
+            This class represents a key value pair database entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.KeyValuePairDb.Key">
+            <summary>
+            The key of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.KeyValuePairDb.StringDictionaryId">
+            <summary>
+            The identifier of the associated string dictionary entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.KeyValuePairDb.StringDictionary">
+            <summary>
+            The associated string dictionary entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.KeyValuePairDb.Value">
+            <summary>
+            The value of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Objects.KeyValuePairDb.#ctor">
+            <summary>
+            Instantiates a new instance of KeyValuePairDb class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Objects.KeyValuePairDbConverter">
             <summary>
             This class represents a Db converter of key value pairs.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.KeyValuePairDbConverter.ToDb``1(System.Collections.Generic.KeyValuePair{System.String,``0})">
+        <member name="M:BindOpen.Data.Objects.KeyValuePairDbConverter.ToDb``1(System.Collections.Generic.KeyValuePair{System.String,``0})">
             <summary>
             Converts a key value pair poco into a database entity one.
             </summary>
@@ -842,7 +884,7 @@
             <param name="poco">The poco to consider.</param>
             <returns>The database entity object.</returns>
         </member>
-        <member name="M:BindOpen.Data.KeyValuePairDbConverter.UpdateFromPoco``1(BindOpen.Data.KeyValuePairDb,System.Collections.Generic.KeyValuePair{System.String,``0})">
+        <member name="M:BindOpen.Data.Objects.KeyValuePairDbConverter.UpdateFromPoco``1(BindOpen.Data.Objects.KeyValuePairDb,System.Collections.Generic.KeyValuePair{System.String,``0})">
             <summary>
             Updates a key value pair database entity from a poco.
             </summary>
@@ -851,7 +893,7 @@
             <param name="poco">The poco to consider.</param>
             <returns>The updated database entity object.</returns>
         </member>
-        <member name="M:BindOpen.Data.KeyValuePairDbConverter.ToPoco``1(BindOpen.Data.KeyValuePairDb)">
+        <member name="M:BindOpen.Data.Objects.KeyValuePairDbConverter.ToPoco``1(BindOpen.Data.Objects.KeyValuePairDb)">
             <summary>
             Converts a key value pair database entity into a poco one.
             </summary>
@@ -859,12 +901,157 @@
             <param name="dbItem">The database entity to consider.</param>
             <returns>The poco object.</returns>
         </member>
-        <member name="T:BindOpen.Data.StringDictionaryDbConverter">
+        <member name="T:BindOpen.Data.Objects.MergerDb">
+            <summary>
+            This class specifies a merger database entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.MergerDb.Identifier">
+            <summary>
+            The unique identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.MergerDb.AddedValues">
+            <summary>
+            The added values of this instance.
+            </summary>
+            <remarks>If empty then all the values are added.</remarks>
+        </member>
+        <member name="P:BindOpen.Data.Objects.MergerDb.RemovedValues">
+            <summary>
+            The removed values of this instance.
+            </summary>
+            <remarks>If empty then no value is removed.</remarks>
+        </member>
+        <member name="M:BindOpen.Data.Objects.MergerDb.#ctor">
+            <summary>
+            Instantiates a new instance of the MergerDb class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Objects.MergerDbConverter">
+            <summary>
+            This class represents a Db converter of mergers.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Objects.MergerDbConverter.ToDb(BindOpen.Data.Objects.IBdoMerger)">
+            <summary>
+            Converts a merger poco into a database entity one.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Objects.MergerDbConverter.UpdateFromPoco(BindOpen.Data.Objects.MergerDb,BindOpen.Data.Objects.IBdoMerger)">
+            <summary>
+            Updates a merger database entity from a poco.
+            </summary>
+            <param name="dbItem">The database entity to update.</param>
+            <param name="poco">The poco to consider.</param>
+            <returns>The updated database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Objects.MergerDbConverter.ToPoco(BindOpen.Data.Objects.MergerDb)">
+            <summary>
+            Converts a merger database entity into a poco one.
+            </summary>
+            <param name="dbItem">The database entity to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
+        <member name="T:BindOpen.Data.Objects.ReferenceDb">
+            <summary>
+            This class represents a reference database entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.ReferenceDb.Identifier">
+            <summary>
+            The unique identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.ReferenceDb.Kind">
+            <summary>
+            The kind of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.ReferenceDb.Expression">
+            <summary>
+            The associated expression entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.ReferenceDb.ExpressionId">
+            <summary>
+            The identifier of the associated expression entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.ReferenceDb.MetaData">
+            <summary>
+            The associated meta data entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.ReferenceDb.MetaDataId">
+            <summary>
+            The identifier of the associated meta data entity.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Objects.ReferenceDb.#ctor">
+            <summary>
+            Instantiates a new instance of ReferenceDb class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Objects.ReferenceDbConverter">
+            <summary>
+            This class represents a Db converter of references.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Objects.ReferenceDbConverter.ToDb(BindOpen.Data.Objects.IBdoReference,BindOpen.Data.DataDbContext)">
+            <summary>
+            Converts a reference poco into a database entity one.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <param name="context">The database context to use.</param>
+            <returns>The database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Objects.ReferenceDbConverter.UpdateFromPoco(BindOpen.Data.Objects.ReferenceDb,BindOpen.Data.Objects.IBdoReference,BindOpen.Data.DataDbContext)">
+            <summary>
+            Updates a reference database entity from a poco.
+            </summary>
+            <param name="dbItem">The database entity to update.</param>
+            <param name="poco">The poco to consider.</param>
+            <param name="context">The database context to use.</param>
+            <returns>The updated database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Objects.ReferenceDbConverter.ToPoco(BindOpen.Data.Objects.ReferenceDb)">
+            <summary>
+            Converts a reference database entity into a poco one.
+            </summary>
+            <param name="dbItem">The database entity to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
+        <member name="T:BindOpen.Data.Objects.StringDictionaryDb">
+            <summary>
+            This class represents a string dictionary database entity.
+            </summary>
+            <example>Titles, Descriptions.</example>
+            <seealso cref="T:BindOpen.Data.Objects.KeyValuePairDb"/>
+        </member>
+        <member name="P:BindOpen.Data.Objects.StringDictionaryDb.Identifier">
+            <summary>
+            The unique identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Objects.StringDictionaryDb.Values">
+            <summary>
+            The key value pairs of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Objects.StringDictionaryDb.#ctor">
+            <summary>
+            Instantiates a new instance of the StringDictionaryDb class. 
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Objects.StringDictionaryDbConverter">
             <summary>
             This class represents a Db converter of dictionaries.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.StringDictionaryDbConverter.ToDb``1(BindOpen.Data.Objects.IBdoDictionary{``0},BindOpen.Data.DataDbContext)">
+        <member name="M:BindOpen.Data.Objects.StringDictionaryDbConverter.ToDb``1(BindOpen.Data.Objects.IBdoDictionary{``0},BindOpen.Data.DataDbContext)">
             <summary>
             Converts a dictionary poco into a database entity one.
             </summary>
@@ -873,7 +1060,7 @@
             <param name="context">The database context to use.</param>
             <returns>The database entity object.</returns>
         </member>
-        <member name="M:BindOpen.Data.StringDictionaryDbConverter.UpdateFromPoco``1(BindOpen.Data.StringDictionaryDb,BindOpen.Data.Objects.IBdoDictionary{``0},BindOpen.Data.DataDbContext)">
+        <member name="M:BindOpen.Data.Objects.StringDictionaryDbConverter.UpdateFromPoco``1(BindOpen.Data.Objects.StringDictionaryDb,BindOpen.Data.Objects.IBdoDictionary{``0},BindOpen.Data.DataDbContext)">
             <summary>
             Updates a dictionary database entity from a poco.
             </summary>
@@ -883,198 +1070,11 @@
             <param name="context">The database context to use.</param>
             <returns>The updated database entity object.</returns>
         </member>
-        <member name="M:BindOpen.Data.StringDictionaryDbConverter.ToPoco``1(BindOpen.Data.StringDictionaryDb)">
+        <member name="M:BindOpen.Data.Objects.StringDictionaryDbConverter.ToPoco``1(BindOpen.Data.Objects.StringDictionaryDb)">
             <summary>
             Converts a dictionary database entity into a poco one.
             </summary>
             <typeparam name="TItem">The type of value to consider.</typeparam>
-            <param name="dbItem">The database entity to consider.</param>
-            <returns>The poco object.</returns>
-        </member>
-        <member name="T:BindOpen.Data.ExpressionDb">
-            <summary>
-            This class represents an expression database entity.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.ExpressionDb.Identifier">
-            <summary>
-            The unique identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.ExpressionDb.Text">
-            <summary>
-            The text of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.ExpressionDb.ExpressionKind">
-            <summary>
-            The kind of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.ExpressionDb.Reference">
-            <summary>
-            The reference of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.ExpressionDb.Scriptword">
-            <summary>
-            The script word of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.ExpressionDb.#ctor">
-            <summary>
-            Instantiates a new instance of ExpressionDb class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.ExpressionDbConverter">
-            <summary>
-            This class represents a Db converter of expressions.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.ExpressionDbConverter.ToDb(BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.DataDbContext)">
-            <summary>
-            Converts an expression poco into a database entity one.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <param name="context">The database context to use.</param>
-            <returns>The database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.ExpressionDbConverter.UpdateFromPoco(BindOpen.Data.ExpressionDb,BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.DataDbContext)">
-            <summary>
-            Updates an expression database entity from a poco.
-            </summary>
-            <param name="dbItem">The database entity to update.</param>
-            <param name="poco">The poco to consider.</param>
-            <param name="context">The database context to use.</param>
-            <returns>The updated database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.ExpressionDbConverter.ToPoco(BindOpen.Data.ExpressionDb)">
-            <summary>
-            Converts an expression database entity into a poco one.
-            </summary>
-            <param name="dbItem">The database entity to consider.</param>
-            <returns>The poco object.</returns>
-        </member>
-        <member name="T:BindOpen.Data.MergerDb">
-            <summary>
-            This class specifies a merger database entity.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.MergerDb.Identifier">
-            <summary>
-            The unique identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.MergerDb.AddedValues">
-            <summary>
-            The added values of this instance.
-            </summary>
-            <remarks>If empty then all the values are added.</remarks>
-        </member>
-        <member name="P:BindOpen.Data.MergerDb.RemovedValues">
-            <summary>
-            The removed values of this instance.
-            </summary>
-            <remarks>If empty then no value is removed.</remarks>
-        </member>
-        <member name="M:BindOpen.Data.MergerDb.#ctor">
-            <summary>
-            Instantiates a new instance of the MergerDb class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.MergerDbConverter">
-            <summary>
-            This class represents a Db converter of mergers.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.MergerDbConverter.ToDb(BindOpen.Data.Objects.IBdoMerger)">
-            <summary>
-            Converts a merger poco into a database entity one.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.MergerDbConverter.UpdateFromPoco(BindOpen.Data.MergerDb,BindOpen.Data.Objects.IBdoMerger)">
-            <summary>
-            Updates a merger database entity from a poco.
-            </summary>
-            <param name="dbItem">The database entity to update.</param>
-            <param name="poco">The poco to consider.</param>
-            <returns>The updated database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.MergerDbConverter.ToPoco(BindOpen.Data.MergerDb)">
-            <summary>
-            Converts a merger database entity into a poco one.
-            </summary>
-            <param name="dbItem">The database entity to consider.</param>
-            <returns>The poco object.</returns>
-        </member>
-        <member name="T:BindOpen.Data.ReferenceDb">
-            <summary>
-            This class represents a reference database entity.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.ReferenceDb.Identifier">
-            <summary>
-            The unique identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.ReferenceDb.Kind">
-            <summary>
-            The kind of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.ReferenceDb.Expression">
-            <summary>
-            The associated expression entity.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.ReferenceDb.ExpressionId">
-            <summary>
-            The identifier of the associated expression entity.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.ReferenceDb.MetaData">
-            <summary>
-            The associated meta data entity.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.ReferenceDb.MetaDataId">
-            <summary>
-            The identifier of the associated meta data entity.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.ReferenceDb.#ctor">
-            <summary>
-            Instantiates a new instance of ReferenceDb class.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.ReferenceDbConverter">
-            <summary>
-            This class represents a Db converter of references.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.ReferenceDbConverter.ToDb(BindOpen.Data.IBdoReference,BindOpen.Data.DataDbContext)">
-            <summary>
-            Converts a reference poco into a database entity one.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <param name="context">The database context to use.</param>
-            <returns>The database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.ReferenceDbConverter.UpdateFromPoco(BindOpen.Data.ReferenceDb,BindOpen.Data.IBdoReference,BindOpen.Data.DataDbContext)">
-            <summary>
-            Updates a reference database entity from a poco.
-            </summary>
-            <param name="dbItem">The database entity to update.</param>
-            <param name="poco">The poco to consider.</param>
-            <param name="context">The database context to use.</param>
-            <returns>The updated database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.ReferenceDbConverter.ToPoco(BindOpen.Data.ReferenceDb)">
-            <summary>
-            Converts a reference database entity into a poco one.
-            </summary>
             <param name="dbItem">The database entity to consider.</param>
             <returns>The poco object.</returns>
         </member>
@@ -1132,6 +1132,41 @@
             <summary>
             Instantiates a new instance of the DefinitionDb class.
             </summary>
+        </member>
+        <member name="T:BindOpen.Data.Schema.DefinitionDbConverter">
+            <summary>
+            This class represents a Db converter of definitions.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Schema.DefinitionDbConverter.ToDb(BindOpen.Data.Schema.IBdoDefinition,BindOpen.Data.DataDbContext)">
+            <summary>
+            Converts a definition poco into a database entity.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.DefinitionDbConverter.ToDb``1(BindOpen.Data.Schema.IBdoDefinition,BindOpen.Data.DataDbContext)">
+            <summary>
+            Converts a definition poco of the specified class into a database entity.
+            </summary>
+            <typeparam name="T">The type of definition database entity to consider.</typeparam>
+            <param name="poco">The poco to consider.</param>
+            <returns>The database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.DefinitionDbConverter.ToPoco(BindOpen.Data.Schema.DefinitionDb)">
+            <summary>
+            Converts a definition database entity to a poco one.
+            </summary>
+            <param name="dbItem">The database entity to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.DefinitionDbConverter.ToPoco``1(BindOpen.Data.Schema.DefinitionDb)">
+            <summary>
+            Converts a definition database entity of the specified class to a poco one.
+            </summary>
+            <typeparam name="T">The type of definition database entity to consider.</typeparam>
+            <param name="dbItem">The database entity to consider.</param>
+            <returns>The poco object.</returns>
         </member>
         <member name="T:BindOpen.Data.Schema.SchemaDb">
             <summary>
@@ -1303,6 +1338,25 @@
             Initializes a new instance of the SchemaDb class.
             </summary>
         </member>
+        <member name="T:BindOpen.Data.Schema.SchemaDbConverter">
+            <summary>
+            This class represents a Db converter of schemas.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Schema.SchemaDbConverter.ToDb(BindOpen.Data.Schema.IBdoSchema,BindOpen.Data.DataDbContext)">
+            <summary>
+            Converts a schema poco into a database entity.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.SchemaDbConverter.ToPoco(BindOpen.Data.Schema.SchemaDb)">
+            <summary>
+            Converts a schema database entity to a poco one.
+            </summary>
+            <param name="dbItem">The database entity to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
         <member name="T:BindOpen.Data.Schema.SchemaRuleDb">
             <summary>
             This class represents a schema rule database entity.
@@ -1383,6 +1437,25 @@
             Instantiates a new instance of SchemaRuleDb class.
             </summary>
         </member>
+        <member name="T:BindOpen.Data.Schema.SchemaRuleDbConverter">
+            <summary>
+            This class represents a rule converter.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Schema.SchemaRuleDbConverter.ToDb(BindOpen.Data.Schema.IBdoSchemaRule,BindOpen.Data.DataDbContext)">
+            <summary>
+            Converts a schema rule poco into a database entity.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Schema.SchemaRuleDbConverter.ToPoco(BindOpen.Data.Schema.SchemaRuleDb)">
+            <summary>
+            Converts a schema rule database entity into a poco one.
+            </summary>
+            <param name="dbItem">The database entity to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
         <member name="T:BindOpen.Data.Schema.SchemaSetDb">
             <summary>
             This class represents a meta set database entity.
@@ -1407,79 +1480,6 @@
             <summary>
             Instantiates a new instance of the SpecSetDb class.
             </summary>
-        </member>
-        <member name="T:BindOpen.Data.Schema.DefinitionDbConverter">
-            <summary>
-            This class represents a Db converter of definitions.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Schema.DefinitionDbConverter.ToDb(BindOpen.Data.Schema.IBdoDefinition,BindOpen.Data.DataDbContext)">
-            <summary>
-            Converts a definition poco into a database entity.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Schema.DefinitionDbConverter.ToDb``1(BindOpen.Data.Schema.IBdoDefinition,BindOpen.Data.DataDbContext)">
-            <summary>
-            Converts a definition poco of the specified class into a database entity.
-            </summary>
-            <typeparam name="T">The type of definition database entity to consider.</typeparam>
-            <param name="poco">The poco to consider.</param>
-            <returns>The database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Schema.DefinitionDbConverter.ToPoco(BindOpen.Data.Schema.DefinitionDb)">
-            <summary>
-            Converts a definition database entity to a poco one.
-            </summary>
-            <param name="dbItem">The database entity to consider.</param>
-            <returns>The poco object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Schema.DefinitionDbConverter.ToPoco``1(BindOpen.Data.Schema.DefinitionDb)">
-            <summary>
-            Converts a definition database entity of the specified class to a poco one.
-            </summary>
-            <typeparam name="T">The type of definition database entity to consider.</typeparam>
-            <param name="dbItem">The database entity to consider.</param>
-            <returns>The poco object.</returns>
-        </member>
-        <member name="T:BindOpen.Data.Schema.SchemaDbConverter">
-            <summary>
-            This class represents a Db converter of schemas.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Schema.SchemaDbConverter.ToDb(BindOpen.Data.Schema.IBdoSchema,BindOpen.Data.DataDbContext)">
-            <summary>
-            Converts a schema poco into a database entity.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Schema.SchemaDbConverter.ToPoco(BindOpen.Data.Schema.SchemaDb)">
-            <summary>
-            Converts a schema database entity to a poco one.
-            </summary>
-            <param name="dbItem">The database entity to consider.</param>
-            <returns>The poco object.</returns>
-        </member>
-        <member name="T:BindOpen.Data.Schema.SchemaRuleDbConverter">
-            <summary>
-            This class represents a rule converter.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Schema.SchemaRuleDbConverter.ToDb(BindOpen.Data.Schema.IBdoSchemaRule,BindOpen.Data.DataDbContext)">
-            <summary>
-            Converts a schema rule poco into a database entity.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Schema.SchemaRuleDbConverter.ToPoco(BindOpen.Data.Schema.SchemaRuleDb)">
-            <summary>
-            Converts a schema rule database entity into a poco one.
-            </summary>
-            <param name="dbItem">The database entity to consider.</param>
-            <returns>The poco object.</returns>
         </member>
         <member name="T:BindOpen.Data.Schema.SchemaSetDbConverter">
             <summary>

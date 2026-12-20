@@ -22,7 +22,7 @@ public partial class BdoSchemaSet : BdoSet<IBdoSchema>, IBdoSchemaSet
     /// Converts from data element array.
     /// </summary>
     /// <param name="metaSet">The metaSet parameter.</param>
-    /// <param name="elems">The elems to consider.</param>
+    /// <returns>The array of schemas.</returns>
     public static explicit operator IBdoSchema[](BdoSchemaSet metaSet)
     {
         return metaSet?.ToArray();

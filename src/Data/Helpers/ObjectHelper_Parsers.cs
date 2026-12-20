@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 
@@ -24,7 +25,7 @@ public static partial class ObjectHelper
     /// Values already assignable to the target type are returned unchanged.
     /// String values are converted through the target's <see cref="System.IParsable{T}"/>
     /// implementation when one is available; all other cases fall back to
-    /// <see cref="Convert.ChangeType"/>.
+    /// <see cref="System.Convert.ChangeType(System.Object, System.Type, System.IFormatProvider)"/>.
     /// </remarks>
     public static object ConvertValue(
         object value,
@@ -65,23 +66,27 @@ public static partial class ObjectHelper
         IFormatProvider formatProvider = null)
     {
         result = default;
-        if (text == null) return false;
+        if (text is null)
+        {
+            return false;
+        }
 
         var targetType = typeof(Q);
-
         if (targetType == typeof(string))
         {
             result = (Q)(object)text;
             return true;
         }
 
+        formatProvider ??= CultureInfo.InvariantCulture;
+
         var parser = GetParsableTryParse(targetType);
-        if (parser != null)
+        if (parser is not null)
         {
             try
             {
                 var parsed = parser(text, formatProvider);
-                if (parsed != null)
+                if (parsed is not null)
                 {
                     result = (Q)parsed;
                     return true;
@@ -89,7 +94,7 @@ public static partial class ObjectHelper
             }
             catch
             {
-                // fall back to the generic conversion below
+                // Fall back to the generic conversion below.
             }
         }
 
@@ -103,7 +108,6 @@ public static partial class ObjectHelper
             return false;
         }
     }
-
     /// <summary>
     /// Parses the specified character span into a value of the specified type.
     /// </summary>

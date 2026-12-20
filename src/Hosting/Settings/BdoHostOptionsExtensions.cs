@@ -1,10 +1,11 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Helpers;
-using BindOpen.Data.Objects;
 using BindOpen.Data.Stores;
-using BindOpen.Logging.Loggers;
+using BindOpen.Logging;
+using BindOpen.Logging.Formatters;
+using BindOpen.Logging.Listeners;
+using Microsoft.Extensions.Logging;
 using System;
-using System.Collections.Generic;
 
 namespace BindOpen.Hosting.Settings;
 
@@ -15,12 +16,6 @@ public static class BdoHostOptionsExtensions
 {
     // Paths -------------------------------------------
 
-    /// <summary>
-    /// Adds a root folder path assignment.
-    /// </summary>
-    /// <param name="predicate">The condition that must be satisfied.</param>
-    /// <param name="rootFolderPath">The root folder path.</param>
-    /// <returns>Returns the options instance.</returns>
     public static T AddRootFolder<T>(this T options, Predicate<IBdoHostOptions> predicate, string rootFolderPath)
         where T : IBdoHostOptions
     {
@@ -33,11 +28,6 @@ public static class BdoHostOptionsExtensions
         return options;
     }
 
-    /// <summary>
-    /// Sets the specified root folder path.
-    /// </summary>
-    /// <param name="path">The path to consider.</param>
-    /// <returns>Returns the options instance.</returns>
     public static T SetRootFolder<T>(this T options, string path)
         where T : IBdoHostOptions
     {
@@ -50,15 +40,8 @@ public static class BdoHostOptionsExtensions
         return options;
     }
 
-
     // Settings -------------------------------------------
 
-    /// <summary>
-    /// Adds the specified configuration file path.
-    /// </summary>
-    /// <param name="path">The configuration file path.</param>
-    /// <param name="isRequired">Indicates whether the configuration file is required.</param>
-    /// <returns>Returns the options instance.</returns>
     public static T AddConfigurationFile<T>(
         this T options,
         string path = null,
@@ -75,28 +58,59 @@ public static class BdoHostOptionsExtensions
         return options;
     }
 
-    // Logs -------------------------------------------
+    // Listeners -------------------------------------------
 
     /// <summary>
-    /// Sets the logger initialization function.
+    /// Sets the real-time log listener initialization function.
     /// </summary>
-    /// <param name="initLogger">The logger initialization to consider.</param>
-    /// <returns>Returns the options instance.</returns>
-    public static T SetLogger<T>(this T options, Func<IBdoHost, IBdoLogger> initLogger)
+    public static T SetListener<T>(this T options, Func<IBdoHost, IBdoLogListener> initListener)
         where T : IBdoHostOptions
     {
         ArgumentNullException.ThrowIfNull(options);
-        options.LoggerInit = initLogger;
+        options.ListenerInit = initListener;
+
+        return options;
+    }
+
+    /// <summary>
+    /// Configures the host to forward real-time log events to the specified <see cref="ILogger"/>.
+    /// </summary>
+    public static T SetListener<T>(
+        this T options,
+        ILogger logger,
+        IBdoLoggerFormatter formatter = null,
+        bool includeStructuredScope = true)
+        where T : IBdoHostOptions
+    {
+        ArgumentNullException.ThrowIfNull(options);
+        options.ListenerInit = logger is not null
+            ? _ => new NativeLoggerListener(logger, formatter, includeStructuredScope)
+            : null;
+
+        return options;
+    }
+
+    /// <summary>
+    /// Configures the host to forward real-time log events to a logger created from the specified <see cref="ILoggerFactory"/>.
+    /// </summary>
+    public static T SetListener<T>(
+        this T options,
+        ILoggerFactory factory,
+        string categoryName = "BindOpen.Hosting",
+        IBdoLoggerFormatter formatter = null,
+        bool includeStructuredScope = true)
+        where T : IBdoHostOptions
+    {
+        ArgumentNullException.ThrowIfNull(options);
+        options.ListenerInit = factory is not null
+            ? _ => BdoLogging.NewListener(factory, categoryName, formatter, includeStructuredScope)
+            : null;
 
         return options;
     }
 
     // Trigger actions -------------------------------------------
 
-    /// <summary>  
-    /// The action that is executed when the start of this instance succedes.
-    /// </summary>
-    /// <param name="action">The action to execute.</param>
     public static T ExecuteOnInitSuccess<T>(this T options, Action<IBdoHost> action)
         where T : IBdoHostOptions
     {
@@ -109,10 +123,6 @@ public static class BdoHostOptionsExtensions
         return options;
     }
 
-    /// <summary>
-    /// The action that is executed when the start of this instance fails.
-    /// </summary>
-    /// <param name="action">The action to execute.</param>
     public static T ExecuteOnInitFailure<T>(this T options, Action<IBdoHost> action)
         where T : IBdoHostOptions
     {
@@ -125,10 +135,6 @@ public static class BdoHostOptionsExtensions
         return options;
     }
 
-    /// <summary>
-    /// The action that is executed when this instance is successfully completed.
-    /// </summary>
-    /// <param name="action">The action to execute.</param>
     public static T ExecuteOnExecutionSuccess<T>(this T options, Action<IBdoHost> action)
         where T : IBdoHostOptions
     {
@@ -141,10 +147,6 @@ public static class BdoHostOptionsExtensions
         return options;
     }
 
-    /// <summary>
-    /// The action that is executed when this instance execution fails.
-    /// </summary>
-    /// <param name="action">The action to execute.</param>
     public static T ExecuteOnExecutionFailure<T>(this T options, Action<IBdoHost> action)
         where T : IBdoHostOptions
     {
@@ -157,11 +159,6 @@ public static class BdoHostOptionsExtensions
         return options;
     }
 
-    /// <summary>
-    /// Throws an exception when initialization fails.
-    /// </summary>
-    /// <param name="throwException">Indicates whether the exception should be thrown.</param>
-    /// <returns>Returns the options instance.</returns>
     public static T ThrowExceptionOnInitFailure<T>(this T options, bool throwException = false)
         where T : IBdoHostOptions
     {
@@ -170,11 +167,6 @@ public static class BdoHostOptionsExtensions
         return options;
     }
 
-    /// <summary>
-    /// Throws an exception when execution fails.
-    /// </summary>
-    /// <param name="throwException">Indicates whether the exception should be thrown.</param>
-    /// <returns>Returns the options instance.</returns>
     public static T ThrowExceptionOnExecutionFailure<T>(this T options, bool throwException = false)
         where T : IBdoHostOptions
     {
@@ -185,10 +177,6 @@ public static class BdoHostOptionsExtensions
 
     // Depots -------------------------------------------
 
-    /// <summary>
-    /// Adds the data store executing the specified action.
-    /// </summary>
-    /// <param name="action">The action to execute on the created data store.</param>
     public static T AddDepotStore<T>(this T options, Action<IBdoDepotStore> action = null)
         where T : IBdoHostOptions
     {

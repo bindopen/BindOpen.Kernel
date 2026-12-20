@@ -188,16 +188,16 @@
             so all members throw when actually invoked.
             </remarks>
         </member>
-        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Data.Objects.IBdoExpression,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <inheritdoc/>
         </member>
-        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog,System.Boolean)">
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Scoping.Script.IBdoScriptword,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog,System.Boolean)">
             <inheritdoc/>
         </member>
-        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Data.IBdoReference,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Evaluate(BindOpen.Data.Objects.IBdoReference,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <inheritdoc/>
         </member>
-        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.FindNextWord(System.String,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.FindNextWord(System.String,BindOpen.Logging.Logs.IBdoLog)">
             <inheritdoc/>
         </member>
         <member name="M:BindOpen.Data.Conditions.BdoBasicConditionTests_Operators.StubScriptInterpreter.Clone">
@@ -381,7 +381,7 @@
             Verifies the conditional invocation logic of an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/>.
             </summary>
             <remarks>
-            Ensures that <see cref="M:BindOpen.Data.IBdoMetaSetExtensions.Invoke``1(``0,System.Predicate{``0},System.Action)"/> and <see cref="M:BindOpen.Data.IBdoMetaSetExtensions.InvokeAsync``1(``0,System.Predicate{``0},System.Func{System.Threading.Tasks.Task})"/>
+            Ensures that <see cref="M:BindOpen.Data.Meta.IBdoMetaSetExtensions.Invoke``1(``0,System.Predicate{``0},System.Action)"/> and <see cref="M:BindOpen.Data.Meta.IBdoMetaSetExtensions.InvokeAsync``1(``0,System.Predicate{``0},System.Func{System.Threading.Tasks.Task})"/>
             properly evaluate the predicate (checking for the existence of the <c>"path"</c> key)
             before executing the provided callback delegates.
             </remarks>
@@ -477,7 +477,7 @@
         </member>
         <member name="T:BindOpen.Data.BdoMergerTests">
             <summary>
-            Contains unit tests for the <see cref="T:BindOpen.Data.BdoMerger"/> class, focusing on collection merging logic.
+            Contains unit tests for the <see cref="T:BindOpen.Data.Objects.BdoMerger"/> class, focusing on collection merging logic.
             </summary>
             <remarks>
             These tests verify that <see cref="T:BindOpen.Data.Objects.IBdoMerger"/> instances properly apply differential updates
@@ -486,7 +486,7 @@
         </member>
         <member name="F:BindOpen.Data.BdoMergerTests._merger">
             <summary>
-            Gets or sets the <see cref="T:BindOpen.Data.BdoMerger"/> instance currently under test.
+            Gets or sets the <see cref="T:BindOpen.Data.Objects.BdoMerger"/> instance currently under test.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoMergerTests.OneTimeSetUp">
@@ -524,7 +524,7 @@
         </member>
         <member name="T:BindOpen.Data.BdoReferenceTests">
             <summary>
-            Contains unit tests for <see cref="T:BindOpen.Data.IBdoReference"/>, verifying the encapsulation of data pointers.
+            Contains unit tests for <see cref="T:BindOpen.Data.Objects.IBdoReference"/>, verifying the encapsulation of data pointers.
             </summary>
             <remarks>
             References in BindOpen allow pointing to metadata elements or external resources using either
@@ -533,7 +533,7 @@
         </member>
         <member name="F:BindOpen.Data.BdoReferenceTests._reference">
             <summary>
-            Gets or sets the <see cref="T:BindOpen.Data.IBdoReference"/> instance currently under test.
+            Gets or sets the <see cref="T:BindOpen.Data.Objects.IBdoReference"/> instance currently under test.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoReferenceTests.OneTimeSetUp">
@@ -541,9 +541,9 @@
             Initializes the test dataset using <see cref="T:BindOpen.Tests.BdoReferenceFaker"/> before any tests in this fixture are executed.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.BdoReferenceTests.AssertEquals(BindOpen.Data.IBdoReference,BindOpen.Data.IBdoReference)">
+        <member name="M:BindOpen.Data.BdoReferenceTests.AssertEquals(BindOpen.Data.Objects.IBdoReference,BindOpen.Data.Objects.IBdoReference)">
             <summary>
-            Asserts that two <see cref="T:BindOpen.Data.IBdoReference"/> instances are structurally equivalent.
+            Asserts that two <see cref="T:BindOpen.Data.Objects.IBdoReference"/> instances are structurally equivalent.
             </summary>
             <param name="ref1">The first reference instance to compare.</param>
             <param name="ref2">The second reference instance to compare.</param>
@@ -553,17 +553,17 @@
         </member>
         <member name="M:BindOpen.Data.BdoReferenceTests.Create1Test">
             <summary>
-            Verifies the creation of an <see cref="T:BindOpen.Data.IBdoReference"/> backed by a literal expression (<see cref="F:BindOpen.Data.Objects.BdoExpressionKind.Literal"/>).
+            Verifies the creation of an <see cref="T:BindOpen.Data.Objects.IBdoReference"/> backed by a literal expression (<see cref="F:BindOpen.Data.Objects.BdoExpressionKind.Literal"/>).
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoReferenceTests.Create2Test">
             <summary>
-            Verifies the creation of an <see cref="T:BindOpen.Data.IBdoReference"/> backed by a script expression (<see cref="F:BindOpen.Data.Objects.BdoExpressionKind.Script"/>).
+            Verifies the creation of an <see cref="T:BindOpen.Data.Objects.IBdoReference"/> backed by a script expression (<see cref="F:BindOpen.Data.Objects.BdoExpressionKind.Script"/>).
             </summary>
         </member>
         <member name="T:BindOpen.Data.BdoStringDictionaryTests">
             <summary>
-            Contains unit tests for <see cref="T:BindOpen.Data.BdoDictionary`1"/>, focusing on specialized string key access.
+            Contains unit tests for <see cref="T:BindOpen.Data.Objects.BdoDictionary`1"/>, focusing on specialized string key access.
             </summary>
             <remarks>
             These tests verify advanced dictionary features such as wildcard keys (<c>"*"</c>),
@@ -572,7 +572,7 @@
         </member>
         <member name="F:BindOpen.Data.BdoStringDictionaryTests._dico">
             <summary>
-            Gets or sets the <see cref="T:BindOpen.Data.BdoDictionary`1"/> string instance currently under test.
+            Gets or sets the <see cref="T:BindOpen.Data.Objects.BdoDictionary`1"/> string instance currently under test.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.OneTimeSetUp">
@@ -599,7 +599,7 @@
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.Create3Test">
             <summary>
-            Verifies implicit conversion from a single <see cref="T:System.String"/> into a dictionary containing a wildcard (<see cref="F:BindOpen.Data.Helpers.StringTokens.__Star"/>) entry.
+            Verifies implicit conversion from a single <see cref="T:System.String"/> into a dictionary containing a wildcard (<see cref="F:BindOpen.Data.StringTokens.__Star"/>) entry.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.EqualsTest">
@@ -610,7 +610,7 @@
         <member name="M:BindOpen.Data.BdoStringDictionaryTests.Create5Test">
             <summary>
             Verifies multi-key fallback resolution, missing key handling (<see langword="null"/> return),
-            and wildcard (<see cref="F:BindOpen.Data.Helpers.StringTokens.__Star"/>) fallback behavior.
+            and wildcard (<see cref="F:BindOpen.Data.StringTokens.__Star"/>) fallback behavior.
             </summary>
         </member>
         <member name="T:BindOpen.Data.BdoStringTokensTests">
@@ -651,7 +651,7 @@
         </member>
         <member name="M:BindOpen.Data.BdoStringTokensTests.CreateTest_NameSpaceValue">
             <summary>
-            Verifies structured token extraction using the predefined <see cref="F:BindOpen.Data.LabelFormats.NameSpaceValue"/> format
+            Verifies structured token extraction using the predefined <see cref="F:BindOpen.Data.Schema.LabelFormats.NameSpaceValue"/> format
             with escaped double quotes inside the name token.
             </summary>
         </member>
@@ -720,7 +720,7 @@
             that its internal <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> detail stays synchronized when properties are assigned or updated.
             </summary>
             <remarks>
-            Ensures that setting a connection string or <see cref="T:BindOpen.Data.DatasourceKind"/> automatically populates
+            Ensures that setting a connection string or <see cref="T:BindOpen.Data.Stores.DatasourceKind"/> automatically populates
             the internal <c>Detail</c> metadata set, and that calling <c>UpdateDetail(null)</c> safely preserves existing values.
             </remarks>
         </member>

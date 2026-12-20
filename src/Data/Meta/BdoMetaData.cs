@@ -3,7 +3,8 @@ using BindOpen.Data.Conditions;
 using BindOpen.Data.Helpers;
 using BindOpen.Data.Objects;
 using BindOpen.Data.Schema;
-using BindOpen.Logging;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
 using BindOpen.Scoping.Script;
 using System.Collections.Generic;
@@ -73,10 +74,9 @@ public abstract class BdoMetaData : BdoObject, IBdoMetaData
     }
 
     /// <summary>
-    /// 
+    /// Implicitly converts a name/value tuple to BdoMetaData.
     /// </summary>
-    /// <param name="item">The item parameter.</param>
-    /// <param name="items"></param>
+    /// <param name="item">The name/value tuple to convert.</param>
     public static implicit operator BdoMetaData((string Name, object Value) item)
     {
         var meta = BdoData.NewMeta(item.Name, item.Value);
@@ -85,10 +85,9 @@ public abstract class BdoMetaData : BdoObject, IBdoMetaData
     }
 
     /// <summary>
-    /// 
+    /// Implicitly converts a name/valueType/value tuple to BdoMetaData.
     /// </summary>
-    /// <param name="item">The item parameter.</param>
-    /// <param name="items"></param>
+    /// <param name="item">The name/valueType/value tuple to convert.</param>
     public static implicit operator BdoMetaData((string Name, DataValueTypes ValueType, object Value) item)
     {
         var meta = BdoData.NewMeta(item.Name, item.ValueType, item.Value);
@@ -206,9 +205,8 @@ public abstract class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Returns the item object of this instance.
     /// </summary>
-    /// <param name="log">The log to populate.</param>
-    /// <param name="scope">The scope to consider.</param>
     /// <param name="varSet">The variable element set to use.</param>
+    /// <param name="log">The log to populate.</param>
     /// <returns>Returns the items of this instance.</returns>
     public object GetData(
         IBdoMetaSet varSet = null,
@@ -242,10 +240,9 @@ public abstract class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Returns the item TItem of this instance.
     /// </summary>
+    /// <param name="scope">The scope to consider.</param>
     /// <param name="varSet">The variable set used for rule evaluation.</param>
     /// <param name="log">The log to populate.</param>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="metaSet">The variable meta set to use.</param>
     /// <returns>Returns the items of this instance.</returns>
     public virtual IList<object> GetDataList(
         IBdoScope scope,
@@ -272,10 +269,10 @@ public abstract class BdoMetaData : BdoObject, IBdoMetaData
     /// <summary>
     /// Returns the item TItem of this instance.
     /// </summary>
+    /// <typeparam name="Q">The type to convert the items to.</typeparam>
+    /// <param name="scope">The scope to consider.</param>
     /// <param name="varSet">The variable set used for rule evaluation.</param>
     /// <param name="log">The log to populate.</param>
-    /// <param name="scope">The scope to consider.</param>
-    /// <param name="metaSet">The variable meta set to use.</param>
     /// <returns>Returns the items of this instance.</returns>
     public virtual IList<Q> GetDataList<Q>(
         IBdoScope scope,

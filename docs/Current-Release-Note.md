@@ -2,20 +2,33 @@
 
 ## New features & improvements
 
-- [x] **Unified single/aggregate schema per metadata**: Simplified metadata schema handling so each `IBdoMetaData` item holds a single (optionally composite/aggregate) `IBdoSchema` definition.
-- [x] **Expanded `WithDetail` fluent overloads**: Added key-value tuple and collection overloads on `WithDetail` to streamline metadata object and scalar construction.
-- [x] **Metadata-to-schema conversion**: Added direct conversion support from metadata definitions (`IBdoMetaData` / `IBdoMetaSet`) to `IBdoSchema`.
-- [x] **Runtime & scripting performance optimizations**:
-  - Replaced reflection-based `Activator.CreateInstance` calls in `AssemblyHelper` with thread-safe cached `Expression.New` compiled factories.
-  - Added $O(1)$ case-insensitive name and runtime-type reverse indexing in `BdoExtensionStore`.
-  - Cached `FunctionInvocationPlan` per `IBdoFunctionDefinition` and bypassed `Delegate.DynamicInvoke` for typed script function delegates.
+- [x] **Real-time listener-based logging & thread-safe `BdoLog`**:
+  - Replaced the legacy `IBdoLogger` hierarchy (`BdoLogger<T>`, `BdoConsoleLogger`, `BdoTraceLogger`, `BdoExternalLogger<T>`) with the lightweight observer pattern via `IBdoLogListener`, `DelegateLogListener`, and `NativeLoggerListener`.
+  - Added thread safety in `BdoLog` using `System.Threading.Lock` and immutable snapshots for event and listener reads.
+  - Added hierarchical correlation IDs (`Identifier`, `ParentId`, `RootId`) and structured `ILogger` scopes (`BdoRootLogId`, `BdoLogId`, `BdoParentLogId`, `BdoChildLogId`, `BdoDepth`) for Serilog/OpenTelemetry compatibility.
+  - Added linear $O(n)$ flat-to-tree log reconstruction via `BdoLogTreeBuilder` and `BdoFlatLogEntry`.
+  - Migrated `BindOpen.Hosting` (`BdoHost`, `IBdoHostOptions`) and test suites to listener-based logging.
+- [x] **DTO & converter performance optimizations**:
+  - Eliminated LINQ allocations and intermediate collections across IO and logging converters (`MetaObject`, `MetaScalar`, `MetaSet`, `Scriptword`, `Configuration`, `Schema`, `Log`, `LogEvent`, etc.) using pre-allocated collections and indexed loops.
+  - Centralized shared metadata mapping logic (`MapBaseToDto`, `MapBaseToPoco`, `ToDtoList`, `ToPocoArray`) in `MetaDataConverter` and standardized generic `UpdateFromPoco` / `UpdateFromDto` signatures.
+  - Added thread-safe `XmlSerializer` caching via `ConcurrentDictionary` in `XmlHelper`.
+  - Skipped list allocation for single-value `MetaScalar` items and avoided empty collection allocations when sources are null/empty.
+- [x] **Logging hot-path & lifecycle hardening**:
+  - Reduced heap allocations in `BindOpen.Logging` with `ReadOnlySpan<BdoEventKinds>` overloads, shared `StringBuilder` formatting, fixed-arity helpers, and static formatter caching.
+  - Hardened resource disposal and cycle safety across `BdoLog`, `BdoEvent`, `BdoLogEvent`, `BdoConditionalEvent`, and `BdoProcessExecution` with cascading `Dispose`, ancestor cycle guards, and visited-node tracking.
+- [x] **Modernization & documentation**:
+  - Modernized scoping DTOs, `ScriptwordIOConverter`, and logging classes to C# 12/13 idioms (primary constructors, switch/collection expressions, `is null` / `is not` patterns) and removed obsolete `#region` blocks and unused usings.
+  - Converted public fields to auto-properties in `LogEventStackTraceDto` for consistency with `System.Text.Json` serialization.
+  - Resolved compiler and XML documentation warnings across public APIs in the solution.
 
 ## Fixes
 
-- [x] Fixed a null-reference issue in `UpdateMeta` when a mapped property value is `null`.
-- [x] Fixed infinite recursion (`StackOverflowException`) in `*DefinitionExtensions.Update` and restored multi-attribute discovery (`AmbiguousMatchException`) on extensions.
-- [x] Fixed relational persistence round-trips (`MetaDataDbConverter` & `ScriptwordDbConverter`) for `IBdoMetaObject` and `IBdoScriptword` (`Detail` items, `Identifier`, `Name`, `TokenKind`, `Text`, and `Child`).
-- [x] Fixed `BdoDatasourceDepotExtensions.AddFromSettings` so datasource properties nested inside `childMeta.Detail` (such as `DatasourceKind`) are properly hydrated.
+- [x] Fixed critical bugs in `XmlHelper` (`StringReader` in `LoadXmlFromString`, catching `InvalidOperationException`/`XmlException` instead of `JsonException`, proper `XmlReader`/`Stream` disposal, and returning `false` on failure).
+- [x] Fixed `SaveJson` return value on exception and guarded empty directory paths in `JsonHelper` and `XmlHelper`.
+- [x] Fixed private visibility bug on `PackageDefinitionDto.Alias` (made `public`) and aligned `[DefaultValue]` attributes with property initializers.
+- [x] Fixed `SchemaIOConverter` `uint`-to-`int?` casts for `MinDataItemNumber`/`MaxDataItemNumber` and used `Count` instead of `Length` on `IList<T>` properties.
+- [x] Fixed tree-traversal and fluent bugs in `BdoLog` (infinite recursion in `RemoveEvents`, inverted predicate in `RemoveChildren`, event overwrite in recursive `Event` lookup, and broken fluent chaining in `AddCheckpoint`).
+- [x] Fixed execution state preservation across lifecycle transitions (`WithExecutionAsPaused`/`Resumed`/`Ended`) and fallback formatting for anonymous child logs in `BdoSnapLoggerFormater`.
 
 ## Lifecycle news
 

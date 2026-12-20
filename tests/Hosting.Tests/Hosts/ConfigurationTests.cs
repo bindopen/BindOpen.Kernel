@@ -1,6 +1,6 @@
 ﻿using BindOpen.Hosting.Settings;
 using BindOpen.Hosting.Tests;
-using BindOpen.Logging;
+using BindOpen.Logging.Process;
 using NUnit.Framework;
 
 namespace BindOpen.Hosting;
@@ -36,7 +36,7 @@ public class ConfigurationTests
                 .SetSettings(q => q.Kernel.ApplicationInstanceName = "host-test"));
         bdoHost.Start();
 
-        Assert.That(bdoHost.State, Is.EqualTo(ProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
+        Assert.That(bdoHost.State, Is.EqualTo(BdoProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
         Assert.That(bdoHost.Options?.Settings?.Kernel?.ApplicationInstanceName, Is.EqualTo("host-test"), "The configured ApplicationInstanceName was not applied.");
     }
 

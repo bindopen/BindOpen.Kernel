@@ -13,28 +13,64 @@ namespace BindOpen.Data.Fluent;
 /// </summary>
 public static partial class SchemaFluentExtensions
 {
+    /// <summary>
+    /// Replaces the children of the specified parent with the specified children.
+    /// </summary>
+    /// <typeparam name="T">The definition type to consider.</typeparam>
+    /// <param name="parent">The parent to consider.</param>
+    /// <param name="children">The children to add.</param>
+    /// <returns>Returns the parent.</returns>
     public static T WithChildren<T>(this T parent, params IBdoDefinition[] children)
         where T : IBdoDefinition
     {
         return parent.WithChildren<T, IBdoDefinition>(children);
     }
 
+    /// <summary>
+    /// Adds the specified children to the children of the specified parent.
+    /// </summary>
+    /// <typeparam name="T">The definition type to consider.</typeparam>
+    /// <param name="parent">The parent to consider.</param>
+    /// <param name="children">The children to add.</param>
+    /// <returns>Returns the parent.</returns>
     public static T AddChildren<T>(this T parent, params IBdoDefinition[] children) where T : IBdoDefinition
     {
         return parent.AddChildren<T, IBdoDefinition>(children);
     }
 
+    /// <summary>
+    /// Replaces the children of the specified parent with the specified children.
+    /// </summary>
+    /// <typeparam name="T">The schema type to consider.</typeparam>
+    /// <param name="parent">The parent to consider.</param>
+    /// <param name="children">The children to add.</param>
+    /// <returns>Returns the parent.</returns>
     public static T WithChildren<T>(this T parent, params IBdoSchema[] children)
 where T : IBdoSchema
     {
         return parent.WithChildren<T, IBdoSchema>(children);
     }
 
+    /// <summary>
+    /// Adds the specified children to the children of the specified parent.
+    /// </summary>
+    /// <typeparam name="T">The schema type to consider.</typeparam>
+    /// <param name="parent">The parent to consider.</param>
+    /// <param name="children">The children to add.</param>
+    /// <returns>Returns the parent.</returns>
     public static T AddChildren<T>(this T parent, params IBdoSchema[] children) where T : IBdoSchema
     {
         return parent.AddChildren<T, IBdoSchema>(children);
     }
 
+    /// <summary>
+    /// Applies the specified action to the schema of the specified object, creating a new schema of the specified type when required.
+    /// </summary>
+    /// <typeparam name="T">The schematized type to consider.</typeparam>
+    /// <typeparam name="TSchema">The schema type to create when required.</typeparam>
+    /// <param name="obj">The object to consider.</param>
+    /// <param name="action">The action to apply to the schema.</param>
+    /// <returns>Returns the object.</returns>
     public static T WithSchema<T, TSchema>(
     this T obj,
     Action<IBdoSchema> action)
@@ -50,12 +86,26 @@ where T : IBdoSchema
         return obj;
     }
 
+    /// <summary>
+    /// Applies the specified action to the schema of the specified object, creating a new schema when required.
+    /// </summary>
+    /// <typeparam name="T">The schematized type to consider.</typeparam>
+    /// <param name="obj">The object to consider.</param>
+    /// <param name="action">The action to apply to the schema.</param>
+    /// <returns>Returns the object.</returns>
     public static T WithSchema<T>(
         this T obj,
         Action<IBdoSchema> action)
         where T : IBdoSchematized
         => obj.WithSchema<T, BdoSchema>(action);
 
+    /// <summary>
+    /// Replaces the rules of the schema of the specified object with the specified rules.
+    /// </summary>
+    /// <typeparam name="T">The schematized type to consider.</typeparam>
+    /// <param name="obj">The object to consider.</param>
+    /// <param name="rules">The rules to add.</param>
+    /// <returns>Returns the object.</returns>
     public static T WithSchemaRules<T>(
         this T obj,
         params IBdoSchemaRule[] rules)
@@ -72,7 +122,6 @@ where T : IBdoSchema
     /// </summary>
     /// <param name="obj">The obj parameter.</param>
     /// <param name="rules">The rules parameter.</param>
-    /// <param name="level"></param>
     public static T WithSchemaRuleRequirements<T>(
         this T obj,
         params (string Reference, object Value, IBdoCondition Condition)[] rules)
@@ -91,6 +140,13 @@ where T : IBdoSchema
         return obj;
     }
 
+    /// <summary>
+    /// Adds the specified rule to the schema rule set of the specified object.
+    /// </summary>
+    /// <typeparam name="T">The schematized type to consider.</typeparam>
+    /// <param name="obj">The object to consider.</param>
+    /// <param name="rule">The rule to add.</param>
+    /// <returns>Returns the object.</returns>
     public static T AddSchemaRule<T>(
         this T obj,
         IBdoSchemaRule rule)
@@ -105,6 +161,15 @@ where T : IBdoSchema
         return obj;
     }
 
+    /// <summary>
+    /// Adds a schema rule requirement to this instance.
+    /// </summary>
+    /// <typeparam name="T">The schematized type to consider.</typeparam>
+    /// <param name="obj">The object to consider.</param>
+    /// <param name="groupId">The group identifier for the rule.</param>
+    /// <param name="value">The rule value.</param>
+    /// <param name="condition">The optional condition to apply.</param>
+    /// <returns>Returns the object.</returns>
     public static T AddSchemaRuleRequirement<T>(
         this T obj,
         string groupId,
@@ -121,7 +186,6 @@ where T : IBdoSchema
     /// </summary>
     /// <param name="pairs">The pairs parameter.</param>
     /// <param name="set">The set parameter.</param>
-    /// <param name="text">The text to consider.</param>
     /// <returns>Returns the added data key value.</returns>
     public static T With<T>(
         this T set,
@@ -142,12 +206,10 @@ where T : IBdoSchema
     /// <summary>
     /// Adds the specified item.
     /// </summary>
-    /// <param name="valueType">The valueType parameter.</param>
-    /// <param name="key">The key parameter.</param>
-    /// <param name="set">The set parameter.</param>
-    /// <param name="items">The items of the item to add.</param>
-    /// <returns>Returns the new item that has been added.
-    /// Returns null if the new item is null or else its name is null.</returns>
+    /// <param name="set">The set to add the item to.</param>
+    /// <param name="key">The key of the new item.</param>
+    /// <param name="valueType">The value type of the new item.</param>
+    /// <returns>Returns the set with the new item added. Returns null if the set or key is null.</returns>
     /// <remarks>The new item must have a name.</remarks>
     public static T With<T>(
        this T set,

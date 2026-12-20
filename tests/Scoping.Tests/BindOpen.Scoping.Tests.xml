@@ -11,7 +11,7 @@
             </summary>
             <remarks>
             These tests verify that <see cref="T:BindOpen.Data.Meta.IBdoMetaData"/> elements properly interact with an
-            <see cref="!:IBdoScope"/> to resolve variable references, format labels from templates,
+            <see cref="T:BindOpen.Scoping.IBdoScope"/> to resolve variable references, format labels from templates,
             and evaluate existence conditions against schemas and metadata values.
             </remarks>
         </member>
@@ -28,7 +28,7 @@
         </member>
         <member name="M:BindOpen.Data.Meta.BdoScopingMetaDataTests.LabelTest">
             <summary>
-            Verifies automatic label script generation using <see cref="F:BindOpen.Data.LabelFormats.NameColonValue"/>
+            Verifies automatic label script generation using <see cref="F:BindOpen.Data.Schema.LabelFormats.NameColonValue"/>
             and subsequent evaluation of the formatted label string within a scope.
             </summary>
         </member>
@@ -127,7 +127,7 @@
         <member name="T:BindOpen.Data.Meta.BdoScopingSchemaRuleTests">
             <summary>
             Contains unit tests for schema rule evaluation, specifically focusing on
-            <see cref="T:BindOpen.Data.RequirementLevels"/> resolution and constraint validation within the BindOpen scoping engine.
+            <see cref="T:BindOpen.Data.Schema.RequirementLevels"/> resolution and constraint validation within the BindOpen scoping engine.
             </summary>
             <remarks>
             These tests verify that <see cref="T:BindOpen.Data.Schema.IBdoSchema"/> rules dynamically evaluate node and child item
@@ -143,21 +143,21 @@
         </member>
         <member name="M:BindOpen.Data.Meta.BdoScopingSchemaRuleTests.RequirementTest">
             <summary>
-            Verifies that <c>GetRequirementLevel</c> dynamically resolves <see cref="F:BindOpen.Data.RequirementLevels.None"/>,
-            <see cref="F:BindOpen.Data.RequirementLevels.Required"/>, and <see cref="F:BindOpen.Data.RequirementLevels.Optional"/> based on
+            Verifies that <c>GetRequirementLevel</c> dynamically resolves <see cref="F:BindOpen.Data.Schema.RequirementLevels.None"/>,
+            <see cref="F:BindOpen.Data.Schema.RequirementLevels.Required"/>, and <see cref="F:BindOpen.Data.Schema.RequirementLevels.Optional"/> based on
             the active schema rules and current metadata values.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoScopingSchemaRuleTests.RequirementCheckTest">
             <summary>
             Verifies that the scope validator successfully validates a metadata set configured
-            with inline <see cref="F:BindOpen.Data.RequirementLevels.Optional"/> node and item requirements.
+            with inline <see cref="F:BindOpen.Data.Schema.RequirementLevels.Optional"/> node and item requirements.
             </summary>
         </member>
         <member name="M:BindOpen.Data.Meta.BdoScopingSchemaRuleTests.ItemRequirementTest">
             <summary>
             Verifies that <c>GetItemRequirementLevel</c> dynamically resolves child item requirement levels
-            (<see cref="F:BindOpen.Data.RequirementLevels.Required"/> vs. <see cref="F:BindOpen.Data.RequirementLevels.Optional"/>) according
+            (<see cref="F:BindOpen.Data.Schema.RequirementLevels.Required"/> vs. <see cref="F:BindOpen.Data.Schema.RequirementLevels.Optional"/>) according
             to the parent set's schema rules and property values.
             </summary>
         </member>
@@ -253,17 +253,17 @@
         </member>
         <member name="T:BindOpen.Data.BdoScopingReferenceTests">
             <summary>
-            Contains unit tests for script-based <see cref="T:BindOpen.Data.IBdoReference"/> instances within the BindOpen scoping engine,
+            Contains unit tests for script-based <see cref="T:BindOpen.Data.Objects.IBdoReference"/> instances within the BindOpen scoping engine,
             verifying how metadata elements link to and evaluate dynamic script function results.
             </summary>
             <remarks>
             These tests verify script reference serialization syntax, scope-based expression evaluation on metadata sets,
-            and direct conversion from <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/> instances into <see cref="T:BindOpen.Data.IBdoReference"/> objects.
+            and direct conversion from <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/> instances into <see cref="T:BindOpen.Data.Objects.IBdoReference"/> objects.
             </remarks>
         </member>
         <member name="F:BindOpen.Data.BdoScopingReferenceTests._reference">
             <summary>
-            Gets or sets the <see cref="T:BindOpen.Data.IBdoReference"/> instance currently under test.
+            Gets or sets the <see cref="T:BindOpen.Data.Objects.IBdoReference"/> instance currently under test.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoScopingReferenceTests.OneTimeSetUp">
@@ -273,20 +273,20 @@
         </member>
         <member name="M:BindOpen.Data.BdoScopingReferenceTests.Create3Test">
             <summary>
-            Verifies that creating an <see cref="T:BindOpen.Data.IBdoReference"/> from a <see cref="M:BindOpen.Scoping.Script.BdoScript.Func(System.String,System.Object[])"/> scriptword
+            Verifies that creating an <see cref="T:BindOpen.Data.Objects.IBdoReference"/> from a <see cref="M:BindOpen.Scoping.Script.BdoScript.Func(System.String,System.Object[])"/> scriptword
             serializes to the expected <c>$funcName()</c> script syntax.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoScopingReferenceTests.NewReferenceTest">
             <summary>
             Verifies that metadata elements configured with script function references (<c>$eq(1, 1)</c>)
-            dynamically evaluate and resolve their expected boolean values within an <see cref="!:IBdoScope"/>.
+            dynamically evaluate and resolve their expected boolean values within an <see cref="T:BindOpen.Scoping.IBdoScope"/>.
             </summary>
         </member>
         <member name="M:BindOpen.Data.BdoScopingReferenceTests.NewReferenceFromScriptwordTest">
             <summary>
             Verifies that converting an <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/> (such as <see cref="M:BindOpen.Scoping.Script.BdoScript.Eq(System.Object,System.Object)"/>)
-            into an <see cref="T:BindOpen.Data.IBdoReference"/> via <c>ToReference()</c> formats arguments using the expected script syntax.
+            into an <see cref="T:BindOpen.Data.Objects.IBdoReference"/> via <c>ToReference()</c> formats arguments using the expected script syntax.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Stores.BdoScopingDatasourceTests">
@@ -321,7 +321,7 @@
         <member name="T:BindOpen.Scoping.BdoScopeTests">
             <summary>
             Contains unit tests for the <see cref="T:BindOpen.Scoping.IBdoScope"/> component, verifying its instantiation,
-            dynamic extension discovery, global data store deduplication, and <see cref="T:BindOpen.Scoping.ExtensionLoadOptions"/> processing.
+            dynamic extension discovery, global data store deduplication, and <see cref="T:BindOpen.Scoping.Stores.ExtensionLoadOptions"/> processing.
             </summary>
             <remarks>
             These tests verify that scopes created via <see cref="M:BindOpen.Scoping.BdoScoping.NewScope(System.AppDomain)"/> properly load extensions
@@ -347,7 +347,7 @@
         </member>
         <member name="M:BindOpen.Scoping.BdoScopeTests.CreateExtensionLoadOptions">
             <summary>
-            Verifies that <see cref="T:BindOpen.Scoping.ExtensionLoadOptions"/> records multiple datasource entries
+            Verifies that <see cref="T:BindOpen.Scoping.Stores.ExtensionLoadOptions"/> records multiple datasource entries
             (databases, repositories, and directory paths) and retains them when processed by <see cref="!:IBdoScope.LoadExtensions"/>.
             </summary>
         </member>
@@ -593,7 +593,7 @@
         </member>
         <member name="M:BindOpen.Scoping.Script.BdoScriptwordTests.EvaluateScriptNullTest">
             <summary>
-            Verifies that evaluating a <see langword="null"/> <see cref="T:BindOpen.Data.BdoExpression"/> via
+            Verifies that evaluating a <see langword="null"/> <see cref="T:BindOpen.Data.Objects.BdoExpression"/> via
             <see cref="P:BindOpen.ScopingTestData.ScriptInterpreter"/> safely returns <see langword="null"/>.
             </summary>
         </member>
@@ -624,7 +624,7 @@
         <member name="M:BindOpen.Scoping.Script.BdoScriptwordTests.EvaluateExpressionTest">
             <summary>
             Verifies that <see cref="P:BindOpen.ScopingTestData.ScriptInterpreter"/> accurately parses and evaluates
-            a <see cref="T:BindOpen.Data.BdoExpression"/> of kind <see cref="F:BindOpen.Data.Objects.BdoExpressionKind.Script"/> containing escaped quotes and delimiters.
+            a <see cref="T:BindOpen.Data.Objects.BdoExpression"/> of kind <see cref="F:BindOpen.Data.Objects.BdoExpressionKind.Script"/> containing escaped quotes and delimiters.
             </summary>
         </member>
         <member name="M:BindOpen.Scoping.Script.BdoScriptwordTests.EvaluateStringTest">
@@ -968,19 +968,19 @@
             </summary>
             <param name="connector">The connector containing the configuration for this connection.</param>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Connect(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Connect(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Simulates connecting to a data source.
             </summary>
             <param name="log">The log to populate with execution details.</param>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Disconnect(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Disconnect(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Simulates disconnecting from a data source.
             </summary>
             <param name="log">The log to populate with execution details.</param>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Pull(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Pull(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Pulls a randomized list of fake entities from the "data source".
             </summary>
@@ -988,12 +988,12 @@
             <param name="log">The execution log.</param>
             <returns>A collection of simulated entities.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.PullAsync(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.PullAsync(BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Asynchronously pulls entities.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Push(BindOpen.Logging.IBdoLog,BindOpen.Scoping.Tests.EntityFake[])">
+        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.Push(BindOpen.Logging.Logs.IBdoLog,BindOpen.Scoping.Tests.EntityFake[])">
             <summary>
             Simulates pushing (Saving/Updating) entities to a data source.
             </summary>
@@ -1001,7 +1001,7 @@
             <param name="entities">The entities to push.</param>
             <returns>A collection of result items indicating the status of each push.</returns>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.PushAsync(BindOpen.Logging.IBdoLog,BindOpen.Scoping.Tests.EntityFake[])">
+        <member name="M:BindOpen.Scoping.Tests.ConnectionFake.PushAsync(BindOpen.Logging.Logs.IBdoLog,BindOpen.Scoping.Tests.EntityFake[])">
             <summary>
             Asynchronously pushes entities.
             </summary>
@@ -1038,7 +1038,7 @@
             Instantiates a new instance of the ConnectorFake class.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.ConnectorFake.NewConnection(BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tests.ConnectorFake.NewConnection(BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Creates a new active connection based on this connector's configuration.
             </summary>
@@ -1391,7 +1391,7 @@
             Initializes a new instance of the <see cref="T:BindOpen.Scoping.Tests.TaskFake"/> class.
             </summary>
         </member>
-        <member name="M:BindOpen.Scoping.Tests.TaskFake.ExecuteAsync(System.Threading.CancellationToken,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.RuntimeModes,BindOpen.Logging.IBdoLog)">
+        <member name="M:BindOpen.Scoping.Tests.TaskFake.ExecuteAsync(System.Threading.CancellationToken,BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Data.Meta.RuntimeModes,BindOpen.Logging.Logs.IBdoLog)">
             <summary>
             Asynchronously executes the task logic.
             </summary>

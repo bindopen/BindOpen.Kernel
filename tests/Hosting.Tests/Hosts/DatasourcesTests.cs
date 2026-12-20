@@ -3,7 +3,7 @@ using BindOpen.Data.Meta;
 using BindOpen.Data.Stores;
 using BindOpen.Hosting.Settings;
 using BindOpen.Hosting.Tests;
-using BindOpen.Logging;
+using BindOpen.Logging.Process;
 using NUnit.Framework;
 
 namespace BindOpen.Hosting;
@@ -59,7 +59,7 @@ public class DatasourcesTests
                         .AddFromConnectionStrings(GlobalVariables.NetCoreConfiguration))));
         bdoHost.Start();
 
-        Assert.That(bdoHost.State, Is.EqualTo(ProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
+        Assert.That(bdoHost.State, Is.EqualTo(BdoProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
 
         var datasourceDepot = bdoHost.GetDatasourceDepot();
 
@@ -90,7 +90,7 @@ public class DatasourcesTests
                         .AddFromSettings(options.Settings))));
         bdoHost.Start();
 
-        Assert.That(bdoHost.State, Is.EqualTo(ProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
+        Assert.That(bdoHost.State, Is.EqualTo(BdoProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
 
         var datasourceDepot = bdoHost.GetDatasourceDepot();
 

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BindOpen.Logging.Process;
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -65,12 +66,12 @@ public class ProcessExecutionDb : IBdoDb
     /// <summary>
     /// The state of this instance.
     /// </summary>
-    public ProcessExecutionState State { get; set; }
+    public BdoProcessExecutionState State { get; set; }
 
     /// <summary>
     /// The status of this instance.
     /// </summary>
-    public ProcessExecutionStatus Status { get; set; }
+    public BdoProcessExecutionStatus Status { get; set; }
 
     #endregion
 

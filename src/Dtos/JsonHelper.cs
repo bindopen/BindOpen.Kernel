@@ -1,4 +1,5 @@
-﻿using BindOpen.Logging;
+﻿using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -6,147 +7,151 @@ using System.Text.Json.Serialization;
 namespace BindOpen;
 
 /// <summary>
-/// This static class provides methods to serailize and deserialize objects into Json.
+/// Provides helper methods to serialize and deserialize objects to and from JSON.
 /// </summary>
 public static class JsonHelper
 {
-    private static readonly JsonSerializerOptions __options = new ()
+    private static readonly JsonSerializerOptions _options = new()
     {
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
         Converters = { new JsonStringEnumConverter() }
-    };    
+    };
 
     /// <summary>
-    /// Converts the specified DTO object to the JSON string.
+    /// Serializes the specified DTO object to a JSON string.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <param name="log">The log to update.</param>
-    /// <returns>The Json string of this instance.</returns>
-    public static string ToJson<T>(this T dto, IBdoLog log = null) where T : class
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="dto">The DTO instance to serialize.</param>
+    /// <param name="log">The optional log to record exceptions.</param>
+    /// <returns>The JSON string representation of <paramref name="dto"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static string ToJson<T>(this T dto, IBdoLog log = null)
+        where T : class
     {
-        if (dto == null) return null;
-
-        var st = string.Empty;
+        if (dto is null)
+        {
+            return null;
+        }
 
         try
         {
-            st = JsonSerializer.Serialize(dto, __options);
+            return JsonSerializer.Serialize(dto, _options);
         }
         catch (JsonException ex)
         {
-            log?.AddEvent(BdoEventKinds.Exception,
-                "Exception occured while serializing object",
+            log?.AddEvent(
+                BdoEventKinds.Exception,
+                "Exception occurred while serializing object",
                 ex.ToString());
+            return string.Empty;
         }
-
-        return st;
     }
 
     /// <summary>
-    /// Saves the specified DTO object to the specified file path.
+    /// Saves the specified DTO object as JSON to the specified file path.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <param name="filePath">The path of the file to save.</param>
-    /// <param name="log">The log to update.</param>
-    /// <returns>True if the saving operation has been done. False otherwise.</returns>
-    public static bool SaveJson<T>(this T dto, string filePath, IBdoLog log = null) where T : class
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="dto">The DTO instance to save.</param>
+    /// <param name="filePath">The destination file path.</param>
+    /// <param name="log">The optional log to record exceptions.</param>
+    /// <returns><see langword="true"/> if the save operation succeeded; otherwise, <see langword="false"/>.</returns>
+    public static bool SaveJson<T>(this T dto, string filePath, IBdoLog log = null)
+        where T : class
     {
-        if (dto == null) return false;
-
-        if (!string.IsNullOrEmpty(filePath))
+        if (dto is null || string.IsNullOrEmpty(filePath))
         {
-            if (!Directory.Exists(Path.GetDirectoryName(filePath)))
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(filePath));
-            }
+            return false;
+        }
 
-            try
-            {
-                using var createStream = File.Create(filePath);
-                using var utf8JsonWriter = new Utf8JsonWriter(createStream);
+        var directory = Path.GetDirectoryName(filePath);
+        if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
 
-                JsonSerializer.Serialize(utf8JsonWriter, dto, __options);
-            }
-            catch (JsonException ex)
-            {
-                log?.AddEvent(BdoEventKinds.Exception,
-                    "Exception occured while serializing object",
-                    ex.ToString());
-            }
-
+        try
+        {
+            using var createStream = File.Create(filePath);
+            using var utf8JsonWriter = new Utf8JsonWriter(createStream);
+            JsonSerializer.Serialize(utf8JsonWriter, dto, _options);
             return true;
         }
-
-        return false;
+        catch (JsonException ex)
+        {
+            log?.AddEvent(
+                BdoEventKinds.Exception,
+                "Exception occurred while serializing object",
+                ex.ToString());
+            return false;
+        }
     }
 
     /// <summary>
-    /// Loads a data item from the specified file path.
+    /// Deserializes a DTO object from the specified JSON file path.
     /// </summary>
-    /// <param name="filePath">The path of the Json file to load.</param>
-    /// <param name="log">The output log of the method.</param>
-    /// <param name="mustFileExist">Indicates whether the file must exist.</param>
-    /// <returns>The loaded log.</returns>
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="filePath">The path of the JSON file to load.</param>
+    /// <param name="log">The optional log to record errors or exceptions.</param>
+    /// <param name="mustFileExist">Indicates whether a missing file should be logged as an error.</param>
+    /// <returns>The deserialized instance, or <see langword="null"/> if loading failed.</returns>
     public static T LoadJson<T>(
         string filePath,
         IBdoLog log = null,
-        bool mustFileExist = true) where T : class
+        bool mustFileExist = true)
+        where T : class
     {
-        T dto = default;
-
         if (!File.Exists(filePath))
         {
             if (mustFileExist)
             {
                 log?.AddEvent(BdoEventKinds.Error, "File not found");
             }
-        }
-        else
-        {
-            try
-            {
-                using FileStream openStream = File.OpenRead(filePath);
-                dto = JsonSerializer.Deserialize<T>(openStream, __options);
-            }
-            catch (JsonException ex)
-            {
-                log?.AddEvent(BdoEventKinds.Exception,
-                    "Exception occured while deserializing file",
-                    ex.ToString());
-            }
+
+            return null;
         }
 
-        return dto;
+        try
+        {
+            using FileStream openStream = File.OpenRead(filePath);
+            return JsonSerializer.Deserialize<T>(openStream, _options);
+        }
+        catch (JsonException ex)
+        {
+            log?.AddEvent(
+                BdoEventKinds.Exception,
+                "Exception occurred while deserializing file",
+                ex.ToString());
+            return null;
+        }
     }
 
     /// <summary>
-    /// Loads the data item from the specified file path.
+    /// Deserializes a DTO object from the specified JSON string.
     /// </summary>
-    /// <typeparam name="T">The data item class to consider.</typeparam>
-    /// <param name="jsonString">The Json string to load.</param>
-    /// <param name="log">The output log of the load method.</param>
-    /// <returns>The loaded log.</returns>
-    /// <remarks>If the XML schema set is null then the schema is not checked.</remarks>
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="jsonString">The JSON string to deserialize.</param>
+    /// <param name="log">The optional log to record exceptions.</param>
+    /// <returns>The deserialized instance, or <see langword="null"/> if <paramref name="jsonString"/> is <see langword="null"/> or deserialization failed.</returns>
     public static T LoadJsonFromString<T>(
         string jsonString,
-        IBdoLog log = null) where T : class
+        IBdoLog log = null)
+        where T : class
     {
-        T dto = default;
-
-        if (jsonString != null)
+        if (jsonString is null)
         {
-            try
-            {
-                dto = JsonSerializer.Deserialize<T>(jsonString, __options);
-            }
-            catch (JsonException ex)
-            {
-                log?.AddEvent(BdoEventKinds.Exception,
-                    "Exception occured while deserializing string",
-                    ex.ToString());
-            }
+            return null;
         }
 
-        return dto;
+        try
+        {
+            return JsonSerializer.Deserialize<T>(jsonString, _options);
+        }
+        catch (JsonException ex)
+        {
+            log?.AddEvent(
+                BdoEventKinds.Exception,
+                "Exception occurred while deserializing string",
+                ex.ToString());
+            return null;
+        }
     }
 }

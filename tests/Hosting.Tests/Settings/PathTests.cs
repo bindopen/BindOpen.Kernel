@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data.Helpers;
 using BindOpen.Data.Objects;
-using BindOpen.Logging;
+using BindOpen.Logging.Process;
 using NUnit.Framework;
 using System.IO;
 
@@ -40,7 +40,7 @@ public class PathTests
                 .WithLibraryFolder(@".\bdo\lib"));
         bdoHost.Start();
 
-        Assert.That(bdoHost.State, Is.EqualTo(ProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
+        Assert.That(bdoHost.State, Is.EqualTo(BdoProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
 
         var rootFolderPath = bdoHost.GetKnownPath(BdoHostPathKind.RootFolder);
 
@@ -53,7 +53,7 @@ public class PathTests
                 .WithLibraryFolder(@".\bdo\lib"));
         bdoHost.Start();
 
-        Assert.That(bdoHost.State, Is.EqualTo(ProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
+        Assert.That(bdoHost.State, Is.EqualTo(BdoProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
 
         rootFolderPath = bdoHost.GetKnownPath(BdoHostPathKind.RootFolder);
 
@@ -74,7 +74,7 @@ public class PathTests
                 .WithLibraryFolder(@".\bdo\lib"));
         bdoHost.Start();
 
-        Assert.That(bdoHost.State, Is.EqualTo(ProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
+        Assert.That(bdoHost.State, Is.EqualTo(BdoProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
 
         var rootFolderPath = bdoHost.GetKnownPath(BdoHostPathKind.RootFolder);
 
@@ -89,7 +89,7 @@ public class PathTests
                 .WithLibraryFolder(@".\bdo\lib"));
         bdoHost.Start();
 
-        Assert.That(bdoHost.State, Is.EqualTo(ProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
+        Assert.That(bdoHost.State, Is.EqualTo(BdoProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
 
         rootFolderPath = bdoHost.GetKnownPath(BdoHostPathKind.RootFolder);
 
@@ -111,7 +111,7 @@ public class PathTests
                 .WithLibraryFolder(@".\bdo\lib"));
         bdoHost.Start();
 
-        Assert.That(bdoHost.State, Is.EqualTo(ProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
+        Assert.That(bdoHost.State, Is.EqualTo(BdoProcessExecutionState.Pending), "Application host failed to reach the expected Pending state.");
 
         var libraryPath = bdoHost.GetKnownPath(BdoHostPathKind.LibraryFolder);
 

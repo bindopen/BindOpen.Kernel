@@ -62,12 +62,12 @@ public static partial class ObjectHelper
     }
 
     /// <summary>
-    /// Gets the object at the specified index from the specified index.
+    /// Gets the first object from the collection, optionally applying a converter.
     /// </summary>
-    /// <param name="converter">The converter parameter.</param>
+    /// <typeparam name="T">The type to convert to.</typeparam>
     /// <param name="objects">The objects to consider.</param>
-    /// <param name="index">The index to consider.</param>
-    /// <returns>Returns the normalized string.</returns>
+    /// <param name="converter">An optional converter function to apply.</param>
+    /// <returns>Returns the first object, optionally converted.</returns>
     public static T First<T>(
         this IList<object> objects,
         Func<object, T> converter = null)
@@ -83,11 +83,10 @@ public static partial class ObjectHelper
     }
 
     /// <summary>
-    /// 
+    /// Converts an object to an object array.
     /// </summary>
-    /// <param name="obj">The obj parameter.</param>
-    /// <param name="type"></param>
-    /// <returns></returns>
+    /// <param name="obj">The object to convert.</param>
+    /// <returns>Returns the object array. Returns an empty array if the object is null.</returns>
     public static object[] ToObjectArray(this object obj)
         => obj.ToObjectList()?.ToArray() ?? [];
 

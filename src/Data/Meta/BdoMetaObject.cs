@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data.Assemblies;
 using BindOpen.Data.Meta.Reflection;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 
 namespace BindOpen.Data.Meta;
 

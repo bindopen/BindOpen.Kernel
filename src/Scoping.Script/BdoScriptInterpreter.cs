@@ -4,7 +4,8 @@ using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Meta.Reflection;
 using BindOpen.Data.Objects;
-using BindOpen.Logging;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping.Fluent;
 using System;
 

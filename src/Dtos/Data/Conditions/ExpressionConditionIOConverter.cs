@@ -1,41 +1,44 @@
-﻿using BindOpen.Data.Conditions;
-using BindOpen.Data.Objects;
+﻿using BindOpen.Data.Objects;
 
 namespace BindOpen.Data.Conditions;
 
 /// <summary>
-/// This class represents a IO converter of assembly references.
+/// Provides conversion extensions between <see cref="IBdoExpressionCondition"/> domain objects and <see cref="ExpressionConditionDto"/> instances.
 /// </summary>
 public static class ExpressionConditionIOConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a DTO one.
+    /// Converts an expression condition domain object into a DTO.
     /// </summary>
-    /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The expression condition to convert.</param>
+    /// <returns>The converted <see cref="ExpressionConditionDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
     public static ExpressionConditionDto ToDto(this IBdoExpressionCondition poco)
     {
-        if (poco == null) return null;
+        if (poco is null)
+        {
+            return null;
+        }
 
         ExpressionConditionDto dto = new();
-        dto.UpdateFromPoco(poco);
-
-        return dto;
+        return dto.UpdateFromPoco(poco);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified expression condition DTO from the given domain object.
     /// </summary>
-    /// <param name="dto"></param>
-    /// <param name="poco"></param>
-    /// <returns></returns>
-    public static ExpressionConditionDto UpdateFromPoco(
-        this ExpressionConditionDto dto,
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="dto">The DTO to update.</param>
+    /// <param name="poco">The source expression condition.</param>
+    /// <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromPoco<T>(
+        this T dto,
         IBdoExpressionCondition poco)
+        where T : ExpressionConditionDto
     {
-        if (dto == null) return null;
-
-        if (poco == null) return dto;
+        if (dto is null || poco is null)
+        {
+            return dto;
+        }
 
         dto.ExpressionItem = poco.Expression.ToDto();
         dto.Identifier = poco.Identifier;
@@ -46,34 +49,37 @@ public static class ExpressionConditionIOConverter
     }
 
     /// <summary>
-    /// Converts an assembly reference DTO into a poco one.
+    /// Converts an expression condition DTO into a domain object.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <returns>The poco object.</returns>
-    public static IBdoExpressionCondition ToPoco(
-        this ExpressionConditionDto dto)
+    /// <param name="dto">The DTO to convert.</param>
+    /// <returns>The converted <see cref="IBdoExpressionCondition"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static IBdoExpressionCondition ToPoco(this ExpressionConditionDto dto)
     {
-        if (dto == null) return null;
+        if (dto is null)
+        {
+            return null;
+        }
 
         BdoExpressionCondition poco = new();
-        poco.UpdateFromDto(dto);
-
-        return poco;
+        return poco.UpdateFromDto(dto);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified expression condition domain object from the given DTO.
     /// </summary>
-    /// <param name="poco"></param>
-    /// <param name="dto"></param>
-    /// <returns></returns>
-    public static IBdoExpressionCondition UpdateFromDto(
-        this IBdoExpressionCondition poco,
+    /// <typeparam name="T">The domain object type.</typeparam>
+    /// <param name="poco">The expression condition to update.</param>
+    /// <param name="dto">The source DTO.</param>
+    /// <returns>The updated expression condition instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromDto<T>(
+        this T poco,
         ExpressionConditionDto dto)
+        where T : class, IBdoExpressionCondition
     {
-        if (poco == null) return null;
-
-        if (dto == null) return poco;
+        if (poco is null || dto is null)
+        {
+            return poco;
+        }
 
         poco.Expression = dto.ExpressionItem.ToPoco();
         poco.Identifier = dto.Identifier;

@@ -1,7 +1,7 @@
 ﻿namespace BindOpen;
 
 /// <summary>
-/// This interface defines a BindOpen DTO object.
+/// Defines a BindOpen data transfer object (DTO).
 /// </summary>
 public interface IBdoDto
 {

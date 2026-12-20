@@ -4,166 +4,6 @@
         <name>BindOpen.Logging.Relational</name>
     </assembly>
     <members>
-        <member name="T:BindOpen.Logging.LoggingDbContext">
-            <summary>
-            Represents the logging data context.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LoggingDbContext.Logs">
-            <summary>
-            The set of logs.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LoggingDbContext.LogEvents">
-            <summary>
-            The set of log events.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LoggingDbContext.ProcessExecutions">
-            <summary>
-            The set of process executions.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.LoggingDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{BindOpen.Data.DataDbContext})">
-            <summary>
-            Initializes a new instance with the given options.
-            </summary>
-            <param name="options">The data context options to consider.</param>
-        </member>
-        <member name="M:BindOpen.Logging.LoggingDbContext.#ctor(System.String)">
-            <summary>
-            Initializes a new instance with the given connection string.
-            </summary>
-            <param name="connectionString">The connection string to consider.</param>
-        </member>
-        <member name="M:BindOpen.Logging.LoggingDbContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
-            <summary>
-            Configures the logging model.
-            </summary>
-            <param name="modelBuilder">The model builder to consider.</param>
-        </member>
-        <member name="M:BindOpen.Logging.LoggingDbContext.GetLogEvent(System.String)">
-            <summary>
-            Gets the log event with the specified identifier.
-            </summary>
-            <param name="identifier">The identifier of the log event to consider.</param>
-            <returns>The log event, or a null reference if no such log event is found.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.LoggingDbContext.Upsert(BindOpen.Logging.Events.IBdoLogEvent)">
-            <summary>
-            Inserts or updates a log event entity from the given poco.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The log event entity, or a null reference if the poco is null.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.LoggingDbContext.GetLog(System.String)">
-            <summary>
-            Gets the log with the specified identifier.
-            </summary>
-            <param name="identifier">The identifier of the log to consider.</param>
-            <returns>The log, or a null reference if no such log is found.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.LoggingDbContext.Upsert(BindOpen.Logging.IBdoCompleteLog)">
-            <summary>
-            Inserts or updates a log entity from the given poco.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The log entity, or a null reference if the poco is null.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.LoggingDbContext.GetProcessExecution(System.String)">
-            <summary>
-            Gets the process execution with the specified identifier.
-            </summary>
-            <param name="identifier">The identifier of the process execution to consider.</param>
-            <returns>The process execution, or a null reference if no such process execution is found.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.LoggingDbContext.Upsert(BindOpen.Logging.IBdoProcessExecution)">
-            <summary>
-            Inserts or updates a process execution entity from the given poco.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The process execution entity, or a null reference if the poco is null.</returns>
-        </member>
-        <member name="T:BindOpen.Logging.LogDb">
-            <summary>
-            This class represents a log database entity.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.Identifier">
-            <summary>
-            The log identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.Name">
-            <summary>
-            The name of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.ResultCode">
-            <summary>
-            The result code of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.Parent">
-            <summary>
-            The parent log of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.ParentId">
-            <summary>
-            The parent log identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.Title">
-            <summary>
-            The title of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.Description">
-            <summary>
-            The description of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.ProcessExecution">
-            <summary>
-            The process execution of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.ProcessExecutionId">
-            <summary>
-            The process execution identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.Detail">
-            <summary>
-            The detail metadata set of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.DetailId">
-            <summary>
-            The detail metadata set identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.TaskConfiguration">
-            <summary>
-            The task configuration of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.TaskConfigurationId">
-            <summary>
-            The task configuration identifier of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Logging.LogDb.Events">
-            <summary>
-            The events of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.LogDb.#ctor">
-            <summary>
-            Instantiates a new instance of the LogDb class.
-            </summary>
-        </member>
         <member name="T:BindOpen.Logging.Events.LogEventDb">
             <summary>
             This class represents a log event database entity.
@@ -283,113 +123,84 @@
             <param name="dbItem">The database entity to consider.</param>
             <returns>The poco object.</returns>
         </member>
-        <member name="T:BindOpen.Logging.ProcessExecutionDb">
+        <member name="T:BindOpen.Logging.Execution.ProcessExecutionDb">
             <summary>
             This class represents a process execution database entity.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.ProcessExecutionDb.Identifier">
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDb.Identifier">
             <summary>
             The process execution identifier of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.ProcessExecutionDb.CustomStatus">
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDb.CustomStatus">
             <summary>
             The custom status of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.ProcessExecutionDb.EndDate">
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDb.EndDate">
             <summary>
             The end date of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.ProcessExecutionDb.Location">
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDb.Location">
             <summary>
             The location of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.ProcessExecutionDb.ProgressIndex">
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDb.ProgressIndex">
             <summary>
             The current progress of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.ProcessExecutionDb.ProgressMax">
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDb.ProgressMax">
             <summary>
             The maximum progress of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.ProcessExecutionDb.RestartDate">
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDb.RestartDate">
             <summary>
             The restart date of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.ProcessExecutionDb.ResultLevel">
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDb.ResultLevel">
             <summary>
             The result level of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.ProcessExecutionDb.StartDate">
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDb.StartDate">
             <summary>
             The start date of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.ProcessExecutionDb.State">
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDb.State">
             <summary>
             The state of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Logging.ProcessExecutionDb.Status">
+        <member name="P:BindOpen.Logging.Execution.ProcessExecutionDb.Status">
             <summary>
             The status of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.ProcessExecutionDb.#ctor">
+        <member name="M:BindOpen.Logging.Execution.ProcessExecutionDb.#ctor">
             <summary>
             Instantiates a new instance of the ProcessExecutionDb class.
             </summary>
         </member>
-        <member name="T:BindOpen.Logging.LogDbConverter">
-            <summary>
-            This class represents a Db converter of logs.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Logging.LogDbConverter.ToDb(BindOpen.Logging.IBdoCompleteLog,BindOpen.Logging.LoggingDbContext)">
-            <summary>
-            Converts a log poco into a database entity.
-            </summary>
-            <param name="poco">The poco to consider.</param>
-            <returns>The database entity object.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.LogDbConverter.UpdateFromPoco``1(``0,BindOpen.Logging.IBdoCompleteLog,BindOpen.Logging.LoggingDbContext)">
-            <summary>
-            Updates a log database entity from the given log poco.
-            </summary>
-            <typeparam name="T">The type of the database entity.</typeparam>
-            <param name="dbItem">The database entity to update.</param>
-            <param name="poco">The poco to consider.</param>
-            <param name="context">The logging data context to consider.</param>
-            <returns>The updated database entity.</returns>
-        </member>
-        <member name="M:BindOpen.Logging.LogDbConverter.ToPoco(BindOpen.Logging.LogDb)">
-            <summary>
-            Converts a log database entity into a log poco.
-            </summary>
-            <param name="dbItem">The database entity to consider.</param>
-            <returns>The poco object.</returns>
-        </member>
-        <member name="T:BindOpen.Logging.ProcessExecutionDbConverter">
+        <member name="T:BindOpen.Logging.Execution.ProcessExecutionDbConverter">
             <summary>
             This class represents a Db converter of process executions.
             </summary>
         </member>
-        <member name="M:BindOpen.Logging.ProcessExecutionDbConverter.ToDb(BindOpen.Logging.IBdoProcessExecution,BindOpen.Logging.LoggingDbContext)">
+        <member name="M:BindOpen.Logging.Execution.ProcessExecutionDbConverter.ToDb(BindOpen.Logging.Process.IBdoProcessExecution,BindOpen.Logging.LoggingDbContext)">
             <summary>
             Converts a process execution poco into a database entity.
             </summary>
             <param name="poco">The poco to consider.</param>
             <returns>The database entity object.</returns>
         </member>
-        <member name="M:BindOpen.Logging.ProcessExecutionDbConverter.UpdateFromPoco``1(``0,BindOpen.Logging.IBdoProcessExecution,BindOpen.Logging.LoggingDbContext)">
+        <member name="M:BindOpen.Logging.Execution.ProcessExecutionDbConverter.UpdateFromPoco``1(``0,BindOpen.Logging.Process.IBdoProcessExecution,BindOpen.Logging.LoggingDbContext)">
             <summary>
             Updates a process execution database entity from the given process execution poco.
             </summary>
@@ -399,9 +210,198 @@
             <param name="context">The logging data context to consider.</param>
             <returns>The updated database entity.</returns>
         </member>
-        <member name="M:BindOpen.Logging.ProcessExecutionDbConverter.ToPoco(BindOpen.Logging.ProcessExecutionDb)">
+        <member name="M:BindOpen.Logging.Execution.ProcessExecutionDbConverter.ToPoco(BindOpen.Logging.Execution.ProcessExecutionDb)">
             <summary>
             Converts a process execution database entity into a process execution poco.
+            </summary>
+            <param name="dbItem">The database entity to consider.</param>
+            <returns>The poco object.</returns>
+        </member>
+        <member name="T:BindOpen.Logging.LoggingDbContext">
+            <summary>
+            Represents the logging data context.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LoggingDbContext.Logs">
+            <summary>
+            The set of logs.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LoggingDbContext.LogEvents">
+            <summary>
+            The set of log events.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LoggingDbContext.ProcessExecutions">
+            <summary>
+            The set of process executions.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.LoggingDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{BindOpen.Data.DataDbContext})">
+            <summary>
+            Initializes a new instance with the given options.
+            </summary>
+            <param name="options">The data context options to consider.</param>
+        </member>
+        <member name="M:BindOpen.Logging.LoggingDbContext.#ctor(System.String)">
+            <summary>
+            Initializes a new instance with the given connection string.
+            </summary>
+            <param name="connectionString">The connection string to consider.</param>
+        </member>
+        <member name="M:BindOpen.Logging.LoggingDbContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            Configures the logging model.
+            </summary>
+            <param name="modelBuilder">The model builder to consider.</param>
+        </member>
+        <member name="M:BindOpen.Logging.LoggingDbContext.GetLogEvent(System.String)">
+            <summary>
+            Gets the log event with the specified identifier.
+            </summary>
+            <param name="identifier">The identifier of the log event to consider.</param>
+            <returns>The log event, or a null reference if no such log event is found.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.LoggingDbContext.Upsert(BindOpen.Logging.Events.IBdoLogEvent)">
+            <summary>
+            Inserts or updates a log event entity from the given poco.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The log event entity, or a null reference if the poco is null.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.LoggingDbContext.GetLog(System.String)">
+            <summary>
+            Gets the log with the specified identifier.
+            </summary>
+            <param name="identifier">The identifier of the log to consider.</param>
+            <returns>The log, or a null reference if no such log is found.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.LoggingDbContext.Upsert(BindOpen.Logging.Logs.IBdoCompleteLog)">
+            <summary>
+            Inserts or updates a log entity from the given poco.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The log entity, or a null reference if the poco is null.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.LoggingDbContext.GetProcessExecution(System.String)">
+            <summary>
+            Gets the process execution with the specified identifier.
+            </summary>
+            <param name="identifier">The identifier of the process execution to consider.</param>
+            <returns>The process execution, or a null reference if no such process execution is found.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.LoggingDbContext.Upsert(BindOpen.Logging.Process.IBdoProcessExecution)">
+            <summary>
+            Inserts or updates a process execution entity from the given poco.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The process execution entity, or a null reference if the poco is null.</returns>
+        </member>
+        <member name="T:BindOpen.Logging.LogDb">
+            <summary>
+            This class represents a log database entity.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.Identifier">
+            <summary>
+            The log identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.Name">
+            <summary>
+            The name of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.ResultCode">
+            <summary>
+            The result code of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.Parent">
+            <summary>
+            The parent log of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.ParentId">
+            <summary>
+            The parent log identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.Title">
+            <summary>
+            The title of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.Description">
+            <summary>
+            The description of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.ProcessExecution">
+            <summary>
+            The process execution of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.ProcessExecutionId">
+            <summary>
+            The process execution identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.Detail">
+            <summary>
+            The detail metadata set of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.DetailId">
+            <summary>
+            The detail metadata set identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.TaskConfiguration">
+            <summary>
+            The task configuration of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.TaskConfigurationId">
+            <summary>
+            The task configuration identifier of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Logging.LogDb.Events">
+            <summary>
+            The events of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.LogDb.#ctor">
+            <summary>
+            Instantiates a new instance of the LogDb class.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Logging.Relational.Logs.LogDbConverter">
+            <summary>
+            This class represents a Db converter of logs.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Logging.Relational.Logs.LogDbConverter.ToDb(BindOpen.Logging.Logs.IBdoCompleteLog,BindOpen.Logging.LoggingDbContext)">
+            <summary>
+            Converts a log poco into a database entity.
+            </summary>
+            <param name="poco">The poco to consider.</param>
+            <returns>The database entity object.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Relational.Logs.LogDbConverter.UpdateFromPoco``1(``0,BindOpen.Logging.Logs.IBdoCompleteLog,BindOpen.Logging.LoggingDbContext)">
+            <summary>
+            Updates a log database entity from the given log poco.
+            </summary>
+            <typeparam name="T">The type of the database entity.</typeparam>
+            <param name="dbItem">The database entity to update.</param>
+            <param name="poco">The poco to consider.</param>
+            <param name="context">The logging data context to consider.</param>
+            <returns>The updated database entity.</returns>
+        </member>
+        <member name="M:BindOpen.Logging.Relational.Logs.LogDbConverter.ToPoco(BindOpen.Logging.LogDb)">
+            <summary>
+            Converts a log database entity into a log poco.
             </summary>
             <param name="dbItem">The database entity to consider.</param>
             <returns>The poco object.</returns>

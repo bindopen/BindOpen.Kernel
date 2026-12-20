@@ -1,246 +1,229 @@
-﻿using BindOpen.Data;
-using BindOpen.Data.Conditions;
+﻿using BindOpen.Data.Conditions;
 using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Logging.Events;
-using BindOpen.Logging.Fluent;
-using BindOpen.Logging.Loggers;
+using BindOpen.Logging.Formatters;
+using BindOpen.Logging.Listeners;
 using BindOpen.Logging.Logs;
-using BindOpen.Scoping;
 using Microsoft.Extensions.Logging;
 using System;
 
 namespace BindOpen.Logging;
 
 /// <summary>
-/// This class represents a logging factory.
+/// This static class provides factory methods for logs, events, listeners, and process executions.
 /// </summary>
 public static class BdoLogging
 {
-    // Log --------------
+    // Log --------------------------
 
     /// <summary>
-    /// Creates a new instance of the BdoLog class.
+    /// Creates a new instance of the <see cref="BdoLog"/> class.
     /// </summary>
+    /// <returns>The created <see cref="BdoLog"/> instance.</returns>
     public static BdoLog NewLog()
-    {
-        return NewLog<BdoLog>();
-    }
+        => new();
 
     /// <summary>
-    /// Creates a new instance of the BdoLog class.
+    /// Creates a new instance of the <see cref="BdoLog"/> class with the specified event filter.
     /// </summary>
-    /// <param name="eventFilter">The function that filters events.</param>
+    /// <param name="eventFilter">The predicate that filters events.</param>
+    /// <returns>The created <see cref="BdoLog"/> instance.</returns>
     public static BdoLog NewLog(Predicate<IBdoLogEvent> eventFilter)
-    {
-        return NewLog<BdoLog>(eventFilter);
-    }
+        => new BdoLog().WithEventFilter(eventFilter);
 
     /// <summary>
-    /// Creates a new instance of the BdoLog class.
+    /// Creates a new instance of the <see cref="BdoLog"/> class with the specified task configuration and event filter.
     /// </summary>
-    /// <param name="task">The task to consider.</param>
-    /// <param name="eventFilter">The function that filters events.</param>
+    /// <param name="task">The task configuration to assign.</param>
+    /// <param name="eventFilter">Optional predicate that filters events.</param>
+    /// <returns>The created <see cref="BdoLog"/> instance.</returns>
     public static BdoLog NewLog(
         IBdoConfiguration task,
         Predicate<IBdoLogEvent> eventFilter = null)
-    {
-        return NewLog<BdoLog>(task, eventFilter);
-    }
-
-    /// <summary>
-    /// Creates a new instance of the BdoLog class specifying parent.
-    /// </summary>
-    /// <param name="parent">The parent log to consider.</param>
-    /// <param name="task">The task to consider.</param>
-    /// <param name="eventFilter">The function that filters events.</param>
-    public static BdoLog NewLog(
-        IBdoCompleteLog parent,
-        IBdoConfiguration task = null,
-        Predicate<IBdoLogEvent> eventFilter = null)
-    {
-        return NewLog<BdoLog>(parent, task, eventFilter);
-    }
-
-    /// <summary>
-    /// Creates a new instance of the BdoLog class.
-    /// </summary>
-    public static T NewLog<T>()
-        where T : IBdoLog, new()
-    {
-        return BdoData.New<T>();
-    }
-
-    /// <summary>
-    /// Creates a new instance of the BdoLog class.
-    /// </summary>
-    /// <param name="eventFilter">The function that filters events.</param>
-    public static T NewLog<T>(Predicate<IBdoLogEvent> eventFilter)
-        where T : IBdoLog, new()
-    {
-        return NewLog<T>()
-            .WithEventFilter(eventFilter);
-    }
-
-    /// <summary>
-    /// Creates a new instance of the BdoLog class.
-    /// </summary>
-    /// <param name="task">The task to consider.</param>
-    /// <param name="eventFilter">The function that filters events.</param>
-    public static T NewLog<T>(
-        IBdoConfiguration task,
-        Predicate<IBdoLogEvent> eventFilter = null)
-        where T : IBdoLog, new()
-    {
-        return NewLog<T>(eventFilter)
+        => new BdoLog()
+            .WithEventFilter(eventFilter)
             .WithTask(task);
-    }
 
     /// <summary>
-    /// Creates a new instance of the BdoLog class specifying parent.
+    /// Creates a new instance of the <see cref="BdoLog"/> class with the specified parent, task configuration, and event filter.
     /// </summary>
-    /// <param name="parent">The parent log to consider.</param>
-    /// <param name="task">The task to consider.</param>
-    /// <param name="eventFilter">The function that filters events.</param>
-    public static T NewLog<T>(
+    /// <param name="parent">The parent log to assign.</param>
+    /// <param name="task">Optional task configuration to assign.</param>
+    /// <param name="eventFilter">Optional predicate that filters events.</param>
+    /// <returns>The created <see cref="BdoLog"/> instance.</returns>
+    public static BdoLog NewLog(
         IBdoCompleteLog parent,
         IBdoConfiguration task = null,
         Predicate<IBdoLogEvent> eventFilter = null)
-        where T : IBdoLog, new()
-    {
-        return NewLog<T>(eventFilter)
+        => new BdoLog()
+            .WithEventFilter(eventFilter)
             .WithTask(task)
             .WithParent(parent);
-    }
-
-    // Events --------------
 
     /// <summary>
-    /// Instantiates a new instance of the BdoEvent class.
+    /// Creates a new instance of the specified log type.
     /// </summary>
-    /// <param name="kind">The kind of this instance.</param>
-    /// <param name="updater">The action used to update this instance.</param>
+    /// <typeparam name="T">The type of log to instantiate.</typeparam>
+    /// <returns>The created log instance.</returns>
+    public static T NewLog<T>()
+        where T : IBdoLog, new()
+        => new();
+
+    /// <summary>
+    /// Creates a new instance of the specified log type with the given event filter.
+    /// </summary>
+    /// <typeparam name="T">The type of log to instantiate.</typeparam>
+    /// <param name="eventFilter">The predicate that filters events.</param>
+    /// <returns>The created log instance.</returns>
+    public static T NewLog<T>(Predicate<IBdoLogEvent> eventFilter)
+        where T : IBdoLog, new()
+        => new T().WithEventFilter(eventFilter);
+
+    /// <summary>
+    /// Creates a new instance of the specified log type with the given task configuration and event filter.
+    /// </summary>
+    /// <typeparam name="T">The type of log to instantiate.</typeparam>
+    /// <param name="task">The task configuration to assign.</param>
+    /// <param name="eventFilter">Optional predicate that filters events.</param>
+    /// <returns>The created log instance.</returns>
+    public static T NewLog<T>(
+        IBdoConfiguration task,
+        Predicate<IBdoLogEvent> eventFilter = null)
+        where T : IBdoLog, new()
+        => new T()
+            .WithEventFilter(eventFilter)
+            .WithTask(task);
+
+    /// <summary>
+    /// Creates a new instance of the specified log type with the given parent, task configuration, and event filter.
+    /// </summary>
+    /// <typeparam name="T">The type of log to instantiate.</typeparam>
+    /// <param name="parent">The parent log to assign.</param>
+    /// <param name="task">Optional task configuration to assign.</param>
+    /// <param name="eventFilter">Optional predicate that filters events.</param>
+    /// <returns>The created log instance.</returns>
+    public static T NewLog<T>(
+        IBdoCompleteLog parent,
+        IBdoConfiguration task = null,
+        Predicate<IBdoLogEvent> eventFilter = null)
+        where T : IBdoLog, new()
+        => new T()
+            .WithEventFilter(eventFilter)
+            .WithTask(task)
+            .WithParent(parent);
+
+    // Events -----------------------
+
+    /// <summary>
+    /// Instantiates a new <see cref="BdoEvent"/> of the specified kind.
+    /// </summary>
+    /// <param name="kind">The kind of the event.</param>
+    /// <param name="updater">Optional action used to configure the event.</param>
+    /// <returns>The created <see cref="BdoEvent"/> instance.</returns>
     public static BdoEvent NewEvent(
         BdoEventKinds kind,
         Action<BdoEvent> updater = null)
-    {
-        var ev = NewEvent<BdoEvent>(kind, updater);
-
-        return ev;
-    }
+        => NewEvent<BdoEvent>(kind, updater);
 
     /// <summary>
-    /// Instantiates a new instance of the LogEvent class.
+    /// Instantiates a new <see cref="BdoLogEvent"/> of the specified kind.
     /// </summary>
-    /// <param name="kind">The kind of this instance.</param>
-    /// <param name="updater">The action used to update this instance.</param>
+    /// <param name="kind">The kind of the log event.</param>
+    /// <param name="updater">Optional action used to configure the log event.</param>
+    /// <returns>The created <see cref="BdoLogEvent"/> instance.</returns>
     public static BdoLogEvent NewLogEvent(
         BdoEventKinds kind,
         Action<BdoLogEvent> updater = null)
-    {
-        var ev = NewEvent(kind, updater);
-
-        return ev;
-    }
+        => NewEvent<BdoLogEvent>(kind, updater);
 
     /// <summary>
-    /// Instantiates a new instance of the ConditionalEvent class.
+    /// Instantiates a new <see cref="BdoConditionalEvent"/> with the specified condition and kind.
     /// </summary>
-    /// <param name="condition">The condition of this instance.</param>
-    /// <param name="kind">The kind of this instance.</param>
-    /// <param name="updater">The action used to update this instance.</param>
+    /// <param name="condition">The condition associated with the event.</param>
+    /// <param name="kind">The kind of the event.</param>
+    /// <param name="updater">Optional action used to configure the conditional event.</param>
+    /// <returns>The created <see cref="BdoConditionalEvent"/> instance.</returns>
     public static BdoConditionalEvent NewConditionalEvent(
         IBdoCondition condition,
         BdoEventKinds kind,
-        Action<BdoConditionalEvent> updater)
-    {
-        var ev = NewEvent(kind, updater)
+        Action<BdoConditionalEvent> updater = null)
+        => NewEvent<BdoConditionalEvent>(kind, updater)
             .WithCondition(condition);
 
-        return ev;
-    }
-
     /// <summary>
-    /// Instantiates a new instance of the BdoEvent class.
+    /// Instantiates a new event of the specified type and kind.
     /// </summary>
-    /// <param name="kind">The kind of this instance.</param>
-    /// <param name="updater">The action used to update this instance.</param>
+    /// <typeparam name="T">The type of event to instantiate.</typeparam>
+    /// <param name="kind">The kind of the event.</param>
+    /// <param name="updater">Optional action used to configure the event.</param>
+    /// <returns>The created event instance.</returns>
     public static T NewEvent<T>(
         BdoEventKinds kind,
-        Action<T> updater)
+        Action<T> updater = null)
         where T : class, IBdoEvent, new()
     {
-        var ev = new T();
-
+        var ev = new T { Kind = kind };
         updater?.Invoke(ev);
-
-        ev.Kind = kind;
-
         return ev;
     }
 
-    // Logger --------------
+    // Listeners --------------------
 
     /// <summary>
-    /// Creates a new instance of a ITBdoLogger instance.
+    /// Creates a new <see cref="NativeLoggerListener"/> wrapping the specified native <see cref="ILogger"/>.
     /// </summary>
-    /// <returns>Returns the created BDO logger.</returns>
-    public static T NewLogger<T>()
-        where T : IBdoLogger, new()
-    {
-        var logger = BdoData.New<T>();
+    /// <param name="logger">The native logger to wrap.</param>
+    /// <param name="formatter">Optional formatter used to render events and execution updates.</param>
+    /// <param name="includeStructuredScope">Indicates whether structured hierarchy scope properties are emitted.</param>
+    /// <returns>The created <see cref="NativeLoggerListener"/> instance.</returns>
+    public static NativeLoggerListener NewListener(
+        ILogger logger,
+        IBdoLoggerFormatter formatter = null,
+        bool includeStructuredScope = true)
+        => new(logger, formatter, includeStructuredScope);
 
-        return logger;
+    /// <summary>
+    /// Creates a new <see cref="NativeLoggerListener"/> from the specified <see cref="ILoggerFactory"/>.
+    /// </summary>
+    /// <param name="factory">The logger factory used to create the underlying logger.</param>
+    /// <param name="categoryName">The category name for the created logger.</param>
+    /// <param name="formatter">Optional formatter used to render events and execution updates.</param>
+    /// <param name="includeStructuredScope">Indicates whether structured hierarchy scope properties are emitted.</param>
+    /// <returns>The created <see cref="NativeLoggerListener"/> instance.</returns>
+    public static NativeLoggerListener NewListener(
+        ILoggerFactory factory,
+        string categoryName = "BindOpen.Logging",
+        IBdoLoggerFormatter formatter = null,
+        bool includeStructuredScope = true)
+    {
+        ArgumentNullException.ThrowIfNull(factory);
+
+        return new NativeLoggerListener(
+            factory.CreateLogger(categoryName),
+            formatter,
+            includeStructuredScope);
     }
 
     /// <summary>
-    /// Creates a new instance of a ITBdoLogger instance.
+    /// Creates a new <see cref="DelegateLogListener"/> invoking the specified callbacks.
     /// </summary>
-    /// <param name="logger">The logger to consider.</param>
-    /// <returns>Returns the created BDO logger.</returns>
-    public static BdoLogger<T> NewLogger<T>(ILogger logger)
-        where T : IBdoLoggerFormater, new()
-    {
-        var bdoLogger = BdoData.New<BdoExternalLogger<T>>();
-        bdoLogger.SetExternal(logger);
+    /// <param name="onEventAdded">Callback invoked when an event is added.</param>
+    /// <param name="onExecutionUpdated">Optional callback invoked when execution state is updated.</param>
+    /// <param name="onDetailUpdated">Optional callback invoked when detail metadata is updated.</param>
+    /// <returns>The created <see cref="DelegateLogListener"/> instance.</returns>
+    public static DelegateLogListener NewListener(
+        Action<IBdoEvent, IBdoLog, int> onEventAdded = null,
+        Action<IBdoLog, int> onExecutionUpdated = null,
+        Action<IBdoLog, int> onDetailUpdated = null)
+        => new(onEventAdded, onExecutionUpdated, onDetailUpdated);
 
-        return bdoLogger;
-    }
+    // Execution --------------------
 
     /// <summary>
-    /// Creates a new instance of a ITBdoLogger instance.
+    /// Creates a new <see cref="BdoProcessExecution"/> instance.
     /// </summary>
-    /// <param name="logger">The logger to consider.</param>
-    /// <returns>Returns the created BDO logger.</returns>
-    public static BdoLogger<BdoSnapLoggerFormater> NewLogger(ILogger logger)
-    {
-        var bdoLogger = BdoData.New<BdoExternalLogger<BdoSnapLoggerFormater>>();
-        bdoLogger.SetExternal(logger);
-
-        return bdoLogger;
-    }
-
-    /// <summary>
-    /// Creates a new instance of a ITBdoLogger instance.
-    /// </summary>
-    /// <param name="factory">The logger factory to consider.</param>
-    /// <returns>Returns the created BDO logger.</returns>
-    public static BdoLogger<BdoSnapLoggerFormater> NewLogger(ILoggerFactory factory)
-    {
-        var logger = factory.CreateLogger<IBdoScope>();
-
-        var bdoLogger = NewLogger(logger);
-
-        return bdoLogger;
-    }
-
-    /// <summary>
-    /// Creates a new job.
-    /// </summary>
+    /// <returns>The created process execution instance.</returns>
     public static BdoProcessExecution NewExecution()
-    {
-        var ex = new BdoProcessExecution();
-
-        return ex;
-    }
+        => new();
 }

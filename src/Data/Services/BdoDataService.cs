@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Objects;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 using System;
 using System.Transactions;
 namespace BindOpen.Data.Services;

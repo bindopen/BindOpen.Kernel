@@ -16,7 +16,6 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
     /// <summary>
     /// Instantiates a new instance of the ExpressionCondition class.
     /// </summary>
-    /// <param name="trueValue">The true value to consider.</param>
     /// <param name="exp">The exp to consider.</param>
     public BdoExpressionCondition(IBdoExpression exp) : base()
     {
@@ -27,7 +26,6 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
     /// Converts from string.
     /// </summary>
     /// <param name="condition">The condition parameter.</param>
-    /// <param name="st">The string to consider.</param>
     public static explicit operator string(BdoExpressionCondition condition)
     {
         return condition?.Expression?.ToString();
@@ -37,7 +35,6 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
     /// Converts from string.
     /// </summary>
     /// <param name="script">The script parameter.</param>
-    /// <param name="st">The string to consider.</param>
     public static explicit operator BdoExpressionCondition(string script)
     {
         return BdoData.NewCondition(script);
@@ -47,7 +44,6 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
     /// Converts from string.
     /// </summary>
     /// <param name="condition">The condition parameter.</param>
-    /// <param name="st">The string to consider.</param>
     public static explicit operator BdoExpression(BdoExpressionCondition condition)
     {
         return condition?.Expression as BdoExpression;
@@ -57,7 +53,6 @@ public class BdoExpressionCondition : BdoCondition, IBdoExpressionCondition
     /// Converts from string.
     /// </summary>
     /// <param name="exp">The exp parameter.</param>
-    /// <param name="st">The string to consider.</param>
     public static explicit operator BdoExpressionCondition(BdoExpression exp)
     {
         return BdoData.NewCondition(exp);

@@ -2,7 +2,7 @@ using System;
 using BindOpen.Data;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 using BindOpen.Scoping.Script;
 using FluentAssertions;
 using NUnit.Framework;

@@ -1,5 +1,5 @@
 ﻿using BindOpen.Hosting.Tests;
-using BindOpen.Logging;
+using BindOpen.Logging.Process;
 using NUnit.Framework;
 
 namespace BindOpen.Hosting;
@@ -9,7 +9,7 @@ namespace BindOpen.Hosting;
 /// </summary>
 /// <remarks>
 /// These tests verify that both the global application host and newly instantiated host instances
-/// initialize and transition to the expected <see cref="ProcessExecutionState"/>.
+/// initialize and transition to the expected <see cref="BdoProcessExecutionState"/>.
 /// </remarks>
 [TestFixture]
 public class AppHostTests
@@ -24,17 +24,17 @@ public class AppHostTests
 
     /// <summary>
     /// Verifies that the global application host (<see cref="GlobalVariables.AppHost"/>)
-    /// is initialized in the <see cref="ProcessExecutionState.Pending"/> state.
+    /// is initialized in the <see cref="BdoProcessExecutionState.Pending"/> state.
     /// </summary>
     [Test]
     public void TestAppHost()
     {
-        Assert.That(GlobalVariables.AppHost.State, Is.EqualTo(ProcessExecutionState.Pending), "Application host failed to load in the expected Pending state.");
+        Assert.That(GlobalVariables.AppHost.State, Is.EqualTo(BdoProcessExecutionState.Pending), "Application host failed to load in the expected Pending state.");
     }
 
     /// <summary>
     /// Verifies that a host instantiated without explicit options via <see cref="BdoHosting.NewHost"/>
-    /// starts cleanly and reaches the <see cref="ProcessExecutionState.Pending"/> state.
+    /// starts cleanly and reaches the <see cref="BdoProcessExecutionState.Pending"/> state.
     /// </summary>
     [Test]
     public void TestAppHostWithNoOptions()
@@ -42,6 +42,6 @@ public class AppHostTests
         var bdoHost = BdoHosting.NewHost();
         bdoHost.Start();
 
-        Assert.That(bdoHost.State, Is.EqualTo(ProcessExecutionState.Pending), "Application host without options failed to reach the expected Pending state.");
+        Assert.That(bdoHost.State, Is.EqualTo(BdoProcessExecutionState.Pending), "Application host without options failed to reach the expected Pending state.");
     }
 }

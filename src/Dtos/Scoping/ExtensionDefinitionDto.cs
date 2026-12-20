@@ -4,36 +4,32 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
+
 namespace BindOpen.Scoping;
 
 /// <summary>
-/// This class represents the definition of BindOpen extension item.
+/// Represents the base definition DTO of a BindOpen extension item.
 /// </summary>
 [XmlType("ExtensionDefinition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
-public abstract class ExtensionDefinitionDto : DefinitionDto
+public abstract class ExtensionDefinitionDto() : DefinitionDto()
 {
-    // --------------------------------------------------
-    // PROPERTIES
-    // --------------------------------------------------
-
-    #region Properties
-
     /// <summary>
-    /// The index of this instance.
+    /// Gets or sets the index of this instance.
     /// </summary>
     [JsonPropertyName("index")]
     [XmlAttribute("index")]
+    [DefaultValue(-1)]
     public int Index { get; set; } = -1;
 
     /// <summary>
-    /// Uri of the image representing this instance.
+    /// Gets or sets the URI of the image representing this instance.
     /// </summary>
     [JsonPropertyName("imageUri")]
     [XmlElement("imageUri")]
     public string ImageUri { get; set; }
 
     /// <summary>
-    /// Indicates whether this instance is editable.
+    /// Gets or sets a value indicating whether this instance is editable.
     /// </summary>
     [JsonPropertyName("isEditable")]
     [XmlElement("isEditable")]
@@ -41,7 +37,7 @@ public abstract class ExtensionDefinitionDto : DefinitionDto
     public bool IsEditable { get; set; } = true;
 
     /// <summary>
-    /// Indicates whether this instance is indexed.
+    /// Gets or sets a value indicating whether this instance is indexed.
     /// </summary>
     [JsonPropertyName("isIndexed")]
     [XmlElement("isIndexed")]
@@ -49,28 +45,11 @@ public abstract class ExtensionDefinitionDto : DefinitionDto
     public bool IsIndexed { get; set; } = true;
 
     /// <summary>
-    /// Groups of this instance.
+    /// Gets or sets the groups of this instance.
     /// </summary>
     [NotMapped]
     [JsonPropertyName("groups")]
     [XmlArray("groups")]
     [XmlArrayItem("group")]
     public List<ExtensionGroupDto> Groups { get; set; }
-
-    #endregion
-
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the BdoExtensionDefinitionDto class.
-    /// </summary>
-    protected ExtensionDefinitionDto()
-    {
-    }
 }
-
-#endregion

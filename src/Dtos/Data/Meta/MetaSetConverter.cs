@@ -1,106 +1,90 @@
-﻿using BindOpen.Data.Assemblies;
-using BindOpen.Data.Meta;
-using BindOpen.Data.Objects;
-using BindOpen.Data.Schema;
-using BindOpen.Scoping.Script;
-using System.Linq;
-
-namespace BindOpen.Data.Meta;
+﻿namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// This class represents a IO converter of meta nodes.
+/// Provides conversion extensions between <see cref="IBdoMetaSet"/> domain instances
+/// and <see cref="MetaSetDto"/> data transfer objects.
 /// </summary>
 public static class MetaSetConverter
 {
     /// <summary>
-    /// Converts an assembly reference poco into a DTO one.
+    /// Converts a meta set domain object into a DTO.
     /// </summary>
-    /// <param name="poco">The poco to consider.</param>
-    /// <returns>The DTO object.</returns>
+    /// <param name="poco">The <see cref="IBdoMetaSet"/> instance to convert.</param>
+    /// <returns>The converted <see cref="MetaSetDto"/>, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
     public static MetaSetDto ToDto(this IBdoMetaSet poco)
     {
-        if (poco == null) return null;
-
-        MetaSetDto dto = new();
-        dto.UpdateFromPoco(poco);
-
-        return dto;
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="dto"></param>
-    /// <param name="poco"></param>
-    /// <returns></returns>
-    public static MetaSetDto UpdateFromPoco(
-        this MetaSetDto dto,
-        IBdoMetaSet poco)
-    {
-        if (dto == null) return null;
-
-        if (poco == null) return dto;
-
-        dto.ClassReference = poco.DataType?.IsSpecified() == true ? poco.DataType.ToDto() : null;
-        dto.DefinitionUniqueName = poco?.DataType?.DefinitionUniqueName;
-        dto.Index = poco.Index;
-        dto.Identifier = poco.Identifier;
-        dto.MetaItems = poco.Items?.Select(q => q.ToDto()).ToList();
-        dto.Name = poco.Name;
-        dto.Reference = poco.Reference.ToDto();
-        dto.Schema = poco.Schema.ToDto();
-        dto.ValueType = poco.DataType?.ValueType ?? DataValueTypes.Any;
-        if (poco.Schema?.DataType.ValueType == poco.DataType?.ValueType)
+        if (poco is null)
         {
-            dto.ValueType = DataValueTypes.Any;
+            return null;
         }
 
+        MetaSetDto dto = new();
+        return dto.UpdateFromPoco(poco);
+    }
+
+    /// <summary>
+    /// Updates the specified meta set DTO from the given domain object.
+    /// </summary>
+    /// <typeparam name="T">The DTO type.</typeparam>
+    /// <param name="dto">The target <see cref="MetaSetDto"/> to update.</param>
+    /// <param name="poco">The source <see cref="IBdoMetaSet"/> instance.</param>
+    /// <returns>The updated DTO instance, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromPoco<T>(
+        this T dto,
+        IBdoMetaSet poco)
+        where T : MetaSetDto
+    {
+        if (dto is null || poco is null)
+        {
+            return dto;
+        }
+
+        dto.MapBaseToDto(poco, isSpecifiedOnly: true);
+        dto.MetaItems = MetaDataConverter.ToDtoList(poco.Items);
+
         return dto;
     }
 
     /// <summary>
-    /// Converts an assembly reference DTO into a poco one.
+    /// Converts a meta set DTO into a domain object.
     /// </summary>
-    /// <param name="dto">The DTO to consider.</param>
-    /// <returns>The poco object.</returns>
-    public static IBdoMetaSet ToPoco(
-        this MetaSetDto dto)
+    /// <param name="dto">The <see cref="MetaSetDto"/> instance to convert.</param>
+    /// <returns>The converted <see cref="IBdoMetaSet"/>, or <see langword="null"/> if <paramref name="dto"/> is <see langword="null"/>.</returns>
+    public static IBdoMetaSet ToPoco(this MetaSetDto dto)
     {
-        if (dto == null) return null;
+        if (dto is null)
+        {
+            return null;
+        }
 
         BdoMetaSet poco = [];
-        poco.UpdateFromDto(dto);
-
-        return poco;
+        return poco.UpdateFromDto(dto);
     }
 
     /// <summary>
-    /// 
+    /// Updates the specified meta set domain object from the given DTO.
     /// </summary>
-    /// <param name="poco"></param>
-    /// <param name="dto"></param>
-    /// <returns></returns>
-    public static IBdoMetaSet UpdateFromDto(
-        this IBdoMetaSet poco,
+    /// <typeparam name="T">The domain object type.</typeparam>
+    /// <param name="poco">The target <see cref="IBdoMetaSet"/> to update.</param>
+    /// <param name="dto">The source <see cref="MetaSetDto"/> instance.</param>
+    /// <returns>The updated domain object instance, or <see langword="null"/> if <paramref name="poco"/> is <see langword="null"/>.</returns>
+    public static T UpdateFromDto<T>(
+        this T poco,
         MetaSetDto dto)
+        where T : class, IBdoMetaSet
     {
-        if (poco == null) return null;
+        if (poco is null || dto is null)
+        {
+            return poco;
+        }
 
-        if (dto == null) return poco;
+        poco.MapBaseToPoco(dto, nullDataTypeIfNoClassRef: true);
 
-        poco.DataType = dto.ClassReference == null ? null :
-            new BdoDataType(dto.ClassReference?.ToPoco())
-            {
-                DefinitionUniqueName = dto.DefinitionUniqueName,
-                Identifier = dto.Identifier,
-                ValueType = dto.ValueType
-            };
-        poco.Index = dto.Index;
-        poco.Identifier = dto.Identifier;
-        poco.Name = dto.Name;
-        poco.Reference = dto.Reference.ToPoco();
-        poco.Schema = dto.Schema.ToPoco();
-        poco.AddItems(dto.MetaItems?.Select(q => q.ToPoco()).ToArray());
+        var items = MetaDataConverter.ToPocoArray(dto.MetaItems);
+        if (items is not null)
+        {
+            poco.AddItems(items);
+        }
 
         return poco;
     }

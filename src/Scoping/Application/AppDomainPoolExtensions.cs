@@ -1,5 +1,6 @@
 ﻿using BindOpen.Data.Assemblies;
-using BindOpen.Logging;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Logs;
 using System;
 using System.Collections.Concurrent;
 using System.IO;

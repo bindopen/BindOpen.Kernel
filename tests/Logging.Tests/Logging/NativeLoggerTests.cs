@@ -1,95 +1,155 @@
-﻿using BindOpen.Logging.Fluent;
+﻿using BindOpen.Data.Fluent;
+using BindOpen.Logging.Events;
+using BindOpen.Logging.Fluent;
+using BindOpen.Logging.Listeners;
 using BindOpen.Logging.Logs;
-using BindOpen.Logging.Tests;
 using Microsoft.Extensions.Logging;
 using NUnit.Framework;
 using Serilog;
+using Serilog.Core;
+using Serilog.Events;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 
-namespace BindOpen.Logging.Loggers;
+namespace BindOpen.Logging.Tests;
 
 /// <summary>
 /// Contains unit tests for external logging framework integration (Microsoft.Extensions.Logging and Serilog)
-/// within BindOpen Logging.
+/// via <see cref="NativeLoggerListener"/> within BindOpen Logging.
 /// </summary>
-/// <remarks>
-/// These tests verify that <see cref="BdoLogging"/> can wrap an <see cref="ILoggerFactory"/> configured
-/// with third-party providers such as Serilog, and accurately record and forward high-volume
-/// hierarchical logs without losing events or child entries.
-/// </remarks>
 [TestFixture]
 public class ExternalLoggerTests
 {
-    private readonly string _filePath_serilog = GlobalVariables.WorkingFolder + "Serilog.txt";
+    private readonly string _filePathSerilog = GlobalVariables.WorkingFolder + "Serilog.txt";
+    private int _itemNumber;
 
-    private IBdoCompleteLog _log = null;
-
-    private dynamic _testData;
-
-    /// <summary>
-    /// Initializes test parameters before any tests in this fixture are executed.
-    /// </summary>
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
-        _testData = new
-        {
-            itemNumber = 1000
-        };
+        _itemNumber = 1000;
     }
 
-    /// <summary>
-    /// Validates that the specified <see cref="IBdoCompleteLog"/> contains the expected number
-    /// of errors, exceptions, messages, warnings, and child log entries.
-    /// </summary>
-    /// <param name="log">The complete log instance to validate.</param>
-    private void Test(IBdoCompleteLog log)
+    private void AssertExpectedCounts(IBdoCompleteLog log)
     {
-        int expectedCount = _testData.itemNumber;
-
         Assert.Multiple(() =>
         {
-            Assert.That(log.Errors().Count(), Is.EqualTo(expectedCount), $"Bad insertion of errors ({expectedCount} expected; {log.Errors().Count()} found).");
-            Assert.That(log.Exceptions().Count(), Is.EqualTo(expectedCount), $"Bad insertion of exceptions ({expectedCount} expected; {log.Exceptions().Count()} found).");
-            Assert.That(log.Messages().Count(), Is.EqualTo(expectedCount), $"Bad insertion of messages ({expectedCount} expected; {log.Messages().Count()} found).");
-            Assert.That(log.Warnings().Count(), Is.EqualTo(expectedCount), $"Bad insertion of warnings ({expectedCount} expected; {log.Warnings().Count()} found).");
-            Assert.That(log.Children().Count(), Is.EqualTo(expectedCount), $"Bad insertion of sub-logs ({expectedCount} expected; {log.Children().Count()} found).");
+            Assert.That(log.Errors().Count(), Is.EqualTo(_itemNumber),
+                $"Bad insertion of errors ({_itemNumber} expected; {log.Errors().Count()} found).");
+            Assert.That(log.Exceptions().Count(), Is.EqualTo(_itemNumber),
+                $"Bad insertion of exceptions ({_itemNumber} expected; {log.Exceptions().Count()} found).");
+            Assert.That(log.Messages().Count(), Is.EqualTo(_itemNumber),
+                $"Bad insertion of messages ({_itemNumber} expected; {log.Messages().Count()} found).");
+            Assert.That(log.Warnings().Count(), Is.EqualTo(_itemNumber),
+                $"Bad insertion of warnings ({_itemNumber} expected; {log.Warnings().Count()} found).");
+            Assert.That(log.Children().Count(), Is.EqualTo(_itemNumber),
+                $"Bad insertion of sub-logs ({_itemNumber} expected; {log.Children().Count()} found).");
         });
     }
 
     /// <summary>
-    /// Verifies that a BindOpen logger backed by a Serilog-configured <see cref="ILoggerFactory"/>
-    /// processes and retains 1,000 entries of each event category and child log level.
+    /// Verifies that a <see cref="BdoLog"/> configured with a Serilog-backed <see cref="ILoggerFactory"/>
+    /// via <see cref="NativeLoggerListener"/> forwards 1,000 entries of each event category and child log
+    /// in real time while preserving the in-memory tree integrity.
     /// </summary>
     [Test]
-    public void CreateTest()
+    public void SerilogRealTimeForwardingTest()
     {
-        Log.Logger = new LoggerConfiguration()
+        var memorySink = new InMemorySerilogSink();
+
+        var serilogLogger = new LoggerConfiguration()
+            .MinimumLevel.Verbose()
             .Enrich.FromLogContext()
             .WriteTo.Console()
-            .WriteTo.File(_filePath_serilog, rollingInterval: RollingInterval.Day)
+            .WriteTo.File(_filePathSerilog, rollingInterval: RollingInterval.Day)
+            .WriteTo.Sink(memorySink)
             .CreateLogger();
 
-        var loggerFactory = new LoggerFactory();
-        loggerFactory.AddSerilog(Log.Logger);
+        using var loggerFactory = new LoggerFactory();
+        loggerFactory.AddSerilog(serilogLogger, dispose: true);
 
-        var logger = BdoLogging.NewLogger(loggerFactory);
-        _log = logger.NewRootLog();
+        using var log = BdoLogging.NewLog()
+            .WithTitle("Serilog Integration Test")
+            .WithListener(loggerFactory);
 
-        for (int i = 0; i < _testData.itemNumber; i++)
+        for (var i = 0; i < _itemNumber; i++)
         {
-            _log.AddError("Error" + i);
-            _log.AddException("Exception" + i);
-            _log.AddMessage("Message" + i);
-            _log.AddWarning("Warning" + i);
-            _log.AddChild(BdoLogging.NewLog());
+            log.AddError("Error" + i);
+            log.AddException("Exception" + i);
+            log.AddMessage("Message" + i);
+            log.AddWarning("Warning" + i);
+            log.AddChild(BdoLogging.NewLog());
         }
 
-        _log.WithEvents(_log._Events?.ToArray());
-        _log.WithChildren(_log._Children?.ToArray());
+        AssertExpectedCounts(log);
 
-        logger.Log(_log);
+        // 5 events per iteration (Error, Exception, Message, Warning, Child wrapper)
+        Assert.That(memorySink.Events, Has.Count.EqualTo(_itemNumber * 5));
+    }
 
-        Test(_log);
+    /// <summary>
+    /// Verifies that Serilog flat log events enriched via <see cref="NativeLoggerListener"/> scopes
+    /// can be reconstructed back into a multi-level <see cref="BdoLog"/> tree using <see cref="BdoLogTreeBuilder"/>.
+    /// </summary>
+    [Test]
+    public void SerilogRoundTripTreeReconstructionTest()
+    {
+        var memorySink = new InMemorySerilogSink();
+
+        var serilogLogger = new LoggerConfiguration()
+            .MinimumLevel.Verbose()
+            .Enrich.FromLogContext()
+            .WriteTo.Sink(memorySink)
+            .CreateLogger();
+
+        using var loggerFactory = new LoggerFactory();
+        loggerFactory.AddSerilog(serilogLogger, dispose: true);
+
+        string rootId;
+        using (var rootLog = BdoLogging.NewLog()
+            .WithTitle("Pipeline Root")
+            .WithListener(loggerFactory))
+        {
+            rootId = rootLog.Identifier;
+
+            var child = rootLog.InsertChild(BdoEventKinds.Message, "Phase 1");
+            child.AddCheckpoint("Step 1.1");
+            child.AddError("Failure in Phase 1");
+        }
+
+        var flatEntries = memorySink.Events
+            .Select(e => new BdoFlatLogEntry(
+                EventId: ReadScalarProperty(e, "BdoEventId"),
+                LogId: ReadScalarProperty(e, "BdoLogId"),
+                ParentLogId: ReadScalarProperty(e, "BdoParentLogId"),
+                ChildLogId: ReadScalarProperty(e, "BdoChildLogId"),
+                Kind: Enum.Parse<BdoEventKinds>(ReadScalarProperty(e, "BdoEventKind")!),
+                Title: e.RenderMessage()))
+            .ToList();
+
+        using var reconstructed = BdoLogTreeBuilder.BuildFromFlat(flatEntries, rootId);
+
+        Assert.That(reconstructed.Identifier, Is.EqualTo(rootId));
+        Assert.That(reconstructed.HasError(isRecursive: true), Is.True);
+        Assert.That(reconstructed.HasCheckpoint(isRecursive: true), Is.True);
+        Assert.That(reconstructed.Children().Count(), Is.EqualTo(1));
+    }
+
+    private static string ReadScalarProperty(LogEvent logEvent, string propertyName)
+        => logEvent.Properties.TryGetValue(propertyName, out var value) && value is ScalarValue scalar
+            ? scalar.Value?.ToString()
+            : null;
+
+    private sealed class InMemorySerilogSink : ILogEventSink
+    {
+        public List<LogEvent> Events { get; } = [];
+
+        public void Emit(LogEvent logEvent)
+        {
+            lock (Events)
+            {
+                Events.Add(logEvent);
+            }
+        }
     }
 }

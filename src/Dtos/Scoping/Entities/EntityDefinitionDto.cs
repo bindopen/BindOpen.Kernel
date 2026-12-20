@@ -9,41 +9,35 @@ using System.Xml.Serialization;
 namespace BindOpen.Scoping.Entities;
 
 /// <summary>
-/// This class represents the entity definition DTO.
+/// Represents an entity definition DTO.
 /// </summary>
 [XmlType("EntityDefinition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel")]
 [XmlRoot(ElementName = "entity.definition", Namespace = "https://storage.bindopen.org/ress/xsd/bindopen/kernel", IsNullable = false)]
-public class EntityDefinitionDto : ExtensionDefinitionDto
+public class EntityDefinitionDto() : ExtensionDefinitionDto()
 {
-    // --------------------------------------------------
-    // PROPERTIES
-    // --------------------------------------------------
-
-    #region Properties
-
     /// <summary>
-    /// The item class of this instance.
+    /// Gets or sets the item class reference of this instance.
     /// </summary>
     [JsonPropertyName("itemClass")]
     [XmlElement("itemClass")]
     public ClassReferenceDto ItemClass { get; set; }
 
     /// <summary>
-    /// The class name of this instance.
+    /// Gets or sets the item class identifier of this instance.
     /// </summary>
     [JsonIgnore]
     [XmlIgnore]
     public string ItemClassId { get; set; }
 
     /// <summary>
-    /// The viewer class of this instance.
+    /// Gets or sets the viewer class of this instance.
     /// </summary>
     [JsonPropertyName("viewerClass")]
     [XmlElement("viewerClass")]
     public string ViewerClass { get; set; }
 
     /// <summary>
-    /// The outputs of this instance.
+    /// Gets or sets the output specifications of this instance.
     /// </summary>
     [JsonPropertyName("outputs")]
     [XmlArray("outputs")]
@@ -54,27 +48,10 @@ public class EntityDefinitionDto : ExtensionDefinitionDto
     public List<MetaDataDto> OutputSpecification { get; set; }
 
     /// <summary>
-    /// Indicates whether the OutputSpecification property must be ignored.
+    /// Gets a value indicating whether <see cref="OutputSpecification"/> should be serialized in XML.
     /// </summary>
     [NotMapped]
     [JsonIgnore]
     [XmlIgnore]
     public bool OutputSpecificationSpecified => OutputSpecification?.Count > 0;
-
-    #endregion
-
-    // --------------------------------------------------
-    // CONSTRUCTORS
-    // --------------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the EntityDefinitionDto class.
-    /// </summary>
-    public EntityDefinitionDto()
-    {
-    }
-
-    #endregion
 }

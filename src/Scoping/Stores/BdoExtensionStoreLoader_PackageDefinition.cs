@@ -1,7 +1,7 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Fluent;
 using BindOpen.Data.Helpers;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 using System;
 using System.Reflection;
 using System.Xml.Serialization;

@@ -2,7 +2,7 @@
 using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
-using BindOpen.Logging;
+using BindOpen.Logging.Logs;
 
 namespace BindOpen.Scoping.Script;
 
@@ -12,13 +12,15 @@ namespace BindOpen.Scoping.Script;
 public static partial class BdoScriptInterpreterExtension
 {
     /// <summary>
-    /// Evaluates the specified script word using the defined script words of this instance
-    /// of the specified libraries.
+    /// Evaluates the specified script statement using the defined script words of the
+    /// specified interpreter.
     /// </summary>
-    /// <param name="scriptword">The script word to consider.</param>
+    /// <typeparam name="T">The expected type of the returned value.</typeparam>
+    /// <param name="interpreter">The script interpreter used to perform the evaluation.</param>
+    /// <param name="st">The script statement to evaluate.</param>
     /// <param name="varSet">The variable element set to use.</param>
     /// <param name="log">The log to consider.</param>
-    /// <returns>The log of the interpretation task.</returns>
+    /// <returns>The result of the interpretation task.</returns>
     public static T Evaluate<T>(
         this IBdoScriptInterpreter interpreter,
         string st,

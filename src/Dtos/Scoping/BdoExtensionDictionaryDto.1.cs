@@ -1,30 +1,25 @@
 ﻿using System.ComponentModel;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
+
 namespace BindOpen.Scoping;
 
 /// <summary>
-/// This class represents a BindOpen extension dico.
+/// Represents a BindOpen extension dictionary DTO.
 /// </summary>
-/// <typeparam name="T">The class of extension item definition to consider.</typeparam>
-public class BdoExtensionDictionaryDto<T> : IBdoDto
+/// <typeparam name="T">The type of extension definition contained in this dictionary.</typeparam>
+public class BdoExtensionDictionaryDto<T>() : IBdoDto
     where T : ExtensionDefinitionDto
 {
-    // ------------------------------------------
-    // PROPERTIES
-    // ------------------------------------------
-
-    #region Properties
-
     /// <summary>
-    /// The expression of this instance.
+    /// Gets or sets the unique identifier of this instance.
     /// </summary>
     [JsonPropertyName("id")]
     [XmlAttribute("id")]
     public string Identifier { get; set; }
 
     /// <summary>
-    /// Creation date of this instance.
+    /// Gets or sets the creation date of this instance, as a string.
     /// </summary>
     [JsonPropertyName("creationDate")]
     [XmlElement("creationDate")]
@@ -32,7 +27,7 @@ public class BdoExtensionDictionaryDto<T> : IBdoDto
     public string CreationDate { get; set; }
 
     /// <summary>
-    /// Last modification date of this instance.
+    /// Gets or sets the last modification date of this instance, as a string.
     /// </summary>
     [JsonPropertyName("lastModificationDate")]
     [XmlElement("lastModificationDate")]
@@ -40,33 +35,16 @@ public class BdoExtensionDictionaryDto<T> : IBdoDto
     public string LastModificationDate { get; set; }
 
     /// <summary>
-    /// ID of the library of this instance.
+    /// Gets or sets the identifier of the library of this instance.
     /// </summary>
     [JsonPropertyName("libraryId")]
     [XmlAttribute("libraryId")]
     public string LibraryId { get; set; }
 
     /// <summary>
-    /// Name of the library of this instance.
+    /// Gets or sets the name of the library of this instance.
     /// </summary>
     [JsonPropertyName("library")]
     [XmlAttribute("library")]
     public string LibraryName { get; set; }
-
-    #endregion
-
-    // ------------------------------------------
-    // CONSTRUCTORS
-    // ------------------------------------------
-
-    #region Constructors
-
-    /// <summary>
-    /// Instantiates a new instance of the TBdoExtensionDictionaryDto class.
-    /// </summary>
-    public BdoExtensionDictionaryDto()
-    {
-    }
-
-    #endregion
 }
