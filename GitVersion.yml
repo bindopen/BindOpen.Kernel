@@ -1,5 +1,5 @@
-next-version: 1.4.0
 calculation:
+  next-version: 1.4.0
   branches:
     develop:
       increment: Patch
