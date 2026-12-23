@@ -17,11 +17,11 @@ public static partial class BdoData
     /// <param name="detail">The detail parameter.</param>
     /// <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
     /// <returns>Return this instance.</returns>
-    public static T NewMetaWrapper<T>(
+    public static T NewMetaBinder<T>(
         this IBdoScope scope,
         IBdoMetaSet detail = null,
         bool onlyMetaAttributes = true)
-        where T : IBdoMetaWrapper, new()
+        where T : IBdoMetaBinder, new()
     {
         var obj = new T()
             .WithScope(scope);

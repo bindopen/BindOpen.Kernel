@@ -4,11 +4,11 @@ using BindOpen.Scoping;
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// Defines a BindOpen metadata wrapper.
-/// A wrapper bridges a concrete C# object with its metadata representation, 
+/// Defines a BindOpen metadata binder.
+/// A binder bridges a concrete C# object with its metadata representation, 
 /// allowing for automatic property synchronization and scoped data retrieval.
 /// </summary>
-public interface IBdoMetaWrapper : IBdoObject, IBdoScoped, IBdoDetailed
+public interface IBdoMetaBinder : IBdoObject, IBdoScoped, IBdoDetailed
 {
     /// <summary>
     /// Retrieves and casts the data associated with the specified name.
@@ -26,7 +26,7 @@ public interface IBdoMetaWrapper : IBdoObject, IBdoScoped, IBdoDetailed
     object GetData(string name);
 
     /// <summary>
-    /// Updates the internal detail (MetaSet) of this wrapper.
+    /// Updates the internal detail (MetaSet) of this binder.
     /// </summary>
     /// <param name="detail">The new metadata set to apply.</param>
     /// <param name="onlyMetaAttributes">If true, only properties decorated with meta-attributes are updated.</param>

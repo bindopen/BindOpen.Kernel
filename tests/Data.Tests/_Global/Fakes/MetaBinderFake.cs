@@ -5,13 +5,13 @@ using System.Collections.Generic;
 namespace BindOpen.Tests;
 
 /// <summary>
-/// This class represents a fake meta wrapper used for testing configuration mapping.
+/// This class represents a fake meta binder used for testing configuration mapping.
 /// </summary>
 /// <remarks>
-/// It inherits from <see cref="BdoConfigurationMetaWrapper"/> to test the framework's 
+/// It inherits from <see cref="BdoConfigurationMetaBinder"/> to test the framework's 
 /// ability to sync properties between an object and a metadata set.
 /// </remarks>
-public class MetaWrapperFake : BdoConfigurationMetaWrapper
+public class MetaBinderFake : BdoConfigurationMetaBinder
 {
     // ------------------------------------------
     // PROPERTIES
@@ -44,10 +44,10 @@ public class MetaWrapperFake : BdoConfigurationMetaWrapper
     public List<string> List { get; set; }
 
     /// <summary>
-    /// Gets or sets the fake entity wrapper for testing nested object mapping.
+    /// Gets or sets the fake entity binder for testing nested object mapping.
     /// </summary>
     [BdoProperty("entityFake")]
-    public WrapperClassFake EntityFake { get; set; }
+    public BinderClassFake EntityFake { get; set; }
 
     /// <summary>
     /// Gets or sets an enumeration value resolved via a relative reference.
@@ -63,7 +63,7 @@ public class MetaWrapperFake : BdoConfigurationMetaWrapper
     /// Gets or sets a configuration entity resolved via an absolute or parent reference.
     /// </summary>
     [BdoProperty(Name = "configEntityFake", Reference = "^$entityFake/node1")]
-    public WrapperClassFake ConfigEntityFake { get; set; }
+    public BinderClassFake ConfigEntityFake { get; set; }
 
     #endregion
 
@@ -74,9 +74,9 @@ public class MetaWrapperFake : BdoConfigurationMetaWrapper
     #region Constructors
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="MetaWrapperFake"/> class.
+    /// Initializes a new instance of the <see cref="MetaBinderFake"/> class.
     /// </summary>
-    public MetaWrapperFake() : base()
+    public MetaBinderFake() : base()
     {
     }
 

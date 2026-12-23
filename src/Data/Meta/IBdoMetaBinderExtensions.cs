@@ -8,7 +8,7 @@ namespace BindOpen.Data.Meta;
 /// <summary>
 /// This class represents a data element.
 /// </summary>
-public static class IBdoMetaWrapperExtensions
+public static class IBdoMetaBinderExtensions
 {
     /// <summary>
     /// Gets the specified value.
@@ -18,7 +18,7 @@ public static class IBdoMetaWrapperExtensions
     /// <typeparam name="T"></typeparam>
     /// <param name="propertyName">The calling property name to consider.</param>
     public static object GetData<T>(this T obj, Expression<Func<T, string>> expr)
-        where T : IBdoMetaWrapper
+        where T : IBdoMetaBinder
     {
         if (obj?.Detail == null) return default;
 
@@ -31,8 +31,8 @@ public static class IBdoMetaWrapperExtensions
         var propName = schema.Name ?? propInfo.Name;
 
         if (propName != null
-            && propName != nameof(IBdoMetaWrapper.Scope)
-            && propName != nameof(IBdoMetaWrapper.Detail))
+            && propName != nameof(IBdoMetaBinder.Scope)
+            && propName != nameof(IBdoMetaBinder.Detail))
         {
             var meta = obj.Detail[propName];
             if (meta != null)
@@ -57,7 +57,7 @@ public static class IBdoMetaWrapperExtensions
     /// <param name="defaultValue">The default value to consider.</param>
     /// <param name="propertyName">The calling property name to consider.</param>
     public static Q GetProperty<T, Q>(this T obj, Expression<Func<T, string>> expr, Q defaultValue)
-        where T : IBdoMetaWrapper
+        where T : IBdoMetaBinder
         where Q : struct, IConvertible
     {
         if (obj?.Detail == null) return default;
@@ -71,8 +71,8 @@ public static class IBdoMetaWrapperExtensions
         var propName = schema.Name ?? propInfo.Name;
 
         if (propName != null
-            && propName != nameof(IBdoMetaWrapper.Scope)
-            && propName != nameof(IBdoMetaWrapper.Detail))
+            && propName != nameof(IBdoMetaBinder.Scope)
+            && propName != nameof(IBdoMetaBinder.Detail))
         {
             var meta = obj.Detail[propName];
             if (meta != null)
@@ -96,7 +96,7 @@ public static class IBdoMetaWrapperExtensions
     /// <param name="value">The value to set.</param>
     /// <param name="propertyName">The calling property name to consider.</param>
     public static void SetProperty<T, TResult>(this T obj, Expression<Func<T, TResult>> expr, TResult value)
-        where T : IBdoMetaWrapper
+        where T : IBdoMetaBinder
     {
         if (obj?.Detail == null) return;
 
@@ -109,8 +109,8 @@ public static class IBdoMetaWrapperExtensions
         var propName = schema.Name ?? propInfo.Name;
 
         if (propName != null
-            && propName != nameof(IBdoMetaWrapper.Scope)
-            && propName != nameof(IBdoMetaWrapper.Detail))
+            && propName != nameof(IBdoMetaBinder.Scope)
+            && propName != nameof(IBdoMetaBinder.Detail))
         {
             var meta = obj.Detail[propName];
             if (meta != null)

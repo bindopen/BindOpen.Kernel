@@ -75,7 +75,7 @@
             within BindOpen Hosting.
             </summary>
             <remarks>
-            These tests verify that datasources can be instantiated from metadata wrappers as well as
+            These tests verify that datasources can be instantiated from metadata binders as well as
             registered into the host's depot store from .NET Core configurations and BindOpen XML settings files.
             </remarks>
         </member>
@@ -86,7 +86,7 @@
         </member>
         <member name="M:BindOpen.Hosting.DatasourcesTests.CreateDatasourceTest">
             <summary>
-            Verifies that a <see cref="T:BindOpen.Data.Stores.BdoDatasource"/> wrapper can be instantiated from an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/>
+            Verifies that a <see cref="T:BindOpen.Data.Stores.BdoDatasource"/> binder can be instantiated from an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/>
             and properly exposes its connection string and <see cref="T:BindOpen.Data.Stores.DatasourceKind"/>.
             </summary>
         </member>

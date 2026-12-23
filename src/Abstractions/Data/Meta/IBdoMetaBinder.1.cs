@@ -1,12 +1,12 @@
 ﻿namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// Defines a strongly-typed metadata wrapper.
+/// Defines a strongly-typed metadata binder.
 /// This interface provides a specialized detail property, allowing for 
 /// type-safe management of the underlying metadata set.
 /// </summary>
 /// <typeparam name="TDetail">The type of metadata set used for the detail.</typeparam>
-public interface IBdoMetaWrapper<TDetail> : IBdoMetaWrapper
+public interface IBdoMetaBinder<TDetail> : IBdoMetaBinder
     where TDetail : IBdoMetaSet
 {
     /// <summary>

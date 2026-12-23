@@ -2174,6 +2174,58 @@
             hierarchy, titling, description, and lifecycle management.
             </summary>
         </member>
+        <member name="T:BindOpen.Data.Meta.IBdoMetaBinder`1">
+            <summary>
+            Defines a strongly-typed metadata binder.
+            This interface provides a specialized detail property, allowing for 
+            type-safe management of the underlying metadata set.
+            </summary>
+            <typeparam name="TDetail">The type of metadata set used for the detail.</typeparam>
+        </member>
+        <member name="P:BindOpen.Data.Meta.IBdoMetaBinder`1.Detail">
+            <summary>
+            Gets or sets the specialized metadata set representing the detail of this instance.
+            </summary>
+            <remarks>
+            This property shadows the base IBdoDetailed.Detail to provide the specific 
+            TDetail type.
+            </remarks>
+        </member>
+        <member name="T:BindOpen.Data.Meta.IBdoMetaBinder">
+            <summary>
+            Defines a BindOpen metadata binder.
+            A binder bridges a concrete C# object with its metadata representation, 
+            allowing for automatic property synchronization and scoped data retrieval.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.IBdoMetaBinder.GetData``1(System.String)">
+            <summary>
+            Retrieves and casts the data associated with the specified name.
+            </summary>
+            <typeparam name="T">The type to cast the data to.</typeparam>
+            <param name="name">The name of the metadata element to retrieve.</param>
+            <returns>The resolved data of type T.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.IBdoMetaBinder.GetData(System.String)">
+            <summary>
+            Retrieves the raw data object associated with the specified name.
+            </summary>
+            <param name="name">The name of the metadata element to retrieve.</param>
+            <returns>The resolved data object.</returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.IBdoMetaBinder.UpdateDetail(BindOpen.Data.Meta.IBdoMetaSet,System.Boolean)">
+            <summary>
+            Updates the internal detail (MetaSet) of this binder.
+            </summary>
+            <param name="detail">The new metadata set to apply.</param>
+            <param name="onlyMetaAttributes">If true, only properties decorated with meta-attributes are updated.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.IBdoMetaBinder.UpdateProperties(System.Boolean)">
+            <summary>
+            Synchronizes the C# properties of this instance with its internal metadata detail.
+            </summary>
+            <param name="onlyMetaAttributes">If true, only properties decorated with meta-attributes are updated.</param>
+        </member>
         <member name="T:BindOpen.Data.Meta.IBdoMetaData">
             <summary>
             Defines the fundamental contract for all metadata elements within the BindOpen framework.
@@ -2549,58 +2601,6 @@
             <summary>
             Asynchronously executes the specified action if the predicate returns true for the current object.
             </summary>
-        </member>
-        <member name="T:BindOpen.Data.Meta.IBdoMetaWrapper`1">
-            <summary>
-            Defines a strongly-typed metadata wrapper.
-            This interface provides a specialized detail property, allowing for 
-            type-safe management of the underlying metadata set.
-            </summary>
-            <typeparam name="TDetail">The type of metadata set used for the detail.</typeparam>
-        </member>
-        <member name="P:BindOpen.Data.Meta.IBdoMetaWrapper`1.Detail">
-            <summary>
-            Gets or sets the specialized metadata set representing the detail of this instance.
-            </summary>
-            <remarks>
-            This property shadows the base IBdoDetailed.Detail to provide the specific 
-            TDetail type.
-            </remarks>
-        </member>
-        <member name="T:BindOpen.Data.Meta.IBdoMetaWrapper">
-            <summary>
-            Defines a BindOpen metadata wrapper.
-            A wrapper bridges a concrete C# object with its metadata representation, 
-            allowing for automatic property synchronization and scoped data retrieval.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaWrapper.GetData``1(System.String)">
-            <summary>
-            Retrieves and casts the data associated with the specified name.
-            </summary>
-            <typeparam name="T">The type to cast the data to.</typeparam>
-            <param name="name">The name of the metadata element to retrieve.</param>
-            <returns>The resolved data of type T.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaWrapper.GetData(System.String)">
-            <summary>
-            Retrieves the raw data object associated with the specified name.
-            </summary>
-            <param name="name">The name of the metadata element to retrieve.</param>
-            <returns>The resolved data object.</returns>
-        </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaWrapper.UpdateDetail(BindOpen.Data.Meta.IBdoMetaSet,System.Boolean)">
-            <summary>
-            Updates the internal detail (MetaSet) of this wrapper.
-            </summary>
-            <param name="detail">The new metadata set to apply.</param>
-            <param name="onlyMetaAttributes">If true, only properties decorated with meta-attributes are updated.</param>
-        </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaWrapper.UpdateProperties(System.Boolean)">
-            <summary>
-            Synchronizes the C# properties of this instance with its internal metadata detail.
-            </summary>
-            <param name="onlyMetaAttributes">If true, only properties decorated with meta-attributes are updated.</param>
         </member>
         <member name="T:BindOpen.Data.Meta.PersistenceLevels">
             <summary>

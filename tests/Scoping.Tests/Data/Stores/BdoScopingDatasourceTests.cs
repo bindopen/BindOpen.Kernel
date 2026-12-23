@@ -9,7 +9,7 @@ namespace BindOpen.Data.Stores;
 /// focusing on the instantiation and metadata wrapping of <see cref="BdoDatasource"/> instances.
 /// </summary>
 /// <remarks>
-/// These tests verify that <see cref="IBdoScope.NewMetaWrapper{T}"/> accurately wraps a raw
+/// These tests verify that <see cref="IBdoScope.NewMetaBinder{T}"/> accurately wraps a raw
 /// <see cref="IBdoMetaSet"/> into a strongly-typed <see cref="BdoDatasource"/> while preserving
 /// its identity metadata such as <see cref="BdoDatasource.Name"/> and <see cref="BdoDatasource.DataType"/>.
 /// </remarks>
@@ -33,16 +33,16 @@ public class BdoScopingDatasourceTests
     }
 
     /// <summary>
-    /// Verifies that <see cref="IBdoScope.NewMetaWrapper{T}"/> wraps a raw <see cref="IBdoMetaSet"/>
+    /// Verifies that <see cref="IBdoScope.NewMetaBinder{T}"/> wraps a raw <see cref="IBdoMetaSet"/>
     /// into a <see cref="BdoDatasource"/> instance and preserves its <see cref="BdoDatasource.Name"/>
     /// and <see cref="BdoDatasource.DataType"/> properties.
     /// </summary>
     [Test]
     public void Create1Test()
     {
-        // 1. Create a BdoDatasource wrapper from a raw MetaSet.
+        // 1. Create a BdoDatasource binder from a raw MetaSet.
         // This verifies that the scoping engine can map a MetaSet to the concrete BdoDatasource class.
-        var source = ScopingTestData.Scope.NewMetaWrapper<BdoDatasource>(_dataTests._metaSet)
+        var source = ScopingTestData.Scope.NewMetaBinder<BdoDatasource>(_dataTests._metaSet)
             .WithName(_dataTests._metaSet.Name)
             .WithDataType(_dataTests._metaSet.DataType);
 

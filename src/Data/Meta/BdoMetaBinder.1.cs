@@ -1,27 +1,26 @@
-﻿using BindOpen.Data.Helpers;
-using BindOpen.Data.Meta.Reflection;
+﻿using BindOpen.Data.Meta.Reflection;
 using BindOpen.Data.Objects;
 using BindOpen.Scoping;
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// This class represents a meta wrapper around a detail meta set.
+/// This class represents a meta binder around a detail meta set.
 /// </summary>
 /// <typeparam name="TDetail">The type of the detail meta set.</typeparam>
-public abstract class BdoMetaWrapper<TDetail> : BdoObject, IBdoMetaWrapper<TDetail>
+public abstract class BdoMetaBinder<TDetail> : BdoObject, IBdoMetaBinder<TDetail>
     where TDetail : IBdoMetaSet, new()
 {
     /// <summary>
     /// Initializes a new data element.
     /// </summary>
-    public BdoMetaWrapper() : this(null, default)
+    public BdoMetaBinder() : this(null, default)
     {
     }
 
     /// <summary>
     /// Initializes a new data element.
     /// </summary>
-    public BdoMetaWrapper(IBdoScope scope, TDetail detail)
+    public BdoMetaBinder(IBdoScope scope, TDetail detail)
     {
         Scope = scope;
         Detail = detail ?? new TDetail();

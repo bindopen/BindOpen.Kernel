@@ -23,7 +23,7 @@ In BindOpen, an `IBdoLog` is passed through method calls (such as extension load
 | Interface / Type | Role | Key Characteristics |
 | :--- | :--- | :--- |
 | **`IBdoLog` / `BdoLog`** | Thread-safe root or nested log node | Synchronized via `System.Threading.Lock`. Holds `Identifier`, `ParentId`, `RootId`, `Name`, `Title`, `_Events`, `Execution`, `Detail` (`IBdoMetaSet`), `Listeners`, and `EventFilter` (`Predicate<IBdoLogEvent>`). |
-| **`IBdoLogEvent` / `BdoLogEvent`** | Individual log entry or sub-log wrapper | Records `Identifier`, `ParentId`, `Kind` (`BdoEventKinds`), `Title`, `Description`, `Date`, `ResultCode`, `Source`, `Detail` (`IBdoMetaSet`), `StackTraces`, and an optional nested child log (`Log`). |
+| **`IBdoLogEvent` / `BdoLogEvent`** | Individual log entry or sub-log binder | Records `Identifier`, `ParentId`, `Kind` (`BdoEventKinds`), `Title`, `Description`, `Date`, `ResultCode`, `Source`, `Detail` (`IBdoMetaSet`), `StackTraces`, and an optional nested child log (`Log`). |
 | **`BdoEventKinds`** | Event severity / category | `None`, `Message`, `Warning`, `Error`, `Exception`, `Checkpoint`, `Any`. |
 | **`IBdoLogListener`** | Real-time upward observer | Receives notifications (`OnEventAdded`, `OnExecutionUpdated`, `OnDetailUpdated`) propagated from any descendant node up to the root, along with the relative `depth`. |
 | **`BdoLogTreeBuilder`** | Linear $O(n)$ flat-to-tree reconstructor | Rebuilds a full multi-level `BdoLog` hierarchy from flat structured log entries (`BdoFlatLogEntry`). |

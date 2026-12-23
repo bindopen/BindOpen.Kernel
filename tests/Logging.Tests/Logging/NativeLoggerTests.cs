@@ -83,7 +83,7 @@ public class ExternalLoggerTests
 
         AssertExpectedCounts(log);
 
-        // 5 events per iteration (Error, Exception, Message, Warning, Child wrapper)
+        // 5 events per iteration (Error, Exception, Message, Warning, Child binder)
         Assert.That(memorySink.Events, Has.Count.EqualTo(_itemNumber * 5));
     }
 

@@ -4,6 +4,61 @@
         <name>BindOpen.Scoping.Tests</name>
     </assembly>
     <members>
+        <member name="T:BindOpen.Data.Meta.BdoScopingMetaBinderTests">
+            <summary>
+            Contains unit tests for <see cref="!:BdoMetaBinder"/> functionality, ensuring that
+            metadata sets can be bidirectionally mapped to and from strongly-typed C# binder objects.
+            </summary>
+            <remarks>
+            These tests verify property synchronization (<c>UpdateDetail</c> and <c>UpdateProperties</c>),
+            collection and dictionary bindings, nested object hydration, and descendant property traversal.
+            </remarks>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoScopingMetaBinderTests.OneTimeSetUp">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoScopingMetaBinderTests.CreateTest">
+            <summary>
+            Verifies basic <see cref="T:BindOpen.Tests.MetaBinderFake"/> instantiation and bidirectional synchronization
+            between strongly-typed C# properties and the underlying <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> detail.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoScopingMetaBinderTests.DescendantTest">
+            <summary>
+            Verifies the retrieval of deeply nested descendant metadata elements using both
+            named path syntax (<c>^config1A</c>) and ordinal index syntax (<c>^:0</c>).
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoScopingMetaBinderTests.ListTest">
+            <summary>
+            Verifies that scalar array metadata entries map cleanly onto strongly-typed C# <see cref="T:System.Collections.Generic.IList`1"/> properties.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoScopingMetaBinderTests.DictionaryTest">
+            <summary>
+            Verifies that child <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> nodes map cleanly onto strongly-typed C# dictionary properties.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoScopingMetaBinderTests.UpdateDetailTest">
+            <summary>
+            Verifies that consecutive calls to <c>UpdateDetail</c> merge new entries and overwrite
+            duplicate keys cumulatively without duplicating existing elements.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoScopingMetaBinderTests.WithObjectTest">
+            <summary>
+            Verifies that nested <see cref="T:BindOpen.Data.Meta.IBdoMetaObject"/> nodes hydrate strongly-typed complex child properties
+            on the binder instance when <c>UpdateProperties</c> is invoked.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoScopingMetaBinderTests.DescendantPropertiesTest">
+            <summary>
+            Verifies that binder properties mapped to nested descendant paths accurately read from
+            and write back to the underlying metadata hierarchy during <c>UpdateProperties</c> and <c>UpdateDetail</c>.
+            </summary>
+        </member>
         <member name="T:BindOpen.Data.Meta.BdoScopingMetaDataTests">
             <summary>
             Contains unit tests for scoping-related metadata operations,
@@ -67,61 +122,6 @@
             Verifies the various instantiation and population workflows for <see cref="T:BindOpen.Data.Meta.IBdoMetaObject"/> instances
             (manual scalar addition, <c>UpdateTree</c> hydration, and reflection-based <c>ToMeta</c> conversion)
             and validates their aggregation within an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/>.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Meta.BdoScopingMetaWrapperTests">
-            <summary>
-            Contains unit tests for <see cref="!:BdoMetaWrapper"/> functionality, ensuring that
-            metadata sets can be bidirectionally mapped to and from strongly-typed C# wrapper objects.
-            </summary>
-            <remarks>
-            These tests verify property synchronization (<c>UpdateDetail</c> and <c>UpdateProperties</c>),
-            collection and dictionary bindings, nested object hydration, and descendant property traversal.
-            </remarks>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoScopingMetaWrapperTests.OneTimeSetUp">
-            <summary>
-            Performs one-time setup before any tests in this fixture are executed.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoScopingMetaWrapperTests.CreateTest">
-            <summary>
-            Verifies basic <see cref="T:BindOpen.Tests.MetaWrapperFake"/> instantiation and bidirectional synchronization
-            between strongly-typed C# properties and the underlying <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> detail.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoScopingMetaWrapperTests.DescendantTest">
-            <summary>
-            Verifies the retrieval of deeply nested descendant metadata elements using both
-            named path syntax (<c>^config1A</c>) and ordinal index syntax (<c>^:0</c>).
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoScopingMetaWrapperTests.ListTest">
-            <summary>
-            Verifies that scalar array metadata entries map cleanly onto strongly-typed C# <see cref="T:System.Collections.Generic.IList`1"/> properties.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoScopingMetaWrapperTests.DictionaryTest">
-            <summary>
-            Verifies that child <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/> nodes map cleanly onto strongly-typed C# dictionary properties.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoScopingMetaWrapperTests.UpdateDetailTest">
-            <summary>
-            Verifies that consecutive calls to <c>UpdateDetail</c> merge new entries and overwrite
-            duplicate keys cumulatively without duplicating existing elements.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoScopingMetaWrapperTests.WithObjectTest">
-            <summary>
-            Verifies that nested <see cref="T:BindOpen.Data.Meta.IBdoMetaObject"/> nodes hydrate strongly-typed complex child properties
-            on the wrapper instance when <c>UpdateProperties</c> is invoked.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoScopingMetaWrapperTests.DescendantPropertiesTest">
-            <summary>
-            Verifies that wrapper properties mapped to nested descendant paths accurately read from
-            and write back to the underlying metadata hierarchy during <c>UpdateProperties</c> and <c>UpdateDetail</c>.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Meta.BdoScopingSchemaRuleTests">
@@ -295,7 +295,7 @@
             focusing on the instantiation and metadata wrapping of <see cref="T:BindOpen.Data.Stores.BdoDatasource"/> instances.
             </summary>
             <remarks>
-            These tests verify that <see cref="!:IBdoScope.NewMetaWrapper&lt;T&gt;"/> accurately wraps a raw
+            These tests verify that <see cref="!:IBdoScope.NewMetaBinder&lt;T&gt;"/> accurately wraps a raw
             <see cref="!:IBdoMetaSet"/> into a strongly-typed <see cref="T:BindOpen.Data.Stores.BdoDatasource"/> while preserving
             its identity metadata such as <see cref="P:BindOpen.Data.Stores.BdoDatasource.Name"/> and <see cref="P:BindOpen.Data.Stores.BdoDatasource.DataType"/>.
             </remarks>
@@ -313,7 +313,7 @@
         </member>
         <member name="M:BindOpen.Data.Stores.BdoScopingDatasourceTests.Create1Test">
             <summary>
-            Verifies that <see cref="!:IBdoScope.NewMetaWrapper&lt;T&gt;"/> wraps a raw <see cref="!:IBdoMetaSet"/>
+            Verifies that <see cref="!:IBdoScope.NewMetaBinder&lt;T&gt;"/> wraps a raw <see cref="!:IBdoMetaSet"/>
             into a <see cref="T:BindOpen.Data.Stores.BdoDatasource"/> instance and preserves its <see cref="P:BindOpen.Data.Stores.BdoDatasource.Name"/>
             and <see cref="P:BindOpen.Data.Stores.BdoDatasource.DataType"/> properties.
             </summary>

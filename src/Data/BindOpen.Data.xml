@@ -478,6 +478,9 @@
             This static class provides methods to create data elems.
             </summary>
             <summary>
+            This static class provides methods to create data metaent list.
+            </summary>
+            <summary>
             This static class provides methods to handle configs.
             </summary>
             <summary>
@@ -505,9 +508,6 @@
             This class represents a data item factory.
             </summary>
             <example>Titles, Descriptions.</example>
-            <summary>
-            This static class provides methods to create data metaent list.
-            </summary>
             <summary>
             This class represents a data item factory.
             </summary>
@@ -600,6 +600,15 @@
             <param name="type">The .NET type of the data.</param>
             <param name="valueType">The value type of the data.</param>
             <param name="data">The data value to consider.</param>
+        </member>
+        <member name="M:BindOpen.Data.BdoData.NewMetaBinder``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,System.Boolean)">
+            <summary>
+            Defines the parameters of this instance.
+            </summary>
+            <param name="scope">The scope of this instance.</param>
+            <param name="detail">The detail parameter.</param>
+            <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
+            <returns>Return this instance.</returns>
         </member>
         <member name="M:BindOpen.Data.BdoData.NewConfig(BindOpen.Data.Meta.IBdoMetaData[])">
             <summary>
@@ -1145,15 +1154,6 @@
             Instantiates a new instance of the NewResultItem class.
             </summary>
             <returns>The new instance of the NewResultItem class.</returns>
-        </member>
-        <member name="M:BindOpen.Data.BdoData.NewMetaWrapper``1(BindOpen.Scoping.IBdoScope,BindOpen.Data.Meta.IBdoMetaSet,System.Boolean)">
-            <summary>
-            Defines the parameters of this instance.
-            </summary>
-            <param name="scope">The scope of this instance.</param>
-            <param name="detail">The detail parameter.</param>
-            <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
-            <returns>Return this instance.</returns>
         </member>
         <member name="M:BindOpen.Data.BdoData.New``1(System.Action{``0})">
             <summary>
@@ -2772,14 +2772,14 @@
             </summary>
             <param name="obj">The detailed object.</param>
         </member>
-        <member name="T:BindOpen.Data.Meta.BdoBaseMetaWrapper">
+        <member name="T:BindOpen.Data.Meta.BdoBaseMetaBinder">
             <summary>
             This class represents a data element.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoBaseMetaWrapper.#ctor">
+        <member name="M:BindOpen.Data.Meta.BdoBaseMetaBinder.#ctor">
             <summary>
-            Initializes a new instance of the BdoBaseMetaWrapper class.
+            Initializes a new instance of the BdoBaseMetaBinder class.
             </summary>
         </member>
         <member name="T:BindOpen.Data.Meta.BdoConfiguration">
@@ -2866,15 +2866,74 @@
             <param name="updateModes">The update modes to consider.</param>
             <param name="log">The log to populate.</param>
         </member>
-        <member name="T:BindOpen.Data.Meta.BdoConfigurationMetaWrapper">
+        <member name="T:BindOpen.Data.Meta.BdoConfigurationMetaBinder">
             <summary>
             This class represents a data element.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoConfigurationMetaWrapper.#ctor">
+        <member name="M:BindOpen.Data.Meta.BdoConfigurationMetaBinder.#ctor">
             <summary>
-            Initializes a new instance of the BdoConfigurationMetaWrapper class.
+            Initializes a new instance of the BdoConfigurationMetaBinder class.
             </summary>
+        </member>
+        <member name="T:BindOpen.Data.Meta.BdoMetaBinder`1">
+            <summary>
+            This class represents a meta binder around a detail meta set.
+            </summary>
+            <typeparam name="TDetail">The type of the detail meta set.</typeparam>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaBinder`1.#ctor">
+            <summary>
+            Initializes a new data element.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaBinder`1.#ctor(BindOpen.Scoping.IBdoScope,`0)">
+            <summary>
+            Initializes a new data element.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.BdoMetaBinder`1.Scope">
+            <summary>
+            The application scope of this instance.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Data.Meta.BdoMetaBinder`1.Detail">
+            <summary>
+            The item of this instance.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaBinder`1.Key">
+            <summary>
+            Returns the key of this instance.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaBinder`1.GetData``1(System.String)">
+            <summary>
+            Gets the specified value.
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="name">The name to consider.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaBinder`1.GetData(System.String)">
+            <summary>
+            Gets the specified value.
+            </summary>
+            <param name="name">The name to consider.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaBinder`1.UpdateProperties(System.Boolean)">
+            <summary>
+            Gets the specified value.
+            </summary>
+            <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
+            <typeparam name="T"></typeparam>
+            <param name="propertyName">The calling property name to consider.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.BdoMetaBinder`1.Dispose(System.Boolean)">
+            <summary>
+            Disposes this instance. 
+            </summary>
+            <param name="isDisposing">Indicates whether this instance is disposing</param>
         </member>
         <member name="T:BindOpen.Data.Meta.BdoMetaData">
             <summary>
@@ -3906,64 +3965,38 @@
             <param name="quote">The quote character used to skip quoted segments.</param>
             <returns>The formatted string with resolved tokens.</returns>
         </member>
-        <member name="T:BindOpen.Data.Meta.BdoMetaWrapper`1">
+        <member name="T:BindOpen.Data.Meta.IBdoMetaBinderExtensions">
             <summary>
-            This class represents a meta wrapper around a detail meta set.
-            </summary>
-            <typeparam name="TDetail">The type of the detail meta set.</typeparam>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaWrapper`1.#ctor">
-            <summary>
-            Initializes a new data element.
+            This class represents a data element.
             </summary>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaWrapper`1.#ctor(BindOpen.Scoping.IBdoScope,`0)">
-            <summary>
-            Initializes a new data element.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.BdoMetaWrapper`1.Scope">
-            <summary>
-            The application scope of this instance.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Data.Meta.BdoMetaWrapper`1.Detail">
-            <summary>
-            The item of this instance.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaWrapper`1.Key">
-            <summary>
-            Returns the key of this instance.
-            </summary>
-            <returns></returns>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaWrapper`1.GetData``1(System.String)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaBinderExtensions.GetData``1(``0,System.Linq.Expressions.Expression{System.Func{``0,System.String}})">
             <summary>
             Gets the specified value.
             </summary>
-            <typeparam name="T"></typeparam>
-            <param name="name">The name to consider.</param>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaWrapper`1.GetData(System.String)">
-            <summary>
-            Gets the specified value.
-            </summary>
-            <param name="name">The name to consider.</param>
-        </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaWrapper`1.UpdateProperties(System.Boolean)">
-            <summary>
-            Gets the specified value.
-            </summary>
-            <param name="onlyMetaAttributes">The onlyMetaAttributes parameter.</param>
+            <param name="expr">The expr parameter.</param>
+            <param name="obj">The obj parameter.</param>
             <typeparam name="T"></typeparam>
             <param name="propertyName">The calling property name to consider.</param>
         </member>
-        <member name="M:BindOpen.Data.Meta.BdoMetaWrapper`1.Dispose(System.Boolean)">
+        <member name="M:BindOpen.Data.Meta.IBdoMetaBinderExtensions.GetProperty``2(``0,System.Linq.Expressions.Expression{System.Func{``0,System.String}},``1)">
             <summary>
-            Disposes this instance. 
+            Gets the specified value.
             </summary>
-            <param name="isDisposing">Indicates whether this instance is disposing</param>
+            <param name="obj">The obj parameter.</param>
+            <param name="expr">The expr parameter.</param>
+            <typeparam name="T"></typeparam>
+            <param name="defaultValue">The default value to consider.</param>
+            <param name="propertyName">The calling property name to consider.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.IBdoMetaBinderExtensions.SetProperty``2(``0,System.Linq.Expressions.Expression{System.Func{``0,``1}},``1)">
+            <summary>
+            Sets the specified value.
+            </summary>
+            <param name="expr">The expr parameter.</param>
+            <param name="obj">The obj parameter.</param>
+            <param name="value">The value to set.</param>
+            <param name="propertyName">The calling property name to consider.</param>
         </member>
         <member name="T:BindOpen.Data.Meta.IBdoMetaDataExtensions">
             <summary>
@@ -4111,39 +4144,6 @@
             <summary>
             Retrieves a typed list of raw data values of the property associated with the specified key.
             </summary>
-        </member>
-        <member name="T:BindOpen.Data.Meta.IBdoMetaWrapperExtensions">
-            <summary>
-            This class represents a data element.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaWrapperExtensions.GetData``1(``0,System.Linq.Expressions.Expression{System.Func{``0,System.String}})">
-            <summary>
-            Gets the specified value.
-            </summary>
-            <param name="expr">The expr parameter.</param>
-            <param name="obj">The obj parameter.</param>
-            <typeparam name="T"></typeparam>
-            <param name="propertyName">The calling property name to consider.</param>
-        </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaWrapperExtensions.GetProperty``2(``0,System.Linq.Expressions.Expression{System.Func{``0,System.String}},``1)">
-            <summary>
-            Gets the specified value.
-            </summary>
-            <param name="obj">The obj parameter.</param>
-            <param name="expr">The expr parameter.</param>
-            <typeparam name="T"></typeparam>
-            <param name="defaultValue">The default value to consider.</param>
-            <param name="propertyName">The calling property name to consider.</param>
-        </member>
-        <member name="M:BindOpen.Data.Meta.IBdoMetaWrapperExtensions.SetProperty``2(``0,System.Linq.Expressions.Expression{System.Func{``0,``1}},``1)">
-            <summary>
-            Sets the specified value.
-            </summary>
-            <param name="expr">The expr parameter.</param>
-            <param name="obj">The obj parameter.</param>
-            <param name="value">The value to set.</param>
-            <param name="propertyName">The calling property name to consider.</param>
         </member>
         <member name="T:BindOpen.Data.Meta.Reflection.BdoMetaReflectionExtension">
             <summary>

@@ -77,8 +77,8 @@ public class LogListenerTests
 
         PopulateLog(rootLog);
 
-        // Per iteration: 4 root events + 1 child wrapper event + 1 child error event = 6 events
-        // Plus 2 nested child wrapper events at the end = (_itemNumber * 6) + 2
+        // Per iteration: 4 root events + 1 child binder event + 1 child error event = 6 events
+        // Plus 2 nested child binder events at the end = (_itemNumber * 6) + 2
         var expectedCount = (_itemNumber * 6) + 2;
 
         Assert.That(receivedCount, Is.EqualTo(expectedCount));

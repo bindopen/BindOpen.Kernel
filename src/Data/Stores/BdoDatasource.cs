@@ -5,7 +5,7 @@ namespace BindOpen.Data.Stores;
 /// <summary>
 /// This class represents a data source.
 /// </summary>
-public class BdoDatasource : BdoMetaWrapper<BdoMetaSet>, IBdoDatasource
+public class BdoDatasource : BdoMetaBinder<BdoMetaSet>, IBdoDatasource
 {
     /// <summary>
     /// The name of this data source.

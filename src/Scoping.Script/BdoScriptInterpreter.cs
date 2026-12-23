@@ -169,10 +169,10 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
             && currentWord.Detail != null
             && currentWord.Detail.Count > 0;
 
-        bool needsContextWrapper = hasParameters || parent != null;
+        bool needsContextBinder = hasParameters || parent != null;
 
         IBdoScriptword executionWord = currentWord;
-        if (needsContextWrapper)
+        if (needsContextBinder)
         {
             var cloned = BdoScript.NewWord(currentWord.TokenKind, currentWord.Name)
                 .WithDataType(BdoExtensionKinds.Scriptword, currentWord.DataType?.DefinitionUniqueName);

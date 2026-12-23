@@ -7,10 +7,10 @@ namespace BindOpen.Tests;
 /// Represents a mock entity class used to test attribute-based metadata mapping.
 /// </summary>
 /// <remarks>
-/// This class is used in conjunction with <see cref="MetaWrapperFake"/> to validate 
+/// This class is used in conjunction with <see cref="MetaBinderFake"/> to validate 
 /// nested object resolution and property synchronization within the BindOpen Kernel.
 /// </remarks>
-public class WrapperClassFake
+public class BinderClassFake
 {
     // ------------------------------------------
     // PROPERTIES

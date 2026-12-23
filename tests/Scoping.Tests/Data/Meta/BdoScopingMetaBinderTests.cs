@@ -6,15 +6,15 @@ using NUnit.Framework;
 namespace BindOpen.Data.Meta;
 
 /// <summary>
-/// Contains unit tests for <see cref="BdoMetaWrapper"/> functionality, ensuring that
-/// metadata sets can be bidirectionally mapped to and from strongly-typed C# wrapper objects.
+/// Contains unit tests for <see cref="BdoMetaBinder"/> functionality, ensuring that
+/// metadata sets can be bidirectionally mapped to and from strongly-typed C# binder objects.
 /// </summary>
 /// <remarks>
 /// These tests verify property synchronization (<c>UpdateDetail</c> and <c>UpdateProperties</c>),
 /// collection and dictionary bindings, nested object hydration, and descendant property traversal.
 /// </remarks>
 [TestFixture]
-public class BdoScopingMetaWrapperTests
+public class BdoScopingMetaBinderTests
 {
     /// <summary>
     /// Performs one-time setup before any tests in this fixture are executed.
@@ -26,17 +26,17 @@ public class BdoScopingMetaWrapperTests
     }
 
     /// <summary>
-    /// Verifies basic <see cref="MetaWrapperFake"/> instantiation and bidirectional synchronization
+    /// Verifies basic <see cref="MetaBinderFake"/> instantiation and bidirectional synchronization
     /// between strongly-typed C# properties and the underlying <see cref="IBdoMetaSet"/> detail.
     /// </summary>
     [Test]
     public void CreateTest()
     {
-        // 1. Instantiate wrapper with an initial property set
-        var obj = ScopingTestData.Scope.NewMetaWrapper<MetaWrapperFake>(
+        // 1. Instantiate binder with an initial property set
+        var obj = ScopingTestData.Scope.NewMetaBinder<MetaBinderFake>(
             BdoData.NewSet(("test1", "ABC")));
 
-        Assert.That(obj.Test1, Is.EqualTo("ABC"), "Property initialization via wrapper failed.");
+        Assert.That(obj.Test1, Is.EqualTo("ABC"), "Property initialization via binder failed.");
 
         // 2. Modify properties via lambda-based setter
         obj.SetProperty(q => q.Test1, "123");
@@ -64,7 +64,7 @@ public class BdoScopingMetaWrapperTests
     [Test]
     public void DescendantTest()
     {
-        var obj = ScopingTestData.Scope.NewMetaWrapper<MetaWrapperFake>(
+        var obj = ScopingTestData.Scope.NewMetaBinder<MetaBinderFake>(
             BdoData.NewConfig(
                 BdoData.NewScalar("test1", "ABC"))
                 .WithChildren(BdoData.NewConfig(
@@ -87,7 +87,7 @@ public class BdoScopingMetaWrapperTests
     {
         var values = new[] { "daily", "month" };
 
-        var obj = ScopingTestData.Scope.NewMetaWrapper<MetaWrapperFake>(
+        var obj = ScopingTestData.Scope.NewMetaBinder<MetaBinderFake>(
             BdoData.NewConfig(
                 BdoData.NewScalar("testList", values)));
 
@@ -100,7 +100,7 @@ public class BdoScopingMetaWrapperTests
     [Test]
     public void DictionaryTest()
     {
-        var obj = ScopingTestData.Scope.NewMetaWrapper<MetaWrapperFake>(
+        var obj = ScopingTestData.Scope.NewMetaBinder<MetaBinderFake>(
             BdoData.NewConfig(
                 BdoData.NewSet("testDico")
                     .AddItems(
@@ -117,7 +117,7 @@ public class BdoScopingMetaWrapperTests
     [Test]
     public void UpdateDetailTest()
     {
-        var obj = ScopingTestData.Scope.NewMetaWrapper<MetaWrapperFake>();
+        var obj = ScopingTestData.Scope.NewMetaBinder<MetaBinderFake>();
         obj.UpdateDetail(BdoData.NewConfig(BdoData.NewScalar("test1", "monthA")), true);
         obj.UpdateDetail(BdoData.NewConfig(BdoData.NewScalar("test2", "dailyA")), true);
         obj.UpdateDetail(BdoData.NewConfig(BdoData.NewScalar("test2", "dailyB")), true);
@@ -127,12 +127,12 @@ public class BdoScopingMetaWrapperTests
 
     /// <summary>
     /// Verifies that nested <see cref="IBdoMetaObject"/> nodes hydrate strongly-typed complex child properties
-    /// on the wrapper instance when <c>UpdateProperties</c> is invoked.
+    /// on the binder instance when <c>UpdateProperties</c> is invoked.
     /// </summary>
     [Test]
     public void WithObjectTest()
     {
-        var obj = ScopingTestData.Scope.NewMetaWrapper<MetaWrapperFake>();
+        var obj = ScopingTestData.Scope.NewMetaBinder<MetaBinderFake>();
         obj.UpdateDetail(
             BdoData.NewConfig(
                 BdoData.NewScalar("testList", "monthA"),
@@ -151,13 +151,13 @@ public class BdoScopingMetaWrapperTests
     }
 
     /// <summary>
-    /// Verifies that wrapper properties mapped to nested descendant paths accurately read from
+    /// Verifies that binder properties mapped to nested descendant paths accurately read from
     /// and write back to the underlying metadata hierarchy during <c>UpdateProperties</c> and <c>UpdateDetail</c>.
     /// </summary>
     [Test]
     public void DescendantPropertiesTest()
     {
-        var obj = ScopingTestData.Scope.NewMetaWrapper<MetaWrapperFake>();
+        var obj = ScopingTestData.Scope.NewMetaBinder<MetaBinderFake>();
         obj.UpdateDetail(
             BdoData.NewConfig(
                 BdoData.NewScalar("testListA", "monthA"),

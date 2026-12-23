@@ -41,7 +41,7 @@ All data manipulated by the kernel is represented as a graph of typed metadata:
 * **`IBdoMetaScalar`**: Holds one or more typed values (`DataValueTypes`) along with validation rules or dynamic scripts.
 * **`IBdoMetaObject`**: A structured entity whose properties are stored in its `Detail` collection (`IBdoMetaSet`).
 * **`IBdoMetaSet` / `IBdoConfiguration`**: An ordered, indexable metadata container used to model hierarchical configurations.
-* **Object Mapping (`NewMetaWrapper<T>` / `UpdateFromMeta`)**: Automatic projection between an `IBdoMetaSet` and C# classes decorated with `[BdoProperty]` or `[BdoOutput]`.
+* **Object Mapping (`NewMetaBinder<T>` / `UpdateFromMeta`)**: Automatic projection between an `IBdoMetaSet` and C# classes decorated with `[BdoProperty]` or `[BdoOutput]`.
 
 ### 3.2. Scoping, Dynamic Loading, and Performance (`BindOpen.Scoping`)
 

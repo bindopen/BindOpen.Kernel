@@ -28,7 +28,7 @@ public static class BdoDatasourceDepotExtensions
             var sections = config.GetSection(keyName).GetChildren();
             foreach (var section in sections)
             {
-                var datasource = BdoData.NewMetaWrapper<BdoDatasource>(
+                var datasource = BdoData.NewMetaBinder<BdoDatasource>(
                     depot.Scope,
                     BdoData.NewSet(
                         (IBdoDatasource.__ConnectionString_DatasourceKind, DatasourceKind.Database),
@@ -71,7 +71,7 @@ public static class BdoDatasourceDepotExtensions
                     var sourceItems = (childMeta as IBdoMetaObject)?.Detail ?? childMeta;
                     var set = BdoData.NewSet().AddItems(sourceItems.ToArray());
 
-                    var source = depot.Scope.NewMetaWrapper<BdoDatasource>(set);
+                    var source = depot.Scope.NewMetaBinder<BdoDatasource>(set);
                     source.WithName(childMeta.Name);
                     source.WithDataType(childMeta.DataType);
                     depot.Add(source);

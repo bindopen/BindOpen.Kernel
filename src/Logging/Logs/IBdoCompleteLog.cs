@@ -77,8 +77,8 @@ public interface IBdoCompleteLog : IBdoLog, IChildClonable<IBdoCompleteLog, IBdo
     /// <summary>
     /// Inserts a new child log wrapped in an event of the specified kind.
     /// </summary>
-    /// <param name="kind">The kind of the wrapper event.</param>
-    /// <param name="updater">Optional action to configure the wrapper event.</param>
+    /// <param name="kind">The kind of the binder event.</param>
+    /// <param name="updater">Optional action to configure the binder event.</param>
     /// <returns>The newly created child log.</returns>
     IBdoLog InsertChild(
         BdoEventKinds kind = BdoEventKinds.Any,
