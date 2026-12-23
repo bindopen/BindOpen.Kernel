@@ -2,6 +2,7 @@
 using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -217,9 +218,24 @@ public class BdoScriptword : BdoMetaObject, IBdoScriptword
                             }
                             else
                             {
-                                sb.Append('\'');
-                                AppendEscapedQuotes(sb, p?.GetData()?.ToString());
-                                sb.Append('\'');
+                                var val = p?.GetData();
+                                switch (val)
+                                {
+                                    case null:
+                                        sb.Append("null");
+                                        break;
+                                    case bool b:
+                                        sb.Append(b ? "true" : "false");
+                                        break;
+                                    case IFormattable formattable and not DateTime and not DateTimeOffset and not Guid:
+                                        sb.Append(formattable.ToString(null, System.Globalization.CultureInfo.InvariantCulture));
+                                        break;
+                                    default:
+                                        sb.Append('\'');
+                                        AppendEscapedQuotes(sb, val.ToString());
+                                        sb.Append('\'');
+                                        break;
+                                }
                             }
                         }
                     }

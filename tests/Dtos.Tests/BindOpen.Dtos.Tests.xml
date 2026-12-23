@@ -250,6 +250,78 @@
             converts to a POCO via <c>ToPoco()</c>, and matches the original <see cref="T:BindOpen.Data.Meta.IBdoConfiguration"/>.
             </summary>
         </member>
+        <member name="T:BindOpen.Data.Meta.MetaBinderJsonTests">
+            <summary>
+            Contains unit tests for JSON serialization and deserialization of <see cref="T:BindOpen.Tests.MetaBinderFake"/>
+            instances via <see cref="T:BindOpen.Data.Meta.ConfigurationDto"/> conversion and scope-based hydration.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaBinderJsonTests.OneTimeSetUp">
+            <summary>
+            Cleans up any leftover JSON output file before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaBinderJsonTests.Test(BindOpen.Tests.MetaBinderFake)">
+            <summary>
+            Validates that the specified <see cref="T:BindOpen.Tests.MetaBinderFake"/> instance is non-null and
+            preserves its expected enumeration and nested entity property values.
+            </summary>
+            <param name="binder">The metadata binder instance to validate.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaBinderJsonTests.CreateTest">
+            <summary>
+            Verifies that a <see cref="T:BindOpen.Tests.MetaBinderFake"/> instance initializes properly with a populated
+            <see cref="T:BindOpen.Tests.BinderClassFake"/> nested entity.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaBinderJsonTests.SaveJsonTest">
+            <summary>
+            Verifies that calling <c>UpdateDetail()</c> on <see cref="T:BindOpen.Tests.MetaBinderFake"/> produces a
+            detail configuration that converts to a <see cref="T:BindOpen.Data.Meta.ConfigurationDto"/> and saves cleanly to JSON.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaBinderJsonTests.LoadJsonTest">
+            <summary>
+            Verifies that the saved JSON file loads back into a <see cref="T:BindOpen.Data.Meta.ConfigurationDto"/>, converts to a
+            configuration POCO, and hydrates a matching <see cref="T:BindOpen.Tests.MetaBinderFake"/>.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Data.Meta.MetaBinderXmlTests">
+            <summary>
+            Contains unit tests for XML serialization and deserialization of <see cref="T:BindOpen.Tests.MetaBinderFake"/>
+            instances via <see cref="T:BindOpen.Data.Meta.ConfigurationDto"/> conversion and scope-based hydration.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaBinderXmlTests.OneTimeSetUp">
+            <summary>
+            Cleans up any leftover XML output file before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaBinderXmlTests.Test(BindOpen.Tests.MetaBinderFake)">
+            <summary>
+            Validates that the specified <see cref="T:BindOpen.Tests.MetaBinderFake"/> instance is non-null and
+            preserves its expected enumeration and nested entity property values.
+            </summary>
+            <param name="binder">The metadata binder instance to validate.</param>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaBinderXmlTests.CreateTest">
+            <summary>
+            Verifies that a <see cref="T:BindOpen.Tests.MetaBinderFake"/> instance initializes properly with a populated
+            <see cref="T:BindOpen.Tests.BinderClassFake"/> nested entity.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaBinderXmlTests.SaveXmlTest">
+            <summary>
+            Verifies that calling <c>UpdateDetail()</c> on <see cref="T:BindOpen.Tests.MetaBinderFake"/> produces a
+            detail configuration that converts to a <see cref="T:BindOpen.Data.Meta.ConfigurationDto"/> and saves cleanly to XML.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Data.Meta.MetaBinderXmlTests.LoadXmlTest">
+            <summary>
+            Verifies that the saved XML file loads back into a <see cref="T:BindOpen.Data.Meta.ConfigurationDto"/>, converts to a
+            configuration POCO, and hydrates a matching <see cref="T:BindOpen.Tests.MetaBinderFake"/>.
+            </summary>
+        </member>
         <member name="T:BindOpen.Data.Meta.MetaObjectSetJsonTests">
             <summary>
             Contains unit tests for JSON serialization and deserialization of <see cref="T:BindOpen.Data.Meta.BdoMetaSet"/>
@@ -418,78 +490,6 @@
             <summary>
             Verifies that the saved XML file loads back into a <see cref="T:BindOpen.Data.Meta.MetaSetDto"/>, converts to a POCO
             via <c>ToPoco()</c>, and matches the original <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/>.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Meta.MetaBinderJsonTests">
-            <summary>
-            Contains unit tests for JSON serialization and deserialization of <see cref="T:BindOpen.Tests.MetaBinderFake"/>
-            instances via <see cref="T:BindOpen.Data.Meta.ConfigurationDto"/> conversion and scope-based hydration.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaBinderJsonTests.OneTimeSetUp">
-            <summary>
-            Cleans up any leftover JSON output file before any tests in this fixture are executed.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaBinderJsonTests.Test(BindOpen.Tests.MetaBinderFake)">
-            <summary>
-            Validates that the specified <see cref="T:BindOpen.Tests.MetaBinderFake"/> instance is non-null and
-            preserves its expected enumeration and nested entity property values.
-            </summary>
-            <param name="binder">The metadata binder instance to validate.</param>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaBinderJsonTests.CreateTest">
-            <summary>
-            Verifies that a <see cref="T:BindOpen.Tests.MetaBinderFake"/> instance initializes properly with a populated
-            <see cref="T:BindOpen.Tests.BinderClassFake"/> nested entity.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaBinderJsonTests.SaveJsonTest">
-            <summary>
-            Verifies that calling <c>UpdateDetail()</c> on <see cref="T:BindOpen.Tests.MetaBinderFake"/> produces a
-            detail configuration that converts to a <see cref="T:BindOpen.Data.Meta.ConfigurationDto"/> and saves cleanly to JSON.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaBinderJsonTests.LoadJsonTest">
-            <summary>
-            Verifies that the saved JSON file loads back into a <see cref="T:BindOpen.Data.Meta.ConfigurationDto"/>, converts to a
-            configuration POCO, and hydrates a matching <see cref="T:BindOpen.Tests.MetaBinderFake"/>.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Data.Meta.MetaBinderXmlTests">
-            <summary>
-            Contains unit tests for XML serialization and deserialization of <see cref="T:BindOpen.Tests.MetaBinderFake"/>
-            instances via <see cref="T:BindOpen.Data.Meta.ConfigurationDto"/> conversion and scope-based hydration.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaBinderXmlTests.OneTimeSetUp">
-            <summary>
-            Cleans up any leftover XML output file before any tests in this fixture are executed.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaBinderXmlTests.Test(BindOpen.Tests.MetaBinderFake)">
-            <summary>
-            Validates that the specified <see cref="T:BindOpen.Tests.MetaBinderFake"/> instance is non-null and
-            preserves its expected enumeration and nested entity property values.
-            </summary>
-            <param name="binder">The metadata binder instance to validate.</param>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaBinderXmlTests.CreateTest">
-            <summary>
-            Verifies that a <see cref="T:BindOpen.Tests.MetaBinderFake"/> instance initializes properly with a populated
-            <see cref="T:BindOpen.Tests.BinderClassFake"/> nested entity.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaBinderXmlTests.SaveXmlTest">
-            <summary>
-            Verifies that calling <c>UpdateDetail()</c> on <see cref="T:BindOpen.Tests.MetaBinderFake"/> produces a
-            detail configuration that converts to a <see cref="T:BindOpen.Data.Meta.ConfigurationDto"/> and saves cleanly to XML.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Data.Meta.MetaBinderXmlTests.LoadXmlTest">
-            <summary>
-            Verifies that the saved XML file loads back into a <see cref="T:BindOpen.Data.Meta.ConfigurationDto"/>, converts to a
-            configuration POCO, and hydrates a matching <see cref="T:BindOpen.Tests.MetaBinderFake"/>.
             </summary>
         </member>
         <member name="T:BindOpen.Data.ExpressionJsonTests">

@@ -534,7 +534,17 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                     return varSet?.GetData(scriptword.Name, _scope, varSet, log);
 
                 var parentData = precomputedParentData ?? scriptword.Parent.GetData(_scope, varSet, log);
-                return parentData?.GetPropertyValue(scriptword.Name, typeof(BdoPropertyAttribute));
+                if (parentData == null) return null;
+
+                var propValue = parentData.GetPropertyValue(scriptword.Name, typeof(BdoPropertyAttribute));
+                if (propValue != null) return propValue;
+
+                if (parentData is IBdoMetaObject metaObj)
+                    return metaObj.Detail?.GetData(scriptword.Name, _scope, varSet, log);
+                if (parentData is IBdoMetaSet metaSet)
+                    return metaSet.GetData(scriptword.Name, _scope, varSet, log);
+
+                return null;
         }
 
         return null;

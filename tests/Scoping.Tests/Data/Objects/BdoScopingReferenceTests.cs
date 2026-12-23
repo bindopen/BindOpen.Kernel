@@ -86,7 +86,7 @@ public class BdoScopingReferenceTests
         // Convert an 'Equals' scriptword directly to a reference
         _reference = BdoScript.Eq(1, 0).ToReference();
 
-        // Verify the formatted script string (numeric arguments are treated as strings in basic scriptwords)
-        Assert.That(_reference?.ToString(), Is.EqualTo("$eq('1', '0')"), "Scriptword to reference conversion string mismatch.");
+        // Verify the formatted script string (numeric arguments are serialized without quotes)
+        Assert.That(_reference?.ToString(), Is.EqualTo("$eq(1, 0)"), "Scriptword to reference conversion string mismatch.");
     }
 }

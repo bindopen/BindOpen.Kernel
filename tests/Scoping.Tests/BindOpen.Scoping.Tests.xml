@@ -721,6 +721,42 @@
             <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/> matching the expected root function name and argument count.
             </summary>
         </member>
+        <member name="T:BindOpen.Scoping.Script.BdoScriptwordTests_Expressions">
+            <summary>
+            Contains unit tests verifying the translation of strongly-typed C# <see cref="T:System.Linq.Expressions.Expression"/> trees
+            into <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/> ASTs via <see cref="T:BindOpen.Scoping.Script.BdoExpressionVisitor"/> and their evaluation
+            by the BindOpen scripting engine.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.BdoScriptwordTests_Expressions.TranslateMemberExpression_UsesBdoPropertyOrCamelCaseTest">
+            <summary>
+            Verifies that a property decorated with <see cref="T:BindOpen.Data.Meta.BdoPropertyAttribute"/> is translated
+            using its explicit attribute name while undecorated properties fall back to camelCase.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.BdoScriptwordTests_Expressions.EvaluateBinaryAndClosureExpressionTest">
+            <summary>
+            Verifies the evaluation of a composite boolean expression combining binary comparisons,
+            logical operators (<c>&amp;&amp;</c>, <c>!</c>), and a captured local closure variable.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.BdoScriptwordTests_Expressions.EvaluateUnaryNotExpressionTest">
+            <summary>
+            Verifies that unary logical negation (<c>!</c>) translates to <c>$not(...)</c> and evaluates properly.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.BdoScriptwordTests_Expressions.EvaluateCustomBdoFunctionExpressionTest">
+            <summary>
+            Verifies that methods decorated with <see cref="T:BindOpen.Scoping.Functions.BdoFunctionAttribute"/> are automatically
+            resolved to their declared script function names during expression translation and evaluation.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.BdoScriptwordTests_Expressions.NewConditionFromExpressionTest">
+            <summary>
+            Verifies that <see cref="M:BindOpen.Scoping.Script.BdoScript.NewCondition``1(System.Linq.Expressions.Expression{System.Func{``0,System.Boolean}})"/> builds a valid
+            <see cref="!:IBdoCondition"/> backed by the translated <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/> AST.
+            </summary>
+        </member>
         <member name="T:BindOpen.Scoping.Script.BdoScriptwordTests_Fluid">
             <summary>
             Contains unit tests for fluid scriptword navigation within the BindOpen scoping engine,

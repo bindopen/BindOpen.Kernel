@@ -1,4 +1,5 @@
 ﻿using BindOpen.Data.Meta;
+using BindOpen.Data.Schema;
 
 namespace BindOpen.Scoping.Script;
 
@@ -27,9 +28,9 @@ public static partial class BdoScript
     /// Evaluates the value of the specified metadata scriptword.
     /// </summary>
     /// <param name="meta">The current metadata scriptword.</param>
-    /// <returns>Returns a scriptword representing the boolean evaluation of the metadata value.</returns>
-    public static IBdoScriptword<bool> _Value(this IBdoScriptword<IBdoMetaData> meta)
-        => meta.Func<bool>("value");
+    /// <returns>Returns a scriptword representing the evaluated metadata value.</returns>
+    public static IBdoScriptword<object> _Value(this IBdoScriptword<IBdoMetaData> meta)
+        => meta.Func<object>("value");
 
     /// <summary>
     /// Checks if the specified metadata scriptword has a child with the given name.

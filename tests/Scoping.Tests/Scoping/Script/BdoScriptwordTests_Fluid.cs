@@ -1,7 +1,6 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
-using BindOpen.Scoping.Script;
 using NUnit.Framework;
 
 namespace BindOpen.Scoping.Script;
