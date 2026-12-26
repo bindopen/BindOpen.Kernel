@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data.Meta;
-using BindOpen.Logging;
 using BindOpen.Logging.Logs;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace BindOpen.Data.Objects;
 
@@ -10,12 +11,12 @@ namespace BindOpen.Data.Objects;
 public static class BdoSetExtensions
 {
     /// <summary>
-    /// Inserts the specified items into the set.
+    /// Inserts the specified items into the target set.
     /// </summary>
     /// <typeparam name="T">The type of referenced items in the set.</typeparam>
-    /// <param name="set">The target set.</param>
-    /// <param name="items">The items to insert.</param>
-    /// <returns>The updated set for fluent chaining.</returns>
+    /// <param name="set">The target set. If <see langword="null"/>, no operation is performed.</param>
+    /// <param name="items">The items to insert. If <see langword="null"/>, no operation is performed.</param>
+    /// <returns>The updated set for fluent chaining, or <see langword="null"/> if <paramref name="set"/> is <see langword="null"/>.</returns>
     public static IBdoSet<T> AddItems<T>(
         this IBdoSet<T> set,
         params T[] items)
@@ -36,9 +37,9 @@ public static class BdoSetExtensions
     /// Inserts all items from another set into the target set.
     /// </summary>
     /// <typeparam name="T">The type of referenced items in the set.</typeparam>
-    /// <param name="set">The target set.</param>
-    /// <param name="list">The source set containing the items to insert.</param>
-    /// <returns>The updated set for fluent chaining.</returns>
+    /// <param name="set">The target set. If <see langword="null"/>, no operation is performed.</param>
+    /// <param name="list">The source set containing the items to insert. If <see langword="null"/>, no operation is performed.</param>
+    /// <returns>The updated set for fluent chaining, or <see langword="null"/> if <paramref name="set"/> is <see langword="null"/>.</returns>
     public static IBdoSet<T> AddItems<T>(
         this IBdoSet<T> set,
         IBdoSet<T> list)
@@ -52,37 +53,27 @@ public static class BdoSetExtensions
     // --- Update -----------------------------------------
 
     /// <summary>
-    /// Synchronizes the target set with the specified reference set according to the provided update modes.
+    /// Synchronizes the target set with the specified reference items according to the provided update modes.
     /// </summary>
-    /// <typeparam name="T">The type of referenced items in the set.</typeparam>
-    /// <param name="set">The target set to update.</param>
-    /// <param name="refSet">The source reference set.</param>
-    /// <param name="updateModes">The update modes governing additions, updates, and removals.</param>
-    /// <param name="areas">The areas to consider during item updates.</param>
-    /// <param name="log">Optional log used for tracking.</param>
-    /// <returns>The updated set for fluent chaining.</returns>
     public static IBdoSet<T> Update<T>(
         this IBdoSet<T> set,
-        IBdoSet<T> refSet = default,
-        UpdateModes[] updateModes = null,
-        string[] areas = null,
-        IBdoLog log = null)
+        IEnumerable<T> refItems = null,
+        UpdateModes[] updateModes = null)
         where T : IReferenced
     {
         if (set == null) return null;
 
-        areas ??= [nameof(DataAreaKind.Any)];
         updateModes ??= [UpdateModes.Incremental_AddMissingInTarget, UpdateModes.Incremental_UpdateCommon];
+
+        // On matérialise une fois (ou on utilise un Dictionary si gros volume)
+        var refList = refItems?.ToList() ?? [];
 
         if (updateModes.Has(UpdateModes.Full))
         {
             set.Clear();
-            if (refSet != null)
+            foreach (var refItem in refList)
             {
-                foreach (var refSetItem in refSet)
-                {
-                    set.Insert(CloneOrSelf(refSetItem));
-                }
+                set.Insert(CloneOrSelf(refItem));
             }
 
             return set;
@@ -93,13 +84,13 @@ public static class BdoSetExtensions
                 UpdateModes.Incremental_UpdateCommon))
         {
             int i = 0;
-
             while (i < set.Count)
             {
                 var item = set[i];
-                var setItem = refSet == null ? default : refSet[item?.Key()];
+                var key = item?.Key();
+                var refItem = refList.FirstOrDefault(r => r?.Key() == key);
 
-                if (setItem == null)
+                if (refItem == null)
                 {
                     if (updateModes.Has(UpdateModes.Incremental_RemoveMissingInSource))
                     {
@@ -107,81 +98,25 @@ public static class BdoSetExtensions
                         i--;
                     }
                 }
-                else if (updateModes.Has(UpdateModes.Incremental_UpdateCommon))
+                else if (updateModes.Has(UpdateModes.Incremental_UpdateCommon) && item is IUpdatable updatable)
                 {
-                    if (item is IUpdatable updatable)
-                    {
-                        updatable.Update(setItem, areas, updateModes, log);
-                    }
+                    updatable.Update(refItem, updateModes);
                 }
 
                 i++;
             }
         }
 
-        if (updateModes.Has(UpdateModes.Incremental_AddMissingInTarget) && refSet != null)
+        if (updateModes.Has(UpdateModes.Incremental_AddMissingInTarget))
         {
-            foreach (var refSetItem in refSet)
+            foreach (var refItem in refList)
             {
-                var key = refSetItem?.Key();
+                var key = refItem?.Key();
                 if (set[key] == null)
                 {
-                    set.AddItems(CloneOrSelf(refSetItem));
+                    set.AddItems(CloneOrSelf(refItem));
                 }
             }
-        }
-
-        return set;
-    }
-
-    /// <summary>
-    /// Synchronizes the target set with a single reference item according to the provided update modes.
-    /// </summary>
-    /// <typeparam name="T">The type of referenced items in the set.</typeparam>
-    /// <param name="set">The target set to update.</param>
-    /// <param name="item">The source reference item.</param>
-    /// <param name="updateModes">The update modes governing additions, updates, and removals.</param>
-    /// <param name="areas">The areas to consider during item updates.</param>
-    /// <param name="log">Optional log used for tracking.</param>
-    /// <returns>The updated set for fluent chaining.</returns>
-    public static IBdoSet<T> Update<T>(
-        this IBdoSet<T> set,
-        T item = default,
-        UpdateModes[] updateModes = null,
-        string[] areas = null,
-        IBdoLog log = null)
-        where T : IReferenced
-    {
-        if (set == null) return null;
-
-        areas ??= [nameof(DataAreaKind.Any)];
-        updateModes ??= [UpdateModes.Incremental_AddMissingInTarget, UpdateModes.Incremental_UpdateCommon];
-
-        if (updateModes.Has(UpdateModes.Full))
-        {
-            set.Clear();
-            if (item != null)
-            {
-                set.AddItems(CloneOrSelf(item));
-            }
-
-            return set;
-        }
-
-        if (item == null) return set;
-
-        var setItem = set[item.Key()];
-
-        if (setItem != null)
-        {
-            if (updateModes.Has(UpdateModes.Incremental_UpdateCommon) && setItem is IUpdatable updatable)
-            {
-                updatable.Update(item, areas, updateModes, log);
-            }
-        }
-        else if (updateModes.Has(UpdateModes.Incremental_AddMissingInTarget))
-        {
-            set.AddItems(CloneOrSelf(item));
         }
 
         return set;

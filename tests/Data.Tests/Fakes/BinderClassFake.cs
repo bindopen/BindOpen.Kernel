@@ -1,7 +1,7 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Meta;
 
-namespace BindOpen.Tests;
+namespace BindOpen.Data.Tests.Fakes;
 
 /// <summary>
 /// Represents a mock entity class used to test attribute-based metadata mapping.

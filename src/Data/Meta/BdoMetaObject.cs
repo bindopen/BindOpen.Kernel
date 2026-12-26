@@ -97,36 +97,29 @@ public class BdoMetaObject : BdoMetaData, IBdoMetaObject
     /// Updates this instance and its <see cref="Detail"/> set from the specified item.
     /// </summary>
     /// <param name="item">The source item to update from.</param>
-    /// <param name="areas">The areas to consider during the update.</param>
     /// <param name="updateModes">The update modes governing additions, updates, and removals.</param>
-    /// <param name="log">Optional log used for tracking.</param>
     public override void Update(
         object item,
-        string[] areas = null,
-        UpdateModes[] updateModes = null,
-        IBdoLog log = null)
+        UpdateModes[] updateModes = null)
     {
-        base.Update(item, areas, updateModes, log);
+        base.Update(item, updateModes);
 
         if (item is IBdoMetaObject metaObj && metaObj.Detail != null)
         {
             Detail ??= BdoData.NewSet();
-            Detail.Update(metaObj.Detail, areas, updateModes, log);
+            Detail.Update(metaObj.Detail, updateModes);
         }
         else if (item is IBdoMetaSet metaSet)
         {
             Detail ??= BdoData.NewSet();
-            Detail.Update(metaSet, areas, updateModes, log);
+            Detail.Update(metaSet, updateModes);
         }
 
         if (Detail != null)
         {
             foreach (var prop in Detail)
             {
-                if (prop != null)
-                {
-                    prop.Parent = this;
-                }
+                prop?.Parent = this;
             }
         }
     }
@@ -152,10 +145,7 @@ public class BdoMetaObject : BdoMetaData, IBdoMetaObject
             {
                 foreach (var prop in el.Detail)
                 {
-                    if (prop != null)
-                    {
-                        prop.Parent = el;
-                    }
+                    prop?.Parent = el;
                 }
             }
         }

@@ -1,7 +1,8 @@
-﻿using Bogus;
+﻿using BindOpen.Data.Tests.Fakes;
+using Bogus;
 using System;
 
-namespace BindOpen.Tests;
+namespace BindOpen.Data.Tests.Fakers;
 
 /// <summary>
 /// Provides factory methods for generating randomized <see cref="ClassFake"/> instances.

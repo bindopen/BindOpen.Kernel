@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data.Schema;
 
-namespace BindOpen.Tests;
+namespace BindOpen.Data.Tests.Fakes;
 
 /// <summary>
 /// Represents a fake schema used for testing schema-based validation and metadata definitions.

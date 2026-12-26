@@ -235,7 +235,7 @@ public class BdoSnapLoggerFormatter : IBdoLoggerFormatter
             sb.AppendLine();
         }
 
-        if (log is IBdoCompleteLog dynamicLog && dynamicLog._Events is { Count: > 0 } events)
+        if (log is IBdoCompleteLog dynamicLog && dynamicLog.Events is { Count: > 0 } events)
         {
             for (var i = 0; i < events.Count; i++)
             {
@@ -302,7 +302,7 @@ public class BdoSnapLoggerFormatter : IBdoLoggerFormatter
             sb.AppendLine();
         }
 
-        if (ev.Log is IBdoCompleteLog dynamicLog && dynamicLog._Events is { Count: > 0 } events)
+        if (ev.Log is IBdoCompleteLog dynamicLog && dynamicLog.Events is { Count: > 0 } events)
         {
             for (var i = 0; i < events.Count; i++)
             {

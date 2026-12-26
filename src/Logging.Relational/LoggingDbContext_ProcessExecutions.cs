@@ -32,12 +32,12 @@ public partial class LoggingDbContext : DataDbContext
 
         if (dbItem == null)
         {
-            dbItem = poco.ToDb(this);
+            dbItem = poco.ToDb();
             Add(dbItem);
         }
         else
         {
-            dbItem.UpdateFromPoco(poco, this);
+            dbItem.UpdateFromPoco(poco);
         }
 
         return dbItem;

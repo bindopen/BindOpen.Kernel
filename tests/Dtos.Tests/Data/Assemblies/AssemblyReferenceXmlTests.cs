@@ -1,4 +1,5 @@
-﻿using NUnit.Framework;
+﻿using BindOpen.Data.Tests.Assemblies;
+using NUnit.Framework;
 using System.IO;
 
 namespace BindOpen.Data.Assemblies;

@@ -22,7 +22,7 @@ namespace BindOpen.Scoping;
 /// </summary>
 public static class BdoFunctionExtensions
 {
-    private static readonly ConditionalWeakTable<IBdoFunctionDefinition, FunctionInvocationPlan> InvocationPlanCache = new();
+    private static readonly ConditionalWeakTable<IBdoFunctionDefinition, FunctionInvocationPlan> InvocationPlanCache = [];
 
     private sealed class FunctionInvocationPlan
     {
@@ -217,8 +217,8 @@ public static class BdoFunctionExtensions
             // Fast path 2: direct invocation of BdoFunctionDomainedDelegate (zero DynamicInvoke overhead)
             if (definition.RuntimeScopedFunction != null)
             {
-                IBdoScriptDomain domain = scope.NewScriptDomain(varSet, scriptword, log);
-                return definition.RuntimeScopedFunction(domain);
+                IBdoScriptContext context = scope.NewScriptDomain(varSet, scriptword, log);
+                return definition.RuntimeScopedFunction(context);
             }
 
             if (definition.RuntimeFunction == null)
@@ -239,7 +239,7 @@ public static class BdoFunctionExtensions
                         obj = scriptword?.Parent?.GetData(scope, varSet, log);
                     else if (schema.IsCompatibleWithType(typeof(IBdoScope)))
                         obj = scope;
-                    else if (schema.IsCompatibleWithType(typeof(IBdoScriptDomain)))
+                    else if (schema.IsCompatibleWithType(typeof(IBdoScriptContext)))
                         obj = scope.NewScriptDomain(varSet, scriptword, log);
                     else if (schema.IsCompatibleWithType(typeof(IBdoScriptword)))
                         obj = scriptword;

@@ -170,7 +170,7 @@ public class BdoScriptword : BdoMetaObject, IBdoScriptword
             {
                 if (++steps > 32)
                 {
-                    visited ??= new HashSet<IBdoScriptword>(ReferenceEqualityComparer.Instance);
+                    visited ??= [with(ReferenceEqualityComparer.Instance)];
                     if (!visited.Add(start)) break;
                 }
                 start = parentWord;
@@ -184,7 +184,7 @@ public class BdoScriptword : BdoMetaObject, IBdoScriptword
         {
             if (++depth > 32)
             {
-                visited ??= new HashSet<IBdoScriptword>(ReferenceEqualityComparer.Instance);
+                visited ??= [with(ReferenceEqualityComparer.Instance)];
                 if (!visited.Add(current)) break;
             }
 

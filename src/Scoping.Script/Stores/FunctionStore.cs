@@ -17,7 +17,7 @@ public static partial class FunctionStore
     [BdoFunction("value")]
     public static object BdoValue(
         this IBdoMetaData data,
-        IBdoScriptDomain scriptDomain = null)
+        IBdoScriptContext scriptDomain = null)
     {
         // Extracts data using the scope, variables, and log from the domain
         return data?.GetData(scriptDomain?.Scope, scriptDomain?.VariableSet, scriptDomain?.Log);

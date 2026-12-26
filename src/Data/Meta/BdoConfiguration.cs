@@ -42,7 +42,7 @@ public class BdoConfiguration : BdoMetaSet, IBdoConfiguration
                 object tokenInt = tokenSt.ToSubstring(1).ToObject(DataValueTypes.Integer);
                 if (tokenInt is int index)
                 {
-                    child = _Children[index];
+                    child = Children[index];
                 }
             }
             else if (token is string key)
@@ -102,7 +102,7 @@ public class BdoConfiguration : BdoMetaSet, IBdoConfiguration
     /// <summary>
     /// The children of this instance.
     /// </summary>
-    public IBdoSet<IBdoConfiguration> _Children { get => _children; set { _children = value; } }
+    public IBdoSet<IBdoConfiguration> Children { get => _children; set { _children = value; } }
 
     /// <summary>
     /// Inserts a new child of the specified type into this instance.
@@ -149,32 +149,28 @@ public class BdoConfiguration : BdoMetaSet, IBdoConfiguration
     /// Updates this instance from the specified item.
     /// </summary>
     /// <param name="item">The item to update from.</param>
-    /// <param name="areas">The areas to consider.</param>
     /// <param name="updateModes">The update modes to consider.</param>
-    /// <param name="log">The log to populate.</param>
     public override void Update(
         object item,
-        string[] areas = null,
-        UpdateModes[] updateModes = null,
-        IBdoLog log = null)
+        UpdateModes[] updateModes = null)
     {
         if (item is IBdoConfiguration config)
         {
-            base.Update(item, areas, updateModes, log);
+            base.Update(item, updateModes);
 
-            if (config._Children?.Count > 0)
+            if (config.Children?.Count > 0)
             {
                 _children ??= BdoData.NewItemSet<IBdoConfiguration>();
-                _children?.Update(config._Children, areas, updateModes, log);
+                _children?.Update(config.Children, updateModes);
             }
         }
         else if (item is IBdoSet<IBdoMetaData> set)
         {
-            BdoSetExtensions.Update(this, set, updateModes, areas, log);
+            BdoSetExtensions.Update(this, set, updateModes);
         }
         else if (item is IBdoMetaData setItem)
         {
-            BdoSetExtensions.Update(this, setItem, updateModes, areas, log);
+            BdoSetExtensions.Update(this, [setItem], updateModes);
         }
     }
 }

@@ -28,7 +28,7 @@ public static class BdoScopingSchemaFaker
             // 1. Root Condition: This schema is "Satisfied" if title == 'myTitle'
             .WithCondition(
                 BdoScript.NewCondition<IBdoMetaData>(q =>
-                    BdoScript.Eq(BdoScript.This<IBdoMetaData>()._Descendant("title")._Value(), "myTitle")))
+                    BdoScript.Eq(BdoScript.This<IBdoMetaData>().DescendantExpr("title").ValueExpr(), "myTitle")))
 
             .WithChildren(
                 // 2. Default child schema (fallback)
@@ -36,11 +36,11 @@ public static class BdoScopingSchemaFaker
 
                 // 3. Conditional child: Satisfied if description == 'myDescription'
                 BdoData.NewSchema<BdoSchema>()
-                    .WithCondition(BdoScript.Eq(BdoScript.This<IBdoMetaData>()._Descendant("description")._Value(), "myDescription")),
+                    .WithCondition(BdoScript.Eq(BdoScript.This<IBdoMetaData>().DescendantExpr("description").ValueExpr(), "myDescription")),
 
                 // 4. Forbidden Rule: The 'label' schema is forbidden if the parent has an 'auto' property
                 BdoData.NewSchema<BdoSchema>("label")
-                    .AsForbidden(BdoScript.This<IBdoMetaData>()._Parent()._Has("auto").ToCondition())
+                    .AsForbidden(BdoScript.This<IBdoMetaData>().ParentExpr().HasExpr("auto").ToCondition())
             )
 
             .WithRules(
@@ -50,13 +50,13 @@ public static class BdoScopingSchemaFaker
 
             // 6. Global Requirements:
             // Required if 'title' property exists; otherwise Optional (fallback).
-            .AsRequired(BdoScript.This<IBdoMetaData>()._Has("title").ToCondition())
+            .AsRequired(BdoScript.This<IBdoMetaData>().HasExpr("title").ToCondition())
             .AsOptional()
 
             // 7. Item-Level Requirements:
             // Child items are Required only if the 'auto' property is True.
             .WithItemRequirement((RequirementLevels.Required,
-                BdoScript.NewCondition<IBdoMetaData>(q => q._Descendant("auto")._Value())));
+                BdoScript.NewCondition<IBdoMetaData>(q => q.DescendantExpr("auto").ValueExpr())));
 
         return schema;
     }

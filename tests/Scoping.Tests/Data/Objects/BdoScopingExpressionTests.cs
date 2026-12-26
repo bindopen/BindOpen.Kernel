@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data.Objects;
+using BindOpen.Data.Tests.Fakers;
 using BindOpen.Scoping.Script;
-using BindOpen.Tests;
 using NUnit.Framework;
 
 namespace BindOpen.Data;

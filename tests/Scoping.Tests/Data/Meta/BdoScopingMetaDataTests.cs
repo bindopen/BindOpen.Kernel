@@ -1,10 +1,10 @@
 ﻿using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Schema;
+using BindOpen.Data.Tests.Fakers;
 using BindOpen.Scoping;
 using BindOpen.Scoping.Script;
 using BindOpen.Scoping.Tests;
-using BindOpen.Tests;
 using NUnit.Framework;
 
 namespace BindOpen.Data.Meta;
@@ -85,7 +85,7 @@ public class BdoScopingMetaDataTests
         var meta0 = BdoData.NewSet("meta-test")
             .WithCondition(
                 BdoScript.NewCondition<IBdoMetaData>(q =>
-                    BdoScript.Eq(BdoScript.This<IBdoMetaData>()._Descendant("title")._Value(), "myTitle")))
+                    BdoScript.Eq(BdoScript.This<IBdoMetaData>().DescendantExpr("title").ValueExpr(), "myTitle")))
             .AddItems(BdoData.NewScalar("title", "A"));
 
         var existence0 = meta0.GetConditionValue(ScopingTestData.Scope);
@@ -95,7 +95,7 @@ public class BdoScopingMetaDataTests
         var meta1 = BdoData.NewSet("meta-test")
             .WithCondition(
                 BdoScript.NewCondition<IBdoMetaData>(q =>
-                    BdoScript.Eq(BdoScript.This<IBdoMetaData>()._Descendant("title")._Value(), "myTitle")))
+                    BdoScript.Eq(BdoScript.This<IBdoMetaData>().DescendantExpr("title").ValueExpr(), "myTitle")))
             .AddItems(BdoData.NewScalar("title", "myTitle"));
 
         var existence1 = meta1.GetConditionValue(ScopingTestData.Scope);

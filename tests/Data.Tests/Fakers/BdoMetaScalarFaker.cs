@@ -3,7 +3,7 @@ using Bogus;
 using NUnit.Framework;
 using System.Linq;
 
-namespace BindOpen.Tests;
+namespace BindOpen.Data.Tests.Fakers;
 
 /// <summary>
 /// Provides fake data generation and assertion methods for <see cref="IBdoMetaScalar"/> objects.

@@ -26,7 +26,7 @@ public static partial class ExtensionLoadOptionsExtensions
     {
         if (options != null)
         {
-            options.Sources ??= new List<(DatasourceKind Kind, string Uri)>();
+            options.Sources ??= [];
             options.Sources.Add((kind, uri));
         }
         return options;

@@ -97,7 +97,7 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive,
         List<IBdoLogEvent> result)
     {
-        var events = log._Events;
+        var events = log.Events;
         if (events == null)
         {
             return;

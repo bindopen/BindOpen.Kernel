@@ -131,10 +131,7 @@ public class BdoEvent() : BdoObject(), IBdoEvent
     public override object Clone()
     {
         var cloned = base.Clone<BdoEvent>();
-        if (cloned is not null)
-        {
-            cloned.Detail = Detail?.Clone<BdoMetaSet>();
-        }
+        cloned?.Detail = Detail?.Clone<BdoMetaSet>();
 
         return cloned;
     }

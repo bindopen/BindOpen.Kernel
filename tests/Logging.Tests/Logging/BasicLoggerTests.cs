@@ -160,7 +160,7 @@ public class LogListenerTests
         // Each worker adds 1 child event on root + eventsPerWorker events on branch
         var expectedEvents = workers * (1 + eventsPerWorker);
         Assert.That(notifiedCount, Is.EqualTo(expectedEvents));
-        Assert.That(rootLog._Events, Has.Count.EqualTo(workers));
+        Assert.That(rootLog.Events, Has.Count.EqualTo(workers));
     }
 
     private sealed class CapturingNativeLogger : ILogger
@@ -196,7 +196,7 @@ public class LogListenerTests
         {
             var scopeSnapshot = _currentScope.Value is not null
                 ? new Dictionary<string, object>(_currentScope.Value, StringComparer.Ordinal)
-                : new Dictionary<string, object>(StringComparer.Ordinal);
+                : [with(StringComparer.Ordinal)];
 
             Entries.Enqueue(new CapturedLogEntry(logLevel, formatter(state, exception), scopeSnapshot));
         }

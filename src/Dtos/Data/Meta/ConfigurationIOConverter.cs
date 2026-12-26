@@ -43,7 +43,7 @@ public static class ConfigurationIOConverter
             return dto;
         }
 
-        if (poco._Children is { Count: > 0 } children)
+        if (poco.Children is { Count: > 0 } children)
         {
             List<ConfigurationDto> childDtos = new(children.Count);
             foreach (var child in children)

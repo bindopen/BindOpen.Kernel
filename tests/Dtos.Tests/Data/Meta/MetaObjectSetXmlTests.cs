@@ -1,5 +1,5 @@
 ﻿using BindOpen.Data.Meta.Reflection;
-using BindOpen.Tests;
+using BindOpen.Data.Tests.Fakers;
 using DeepEqual.Syntax;
 using NUnit.Framework;
 using System.IO;

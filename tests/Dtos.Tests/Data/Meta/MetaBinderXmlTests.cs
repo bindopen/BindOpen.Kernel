@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data.Meta;
+using BindOpen.Data.Tests.Fakes;
 using BindOpen.Scoping;
-using BindOpen.Tests;
 using NUnit.Framework;
 using System.IO;
 

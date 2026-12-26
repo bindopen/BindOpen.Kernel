@@ -55,12 +55,12 @@ public static class IBdoConditionExtensions
             IBdoMetaSet varSet = null,
             IBdoLog log = null)
     {
-        if (condition?._Children == null) return false;
+        if (condition?.Children == null) return false;
 
         switch (condition.CompositionKind)
         {
             case BdoCompositeConditionKind.And:
-                foreach (var subCondition in condition._Children)
+                foreach (var subCondition in condition.Children)
                 {
                     if (!interpreter.Evaluate(subCondition, varSet, log))
                         return false;
@@ -68,7 +68,7 @@ public static class IBdoConditionExtensions
                 return true;
 
             case BdoCompositeConditionKind.Or:
-                foreach (var subCondition in condition._Children)
+                foreach (var subCondition in condition.Children)
                 {
                     if (interpreter.Evaluate(subCondition, varSet, log))
                         return true;

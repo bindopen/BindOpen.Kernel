@@ -1,7 +1,6 @@
 ﻿using BindOpen.Data.Helpers;
-using BindOpen.Data.Objects;
 
-namespace BindOpen;
+namespace BindOpen.Data.Tests;
 
 /// <summary>
 /// Provides global static data and path management for the BindOpen test suite.

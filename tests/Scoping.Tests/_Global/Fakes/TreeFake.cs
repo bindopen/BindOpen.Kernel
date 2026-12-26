@@ -37,7 +37,7 @@ public class TreeFake : INamed, ITreeNode<TreeFake>
     /// <summary>
     /// Gets or sets the set of child nodes.
     /// </summary>
-    public IBdoSet<TreeFake> _Children { get; set; }
+    public IBdoSet<TreeFake> Children { get; set; }
 
     /// <summary>
     /// Gets or sets the parent node of this instance.
@@ -64,11 +64,11 @@ public class TreeFake : INamed, ITreeNode<TreeFake>
     /// <param name="isRecursive">Indicates whether to apply the removal to all descendants.</param>
     public void RemoveChildren(Predicate<TreeFake> filter = null, bool isRecursive = false)
     {
-        _Children?.Remove(filter);
+        Children?.Remove(filter);
 
-        if (isRecursive && _Children?.Count > 0)
+        if (isRecursive && Children?.Count > 0)
         {
-            foreach (var child in _Children)
+            foreach (var child in Children)
             {
                 child.RemoveChildren(filter, true);
             }
@@ -92,8 +92,8 @@ public class TreeFake : INamed, ITreeNode<TreeFake>
         updater?.Invoke(child);
 
         // Using BdoData.NewItemSet ensures the collection is compatible with BindOpen's set logic
-        _Children ??= BdoData.NewItemSet<TreeFake>();
-        _Children.Insert(child);
+        Children ??= BdoData.NewItemSet<TreeFake>();
+        Children.Insert(child);
 
         // Automatically establish the back-reference to the parent
         child.Parent = this;

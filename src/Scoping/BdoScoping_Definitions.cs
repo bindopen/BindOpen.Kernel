@@ -47,8 +47,7 @@ public static partial class BdoScoping
         var type = typeof(TEntity);
         if (inspectAttributes)
         {
-            var built = BdoExtensionStoreLoader.BuildEntityDefinition(type, packageDefinition, dictionary: null) as BdoEntityDefinition;
-            if (built != null)
+            if (BdoExtensionStoreLoader.BuildEntityDefinition(type, packageDefinition, dictionary: null) is BdoEntityDefinition built)
             {
                 if (!string.IsNullOrEmpty(name)) built.WithName(name);
                 return built;
@@ -94,8 +93,7 @@ public static partial class BdoScoping
         var type = typeof(TConnector);
         if (inspectAttributes)
         {
-            var built = BdoExtensionStoreLoader.BuildConnectorDefinition(type, packageDefinition, dictionary: null) as BdoConnectorDefinition;
-            if (built != null)
+            if (BdoExtensionStoreLoader.BuildConnectorDefinition(type, packageDefinition, dictionary: null) is BdoConnectorDefinition built)
             {
                 if (!string.IsNullOrEmpty(name)) built.WithName(name);
                 return built;
@@ -163,8 +161,7 @@ public static partial class BdoScoping
         var type = typeof(TTask);
         if (inspectAttributes)
         {
-            var built = BdoExtensionStoreLoader.BuildTaskDefinition(type, packageDefinition, dictionary: null) as BdoTaskDefinition;
-            if (built != null)
+            if (BdoExtensionStoreLoader.BuildTaskDefinition(type, packageDefinition, dictionary: null) is BdoTaskDefinition built)
             {
                 if (!string.IsNullOrEmpty(name)) built.WithName(name);
                 return built;

@@ -44,7 +44,7 @@ public static class DefinitionIOConverter
             return dto;
         }
 
-        if (poco._Children is { Count: > 0 } children)
+        if (poco.Children is { Count: > 0 } children)
         {
             List<DefinitionDto> childDtos = new(children.Count);
             foreach (var child in children)

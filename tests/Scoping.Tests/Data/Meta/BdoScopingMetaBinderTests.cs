@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
-using BindOpen.Tests;
+using BindOpen.Data.Tests.Fakes;
 using NUnit.Framework;
 
 namespace BindOpen.Data.Meta;

@@ -6,7 +6,7 @@ namespace BindOpen.Scoping.Script;
 /// <summary>
 /// This class represents the script word domain.
 /// </summary>
-public interface IBdoScriptDomain : IBdoLogged
+public interface IBdoScriptContext : IBdoLogged
 {
     /// <summary>
     /// The scope of this instance.

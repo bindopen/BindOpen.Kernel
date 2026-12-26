@@ -1,7 +1,7 @@
 ﻿using Bogus;
 using System.Dynamic;
 
-namespace BindOpen.Tests;
+namespace BindOpen.Data.Tests.Fakers;
 
 /// <summary>
 /// Provides fake data generation for BindOpen expression tests.

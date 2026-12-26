@@ -263,6 +263,12 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
 
             case BdoReferenceKind.MetaData:
                 return reference?.MetaData?.GetData(_scope, varSet, log);
+            case BdoReferenceKind.Any:
+                break;
+            case BdoReferenceKind.None:
+                break;
+            case null:
+                break;
         }
 
         return null;

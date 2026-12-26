@@ -1,4 +1,4 @@
-﻿using BindOpen.Data.Assemblies;
+﻿using BindOpen.Data.Tests.Assemblies;
 using DeepEqual.Syntax;
 using NUnit.Framework;
 

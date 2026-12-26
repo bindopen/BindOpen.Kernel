@@ -33,7 +33,7 @@ public static partial class ObjectHelper
         IFormatProvider formatProvider = null)
     {
         if (value == null) return null;
-        if (targetType == null) throw new ArgumentNullException(nameof(targetType));
+        ArgumentNullException.ThrowIfNull(targetType);
 
         if (targetType.IsAssignableFrom(value.GetType())) return value;
 

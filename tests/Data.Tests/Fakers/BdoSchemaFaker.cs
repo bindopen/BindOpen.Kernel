@@ -2,7 +2,7 @@
 using BindOpen.Data.Fluent;
 using BindOpen.Data.Schema;
 
-namespace BindOpen.Tests;
+namespace BindOpen.Data.Tests.Fakers;
 
 /// <summary>
 /// Provides factory methods to create fake <see cref="IBdoSchema"/> instances for unit testing.

@@ -22,15 +22,11 @@ public static partial class BdoMetaDataExtensions
     /// <typeparam name="T">The type of metadata element.</typeparam>
     /// <param name="meta">The metadata element to update.</param>
     /// <param name="refItem">The source metadata element to update from.</param>
-    /// <param name="areas">The areas to consider during the update.</param>
     /// <param name="updateModes">The update modes governing the synchronization.</param>
-    /// <param name="log">Optional log used for tracking.</param>
     public static void Update<T>(
         this T meta,
         IBdoMetaData refItem,
-        string[] areas = null,
-        UpdateModes[] updateModes = null,
-        IBdoLog log = null)
+        UpdateModes[] updateModes = null)
         where T : IBdoMetaData
     {
         if (meta != null && refItem != null)
@@ -174,12 +170,12 @@ public static partial class BdoMetaDataExtensions
         IBdoMetaSet varSet = null,
         IBdoLog log = null)
     {
-        if (parent?._Children != null)
+        if (parent?.Children != null)
         {
             var localVarSet = BdoData.NewSet(varSet?.ToArray());
             localVarSet.Insert(BdoData.NewObject(BdoData.__VarName_This, meta));
 
-            foreach (var child in parent._Children)
+            foreach (var child in parent.Children)
             {
                 if (child?.Condition != null && child.GetConditionValue(scope, localVarSet, log))
                 {
@@ -187,7 +183,7 @@ public static partial class BdoMetaDataExtensions
                 }
             }
 
-            return parent._Children.FirstOrDefault(q => q.Condition == null);
+            return parent.Children.FirstOrDefault(q => q.Condition == null);
         }
 
         return null;
@@ -303,10 +299,7 @@ public static partial class BdoMetaDataExtensions
         metaObject.Detail.AddItems(key, value);
 
         var added = metaObject.Detail[key];
-        if (added != null)
-        {
-            added.Parent = metaObject;
-        }
+        added?.Parent = metaObject;
 
         return metaObject;
     }
@@ -374,10 +367,7 @@ public static partial class BdoMetaDataExtensions
         foreach (var (name, _, _) in pairs)
         {
             var added = metaObject.Detail[name];
-            if (added != null)
-            {
-                added.Parent = metaObject;
-            }
+            added?.Parent = metaObject;
         }
 
         return metaObject;
@@ -400,10 +390,7 @@ public static partial class BdoMetaDataExtensions
 
         foreach (var item in items)
         {
-            if (item != null)
-            {
-                item.Parent = metaObject;
-            }
+            item?.Parent = metaObject;
         }
 
         BdoSetExtensions.AddItems(metaObject.Detail, items);

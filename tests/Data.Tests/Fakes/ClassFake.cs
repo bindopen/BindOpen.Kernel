@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace BindOpen.Tests;
+namespace BindOpen.Data.Tests.Fakes;
 
 /// <summary>
 /// Represents a mock POCO class used for testing property mapping and data type resolution.

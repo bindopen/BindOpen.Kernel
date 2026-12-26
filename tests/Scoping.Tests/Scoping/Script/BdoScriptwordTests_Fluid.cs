@@ -49,7 +49,7 @@ public class BdoScriptwordTests_Fluid
     public void InterpreteWordThisTest()
     {
         // 1. Build the scriptword fluently
-        var exp = BdoScript.This<IBdoMetaData>()._Parent()._Descendant("titi")._Value();
+        var exp = BdoScript.This<IBdoMetaData>().ParentExpr().DescendantExpr("titi").ValueExpr();
 
         var interpreter = ScopingTestData.Scope.Interpreter;
 
@@ -66,7 +66,7 @@ public class BdoScriptwordTests_Fluid
     }
 
     /// <summary>
-    /// Verifies relative navigation starting directly from <see cref="BdoScript._Parent{T}"/>,
+    /// Verifies relative navigation starting directly from <see cref="BdoScript.ParentExpr{T}"/>,
     /// ensuring sibling lookup succeeds when a parent exists and safely evaluates to <see langword="null"/>
     /// when the parent reference is missing.
     /// </summary>
@@ -74,7 +74,7 @@ public class BdoScriptwordTests_Fluid
     public void InterpreteWordParentTest()
     {
         // 1. Build script: start from parent -> find descendant 'titi' -> get value
-        var exp = BdoScript._Parent<IBdoMetaData>()._Descendant("titi")._Value();
+        var exp = BdoScript.ParentExpr<IBdoMetaData>().DescendantExpr("titi").ValueExpr();
 
         var interpreter = ScopingTestData.Scope.Interpreter;
 

@@ -31,7 +31,7 @@ public class BdoScriptwordTests_ToString
     public void ToStringTest()
     {
         // 1. Build a fluid scriptword: $(this).(parent).value()
-        var word = BdoScript.This<IBdoMetaData>()._Parent()._Value();
+        var word = BdoScript.This<IBdoMetaData>().ParentExpr().ValueExpr();
 
         Assert.Multiple(() =>
         {

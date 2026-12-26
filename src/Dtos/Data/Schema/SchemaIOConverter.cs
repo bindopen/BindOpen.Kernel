@@ -50,7 +50,7 @@ public static class SchemaIOConverter
         dto.Aliases = poco.Aliases is { Count: > 0 } aliases ? new List<string>(aliases) : null;
         dto.AvailableDataModes = poco.AvailableDataModes is { Count: > 0 } modes ? new List<DataMode>(modes) : null;
 
-        if (poco._Children is { Count: > 0 } children)
+        if (poco.Children is { Count: > 0 } children)
         {
             List<SchemaDto> childDtos = new(children.Count);
             foreach (var child in children)

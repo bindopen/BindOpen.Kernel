@@ -24,7 +24,7 @@ public static class IParentExtensions
     {
         var children = new List<T>();
 
-        var parentChildren = parent?._Children;
+        var parentChildren = parent?.Children;
         if (parentChildren != null)
         {
             foreach (var child in parentChildren)
@@ -56,7 +56,7 @@ public static class IParentExtensions
         bool isRecursive = false)
         where T : IReferenced
     {
-        var parentChildren = parent?._Children;
+        var parentChildren = parent?.Children;
         if (parentChildren != null)
         {
             foreach (var child in parentChildren)
@@ -88,7 +88,7 @@ public static class IParentExtensions
         Predicate<T> filter = null,
         bool isRecursive = false)
         where T : IReferenced
-        => parent?._Children?.Any(q => filter?.Invoke(q) != false || (isRecursive && q is IParent<T> parentQ && parentQ.HasChild(filter, true))) == true;
+        => parent?.Children?.Any(q => filter?.Invoke(q) != false || (isRecursive && q is IParent<T> parentQ && parentQ.HasChild(filter, true))) == true;
 
 
     /// <summary>

@@ -63,11 +63,11 @@ public static class LogDbConverter
         if (context != null)
         {
             dbItem.Events ??= [];
-            dbItem.Events.RemoveAll(q => poco._Events?.Any(p => p?.Identifier == q?.Identifier) != true);
+            dbItem.Events.RemoveAll(q => poco.Events?.Any(p => p?.Identifier == q?.Identifier) != true);
 
-            if (poco?._Events?.Count > 0)
+            if (poco?.Events?.Count > 0)
             {
-                foreach (var subItem in poco._Events)
+                foreach (var subItem in poco.Events)
                 {
                     var dbSubItem = context.Upsert(subItem);
 

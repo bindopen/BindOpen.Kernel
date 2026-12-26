@@ -70,7 +70,7 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
                 {
                     definition.RuntimeBasicFunction = methodInfo.CreateDelegate<BdoFunctionDelegate>();
                 }
-                else if (paramInfos.Length == 1 && typeof(IBdoScriptDomain).IsAssignableFrom(paramInfos[0].ParameterType))
+                else if (paramInfos.Length == 1 && typeof(IBdoScriptContext).IsAssignableFrom(paramInfos[0].ParameterType))
                 {
                     definition.RuntimeScopedFunction = methodInfo.CreateDelegate<BdoFunctionDomainedDelegate>();
                 }
@@ -107,7 +107,7 @@ internal partial class BdoExtensionStoreLoader : BdoObject, IBdoExtensionStoreLo
                 }
 
                 // Determine if it's a standard parameter or an additional metadata schema
-                if (isStatic || isScriptParameter || (schema.DataType?.ValueType != DataValueTypes.Any && schema.IsCompatibleWithType(typeof(IBdoScriptDomain))))
+                if (isStatic || isScriptParameter || (schema.DataType?.ValueType != DataValueTypes.Any && schema.IsCompatibleWithType(typeof(IBdoScriptContext))))
                 {
                     definition.AdditionalSchemas ??= BdoData.NewItemSet<IBdoSchema>();
                     definition.AdditionalSchemas.Insert(schema);

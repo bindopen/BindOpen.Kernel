@@ -80,7 +80,7 @@ public class LogFormatTests
     public void LogEventToStringTest()
     {
         BdoLog log = _testData.log;
-        var logEvent = log._Events?[0];
+        var logEvent = log.Events?[0];
         var st = logEvent.ToString<BdoSnapLoggerFormatter>();
         var st_expected = "- Error: Error0" + Environment.NewLine;
 

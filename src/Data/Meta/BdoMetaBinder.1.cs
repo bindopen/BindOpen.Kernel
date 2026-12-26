@@ -7,7 +7,10 @@ namespace BindOpen.Data.Meta;
 /// This class represents a meta binder around a detail meta set.
 /// </summary>
 /// <typeparam name="TDetail">The type of the detail meta set.</typeparam>
-public abstract class BdoMetaBinder<TDetail> : BdoObject, IBdoMetaBinder<TDetail>
+/// <remarks>
+/// Initializes a new data element.
+/// </remarks>
+public abstract class BdoMetaBinder<TDetail>(IBdoScope scope, TDetail detail) : BdoObject, IBdoMetaBinder<TDetail>
     where TDetail : IBdoMetaSet, new()
 {
     /// <summary>
@@ -18,25 +21,16 @@ public abstract class BdoMetaBinder<TDetail> : BdoObject, IBdoMetaBinder<TDetail
     }
 
     /// <summary>
-    /// Initializes a new data element.
-    /// </summary>
-    public BdoMetaBinder(IBdoScope scope, TDetail detail)
-    {
-        Scope = scope;
-        Detail = detail ?? new TDetail();
-    }
-
-    /// <summary>
     /// The application scope of this instance.
     /// </summary>
-    public IBdoScope Scope { get; set; }
+    public IBdoScope Scope { get; set; } = scope;
 
     IBdoMetaSet IBdoDetailed.Detail { get => Detail; set { Detail = value.As<TDetail>(); } }
 
     /// <summary>
     /// The item of this instance.
     /// </summary>
-    public TDetail Detail { get; set; }
+    public TDetail Detail { get; set; } = detail ?? new TDetail();
 
     /// <summary>
     /// Returns the key of this instance.

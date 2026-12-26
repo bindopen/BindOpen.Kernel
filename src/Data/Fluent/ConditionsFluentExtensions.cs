@@ -23,7 +23,7 @@ public static class ConditionsFluentExtensions
         where T : IBdoCompositeCondition
     {
         ArgumentNullException.ThrowIfNull(obj);
-        obj._Children = new BdoSet<IBdoCondition>(conditions);
+        obj.Children = new BdoSet<IBdoCondition>(conditions);
 
         return obj;
     }

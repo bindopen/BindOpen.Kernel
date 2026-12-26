@@ -133,7 +133,7 @@ public sealed class BdoExpressionVisitor
 
         for (int i = 0; i < call.Arguments.Count; i++)
         {
-            if (i < parameters.Length && typeof(IBdoScriptDomain).IsAssignableFrom(parameters[i].ParameterType))
+            if (i < parameters.Length && typeof(IBdoScriptContext).IsAssignableFrom(parameters[i].ParameterType))
                 continue;
 
             args.Add(TranslateValue(call.Arguments[i]));

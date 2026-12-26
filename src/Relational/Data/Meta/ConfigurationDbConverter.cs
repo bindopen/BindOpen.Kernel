@@ -51,11 +51,11 @@ public static class ConfigurationDbConverter
         if (context != null)
         {
             dbItem.Children ??= [];
-            dbItem.Children.RemoveAll(q => poco._Children?.Any(p => p?.Identifier == q?.Identifier) != true);
+            dbItem.Children.RemoveAll(q => poco.Children?.Any(p => p?.Identifier == q?.Identifier) != true);
 
-            if (poco?._Children?.Count > 0)
+            if (poco?.Children?.Count > 0)
             {
-                foreach (var subItem in poco._Children)
+                foreach (var subItem in poco.Children)
                 {
                     context.Upsert(subItem);
                 }

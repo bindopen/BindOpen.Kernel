@@ -2,7 +2,7 @@
 using BindOpen.Data.Objects;
 using System.Collections.Generic;
 
-namespace BindOpen.Tests;
+namespace BindOpen.Data.Tests.Fakes;
 
 /// <summary>
 /// This class represents a fake meta binder used for testing configuration mapping.

@@ -1,6 +1,6 @@
 ﻿using NUnit.Framework;
 
-namespace BindOpen;
+namespace BindOpen.Data.Tests;
 
 /// <summary>
 /// This class manages the global setup and teardown for the entire test assembly.

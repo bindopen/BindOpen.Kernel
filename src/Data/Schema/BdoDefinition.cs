@@ -64,7 +64,7 @@ public partial class BdoDefinition : BdoSchemaSet, IBdoDefinition
 
     protected IBdoSet<IBdoDefinition> _children = null;
 
-    public IBdoSet<IBdoDefinition> _Children { get => _children; set { _children = value; } }
+    public IBdoSet<IBdoDefinition> Children { get => _children; set { _children = value; } }
 
     public Q InsertChild<Q>(Action<Q> updater) where Q : IBdoDefinition, new()
     {

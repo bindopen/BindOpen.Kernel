@@ -1,6 +1,6 @@
 ﻿using BindOpen.Data.Fluent;
 using BindOpen.Data.Objects;
-using BindOpen.Tests;
+using BindOpen.Data.Tests.Fakers;
 using FluentAssertions;
 using NUnit.Framework;
 

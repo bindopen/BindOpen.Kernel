@@ -267,9 +267,9 @@ public static partial class BdoMetaReflectionExtension
 
         metaValue?.Update((object)meta);
 
-        if (metaValue is IBdoConfiguration targetConfig && meta is IBdoConfiguration sourceConfig && sourceConfig._Children != null)
+        if (metaValue is IBdoConfiguration targetConfig && meta is IBdoConfiguration sourceConfig && sourceConfig.Children != null)
         {
-            foreach (var child in sourceConfig._Children)
+            foreach (var child in sourceConfig.Children)
             {
                 targetConfig.AddChildren(child);
             }

@@ -39,7 +39,7 @@ public class BdoScopingSchemaTests
     [Test]
     public void AggregateSpecTest()
     {
-        Assert.That(_schema._Children?.Count, Is.EqualTo(3), "Aggregate schema child count mismatch.");
+        Assert.That(_schema.Children?.Count, Is.EqualTo(3), "Aggregate schema child count mismatch.");
     }
 
     /// <summary>
@@ -52,7 +52,7 @@ public class BdoScopingSchemaTests
         var schema = BdoData.NewSchemaFrom<EntityFake>("test1");
 
         // Verifies if the reflection accurately identified all properties of EntityFake
-        Assert.That(schema.As<BdoSchema>()._Children?.Count, Is.EqualTo(13), "Schema generation from generic type failed.");
+        Assert.That(schema.As<BdoSchema>().Children?.Count, Is.EqualTo(13), "Schema generation from generic type failed.");
     }
 
     /// <summary>
@@ -62,7 +62,7 @@ public class BdoScopingSchemaTests
     public void CreateFromTypeToSpecTest()
     {
         var schema = typeof(EntityFake).ToSpec<SchemaFake>("test1");
-        Assert.That(schema._Children?.Count, Is.EqualTo(13), "Schema generation from Type extension failed.");
+        Assert.That(schema.Children?.Count, Is.EqualTo(13), "Schema generation from Type extension failed.");
     }
 
     /// <summary>
@@ -80,7 +80,7 @@ public class BdoScopingSchemaTests
 
         // Finds the child spec satisfied by the metadata content
         var subSpec = meta.FindChildSpec(_schema, ScopingTestData.Scope);
-        Assert.That(subSpec, Is.EqualTo(_schema._Children[1]), "Incorrect schema satisfaction mapping.");
+        Assert.That(subSpec, Is.EqualTo(_schema.Children[1]), "Incorrect schema satisfaction mapping.");
     }
 
     /// <summary>
@@ -96,7 +96,7 @@ public class BdoScopingSchemaTests
                 BdoData.NewScalar("title", "myTitle"));
 
         var subSpec = meta.FindChildSpec(_schema, ScopingTestData.Scope);
-        Assert.That(subSpec, Is.EqualTo(_schema._Children[0]), "Failed to fall back to default schema rule.");
+        Assert.That(subSpec, Is.EqualTo(_schema.Children[0]), "Failed to fall back to default schema rule.");
     }
 
     /// <summary>

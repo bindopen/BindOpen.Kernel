@@ -25,7 +25,7 @@ public interface IBdoCompleteLog : IBdoLog, IChildClonable<IBdoCompleteLog, IBdo
     /// <summary>
     /// Gets the raw list of events contained in this log.
     /// </summary>
-    IList<IBdoLogEvent> _Events { get; }
+    IList<IBdoLogEvent> Events { get; }
 
     // Indexers ---------------------
 

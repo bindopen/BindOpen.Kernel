@@ -1,5 +1,5 @@
 ﻿using BindOpen.Data.Fluent;
-using BindOpen.Tests;
+using BindOpen.Data.Tests.Fakers;
 using FluentAssertions;
 using NUnit.Framework;
 

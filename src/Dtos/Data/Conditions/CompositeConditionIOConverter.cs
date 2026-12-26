@@ -43,7 +43,7 @@ public static class CompositeConditionIOConverter
 
         dto.CompositionKind = poco.CompositionKind;
 
-        if (poco._Children is { Count: > 0 } children)
+        if (poco.Children is { Count: > 0 } children)
         {
             List<ConditionDto> items = new(children.Count);
             foreach (var child in children)
@@ -108,11 +108,11 @@ public static class CompositeConditionIOConverter
                 items[i] = children[i].ToPoco();
             }
 
-            poco._Children = new BdoSet<IBdoCondition>(items);
+            poco.Children = new BdoSet<IBdoCondition>(items);
         }
         else
         {
-            poco._Children = new BdoSet<IBdoCondition>();
+            poco.Children = new BdoSet<IBdoCondition>();
         }
 
         poco.Identifier = dto.Identifier;

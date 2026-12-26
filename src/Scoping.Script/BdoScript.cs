@@ -304,7 +304,7 @@ public static partial class BdoScript
     /// <summary>
     /// Creates a script word chain referring to the parent of the current context ($this.parent).
     /// </summary>
-    public static IBdoScriptword<T> _Parent<T>()
+    public static IBdoScriptword<T> ParentExpr<T>()
         => Var(BdoData.__VarName_This).Var<T>("parent");
 
     #endregion
