@@ -1,8 +1,11 @@
-﻿using BindOpen.Data;
+﻿using BindOpen.Data.Meta;
+using BindOpen.Data.Tests;
+using BindOpen.Scoping.Script;
+using BindOpen.Scoping.Tests.Script;
 using NUnit.Framework;
 using System.IO;
 
-namespace BindOpen.Scoping.Script;
+namespace BindOpen.Dtos.Tests.Scoping.Script;
 
 /// <summary>
 /// Contains unit tests for JSON serialization and deserialization of <see cref="IBdoScriptword"/>

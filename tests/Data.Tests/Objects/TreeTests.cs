@@ -3,7 +3,7 @@ using BindOpen.Data.Tests.Fakes;
 using NUnit.Framework;
 using System.Linq;
 
-namespace BindOpen.Data;
+namespace BindOpen.Data.Tests.Objects;
 
 /// <summary>
 /// Provides unit tests for hierarchical tree structures and traversal algorithms.

@@ -45,7 +45,7 @@ public static class CompositeConditionIOConverter
 
         if (poco.Children is { Count: > 0 } children)
         {
-            List<ConditionDto> items = new(children.Count);
+            List<ConditionDto> items = [with(children.Count)];
             foreach (var child in children)
             {
                 items.Add(child.ToDto());

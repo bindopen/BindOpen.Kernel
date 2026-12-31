@@ -7,6 +7,7 @@ using BindOpen.Data.Objects;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
 using BindOpen.Scoping.Fluent;
+using BindOpen.Scoping.Functions;
 using System;
 
 namespace BindOpen.Scoping.Script;
@@ -338,7 +339,7 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
     /// <summary>
     /// Finds the next script words at the specified index.
     /// </summary>
-    private IBdoScriptword FindNextWord(
+    private static IBdoScriptword FindNextWord(
         string script,
         IBdoScriptword parentScriptword,
         ref int index,

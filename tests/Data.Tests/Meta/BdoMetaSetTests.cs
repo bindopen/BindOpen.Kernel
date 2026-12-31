@@ -1,8 +1,9 @@
-﻿using Bogus;
+﻿using BindOpen.Data.Meta;
+using Bogus;
 using NUnit.Framework;
 using System.Threading.Tasks;
 
-namespace BindOpen.Data.Meta;
+namespace BindOpen.Data.Tests.Meta;
 
 /// <summary>
 /// Contains unit tests for <see cref="IBdoMetaSet"/> operations, focusing on conditional execution.

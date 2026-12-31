@@ -1,10 +1,12 @@
-﻿using BindOpen.Data.Meta;
+﻿using BindOpen.Data;
+using BindOpen.Data.Meta;
+using BindOpen.Data.Tests;
 using BindOpen.Data.Tests.Fakes;
-using BindOpen.Scoping;
+using BindOpen.Scoping.Tests;
 using NUnit.Framework;
 using System.IO;
 
-namespace BindOpen.Data.Meta;
+namespace BindOpen.Dtos.Tests.Data.Meta;
 
 /// <summary>
 /// Contains unit tests for JSON serialization and deserialization of <see cref="MetaBinderFake"/>

@@ -1,9 +1,8 @@
 ﻿using BindOpen.Logging.Events;
-using BindOpen.Logging.Listeners;
 using BindOpen.Logging.Logs;
 using System;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Listeners;
 
 /// <summary>
 /// Forwards real-time <see cref="IBdoLog"/> tree events to delegate callbacks.

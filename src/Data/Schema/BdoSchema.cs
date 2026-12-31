@@ -5,6 +5,7 @@ using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
+using BindOpen.Scoping.Script;
 using System;
 using System.Collections.Generic;
 using System.Linq;

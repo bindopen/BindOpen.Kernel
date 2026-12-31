@@ -424,10 +424,12 @@ public class BdoMetaSet : BdoSet<IBdoMetaData>, IBdoMetaSet
     /// </summary>
     public string Label { get; set; }
 
+    private readonly BdoMetaDataKind _metaDataKind = BdoMetaDataKind.Set;
+
     /// <summary>
     /// Gets the kind of the metadata; always <see cref="BdoMetaDataKind.Set"/>.
     /// </summary>
-    public BdoMetaDataKind MetaDataKind => BdoMetaDataKind.Set;
+    public BdoMetaDataKind MetaDataKind => _metaDataKind;
 
     /// <summary>
     /// Gets or sets the parent metadata of the set.

@@ -1,8 +1,8 @@
-﻿using BindOpen.Hosting.Tests;
-using BindOpen.Logging.Process;
+﻿using BindOpen.Logging.Process;
+using BindOpen.Hosting.Tests;
 using NUnit.Framework;
 
-namespace BindOpen.Hosting;
+namespace BindOpen.Hosting.Tests.Hosts;
 
 /// <summary>
 /// Contains unit tests for application host initialization and execution state management within BindOpen Hosting.

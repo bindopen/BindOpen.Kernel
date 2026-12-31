@@ -1,16 +1,13 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Fluent;
-using BindOpen.Data.Helpers;
-using BindOpen.Logging;
+using BindOpen.Data.Meta;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Execution;
-using BindOpen.Logging.Logs;
-using BindOpen.Logging.Relational.Logs;
-using BindOpen.Data.Meta;
-using System.Linq;
 using BindOpen.Logging.Fluent;
+using BindOpen.Logging.Logs;
+using System.Linq;
 
-namespace BindOpen.Logging.Relational.Logs;
+namespace BindOpen.Logging.Logs;
 
 /// <summary>
 /// This class represents a Db converter of logs.

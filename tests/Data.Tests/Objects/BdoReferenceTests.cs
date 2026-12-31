@@ -3,7 +3,7 @@ using BindOpen.Data.Tests.Fakers;
 using FluentAssertions;
 using NUnit.Framework;
 
-namespace BindOpen.Data;
+namespace BindOpen.Data.Tests.Objects;
 
 /// <summary>
 /// Contains unit tests for <see cref="IBdoReference"/>, verifying the encapsulation of data pointers.

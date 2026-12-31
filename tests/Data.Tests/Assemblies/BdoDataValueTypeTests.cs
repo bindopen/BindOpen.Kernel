@@ -1,7 +1,7 @@
-﻿using BindOpen.Tests;
+﻿using BindOpen.Data.Tests.Fakes;
 using NUnit.Framework;
 
-namespace BindOpen.Data.Assemblies;
+namespace BindOpen.Data.Tests.Assemblies;
 
 /// <summary>
 /// Contains unit tests for data type management and string representation within the BindOpen Kernel.
@@ -42,6 +42,6 @@ public class BdoDataValueTypeTests
         st = dataType.ToString();
 
         // Using the constraint model for clearer failure messages
-        Assert.That(st, Does.StartWith("Object, BindOpen.Tests.ClassFake"), "The string representation of the complex Object data type is incorrect.");
+        Assert.That(st, Does.StartWith("Object, BindOpen.Data.Tests.Fakes.ClassFake"), "The string representation of the complex Object data type is incorrect.");
     }
 }

@@ -1,10 +1,9 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Fluent;
-using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Fluent;
-using BindOpen.Logging.Relational.Logs;
+using BindOpen.Logging.Logs;
 
 namespace BindOpen.Logging.Events;
 

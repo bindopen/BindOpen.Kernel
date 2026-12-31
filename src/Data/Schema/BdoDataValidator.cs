@@ -1,9 +1,9 @@
-﻿using BindOpen.Data.Fluent;
-using BindOpen.Data.Helpers;
+﻿using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
+using BindOpen.Scoping.Script;
 using System;
 using System.Linq;
 

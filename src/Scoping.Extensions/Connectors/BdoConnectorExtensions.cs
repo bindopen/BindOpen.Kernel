@@ -5,11 +5,10 @@ using BindOpen.Data.Meta.Reflection;
 using BindOpen.Data.Stores;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
-using BindOpen.Scoping.Connectors;
 using BindOpen.Scoping.Fluent;
 using System;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Connectors;
 
 /// <summary>
 /// This class provides extension methods for creating and opening connectors within a <see cref="IBdoScope"/>.

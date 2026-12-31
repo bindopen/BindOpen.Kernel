@@ -2,11 +2,11 @@
 using BindOpen.Data.Meta;
 using BindOpen.Data.Stores;
 using BindOpen.Hosting.Settings;
-using BindOpen.Hosting.Tests;
 using BindOpen.Logging.Process;
+using BindOpen.Hosting.Tests;
 using NUnit.Framework;
 
-namespace BindOpen.Hosting;
+namespace BindOpen.Hosting.Tests.Hosts;
 
 /// <summary>
 /// Contains unit tests for datasource instantiation, registration, and depot resolution

@@ -6,7 +6,7 @@ using NUnit.Framework;
 using System.Linq;
 using static BindOpen.Data.BdoData;
 
-namespace BindOpen.Data.Meta;
+namespace BindOpen.Data.Tests.Meta;
 
 /// <summary>
 /// Provides comprehensive unit tests for <see cref="IBdoConfiguration"/> management.

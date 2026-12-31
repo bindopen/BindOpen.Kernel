@@ -1,6 +1,5 @@
 ﻿using BindOpen.Data.Fluent;
 using BindOpen.Logging.Events;
-using BindOpen.Logging.Fluent;
 using BindOpen.Logging.Formatters;
 using BindOpen.Logging.Listeners;
 using BindOpen.Logging.Logs;
@@ -13,7 +12,7 @@ using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace BindOpen.Logging.Tests;
+namespace BindOpen.Logging.Tests.Logging;
 
 /// <summary>
 /// Contains unit tests for real-time <see cref="IBdoLogListener"/> propagation,
@@ -31,7 +30,7 @@ public class LogListenerTests
         _itemNumber = 1000;
     }
 
-    private void PopulateLog(IBdoLog log)
+    private void PopulateLog(BdoLog log)
     {
         if (log is null)
         {

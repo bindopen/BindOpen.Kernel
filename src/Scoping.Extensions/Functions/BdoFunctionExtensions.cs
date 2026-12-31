@@ -6,7 +6,6 @@ using BindOpen.Data.Meta;
 using BindOpen.Data.Schema;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
-using BindOpen.Scoping.Functions;
 using BindOpen.Scoping.Script;
 using BindOpen.Scoping.Stores;
 using System;
@@ -15,7 +14,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Functions;
 
 /// <summary>
 /// Provides high-performance extension methods for resolving and invoking BindOpen script functions within a scope.
@@ -300,13 +299,13 @@ public static class BdoFunctionExtensions
         this IBdoScope scope,
         string functionName,
         IBdoMetaSet paramSet,
-        IBdoDataType parentDataType = null,
+        BdoDataType parentDataType = null,
         IBdoLog log = null)
     {
         if (scope?.ExtensionStore == null || string.IsNullOrEmpty(functionName))
             return null;
 
-        IBdoDataValidator<IBdoMetaData, IBdoSchema> validator = null;
+        BdoDataValidator validator = null;
 
         foreach (var definition in scope.GetFunctionDefinitionsWithName(functionName, isExact: true))
         {

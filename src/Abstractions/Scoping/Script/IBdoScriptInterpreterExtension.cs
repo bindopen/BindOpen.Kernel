@@ -2,8 +2,6 @@
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Logging.Logs;
-using System;
-using System.Linq.Expressions;
 
 namespace BindOpen.Scoping.Script;
 

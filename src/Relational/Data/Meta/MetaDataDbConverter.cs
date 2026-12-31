@@ -140,7 +140,7 @@ public static class MetaDataDbConverter
 
     private static void SyncMetaItems(
         MetaDataDb dbItem,
-        IList<IBdoMetaData> items,
+        List<IBdoMetaData> items,
         DataDbContext context)
     {
         if (context == null) return;

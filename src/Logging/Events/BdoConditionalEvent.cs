@@ -3,6 +3,7 @@ using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
 using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
+using BindOpen.Scoping.Script;
 using System;
 
 namespace BindOpen.Logging.Events;

@@ -1,10 +1,11 @@
-﻿using BindOpen.Data.Fluent;
+﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Objects;
-using BindOpen.Scoping.Tasks;
+using BindOpen.Data.Schema;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BindOpen.Data.Schema;
+namespace BindOpen.Scoping.Tasks;
 
 /// <summary>
 /// Provides extension methods for defining task property, input, and output schemas on <see cref="IBdoSchema"/>.

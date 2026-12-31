@@ -32,13 +32,10 @@ public class BdoDatasource : BdoMetaBinder<BdoMetaSet>, IBdoDatasource
     /// <summary>
     /// The detail of this data source.
     /// </summary>
-    public new IBdoMetaSet Detail
+    IBdoMetaSet IBdoMetaBinder<IBdoMetaSet>.Detail
     {
         get => base.Detail;
-        set
-        {
-            base.Detail = value as BdoMetaSet;
-        }
+        set => base.Detail = value as BdoMetaSet;
     }
 
     /// <summary>

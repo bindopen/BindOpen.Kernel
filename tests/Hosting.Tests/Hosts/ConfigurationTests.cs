@@ -1,9 +1,9 @@
 ﻿using BindOpen.Hosting.Settings;
-using BindOpen.Hosting.Tests;
 using BindOpen.Logging.Process;
+using BindOpen.Hosting.Tests.Fakes;
 using NUnit.Framework;
 
-namespace BindOpen.Hosting;
+namespace BindOpen.Hosting.Tests.Hosts;
 
 /// <summary>
 /// Contains unit tests for host configuration loading, strongly-typed settings casting,

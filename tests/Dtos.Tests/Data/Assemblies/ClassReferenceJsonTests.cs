@@ -1,8 +1,11 @@
-﻿using BindOpen.Data.Tests.Assemblies;
+﻿using BindOpen;
+using BindOpen.Data.Assemblies;
+using BindOpen.Data.Tests;
+using BindOpen.Data.Tests.Assemblies;
 using NUnit.Framework;
 using System.IO;
 
-namespace BindOpen.Data.Assemblies;
+namespace BindOpen.Dtos.Tests.Data.Assemblies;
 
 /// <summary>
 /// Contains unit tests for JSON serialization and deserialization of <see cref="IBdoClassReference"/>

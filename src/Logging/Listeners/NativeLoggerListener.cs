@@ -1,11 +1,10 @@
 ﻿using BindOpen.Logging.Events;
 using BindOpen.Logging.Formatters;
-using BindOpen.Logging.Listeners;
 using BindOpen.Logging.Logs;
 using Microsoft.Extensions.Logging;
 using System.Collections.Generic;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Listeners;
 
 /// <summary>
 /// Forwards real-time <see cref="IBdoLog"/> tree events to an <see cref="ILogger"/>

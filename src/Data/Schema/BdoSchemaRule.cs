@@ -4,6 +4,7 @@ using BindOpen.Data.Objects;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
+using BindOpen.Scoping.Script;
 
 namespace BindOpen.Data.Schema;
 

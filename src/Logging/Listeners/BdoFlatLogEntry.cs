@@ -1,7 +1,5 @@
 ﻿using BindOpen.Logging.Events;
-using BindOpen.Logging.Logs;
 using System;
-using System.Collections.Generic;
 
 namespace BindOpen.Logging.Listeners;
 

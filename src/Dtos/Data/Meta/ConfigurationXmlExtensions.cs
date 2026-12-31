@@ -1,9 +1,7 @@
-﻿using BindOpen.Data.Meta;
-using BindOpen.Logging.Logs;
-using BindOpen.Scoping;
+﻿using BindOpen.Logging.Logs;
 using System.Xml.Schema;
 
-namespace BindOpen.Data;
+namespace BindOpen.Data.Meta;
 
 /// <summary>
 /// Provides XML loading extensions for <see cref="BdoConfiguration"/> instances.

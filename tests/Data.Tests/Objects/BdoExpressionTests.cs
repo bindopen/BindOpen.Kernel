@@ -4,7 +4,7 @@ using BindOpen.Data.Tests.Fakers;
 using FluentAssertions;
 using NUnit.Framework;
 
-namespace BindOpen.Data;
+namespace BindOpen.Data.Tests.Objects;
 
 /// <summary>
 /// Contains unit tests for <see cref="IBdoExpression"/>, focusing on the distinction between literals and scripts.

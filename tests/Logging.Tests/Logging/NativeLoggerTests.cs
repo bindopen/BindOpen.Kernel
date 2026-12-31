@@ -1,6 +1,5 @@
 ﻿using BindOpen.Data.Fluent;
 using BindOpen.Logging.Events;
-using BindOpen.Logging.Fluent;
 using BindOpen.Logging.Listeners;
 using BindOpen.Logging.Logs;
 using Microsoft.Extensions.Logging;
@@ -12,7 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BindOpen.Logging.Tests;
+namespace BindOpen.Logging.Tests.Logging;
 
 /// <summary>
 /// Contains unit tests for external logging framework integration (Microsoft.Extensions.Logging and Serilog)

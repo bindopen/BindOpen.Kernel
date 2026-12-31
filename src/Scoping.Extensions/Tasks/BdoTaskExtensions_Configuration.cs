@@ -1,11 +1,11 @@
-﻿using BindOpen.Data.Fluent;
+﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
-using BindOpen.Scoping.Tasks;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BindOpen.Data.Meta;
+namespace BindOpen.Scoping.Tasks;
 
 /// <summary>
 /// Provides extension methods for configuring task properties, inputs, and outputs on <see cref="IBdoMetaSet"/>.

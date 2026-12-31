@@ -1,9 +1,6 @@
-using System;
-using System.Globalization;
-
 using BindOpen.Data.Helpers;
-
 using NUnit.Framework;
+using System;
 
 namespace BindOpen.Data.Tests.Helpers;
 

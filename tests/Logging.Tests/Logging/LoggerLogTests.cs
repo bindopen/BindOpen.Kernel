@@ -1,12 +1,11 @@
 ﻿using BindOpen.Logging.Events;
 using BindOpen.Logging.Fluent;
 using BindOpen.Logging.Listeners;
-using BindOpen.Logging.Logs;
 using BindOpen.Logging.Process;
 using NUnit.Framework;
 using System.Collections.Generic;
 
-namespace BindOpen.Logging.Tests;
+namespace BindOpen.Logging.Tests.Logging;
 
 /// <summary>
 /// Contains unit tests for log execution state transitions, lifecycle management,

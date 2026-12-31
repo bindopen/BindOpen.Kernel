@@ -1,10 +1,13 @@
-﻿using BindOpen.Data;
-using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Meta;
+using BindOpen.Scoping;
+using BindOpen.Scoping.Tasks;
 using BindOpen.Scoping.Tests;
+using BindOpen.Scoping.Tests.Fakers;
+using BindOpen.Scoping.Tests.Fakes;
 using NUnit.Framework;
 using System.IO;
 
-namespace BindOpen.Scoping.Tasks;
+namespace BindOpen.Dtos.Tests.Scoping.Tasks;
 
 /// <summary>
 /// Contains unit tests for XML and JSON serialization and deserialization of <see cref="TaskFake"/>

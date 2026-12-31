@@ -5,7 +5,7 @@ using NUnit.Framework;
 using System.IO;
 using System.Linq;
 
-namespace BindOpen.Logging.Dtos.Tests;
+namespace BindOpen.Logging.Dtos.Tests.Logging;
 
 /// <summary>
 /// Contains unit tests for creation, XML serialization/deserialization, and JSON

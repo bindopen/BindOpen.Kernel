@@ -1,9 +1,12 @@
-﻿using BindOpen.Data.Objects;
+﻿using BindOpen;
+using BindOpen.Data.Objects;
+using BindOpen.Data.Tests;
+using BindOpen.Data.Tests.Objects;
 using DeepEqual.Syntax;
 using NUnit.Framework;
 using System.IO;
 
-namespace BindOpen.Data;
+namespace BindOpen.Dtos.Tests.Data.Objects;
 
 /// <summary>
 /// Contains unit tests for XML serialization and deserialization of <see cref="IBdoDictionary{T}"/>

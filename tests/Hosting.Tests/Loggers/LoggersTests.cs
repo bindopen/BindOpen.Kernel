@@ -6,7 +6,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using System.Diagnostics;
 
-namespace BindOpen.Hosting.Loggers;
+namespace BindOpen.Hosting.Tests.Loggers;
 
 /// <summary>
 /// Contains unit tests for logger configuration and registration within BindOpen Hosting.

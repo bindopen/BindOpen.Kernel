@@ -1,9 +1,12 @@
-﻿using BindOpen.Data.Tests.Fakers;
+﻿using BindOpen;
+using BindOpen.Data.Schema;
+using BindOpen.Data.Tests;
+using BindOpen.Data.Tests.Fakers;
 using DeepEqual.Syntax;
 using NUnit.Framework;
 using System.IO;
 
-namespace BindOpen.Data.Schema;
+namespace BindOpen.Dtos.Tests.Data.Schema;
 
 /// <summary>
 /// Contains unit tests for JSON serialization and deserialization of <see cref="IBdoSchema"/>
