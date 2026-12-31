@@ -47,7 +47,7 @@ public static class SchemaSetIOConverter
 
         if (poco.Items is { Count: > 0 } items)
         {
-            List<SchemaDto> itemDtos = new(items.Count);
+            List<SchemaDto> itemDtos = [with(items.Count)];
             foreach (var item in items)
             {
                 itemDtos.Add(item.ToDto());

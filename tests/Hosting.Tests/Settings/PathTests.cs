@@ -1,10 +1,10 @@
 ﻿using BindOpen.Data.Helpers;
-using BindOpen.Data.Objects;
+using BindOpen.Hosting.Settings;
 using BindOpen.Logging.Process;
 using NUnit.Framework;
 using System.IO;
 
-namespace BindOpen.Hosting.Settings;
+namespace BindOpen.Hosting.Tests.Settings;
 
 /// <summary>
 /// Contains unit tests for host path resolution, including root and library folder configurations

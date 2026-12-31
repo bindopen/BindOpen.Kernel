@@ -6,7 +6,6 @@ using BindOpen.Data.Meta;
 using BindOpen.Data.Schema;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
-using BindOpen.Scoping.Functions;
 using BindOpen.Scoping.Script;
 using BindOpen.Scoping.Stores;
 using System;
@@ -15,14 +14,14 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Functions;
 
 /// <summary>
 /// Provides high-performance extension methods for resolving and invoking BindOpen script functions within a scope.
 /// </summary>
 public static class BdoFunctionExtensions
 {
-    private static readonly ConditionalWeakTable<IBdoFunctionDefinition, FunctionInvocationPlan> InvocationPlanCache = new();
+    private static readonly ConditionalWeakTable<IBdoFunctionDefinition, FunctionInvocationPlan> InvocationPlanCache = [];
 
     private sealed class FunctionInvocationPlan
     {
@@ -217,8 +216,8 @@ public static class BdoFunctionExtensions
             // Fast path 2: direct invocation of BdoFunctionDomainedDelegate (zero DynamicInvoke overhead)
             if (definition.RuntimeScopedFunction != null)
             {
-                IBdoScriptDomain domain = scope.NewScriptDomain(varSet, scriptword, log);
-                return definition.RuntimeScopedFunction(domain);
+                IBdoScriptContext context = scope.NewScriptDomain(varSet, scriptword, log);
+                return definition.RuntimeScopedFunction(context);
             }
 
             if (definition.RuntimeFunction == null)
@@ -239,7 +238,7 @@ public static class BdoFunctionExtensions
                         obj = scriptword?.Parent?.GetData(scope, varSet, log);
                     else if (schema.IsCompatibleWithType(typeof(IBdoScope)))
                         obj = scope;
-                    else if (schema.IsCompatibleWithType(typeof(IBdoScriptDomain)))
+                    else if (schema.IsCompatibleWithType(typeof(IBdoScriptContext)))
                         obj = scope.NewScriptDomain(varSet, scriptword, log);
                     else if (schema.IsCompatibleWithType(typeof(IBdoScriptword)))
                         obj = scriptword;
@@ -300,13 +299,13 @@ public static class BdoFunctionExtensions
         this IBdoScope scope,
         string functionName,
         IBdoMetaSet paramSet,
-        IBdoDataType parentDataType = null,
+        BdoDataType parentDataType = null,
         IBdoLog log = null)
     {
         if (scope?.ExtensionStore == null || string.IsNullOrEmpty(functionName))
             return null;
 
-        IBdoDataValidator<IBdoMetaData, IBdoSchema> validator = null;
+        BdoDataValidator validator = null;
 
         foreach (var definition in scope.GetFunctionDefinitionsWithName(functionName, isExact: true))
         {

@@ -10,7 +10,7 @@ public interface IParent<T> : IReferenced where T : IReferenced
     /// <summary>
     /// The children of this object.
     /// </summary>
-    IBdoSet<T> _Children { get; set; }
+    IBdoSet<T> Children { get; set; }
 
     /// <summary>
     /// Inserts a new child using the specified updater.

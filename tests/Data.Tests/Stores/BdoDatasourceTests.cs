@@ -5,7 +5,7 @@ using BindOpen.Scoping;
 using Bogus;
 using NUnit.Framework;
 
-namespace BindOpen.Data.Stores;
+namespace BindOpen.Data.Tests.Stores;
 
 /// <summary>
 /// Contains unit tests for <see cref="IBdoDatasource"/>, focusing on datasource initialization and metadata synchronization.

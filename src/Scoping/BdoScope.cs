@@ -117,13 +117,13 @@ public partial class BdoScope : BdoObject, IBdoScope
     /// <param name="metaSet">The metadata set to associate with the domain.</param>
     /// <param name="scriptword">The current script word being evaluated.</param>
     /// <param name="log">The log to use during evaluation.</param>
-    /// <returns>A new instance of <see cref="IBdoScriptDomain"/>.</returns>
-    public IBdoScriptDomain NewScriptDomain(
+    /// <returns>A new instance of <see cref="IBdoScriptContext"/>.</returns>
+    public IBdoScriptContext NewScriptDomain(
         IBdoMetaSet metaSet,
         IBdoScriptword scriptword = null,
         IBdoLog log = null)
     {
-        return new BdoScriptDomain(this, metaSet, scriptword, log);
+        return new BdoScriptContext(this, metaSet, scriptword, log);
     }
 
     #endregion

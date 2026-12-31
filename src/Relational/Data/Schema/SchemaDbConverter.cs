@@ -37,7 +37,7 @@ public static class SchemaDbConverter
             Aliases = poco?.Aliases == null ? null : [.. poco.Aliases],
             AvailableDataModes = poco?.AvailableDataModes == null ? null : [.. poco.AvailableDataModes],
 
-            Children = poco?._Children?.Select(q => q.ToDb(context)).ToList(),
+            Children = poco?.Children?.Select(q => q.ToDb(context)).ToList(),
 
             ClassReference = poco.DataType.IsSpecified() ? poco?.DataType.ToDb() : null,
             Rules = poco?.RuleSet == null ? null : poco?.RuleSet.Select(q => q.ToDb(context)).ToList(),
@@ -67,7 +67,7 @@ public static class SchemaDbConverter
 
         BdoSchema poco = new()
         {
-            _Children = BdoData.NewItemSet(dbItem?.Children?.Select(q => q.ToPoco()).ToArray()),
+            Children = BdoData.NewItemSet(dbItem?.Children?.Select(q => q.ToPoco()).ToArray()),
 
             Aliases = dbItem?.Aliases == null ? null : new List<string>(dbItem.Aliases),
             AvailableDataModes = dbItem?.AvailableDataModes == null ? null : new List<DataMode>(dbItem.AvailableDataModes),

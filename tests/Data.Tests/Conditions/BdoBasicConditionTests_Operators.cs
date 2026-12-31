@@ -1,5 +1,5 @@
 using System;
-using BindOpen.Data;
+using BindOpen.Data.Conditions;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Logging.Logs;
@@ -7,7 +7,7 @@ using BindOpen.Scoping.Script;
 using FluentAssertions;
 using NUnit.Framework;
 
-namespace BindOpen.Data.Conditions;
+namespace BindOpen.Data.Tests.Conditions;
 
 /// <summary>
 /// Contains unit tests for the comparison operators of <see cref="BdoBasicCondition"/>.

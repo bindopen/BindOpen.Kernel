@@ -178,7 +178,7 @@ public static class MetaDataConverter
             return null;
         }
 
-        List<MetaDataDto> dtos = new(items.Count);
+        List<MetaDataDto> dtos = [with(items.Count)];
         foreach (var item in items)
         {
             dtos.Add(item.ToDto());

@@ -52,9 +52,9 @@ public static class BdoLogConverter
         dto.Execution = poco.Execution.ToDto();
         dto.Task = poco.TaskConfig.ToDto();
 
-        if (poco._Events is { Count: > 0 } events)
+        if (poco.Events is { Count: > 0 } events)
         {
-            List<LogEventDto> eventDtos = new(events.Count);
+            List<LogEventDto> eventDtos = [with(events.Count)];
             foreach (var ev in events)
             {
                 eventDtos.Add(ev.ToDto());

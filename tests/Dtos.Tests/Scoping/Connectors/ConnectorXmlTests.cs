@@ -1,9 +1,12 @@
-﻿using BindOpen.Data;
-using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Meta;
+using BindOpen.Data.Meta.Reflection;
+using BindOpen.Data.Tests;
+using BindOpen.Scoping.Tests;
+using BindOpen.Scoping.Tests.Extensions;
 using NUnit.Framework;
 using System.IO;
 
-namespace BindOpen.Scoping.Connectors;
+namespace BindOpen.Dtos.Tests.Scoping.Connectors;
 
 /// <summary>
 /// Contains unit tests for XML serialization and deserialization of <see cref="IBdoConnector"/>

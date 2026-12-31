@@ -47,12 +47,12 @@ public static class SchemaIOConverter
             return dto;
         }
 
-        dto.Aliases = poco.Aliases is { Count: > 0 } aliases ? new List<string>(aliases) : null;
-        dto.AvailableDataModes = poco.AvailableDataModes is { Count: > 0 } modes ? new List<DataMode>(modes) : null;
+        dto.Aliases = poco.Aliases is { Count: > 0 } aliases ? [.. aliases] : null;
+        dto.AvailableDataModes = poco.AvailableDataModes is { Count: > 0 } modes ? [.. modes] : null;
 
-        if (poco._Children is { Count: > 0 } children)
+        if (poco.Children is { Count: > 0 } children)
         {
-            List<SchemaDto> childDtos = new(children.Count);
+            List<SchemaDto> childDtos = [with(children.Count)];
             foreach (var child in children)
             {
                 childDtos.Add(child.ToDto());
@@ -71,7 +71,7 @@ public static class SchemaIOConverter
 
         if (poco.DefaultData?.ToObjectList() is { Count: > 0 } defaultList)
         {
-            List<MetaDataDto> defaultItems = new(defaultList.Count);
+            List<MetaDataDto> defaultItems = [with(defaultList.Count)];
             for (var i = 0; i < defaultList.Count; i++)
             {
                 defaultItems.Add(defaultList[i]?.ToMeta().ToDto());
@@ -92,7 +92,7 @@ public static class SchemaIOConverter
 
         if (poco.RuleSet is { Count: > 0 } ruleSet)
         {
-            List<SchemaRuleDto> ruleDtos = new(ruleSet.Count);
+            List<SchemaRuleDto> ruleDtos = [with(ruleSet.Count)];
             foreach (var rule in ruleSet)
             {
                 ruleDtos.Add(rule.ToDto());

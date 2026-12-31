@@ -177,7 +177,7 @@ public partial class BdoHost() : BdoScope(), IBdoHost
         {
             childLog = subLog?.InsertChild(BdoEventKinds.Message, "Loading host configuration...");
 
-            Options.Settings ??= BdoData.NewMetaWrapper<BdoHostSettings>(this);
+            Options.Settings ??= BdoData.NewMetaBinder<BdoHostSettings>(this);
 
             if (Options?.ConfigurationFiles != null)
             {

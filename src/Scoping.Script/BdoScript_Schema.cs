@@ -12,7 +12,7 @@ public static partial class BdoScript
     /// </summary>
     /// <param name="schema">The current schema scriptword.</param>
     /// <returns>Returns a scriptword representing the parent schema.</returns>
-    public static IBdoScriptword<IBdoSchema> _Parent(this IBdoScriptword<IBdoSchema> schema)
+    public static IBdoScriptword<IBdoSchema> ParentExpr(this IBdoScriptword<IBdoSchema> schema)
         => schema.Var<IBdoSchema>("parent");
 
     /// <summary>
@@ -20,7 +20,7 @@ public static partial class BdoScript
     /// </summary>
     /// <param name="schema">The current schema scriptword.</param>
     /// <returns>Returns a scriptword representing the schema name as a string.</returns>
-    public static IBdoScriptword<string> _Name(this IBdoScriptword<IBdoSchema> schema)
+    public static IBdoScriptword<string> NameExpr(this IBdoScriptword<IBdoSchema> schema)
         => schema.Var<string>("name");
 
     /// <summary>
@@ -37,7 +37,7 @@ public static partial class BdoScript
     /// <param name="schema">The current schema scriptword.</param>
     /// <param name="name">The name of the sub-schema to look for.</param>
     /// <returns>Returns a scriptword evaluating to true if the sub-schema exists.</returns>
-    public static IBdoScriptword<bool> _Has(this IBdoScriptword<IBdoSchema> schema, string name)
+    public static IBdoScriptword<bool> HasExpr(this IBdoScriptword<IBdoSchema> schema, string name)
         => schema.Func<bool>("has", name);
 
     /// <summary>
@@ -46,6 +46,6 @@ public static partial class BdoScript
     /// <param name="schema">The starting schema scriptword.</param>
     /// <param name="tokens">The path tokens to the descendant.</param>
     /// <returns>Returns a scriptword representing the target descendant schema.</returns>
-    public static IBdoScriptword<IBdoSchema> _Descendant(this IBdoScriptword<IBdoSchema> schema, params object[] tokens)
+    public static IBdoScriptword<IBdoSchema> DescendantExpr(this IBdoScriptword<IBdoSchema> schema, params object[] tokens)
         => schema.Func<IBdoSchema>("descendant", tokens);
 }

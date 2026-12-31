@@ -1,9 +1,12 @@
-﻿using BindOpen.Data;
-using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Meta;
+using BindOpen.Data.Meta.Reflection;
+using BindOpen.Data.Tests;
+using BindOpen.Scoping.Tests;
+using BindOpen.Scoping.Tests.Extensions;
 using NUnit.Framework;
 using System.IO;
 
-namespace BindOpen.Scoping.Entities;
+namespace BindOpen.Dtos.Tests.Scoping.Entities;
 
 /// <summary>
 /// Contains unit tests for JSON serialization and deserialization of <see cref="IBdoEntity"/>

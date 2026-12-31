@@ -5,6 +5,7 @@ using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
 using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
+using BindOpen.Scoping.Script;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -41,7 +42,7 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     /// Gets or sets the child schema entries of this schema.
     /// </summary>
     /// <value>The child schema entries.</value>
-    public IBdoSet<IBdoSchema> _Children { get => _children; set { _children = value; } }
+    public IBdoSet<IBdoSchema> Children { get => _children; set { _children = value; } }
 
     /// <summary>
     /// Inserts a new child schema of the specified type and applies the given updater.
@@ -302,18 +303,14 @@ public partial class BdoSchema : BdoObject, IBdoSchema
     /// Updates this schema with the values from the given source item.
     /// </summary>
     /// <param name="item">The source item to copy values from.</param>
-    /// <param name="areas">Optional list of areas to update.</param>
     /// <param name="updateModes">Optional update modes to apply.</param>
-    /// <param name="log">The log to write events to.</param>
     public void Update(
         object item,
-        string[] areas = null,
-        UpdateModes[] updateModes = null,
-        IBdoLog log = null)
+        UpdateModes[] updateModes = null)
     {
         if (item is IBdoSchema schema)
         {
-            _children = schema?._Children?.Clone<IBdoSet<IBdoSchema>>();
+            _children = schema?.Children?.Clone<IBdoSet<IBdoSchema>>();
             AccessibilityLevel = schema?.AccessibilityLevel ?? AccessibilityLevels.None;
             Aliases = schema?.Aliases == null ? null : new List<string>(schema?.Aliases);
             AvailableDataModes = schema?.AvailableDataModes == null ? null : new List<DataMode>(schema?.AvailableDataModes);

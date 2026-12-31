@@ -1,10 +1,9 @@
-﻿using BindOpen.Data.Helpers;
-using BindOpen.Data.Objects;
+﻿using BindOpen.Data.Objects;
 using Bogus;
 using FluentAssertions;
 using NUnit.Framework;
 
-namespace BindOpen.Data;
+namespace BindOpen.Data.Tests.Objects;
 
 /// <summary>
 /// Contains unit tests for <see cref="BdoDictionary{T}"/>, focusing on specialized string key access.

@@ -1,6 +1,8 @@
-﻿using BindOpen.Data.Fluent;
+﻿using BindOpen.Data;
+using BindOpen.Data.Fluent;
 using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
+using BindOpen.Data.Tests;
 using Bogus;
 using DeepEqual.Syntax;
 using NUnit.Framework;
@@ -8,7 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-namespace BindOpen.Data.Meta;
+namespace BindOpen.Dtos.Tests.Data.Meta;
 
 /// <summary>
 /// Contains unit tests for JSON serialization and deserialization of <see cref="IBdoMetaSet"/>

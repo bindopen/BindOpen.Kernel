@@ -4,10 +4,9 @@ using BindOpen.Data.Meta;
 using BindOpen.Data.Meta.Reflection;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
-using BindOpen.Scoping.Tasks;
 using System;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Tasks;
 
 /// <summary>
 /// This class provides extension methods for creating tasks within a <see cref="IBdoScope"/>.

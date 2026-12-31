@@ -1,6 +1,5 @@
 ﻿using BindOpen.Data;
 using BindOpen.Logging.Logs;
-using BindOpen.Logging.Relational.Logs;
 using System.Linq;
 
 namespace BindOpen.Logging;

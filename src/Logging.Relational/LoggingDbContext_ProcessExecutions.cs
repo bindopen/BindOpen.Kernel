@@ -1,7 +1,6 @@
 ﻿using BindOpen.Data;
 using BindOpen.Logging.Execution;
 using BindOpen.Logging.Process;
-using BindOpen.Logging.Relational.Logs;
 using System.Linq;
 
 namespace BindOpen.Logging;
@@ -32,12 +31,12 @@ public partial class LoggingDbContext : DataDbContext
 
         if (dbItem == null)
         {
-            dbItem = poco.ToDb(this);
+            dbItem = poco.ToDb();
             Add(dbItem);
         }
         else
         {
-            dbItem.UpdateFromPoco(poco, this);
+            dbItem.UpdateFromPoco(poco);
         }
 
         return dbItem;

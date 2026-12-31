@@ -55,7 +55,7 @@ public static class MetaScalarConverter
             }
             else
             {
-                List<string> items = new(rawList.Count);
+                List<string> items = [with(rawList.Count)];
                 for (var i = 0; i < rawList.Count; i++)
                 {
                     items.Add(rawList[i].ToBdoString(valueType));
@@ -115,7 +115,7 @@ public static class MetaScalarConverter
         }
         else if (dto.Items is { Count: > 0 } dtoItems)
         {
-            List<object> objects = new(dtoItems.Count);
+            List<object> objects = [with(dtoItems.Count)];
             for (var i = 0; i < dtoItems.Count; i++)
             {
                 objects.Add(dtoItems[i].ToObject(poco.DataType.ValueType));

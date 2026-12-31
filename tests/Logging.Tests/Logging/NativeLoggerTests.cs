@@ -1,6 +1,5 @@
 ﻿using BindOpen.Data.Fluent;
 using BindOpen.Logging.Events;
-using BindOpen.Logging.Fluent;
 using BindOpen.Logging.Listeners;
 using BindOpen.Logging.Logs;
 using Microsoft.Extensions.Logging;
@@ -12,7 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BindOpen.Logging.Tests;
+namespace BindOpen.Logging.Tests.Logging;
 
 /// <summary>
 /// Contains unit tests for external logging framework integration (Microsoft.Extensions.Logging and Serilog)
@@ -83,7 +82,7 @@ public class ExternalLoggerTests
 
         AssertExpectedCounts(log);
 
-        // 5 events per iteration (Error, Exception, Message, Warning, Child wrapper)
+        // 5 events per iteration (Error, Exception, Message, Warning, Child binder)
         Assert.That(memorySink.Events, Has.Count.EqualTo(_itemNumber * 5));
     }
 

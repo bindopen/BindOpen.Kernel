@@ -151,8 +151,8 @@ public partial class DataDbContext : DbContext
     /// <summary>
     /// Instantiates a new instance of the DataDbContext class from options.
     /// </summary>
-    /// <param name="options">The options to consider.</param>
-    public DataDbContext(DbContextOptions<DataDbContext> options)
+    /// <param name="_">The options to consider.</param>
+    public DataDbContext(DbContextOptions<DataDbContext> _)
     {
         ChangeTracker.LazyLoadingEnabled = false;
         ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;

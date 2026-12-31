@@ -5,7 +5,7 @@ namespace BindOpen.Hosting.Settings;
 /// <summary>
 /// This interface defines the settings of a BindOpen host.
 /// </summary>
-public interface IBdoSettings : IBdoMetaWrapper
+public interface IBdoSettings : IBdoMetaBinder
 {
     /// <summary>
     /// Gets or sets the kernel settings of the host.

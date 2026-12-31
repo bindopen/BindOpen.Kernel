@@ -1,6 +1,5 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Fluent;
-using BindOpen.Data.Helpers;
 using BindOpen.Logging.Fluent;
 using BindOpen.Logging.Process;
 
@@ -17,13 +16,12 @@ public static class ProcessExecutionDbConverter
     /// <param name="poco">The poco to consider.</param>
     /// <returns>The database entity object.</returns>
     public static ProcessExecutionDb ToDb(
-        this IBdoProcessExecution poco,
-        LoggingDbContext context)
+        this IBdoProcessExecution poco)
     {
         if (poco == null) return null;
 
         ProcessExecutionDb dbItem = new();
-        dbItem.UpdateFromPoco(poco, context);
+        dbItem.UpdateFromPoco(poco);
 
         return dbItem;
     }
@@ -34,12 +32,10 @@ public static class ProcessExecutionDbConverter
     /// <typeparam name="T">The type of the database entity.</typeparam>
     /// <param name="dbItem">The database entity to update.</param>
     /// <param name="poco">The poco to consider.</param>
-    /// <param name="context">The logging data context to consider.</param>
     /// <returns>The updated database entity.</returns>
     public static ProcessExecutionDb UpdateFromPoco<T>(
         this T dbItem,
-        IBdoProcessExecution poco,
-        LoggingDbContext context)
+        IBdoProcessExecution poco)
         where T : ProcessExecutionDb
     {
         if (dbItem == null) return null;

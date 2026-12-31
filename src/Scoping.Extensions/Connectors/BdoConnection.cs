@@ -1,5 +1,4 @@
-﻿using BindOpen.Data;
-using BindOpen.Data.Objects;
+﻿using BindOpen.Data.Objects;
 using BindOpen.Logging.Logs;
 using System.Data;
 

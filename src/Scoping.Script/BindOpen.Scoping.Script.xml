@@ -4,6 +4,44 @@
         <name>BindOpen.Scoping.Script</name>
     </assembly>
     <members>
+        <member name="T:BindOpen.Scoping.Script.BdoExpressionVisitor">
+            <summary>
+            Translates strongly-typed C# <see cref="T:System.Linq.Expressions.Expression"/> trees into serializable <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/> AST chains.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.BdoExpressionVisitor.RegisterMethod(System.Reflection.MethodInfo,BindOpen.Scoping.Script.BdoMethodTranslator)">
+            <summary>
+            Registers a custom translation rule for a specific .NET method (e.g., <c>string.StartsWith</c>).
+            </summary>
+            <param name="method">The <see cref="T:System.Reflection.MethodInfo"/> to register.</param>
+            <param name="translator">The translator delegate that builds the corresponding <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/>.</param>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.BdoExpressionVisitor.ToScriptword``2(System.Linq.Expressions.Expression{System.Func{``0,``1}})">
+            <summary>
+            Converts a strongly-typed lambda expression into an <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/> AST.
+            </summary>
+            <typeparam name="T">The root context type of the expression.</typeparam>
+            <typeparam name="TResult">The return type of the expression.</typeparam>
+            <param name="expression">The expression to translate.</param>
+            <returns>Returns the root <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/> representing the expression.</returns>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.BdoExpressionVisitor.ToTypedScriptword``2(System.Linq.Expressions.Expression{System.Func{``0,``1}})">
+            <summary>
+            Converts a strongly-typed lambda expression into a typed <see cref="T:BindOpen.Scoping.Script.IBdoScriptword`1"/> AST.
+            </summary>
+            <typeparam name="T">The root context type of the expression.</typeparam>
+            <typeparam name="TResult">The return type of the expression.</typeparam>
+            <param name="expression">The expression to translate.</param>
+            <returns>Returns the translated scriptword cast as <see cref="T:BindOpen.Scoping.Script.IBdoScriptword`1"/> if applicable.</returns>
+        </member>
+        <member name="T:BindOpen.Scoping.Script.BdoMethodTranslator">
+            <summary>
+            Delegate used to register custom translation rules for .NET methods that are not decorated with <see cref="T:BindOpen.Scoping.Functions.BdoFunctionAttribute"/>.
+            </summary>
+            <param name="call">The method call expression to translate.</param>
+            <param name="translateValue">A helper delegate to translate argument or target expressions.</param>
+            <returns>The translated <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/> AST node.</returns>
+        </member>
         <member name="T:BindOpen.Scoping.Script.BdoScript">
             <summary>
             This static class provides factory methods to create and manipulate script elements.
@@ -63,6 +101,24 @@
             <summary>
             Creates a new script word using a functional builder.
             </summary>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.BdoScript.NewWord``2(System.Linq.Expressions.Expression{System.Func{``0,``1}})">
+            <summary>
+            Creates a new script word from a strongly-typed lambda expression.
+            </summary>
+            <typeparam name="T">The root context type of the expression.</typeparam>
+            <typeparam name="TResult">The return type of the expression.</typeparam>
+            <param name="expression">The expression to translate into an AST.</param>
+            <returns>Returns the translated <see cref="T:BindOpen.Scoping.Script.IBdoScriptword"/>.</returns>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.BdoScript.NewTypedWord``2(System.Linq.Expressions.Expression{System.Func{``0,``1}})">
+            <summary>
+            Creates a new strongly-typed script word from a lambda expression.
+            </summary>
+            <typeparam name="T">The root context type of the expression.</typeparam>
+            <typeparam name="TResult">The return type of the expression.</typeparam>
+            <param name="expression">The expression to translate into an AST.</param>
+            <returns>Returns the translated <see cref="T:BindOpen.Scoping.Script.IBdoScriptword`1"/>.</returns>
         </member>
         <member name="M:BindOpen.Scoping.Script.BdoScript.Variable(System.String)">
             <summary>
@@ -205,6 +261,24 @@
             <param name="func">The function defining the scriptword logic.</param>
             <returns>Returns a new <see cref="T:BindOpen.Data.Conditions.IBdoCondition"/>.</returns>
         </member>
+        <member name="M:BindOpen.Scoping.Script.BdoScript.NewCondition``1(System.Linq.Expressions.Expression{System.Func{``0,System.Boolean}})">
+            <summary>
+            Creates a new script-based condition from a strongly-typed lambda expression.
+            </summary>
+            <typeparam name="T">The type of the context object used in the expression.</typeparam>
+            <param name="expression">The boolean expression defining the condition logic.</param>
+            <returns>Returns a new <see cref="T:BindOpen.Data.Conditions.IBdoCondition"/>.</returns>
+        </member>
+        <member name="M:BindOpen.Scoping.Script.BdoScript.WithCondition``2(``0,System.Linq.Expressions.Expression{System.Func{``1,System.Boolean}})">
+            <summary>
+            Attaches a script-based condition built from a strongly-typed lambda expression to a conditional object.
+            </summary>
+            <typeparam name="T">The type of the conditional object.</typeparam>
+            <typeparam name="TThis">The type of the context used for the expression.</typeparam>
+            <param name="obj">The conditional object to update.</param>
+            <param name="expression">The boolean expression defining the condition logic.</param>
+            <returns>Returns the updated conditional object.</returns>
+        </member>
         <member name="M:BindOpen.Scoping.Script.BdoScript.WithCondition``2(``0,System.Func{BindOpen.Scoping.Script.IBdoScriptword{``1},BindOpen.Scoping.Script.IBdoScriptword})">
             <summary>
             Attaches a script-based condition to a conditional object.
@@ -300,7 +374,7 @@
             Evaluates the value of the specified metadata scriptword.
             </summary>
             <param name="meta">The current metadata scriptword.</param>
-            <returns>Returns a scriptword representing the boolean evaluation of the metadata value.</returns>
+            <returns>Returns a scriptword representing the evaluated metadata value.</returns>
         </member>
         <member name="M:BindOpen.Scoping.Script.BdoScript._Has(BindOpen.Scoping.Script.IBdoScriptword{BindOpen.Data.Meta.IBdoMetaData},System.String)">
             <summary>
@@ -587,6 +661,19 @@
             <param name="log">The log to consider.</param>
             <returns>The result of the interpretation task.</returns>
         </member>
+        <member name="M:BindOpen.Scoping.Script.BdoScriptInterpreterExtension.Evaluate``2(BindOpen.Scoping.Script.IBdoScriptInterpreter,System.Linq.Expressions.Expression{System.Func{``0,``1}},BindOpen.Data.Meta.IBdoMetaSet,BindOpen.Logging.Logs.IBdoLog)">
+            <summary>
+            Evaluates the specified strongly-typed lambda expression using the defined script words
+            of the specified interpreter.
+            </summary>
+            <typeparam name="T">The root context type of the expression.</typeparam>
+            <typeparam name="TResult">The expected type of the returned value.</typeparam>
+            <param name="interpreter">The script interpreter used to perform the evaluation.</param>
+            <param name="expression">The lambda expression to translate and evaluate.</param>
+            <param name="varSet">The variable element set to use.</param>
+            <param name="log">The log to consider.</param>
+            <returns>The result of the interpretation task.</returns>
+        </member>
         <member name="T:BindOpen.Scoping.Script.TBdoScriptword`1">
             <summary>
             This class represents a strongly-typed script word.
@@ -829,7 +916,7 @@
         </member>
         <member name="M:BindOpen.Scoping.Script.Stores.FunctionStore.Xor(System.Boolean[])">
             <summary>
-            Returns true if none of the provided conditions are true.
+            Returns true if an odd number of provided conditions are true (exclusive OR).
             </summary>
         </member>
         <member name="M:BindOpen.Scoping.Script.Stores.FunctionStore.Not(System.Boolean)">

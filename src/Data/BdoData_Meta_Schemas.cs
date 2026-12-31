@@ -192,7 +192,7 @@ public static partial class BdoData
         where T : IBdoSchema, new()
     {
         var schema = NewSchema<T>()
-            .WithChildren(pairs.Select(q => NewSchema<BdoSchema>(q.Name, q.ValueType)).Cast<IBdoSchema>().ToArray())
+            .WithChildren([.. pairs.Select(q => NewSchema<BdoSchema>(q.Name, q.ValueType)).Cast<IBdoSchema>()])
             .WithName(name);
 
         return schema;

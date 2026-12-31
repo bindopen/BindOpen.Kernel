@@ -39,8 +39,10 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
     /// <returns>Returns a deep-cloned instance of this composite condition.</returns>
     public override object Clone()
     {
-        var clone = new BdoCompositeCondition();
-        clone.CompositionKind = this.CompositionKind;
+        var clone = new BdoCompositeCondition
+        {
+            CompositionKind = this.CompositionKind
+        };
 
         var children = new BdoSet<IBdoCondition>();
 
@@ -53,9 +55,8 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
                     continue;
                 }
 
-                var childClone = child.Clone() as IBdoCondition;
 
-                if (childClone == null)
+                if (child.Clone() is not IBdoCondition childClone)
                 {
                     continue;
                 }
@@ -78,7 +79,7 @@ public class BdoCompositeCondition : BdoCondition, IBdoCompositeCondition
     /// <summary>
     /// The children of this instance.
     /// </summary>
-    public IBdoSet<IBdoCondition> _Children { get => _children; set { _children = value; } }
+    public IBdoSet<IBdoCondition> Children { get => _children; set { _children = value; } }
 
     /// <summary>
     /// Inserts a child condition into this composite condition.

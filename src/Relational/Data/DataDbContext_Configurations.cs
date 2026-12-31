@@ -49,9 +49,8 @@ public partial class DataDbContext : DbContext
     /// Deletes a configuration entity from the database.
     /// </summary>
     /// <param name="poco">The poco to consider.</param>
-    /// <param name="removeItems">True to also remove the items of the configuration.</param>
     /// <returns>The poco, or null if none was provided.</returns>
-    public IBdoConfiguration Delete(IBdoConfiguration poco, bool removeItems = true)
+    public IBdoConfiguration Delete(IBdoConfiguration poco)
     {
         if (poco == null) return null;
 

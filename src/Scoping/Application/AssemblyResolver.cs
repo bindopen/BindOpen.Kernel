@@ -147,7 +147,7 @@ public class AssemblyResolver : BdoObject
             }
 
             // Reentrancy guard to prevent infinite recursion if LoadFrom triggers AssemblyResolve
-            _resolvingAssemblies ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            _resolvingAssemblies ??= [with(StringComparer.OrdinalIgnoreCase)];
             if (!_resolvingAssemblies.Add(shortName))
             {
                 return null;

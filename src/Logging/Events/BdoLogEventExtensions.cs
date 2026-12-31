@@ -1,10 +1,9 @@
-﻿using BindOpen.Logging.Events;
-using BindOpen.Logging.Formatters;
+﻿using BindOpen.Logging.Formatters;
 using BindOpen.Logging.Process;
 using System;
 using System.Collections.Generic;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Events;
 
 /// <summary>
 /// This class represents a log event extension.

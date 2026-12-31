@@ -16,7 +16,7 @@ namespace BindOpen.Data.Assemblies;
 /// </summary>
 public static class AssemblyHelper
 {
-    private static readonly ConditionalWeakTable<Type, Func<object>> FactoryCache = new();
+    private static readonly ConditionalWeakTable<Type, Func<object>> FactoryCache = [];
     private static readonly ConcurrentDictionary<string, Type> TypeNameCache = new(StringComparer.Ordinal);
 
     // Assemblies --------------------------------
@@ -206,14 +206,8 @@ public static class AssemblyHelper
             BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic,
             binder: null,
             types: Type.EmptyTypes,
-            modifiers: null);
-
-        if (ctor == null)
-        {
-            throw new MissingMethodException(
+            modifiers: null) ?? throw new MissingMethodException(
                 $"Type '{type.FullName}' must expose a parameterless constructor.");
-        }
-
         var newExpr = Expression.New(ctor);
         var castExpr = Expression.Convert(newExpr, typeof(object));
 

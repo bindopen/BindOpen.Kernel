@@ -28,7 +28,7 @@
   - *Example:* Use `public const string Name = "testEqual";` in your function classes.
 
 ### 🏗️ Architecture, Metadata & DX (Developer Experience)
-- [ ] **Fluent Encapsulation Wrappers**: Hide BindOpen complexity behind simple service interfaces.
+- [ ] **Fluent Encapsulation Binders**: Hide BindOpen complexity behind simple service interfaces.
   - *Example:*
     ```csharp
     public void RunFakeTask(bool val) => _scope.Execute(new TaskFake { BoolValue = val });

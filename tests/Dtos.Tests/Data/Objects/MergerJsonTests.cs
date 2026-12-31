@@ -1,8 +1,11 @@
-﻿using BindOpen.Data.Objects;
+﻿using BindOpen;
+using BindOpen.Data.Objects;
+using BindOpen.Data.Tests;
+using BindOpen.Data.Tests.Objects;
 using NUnit.Framework;
 using System.IO;
 
-namespace BindOpen.Data;
+namespace BindOpen.Dtos.Tests.Data.Objects;
 
 /// <summary>
 /// Contains unit tests for JSON serialization and deserialization of <see cref="IBdoMerger"/>

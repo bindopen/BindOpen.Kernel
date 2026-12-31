@@ -81,7 +81,7 @@ internal partial class BdoExtensionStoreLoader(
                 _loadOptions.AddSource(DatasourceKind.Memory);
             }
 
-            var resolvedReferences = _appDomain.GetAssemblyReferences(_loadOptions.References.ToArray());
+            var resolvedReferences = _appDomain.GetAssemblyReferences([.. _loadOptions.References]);
             if (resolvedReferences != null)
             {
                 var loadedAssemblyKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

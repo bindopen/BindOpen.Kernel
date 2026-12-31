@@ -44,9 +44,9 @@ public static class DefinitionIOConverter
             return dto;
         }
 
-        if (poco._Children is { Count: > 0 } children)
+        if (poco.Children is { Count: > 0 } children)
         {
-            List<DefinitionDto> childDtos = new(children.Count);
+            List<DefinitionDto> childDtos = [with(children.Count)];
             foreach (var child in children)
             {
                 childDtos.Add(child.ToDto());
@@ -65,7 +65,7 @@ public static class DefinitionIOConverter
 
         if (poco.Items is { Count: > 0 } items)
         {
-            List<SchemaDto> itemDtos = new(items.Count);
+            List<SchemaDto> itemDtos = [with(items.Count)];
             foreach (var item in items)
             {
                 itemDtos.Add(item.ToDto());
@@ -81,7 +81,7 @@ public static class DefinitionIOConverter
         dto.LastModificationDate = StringHelper.ToString(poco.LastModificationDate);
         dto.Name = poco.Name;
         dto.Title = poco.Title.ToDto();
-        dto.UsedItemIds = poco.UsedItemIds is { Count: > 0 } usedIds ? new List<string>(usedIds) : null;
+        dto.UsedItemIds = poco.UsedItemIds is { Count: > 0 } usedIds ? [.. usedIds] : null;
 
         return dto;
     }

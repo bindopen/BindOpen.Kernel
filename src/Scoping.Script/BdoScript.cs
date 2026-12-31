@@ -6,6 +6,7 @@ using BindOpen.Data.Objects;
 using BindOpen.Scoping.Fluent;
 using BindOpen.Scoping.Functions;
 using System;
+using System.Linq.Expressions;
 
 namespace BindOpen.Scoping.Script;
 
@@ -101,6 +102,25 @@ public static partial class BdoScript
     {
         return func?.Invoke(This<T>());
     }
+    /// <summary>
+    /// Creates a new script word from a strongly-typed lambda expression.
+    /// </summary>
+    /// <typeparam name="T">The root context type of the expression.</typeparam>
+    /// <typeparam name="TResult">The return type of the expression.</typeparam>
+    /// <param name="expression">The expression to translate into an AST.</param>
+    /// <returns>Returns the translated <see cref="IBdoScriptword"/>.</returns>
+    public static IBdoScriptword NewWord<T, TResult>(Expression<Func<T, TResult>> expression)
+        => BdoExpressionVisitor.ToScriptword(expression);
+
+    /// <summary>
+    /// Creates a new strongly-typed script word from a lambda expression.
+    /// </summary>
+    /// <typeparam name="T">The root context type of the expression.</typeparam>
+    /// <typeparam name="TResult">The return type of the expression.</typeparam>
+    /// <param name="expression">The expression to translate into an AST.</param>
+    /// <returns>Returns the translated <see cref="IBdoScriptword{TResult}"/>.</returns>
+    public static IBdoScriptword<TResult> NewTypedWord<T, TResult>(Expression<Func<T, TResult>> expression)
+        => BdoExpressionVisitor.ToTypedScriptword(expression);
 
     #endregion
 
@@ -284,7 +304,7 @@ public static partial class BdoScript
     /// <summary>
     /// Creates a script word chain referring to the parent of the current context ($this.parent).
     /// </summary>
-    public static IBdoScriptword<T> _Parent<T>()
+    public static IBdoScriptword<T> ParentExpr<T>()
         => Var(BdoData.__VarName_This).Var<T>("parent");
 
     #endregion

@@ -856,6 +856,34 @@
             within the BindOpen Kernel.
             </remarks>
         </member>
+        <member name="T:BindOpen.Tests.BinderClassFake">
+            <summary>
+            Represents a mock entity class used to test attribute-based metadata mapping.
+            </summary>
+            <remarks>
+            This class is used in conjunction with <see cref="T:BindOpen.Tests.MetaBinderFake"/> to validate 
+            nested object resolution and property synchronization within the BindOpen Kernel.
+            </remarks>
+        </member>
+        <member name="P:BindOpen.Tests.BinderClassFake.StringValue">
+            <summary>
+            Gets or sets the string value mapped via the "stringValue" metadata property.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Tests.BinderClassFake.IntValue">
+            <summary>
+            Gets or sets the integer value mapped via the "intValue" metadata property.
+            </summary>
+        </member>
+        <member name="P:BindOpen.Tests.BinderClassFake.EnumValue">
+            <summary>
+            Gets or sets the accessibility level enumeration value.
+            </summary>
+            <remarks>
+            This property is often used as a target for reference-based mapping tests 
+            (e.g., "entityFake/enumValue").
+            </remarks>
+        </member>
         <member name="T:BindOpen.Tests.ClassFake">
             <summary>
             Represents a mock POCO class used for testing property mapping and data type resolution.
@@ -895,41 +923,41 @@
             Gets or sets the time interval test property.
             </summary>
         </member>
-        <member name="T:BindOpen.Tests.MetaWrapperFake">
+        <member name="T:BindOpen.Tests.MetaBinderFake">
             <summary>
-            This class represents a fake meta wrapper used for testing configuration mapping.
+            This class represents a fake meta binder used for testing configuration mapping.
             </summary>
             <remarks>
-            It inherits from <see cref="T:BindOpen.Data.Meta.BdoConfigurationMetaWrapper"/> to test the framework's 
+            It inherits from <see cref="T:BindOpen.Data.Meta.BdoConfigurationMetaBinder"/> to test the framework's 
             ability to sync properties between an object and a metadata set.
             </remarks>
         </member>
-        <member name="P:BindOpen.Tests.MetaWrapperFake.Test1">
+        <member name="P:BindOpen.Tests.MetaBinderFake.Test1">
             <summary>
             Gets or sets the first test string property.
             </summary>
         </member>
-        <member name="P:BindOpen.Tests.MetaWrapperFake.Test2">
+        <member name="P:BindOpen.Tests.MetaBinderFake.Test2">
             <summary>
             Gets or sets the second test integer property.
             </summary>
         </member>
-        <member name="P:BindOpen.Tests.MetaWrapperFake.Dico">
+        <member name="P:BindOpen.Tests.MetaBinderFake.Dico">
             <summary>
             Gets or sets the dictionary of integers for testing collection mapping.
             </summary>
         </member>
-        <member name="P:BindOpen.Tests.MetaWrapperFake.List">
+        <member name="P:BindOpen.Tests.MetaBinderFake.List">
             <summary>
             Gets or sets the list of strings for testing list mapping.
             </summary>
         </member>
-        <member name="P:BindOpen.Tests.MetaWrapperFake.EntityFake">
+        <member name="P:BindOpen.Tests.MetaBinderFake.EntityFake">
             <summary>
-            Gets or sets the fake entity wrapper for testing nested object mapping.
+            Gets or sets the fake entity binder for testing nested object mapping.
             </summary>
         </member>
-        <member name="P:BindOpen.Tests.MetaWrapperFake.SubEnumValue">
+        <member name="P:BindOpen.Tests.MetaBinderFake.SubEnumValue">
             <summary>
             Gets or sets an enumeration value resolved via a relative reference.
             </summary>
@@ -938,14 +966,14 @@
             pointing to a sub-property of another entity.
             </remarks>
         </member>
-        <member name="P:BindOpen.Tests.MetaWrapperFake.ConfigEntityFake">
+        <member name="P:BindOpen.Tests.MetaBinderFake.ConfigEntityFake">
             <summary>
             Gets or sets a configuration entity resolved via an absolute or parent reference.
             </summary>
         </member>
-        <member name="M:BindOpen.Tests.MetaWrapperFake.#ctor">
+        <member name="M:BindOpen.Tests.MetaBinderFake.#ctor">
             <summary>
-            Initializes a new instance of the <see cref="T:BindOpen.Tests.MetaWrapperFake"/> class.
+            Initializes a new instance of the <see cref="T:BindOpen.Tests.MetaBinderFake"/> class.
             </summary>
         </member>
         <member name="T:BindOpen.Tests.SchemaFake">
@@ -1011,34 +1039,6 @@
             <typeparam name="Q">The type of the child node, which must inherit from <see cref="T:BindOpen.Tests.TreeFake"/>.</typeparam>
             <param name="updater">An action to configure the newly created child node.</param>
             <returns>The newly created and inserted child node.</returns>
-        </member>
-        <member name="T:BindOpen.Tests.WrapperClassFake">
-            <summary>
-            Represents a mock entity class used to test attribute-based metadata mapping.
-            </summary>
-            <remarks>
-            This class is used in conjunction with <see cref="T:BindOpen.Tests.MetaWrapperFake"/> to validate 
-            nested object resolution and property synchronization within the BindOpen Kernel.
-            </remarks>
-        </member>
-        <member name="P:BindOpen.Tests.WrapperClassFake.StringValue">
-            <summary>
-            Gets or sets the string value mapped via the "stringValue" metadata property.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Tests.WrapperClassFake.IntValue">
-            <summary>
-            Gets or sets the integer value mapped via the "intValue" metadata property.
-            </summary>
-        </member>
-        <member name="P:BindOpen.Tests.WrapperClassFake.EnumValue">
-            <summary>
-            Gets or sets the accessibility level enumeration value.
-            </summary>
-            <remarks>
-            This property is often used as a target for reference-based mapping tests 
-            (e.g., "entityFake/enumValue").
-            </remarks>
         </member>
     </members>
 </doc>

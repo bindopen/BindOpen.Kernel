@@ -1,6 +1,5 @@
 ﻿using BindOpen.Data.Fluent;
 using BindOpen.Logging.Events;
-using BindOpen.Logging.Fluent;
 using BindOpen.Logging.Formatters;
 using BindOpen.Logging.Listeners;
 using BindOpen.Logging.Logs;
@@ -13,7 +12,7 @@ using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace BindOpen.Logging.Tests;
+namespace BindOpen.Logging.Tests.Logging;
 
 /// <summary>
 /// Contains unit tests for real-time <see cref="IBdoLogListener"/> propagation,
@@ -31,7 +30,7 @@ public class LogListenerTests
         _itemNumber = 1000;
     }
 
-    private void PopulateLog(IBdoLog log)
+    private void PopulateLog(BdoLog log)
     {
         if (log is null)
         {
@@ -77,8 +76,8 @@ public class LogListenerTests
 
         PopulateLog(rootLog);
 
-        // Per iteration: 4 root events + 1 child wrapper event + 1 child error event = 6 events
-        // Plus 2 nested child wrapper events at the end = (_itemNumber * 6) + 2
+        // Per iteration: 4 root events + 1 child binder event + 1 child error event = 6 events
+        // Plus 2 nested child binder events at the end = (_itemNumber * 6) + 2
         var expectedCount = (_itemNumber * 6) + 2;
 
         Assert.That(receivedCount, Is.EqualTo(expectedCount));
@@ -160,7 +159,7 @@ public class LogListenerTests
         // Each worker adds 1 child event on root + eventsPerWorker events on branch
         var expectedEvents = workers * (1 + eventsPerWorker);
         Assert.That(notifiedCount, Is.EqualTo(expectedEvents));
-        Assert.That(rootLog._Events, Has.Count.EqualTo(workers));
+        Assert.That(rootLog.Events, Has.Count.EqualTo(workers));
     }
 
     private sealed class CapturingNativeLogger : ILogger
@@ -196,7 +195,7 @@ public class LogListenerTests
         {
             var scopeSnapshot = _currentScope.Value is not null
                 ? new Dictionary<string, object>(_currentScope.Value, StringComparer.Ordinal)
-                : new Dictionary<string, object>(StringComparer.Ordinal);
+                : [with(StringComparer.Ordinal)];
 
             Entries.Enqueue(new CapturedLogEntry(logLevel, formatter(state, exception), scopeSnapshot));
         }

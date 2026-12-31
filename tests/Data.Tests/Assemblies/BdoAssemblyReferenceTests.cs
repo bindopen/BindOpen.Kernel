@@ -1,9 +1,10 @@
-﻿using Bogus;
+﻿using BindOpen.Data.Assemblies;
+using Bogus;
 using FluentAssertions;
 using NUnit.Framework;
 using System;
 
-namespace BindOpen.Data.Assemblies;
+namespace BindOpen.Data.Tests.Assemblies;
 
 /// <summary>
 /// Contains unit tests for assembly reference management within the BindOpen Kernel.

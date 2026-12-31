@@ -110,10 +110,7 @@ public static class ScriptwordDbConverter
             foreach (var metaDb in dbItem.MetaItems)
             {
                 var item = metaDb.ToPoco();
-                if (item != null)
-                {
-                    item.Parent = poco;
-                }
+                item?.Parent = poco;
                 items[idx++] = item;
             }
 

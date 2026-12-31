@@ -7,7 +7,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BindOpen.Data;
+namespace BindOpen.Data.Tests.Objects;
 
 /// <summary>
 /// Contains unit tests for the <see cref="BdoMerger"/> class, focusing on collection merging logic.

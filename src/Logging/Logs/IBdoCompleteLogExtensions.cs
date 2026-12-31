@@ -41,12 +41,12 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive = false)
         where T : IBdoLog
     {
-        if (log is not IBdoCompleteLog dynamicLog || dynamicLog._Events == null)
+        if (log is not IBdoCompleteLog dynamicLog || dynamicLog.Events == null)
         {
             return null;
         }
 
-        var events = dynamicLog._Events;
+        var events = dynamicLog.Events;
         for (var i = 0; i < events.Count; i++)
         {
             var childLog = events[i]?.Log;
@@ -82,12 +82,12 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive = false)
         where T : IBdoLog
     {
-        if (log is not IBdoCompleteLog dynamicLog || dynamicLog._Events == null)
+        if (log is not IBdoCompleteLog dynamicLog || dynamicLog.Events == null)
         {
             return false;
         }
 
-        var events = dynamicLog._Events;
+        var events = dynamicLog.Events;
         for (var i = 0; i < events.Count; i++)
         {
             var childLog = events[i]?.Log;
@@ -183,12 +183,12 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive = false)
         where T : IBdoLog
     {
-        if (log is not IBdoCompleteLog dynamicLog || dynamicLog._Events == null)
+        if (log is not IBdoCompleteLog dynamicLog || dynamicLog.Events == null)
         {
             return null;
         }
 
-        var events = dynamicLog._Events;
+        var events = dynamicLog.Events;
         for (var i = 0; i < events.Count; i++)
         {
             var ev = events[i];
@@ -243,12 +243,12 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive = true)
         where T : IBdoLog
     {
-        if (log is not IBdoCompleteLog dynamicLog || dynamicLog._Events == null)
+        if (log is not IBdoCompleteLog dynamicLog || dynamicLog.Events == null)
         {
             return false;
         }
 
-        var events = dynamicLog._Events;
+        var events = dynamicLog.Events;
         for (var i = 0; i < events.Count; i++)
         {
             var ev = events[i];
@@ -298,7 +298,7 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive,
         List<IBdoLog> result)
     {
-        var events = log._Events;
+        var events = log.Events;
         if (events == null)
         {
             return;
@@ -330,7 +330,7 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive,
         List<IBdoLogEvent> result)
     {
-        var events = log._Events;
+        var events = log.Events;
         if (events == null)
         {
             return;
@@ -362,7 +362,7 @@ public static partial class IBdoCompleteLogExtensions
         bool isRecursive,
         List<IBdoLogEvent> result)
     {
-        var events = log._Events;
+        var events = log.Events;
         if (events == null)
         {
             return;
@@ -394,7 +394,7 @@ public static partial class IBdoCompleteLogExtensions
         ReadOnlySpan<BdoEventKinds> kinds,
         ref BdoEventKinds maxKind)
     {
-        var events = log._Events;
+        var events = log.Events;
         if (events == null)
         {
             return;

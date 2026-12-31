@@ -1,9 +1,9 @@
-﻿using BindOpen.Data.Fluent;
-using BindOpen.Data.Helpers;
+﻿using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
+using BindOpen.Scoping.Script;
 using System;
 using System.Linq;
 
@@ -178,9 +178,9 @@ public class BdoDataValidator : IBdoDataValidator<IBdoMetaData, IBdoSchema>
             }
 
             // 6. Validation récursive des enfants
-            if (schema._Children != null && metaSet != null)
+            if (schema.Children != null && metaSet != null)
             {
-                foreach (var childSchema in schema._Children)
+                foreach (var childSchema in schema.Children)
                 {
                     var childRequirement = childSchema.GetRuleValue<RequirementLevels>(
                         BdoMetaDataProperties.RequirementLevel, BdoSchemaRuleKinds.Requirement, scope, localVarSet, log);

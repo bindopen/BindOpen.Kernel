@@ -1,16 +1,13 @@
 ﻿using BindOpen.Data;
 using BindOpen.Data.Fluent;
-using BindOpen.Data.Helpers;
-using BindOpen.Logging;
+using BindOpen.Data.Meta;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Execution;
-using BindOpen.Logging.Logs;
-using BindOpen.Logging.Relational.Logs;
-using BindOpen.Data.Meta;
-using System.Linq;
 using BindOpen.Logging.Fluent;
+using BindOpen.Logging.Logs;
+using System.Linq;
 
-namespace BindOpen.Logging.Relational.Logs;
+namespace BindOpen.Logging.Logs;
 
 /// <summary>
 /// This class represents a Db converter of logs.
@@ -63,11 +60,11 @@ public static class LogDbConverter
         if (context != null)
         {
             dbItem.Events ??= [];
-            dbItem.Events.RemoveAll(q => poco._Events?.Any(p => p?.Identifier == q?.Identifier) != true);
+            dbItem.Events.RemoveAll(q => poco.Events?.Any(p => p?.Identifier == q?.Identifier) != true);
 
-            if (poco?._Events?.Count > 0)
+            if (poco?.Events?.Count > 0)
             {
-                foreach (var subItem in poco._Events)
+                foreach (var subItem in poco.Events)
                 {
                     var dbSubItem = context.Upsert(subItem);
 

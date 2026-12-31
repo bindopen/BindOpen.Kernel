@@ -1,10 +1,10 @@
 ﻿using BindOpen.Data.Meta;
 using BindOpen.Data.Objects;
-using BindOpen.Tests;
+using BindOpen.Data.Tests.Fakers;
 using FluentAssertions;
 using NUnit.Framework;
 
-namespace BindOpen.Data.Meta;
+namespace BindOpen.Data.Tests.Meta;
 
 /// <summary>
 /// Contains unit tests for sets of scalar metadata, focusing on collection management and data updates.

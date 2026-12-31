@@ -20,10 +20,10 @@ public class BdoExtensionStore : BdoObject, IBdoExtensionStore
 
     #region Variables
 
-    private readonly Dictionary<string, IBdoConnectorDefinition> _connectorDictionary = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<string, IBdoEntityDefinition> _entityDictionary = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<string, IBdoFunctionDefinition> _functionDictionary = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<string, IBdoTaskDefinition> _taskDictionary = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, IBdoConnectorDefinition> _connectorDictionary = [with(StringComparer.OrdinalIgnoreCase)];
+    private readonly Dictionary<string, IBdoEntityDefinition> _entityDictionary = [with(StringComparer.OrdinalIgnoreCase)];
+    private readonly Dictionary<string, IBdoFunctionDefinition> _functionDictionary = [with(StringComparer.OrdinalIgnoreCase)];
+    private readonly Dictionary<string, IBdoTaskDefinition> _taskDictionary = [with(StringComparer.OrdinalIgnoreCase)];
     private readonly Dictionary<Type, IBdoExtensionDefinition> _typeDictionary = [];
 
     #endregion

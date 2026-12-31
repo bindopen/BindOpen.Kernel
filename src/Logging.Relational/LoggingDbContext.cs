@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Execution;
+using BindOpen.Logging.Logs;
 using Microsoft.EntityFrameworkCore;
 
 namespace BindOpen.Logging;

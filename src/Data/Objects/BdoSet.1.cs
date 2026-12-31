@@ -1,6 +1,5 @@
 ﻿using BindOpen.Data.Helpers;
 using BindOpen.Data.Meta;
-using BindOpen.Logging.Logs;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,34 +8,34 @@ using System.Linq;
 namespace BindOpen.Data.Objects;
 
 /// <summary>
-/// This class represents a data item set.
+/// Represents an ordered collection of referenced data items with optional key-based indexing.
 /// </summary>
-/// <typeparam name="T">The class of the named data items.</typeparam>
+/// <typeparam name="T">The type of referenced items stored in the set.</typeparam>
 public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     where T : IReferenced
 {
     private const int IndexThreshold = 6;
 
     /// <summary>
-    /// Converts from string.
+    /// Implicitly converts an array of items into a new <see cref="BdoSet{T}"/> instance.
     /// </summary>
-    /// <param name="items">The items parameter.</param>
+    /// <param name="items">The items to include in the set.</param>
     public static implicit operator BdoSet<T>(T[] items)
     {
         return BdoData.NewItemSet(items);
     }
 
     /// <summary>
-    /// Instantiates a new instance of the DataList class.
+    /// Initializes a new empty instance of the <see cref="BdoSet{T}"/> class.
     /// </summary>
     public BdoSet() : base()
     {
     }
 
     /// <summary>
-    /// Instantiates a new instance of the DataList class.
+    /// Initializes a new instance of the <see cref="BdoSet{T}"/> class containing the specified items.
     /// </summary>
-    /// <param name="items">The items to consider.</param>
+    /// <param name="items">The initial items to add to the set.</param>
     public BdoSet(IEnumerable<T> items) : base()
     {
         _items = items?.ToList();
@@ -52,37 +51,48 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     public List<T> Items => _items;
 
     /// <summary>
-    /// Returns the number of items.
+    /// Gets the number of items in this set.
     /// </summary>
     public int Count => _items?.Count ?? 0;
 
     /// <summary>
-    /// Returns the element with the specified index.
+    /// Gets the item at the specified zero-based index.
     /// </summary>
+    /// <param name="index">The zero-based index of the item to retrieve.</param>
+    /// <returns>The item at the specified index, or <see langword="default"/> if out of range.</returns>
     public T this[int index] => Get(index);
 
     /// <summary>
-    /// Returns the element with the specified index.
+    /// Gets the item at the specified zero-based index.
     /// </summary>
+    /// <param name="index">The zero-based index of the item to retrieve.</param>
+    /// <returns>The item at the specified index, or <see langword="null"/> if out of range.</returns>
     IReferenced IBdoSet.this[int index] => Get(index);
 
     /// <summary>
-    /// Returns the item of the specified name.
+    /// Gets the item with the specified key, falling back to an alternate key if not found.
     /// </summary>
+    /// <param name="name">The primary key of the item to retrieve.</param>
+    /// <param name="alternateName">The alternate key to try if the primary key is not found.</param>
+    /// <returns>The matching item, or <see langword="default"/> if not found.</returns>
     public T this[string name, string alternateName] => Get(name, alternateName);
 
     /// <summary>
-    /// Returns the element with the specified name.
+    /// Gets the item with the specified key.
     /// </summary>
+    /// <param name="name">The key of the item to retrieve.</param>
+    /// <returns>The matching item, or <see langword="default"/> if not found.</returns>
     public T this[string name] => Get(name);
 
     /// <summary>
-    /// Returns the element with the specified name.
+    /// Gets the item with the specified key.
     /// </summary>
+    /// <param name="name">The key of the item to retrieve.</param>
+    /// <returns>The matching item, or <see langword="null"/> if not found.</returns>
     IReferenced IBdoSet.this[string name] => Get(name);
 
     /// <summary>
-    /// Clears the items of this instance.
+    /// Removes all items from this set and resets the internal key index.
     /// </summary>
     public virtual void Clear()
     {
@@ -92,22 +102,21 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     }
 
     /// <summary>
-    /// Adds the specified item, replacing any existing item with the same key.
+    /// Inserts the specified item into the set, replacing any existing item with the same key.
     /// </summary>
+    /// <param name="item">The item to insert. If <see langword="null"/>, nothing is inserted.</param>
+    /// <returns>The inserted item, or <see langword="default"/> if <paramref name="item"/> is <see langword="null"/>.</returns>
     public virtual T Insert(T item)
     {
         if (item == null)
             return default;
 
-        _items ??= new List<T>(4);
+        _items ??= [with(4)];
 
         var key = item.Key();
-        if (!string.IsNullOrEmpty(key))
+        if (!string.IsNullOrEmpty(key) && Has(key))
         {
-            if (Has(key))
-            {
-                Remove(key);
-            }
+            Remove(key);
         }
 
         _items.Add(item);
@@ -126,9 +135,10 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     }
 
     /// <summary>
-    /// Removes the item with the specified name.
+    /// Removes all items matching any of the specified keys.
     /// </summary>
-    /// <param name="keys">The keys of the item to remove.</param>
+    /// <param name="keys">The keys of the items to remove.</param>
+    /// <returns>The number of items removed from the set.</returns>
     public int Remove(params string[] keys)
     {
         if (_items == null || _items.Count == 0 || keys == null || keys.Length == 0)
@@ -167,6 +177,11 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
         return removed;
     }
 
+    /// <summary>
+    /// Removes all items matching the specified predicate filter.
+    /// </summary>
+    /// <param name="filter">The predicate defining the conditions of the items to remove.</param>
+    /// <returns>The number of items removed from the set.</returns>
     public int Remove(Predicate<T> filter)
     {
         if (_items == null || _items.Count == 0 || filter == null)
@@ -182,8 +197,10 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     }
 
     /// <summary>
-    /// Checks if this instance has an item with the specified name.
+    /// Determines whether this set contains an item with the specified key, or any item if <paramref name="key"/> is <see langword="null"/>.
     /// </summary>
+    /// <param name="key">The key to search for, or <see langword="null"/> to check whether the set is non-empty.</param>
+    /// <returns><see langword="true"/> if a matching item exists (or the set is non-empty when <paramref name="key"/> is <see langword="null"/>); otherwise, <see langword="false"/>.</returns>
     public bool Has(string key = null)
     {
         if (key == null) return _items?.Count > 0;
@@ -193,8 +210,10 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     }
 
     /// <summary>
-    /// Returns the specified item of this instance.
+    /// Gets the item with the specified key.
     /// </summary>
+    /// <param name="key">The key of the item to retrieve.</param>
+    /// <returns>The matching item, or <see langword="default"/> if not found.</returns>
     public virtual T Get(string key)
     {
         if (_items == null || _items.Count == 0 || key == null)
@@ -228,8 +247,11 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     }
 
     /// <summary>
-    /// Returns the specified item of this instance, falling back to <paramref name="alternateName"/>.
+    /// Gets the item with the specified key, falling back to <paramref name="alternateName"/> if not found.
     /// </summary>
+    /// <param name="key">The primary key of the item to retrieve.</param>
+    /// <param name="alternateName">The alternate key to try if the primary key is not found.</param>
+    /// <returns>The matching item, or <see langword="default"/> if not found.</returns>
     public T Get(string key, string alternateName = null)
     {
         if (_items == null || _items.Count == 0)
@@ -243,8 +265,10 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     }
 
     /// <summary>
-    /// Returns the specified item at <paramref name="index"/> in O(1) without intermediate list allocation.
+    /// Gets the item at the specified zero-based index in O(1) time without intermediate allocations.
     /// </summary>
+    /// <param name="index">The zero-based index of the item to retrieve.</param>
+    /// <returns>The item at the specified index, or <see langword="default"/> if out of range.</returns>
     public virtual T Get(int index = 0)
     {
         if (_items != null && index >= 0 && index < _items.Count)
@@ -256,8 +280,11 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     }
 
     /// <summary>
-    /// Returns the specified typed item of this instance.
+    /// Gets the item with the specified key cast to <typeparamref name="Q"/>.
     /// </summary>
+    /// <typeparam name="Q">The target item type.</typeparam>
+    /// <param name="key">The key of the item to retrieve.</param>
+    /// <returns>The matching item as <typeparamref name="Q"/>, or <see langword="default"/> if not found or incompatible.</returns>
     public virtual Q Get<Q>(string key)
         where Q : T
     {
@@ -265,8 +292,12 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     }
 
     /// <summary>
-    /// Returns the specified typed item of this instance.
+    /// Gets the item with the specified key (or alternate key) cast to <typeparamref name="Q"/>.
     /// </summary>
+    /// <typeparam name="Q">The target item type.</typeparam>
+    /// <param name="key">The primary key of the item to retrieve.</param>
+    /// <param name="alternateName">The alternate key to try if the primary key is not found.</param>
+    /// <returns>The matching item as <typeparamref name="Q"/>, or <see langword="default"/> if not found or incompatible.</returns>
     public Q Get<Q>(string key, string alternateName = null)
         where Q : T
     {
@@ -274,8 +305,11 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     }
 
     /// <summary>
-    /// Returns the specified typed item at <paramref name="index"/>.
+    /// Gets the item at the specified zero-based index cast to <typeparamref name="Q"/>.
     /// </summary>
+    /// <typeparam name="Q">The target item type.</typeparam>
+    /// <param name="index">The zero-based index of the item to retrieve.</param>
+    /// <returns>The item as <typeparamref name="Q"/>, or <see langword="default"/> if out of range or not of type <typeparamref name="Q"/>.</returns>
     public virtual Q Get<Q>(int index = 0) where Q : T
     {
         var obj = Get(index);
@@ -286,16 +320,18 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     }
 
     /// <summary>
-    /// Copies the items to a new array.
+    /// Copies the items of this set to a new array.
     /// </summary>
+    /// <returns>A new array containing the items, or <see langword="null"/> if the set has not been initialized.</returns>
     public T[] ToArray()
     {
         return _items?.ToArray();
     }
 
     /// <summary>
-    /// Copies the items to a new list.
+    /// Copies the items of this set to a new list.
     /// </summary>
+    /// <returns>A new list containing the items, or <see langword="null"/> if the set has not been initialized.</returns>
     public IList<T> ToList()
     {
         return _items?.ToList();
@@ -304,6 +340,9 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     /// <summary>
     /// Traverses the hierarchy along the specified path tokens without intermediate array allocations.
     /// </summary>
+    /// <typeparam name="TChild">The expected type of the descendant item.</typeparam>
+    /// <param name="tokens">The sequence of string keys or integer indices representing the path.</param>
+    /// <returns>The descendant item as <typeparamref name="TChild"/>, or <see langword="default"/> if not found.</returns>
     public virtual TChild Descendant<TChild>(
         params object[] tokens)
         where TChild : IReferenced
@@ -357,14 +396,16 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     }
 
     /// <summary>
-    /// Indicates the enumerator of this instance.
+    /// Returns an enumerator that iterates through the items in this set.
     /// </summary>
+    /// <returns>An enumerator for the set items.</returns>
     public IEnumerator<T> GetEnumerator()
-        => _items?.GetEnumerator() ?? ((IEnumerable<T>)Array.Empty<T>()).GetEnumerator();
+        => _items?.GetEnumerator() ?? Enumerable.Empty<T>().GetEnumerator();
 
     /// <summary>
-    /// Indicates the enumerator of this instance.
+    /// Returns a non-generic enumerator that iterates through the items in this set.
     /// </summary>
+    /// <returns>An enumerator for the set items.</returns>
     IEnumerator IEnumerable.GetEnumerator()
         => GetEnumerator();
 
@@ -376,11 +417,13 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
     /// <summary>
     /// Gets the key of this instance.
     /// </summary>
+    /// <returns>The value of <see cref="Identifier"/>.</returns>
     public virtual string Key() => Identifier;
 
     /// <summary>
-    /// Clones this instance.
+    /// Creates a deep copy of this set and its cloneable items, assigning a new <see cref="Identifier"/> if one is set.
     /// </summary>
+    /// <returns>A new <see cref="BdoSet{T}"/> instance containing cloned items.</returns>
     public override object Clone()
     {
         var obj = base.Clone().As<BdoSet<T>>();
@@ -407,20 +450,24 @@ public partial class BdoSet<T> : BdoObject, IBdoSet<T>
         return obj;
     }
 
+    /// <summary>
+    /// Synchronizes this set with the specified source set or single item according to the provided update modes.
+    /// </summary>
+    /// <param name="item">The source <see cref="IBdoSet{T}"/> or single item of type <typeparamref name="T"/> to update from.</param>
+    /// <param name="updateModes">The update modes governing additions, updates, and removals.</param>
     public virtual void Update(
         object item,
-        string[] areas = null,
-        UpdateModes[] updateModes = null,
-        IBdoLog log = null)
+        UpdateModes[] updateModes = null)
     {
         if (item is IBdoSet<T> set)
         {
-            BdoSetExtensions.Update(this, set, updateModes, areas, log);
+            BdoSetExtensions.Update(this, set, updateModes);
         }
         else if (item is T setItem)
         {
-            BdoSetExtensions.Update(this, setItem, updateModes, areas, log);
+            BdoSetExtensions.Update(this, [setItem], updateModes);
         }
+
         _indexedCount = -1;
     }
 

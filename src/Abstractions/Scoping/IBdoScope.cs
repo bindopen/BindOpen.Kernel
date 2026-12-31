@@ -44,7 +44,7 @@ public partial interface IBdoScope : IDisposable
     /// <param name="scriptword">The script word to consider, if any.</param>
     /// <param name="log">The log object to consider, if any.</param>
     /// <returns>Returns the created script domain.</returns>
-    IBdoScriptDomain NewScriptDomain(
+    IBdoScriptContext NewScriptDomain(
         IBdoMetaSet metaSet,
         IBdoScriptword scriptword = null,
         IBdoLog log = null);

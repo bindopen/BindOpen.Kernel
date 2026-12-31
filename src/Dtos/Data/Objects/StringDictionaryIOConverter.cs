@@ -46,7 +46,7 @@ public static class StringDictionaryIOConverter
 
         if (poco.Count > 0)
         {
-            List<KeyValuePairDto> values = new(poco.Count);
+            List<KeyValuePairDto> values = [with(poco.Count)];
             foreach (var value in poco)
             {
                 values.Add(value.ToDto());
@@ -75,7 +75,7 @@ public static class StringDictionaryIOConverter
             return null;
         }
 
-        BdoDictionary<TItem> poco = new();
+        BdoDictionary<TItem> poco = [];
         return poco.UpdateFromDto(dto);
     }
 

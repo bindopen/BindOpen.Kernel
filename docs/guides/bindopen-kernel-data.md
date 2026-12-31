@@ -1,6 +1,6 @@
 # BindOpen.Data — Core Metadata & Data Model
 
-**BindOpen.Data** is the foundational data layer of **BindOpen.Kernel**. It provides a self-describing, metadata-driven data model that replaces rigid POCOs with dynamically typed, validatable, and queryable metadata graphs, alongside fluent builders, reflection-based object wrappers, schemas, conditions, mergers, and resource depots.
+**BindOpen.Data** is the foundational data layer of **BindOpen.Kernel**. It provides a self-describing, metadata-driven data model that replaces rigid POCOs with dynamically typed, validatable, and queryable metadata graphs, alongside fluent builders, reflection-based object binders, schemas, conditions, mergers, and resource depots.
 
 ---
 
@@ -92,7 +92,7 @@ string connStr = appConfig.Descendant<IBdoMetaScalar>("database", "connectionStr
 
 ---
 
-## 3. Reflection & POCO Mapping (`NewMetaWrapper` / `UpdateFromMeta`)
+## 3. Reflection & POCO Mapping (`NewMetaBinder` / `UpdateFromMeta`)
 
 `BindOpen.Data` bridges dynamic metadata trees and strongly-typed C# classes using `[BdoProperty]` and `[BdoOutput]` attributes.
 
@@ -124,8 +124,8 @@ public class SmtpSettings : BdoObject
 ### 3.2. Hydrating and Extracting Metadata
 
 ```csharp
-// Hydrate a strongly-typed wrapper from an IBdoMetaSet (e.g., an object's .Detail)
-SmtpSettings settings = scope.NewMetaWrapper<SmtpSettings>(smtpConfig.Detail);
+// Hydrate a strongly-typed binder from an IBdoMetaSet (e.g., an object's .Detail)
+SmtpSettings settings = scope.NewMetaBinder<SmtpSettings>(smtpConfig.Detail);
 // settings.Host == "smtp.example.com", settings.Port == 587, settings.IsSslEnabled == true
 
 // Or update an existing instance in place
@@ -226,7 +226,7 @@ IBdoDatasource retrieved = depot["main-db"];
 | --- | --- |
 | `BindOpen.Data` | Static factory `BdoData`, core helpers (`StringHelper`, `TypeHelper`, `AssemblyHelper`), and `DataValueTypes`. |
 | `BindOpen.Data.Meta` | `BdoMetaScalar`, `BdoMetaSet`, `BdoMetaObject`, `BdoConfiguration`, `BdoDataType`. |
-| `BindOpen.Data.Meta.Reflection` | `[BdoProperty]`, `[BdoOutput]`, `NewMetaWrapper<T>`, `UpdateFromMeta`, `ToMetaSet`. |
+| `BindOpen.Data.Meta.Reflection` | `[BdoProperty]`, `[BdoOutput]`, `NewMetaBinder<T>`, `UpdateFromMeta`, `ToMetaSet`. |
 | `BindOpen.Data.Fluent` | Fluent `With*` builders for metadata, schemas, conditions, and datasources. |
 | `BindOpen.Data.Schema` | `BdoSchema`, `BdoSchemaSet`, validation rules, and schema definitions. |
 | `BindOpen.Data.Conditions` | `BdoBasicCondition`, `BdoCompositeCondition`, and comparison operators. |

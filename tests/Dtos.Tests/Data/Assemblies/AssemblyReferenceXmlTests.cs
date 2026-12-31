@@ -1,7 +1,11 @@
-﻿using NUnit.Framework;
+﻿using BindOpen;
+using BindOpen.Data.Assemblies;
+using BindOpen.Data.Tests;
+using BindOpen.Data.Tests.Assemblies;
+using NUnit.Framework;
 using System.IO;
 
-namespace BindOpen.Data.Assemblies;
+namespace BindOpen.Dtos.Tests.Data.Assemblies;
 
 /// <summary>
 /// Contains unit tests for XML serialization and deserialization of <see cref="IBdoAssemblyReference"/>

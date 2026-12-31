@@ -1,10 +1,11 @@
 ﻿using BindOpen.Data.Fluent;
+using BindOpen.Data.Meta;
 using BindOpen.Data.Meta.Reflection;
-using BindOpen.Tests;
+using BindOpen.Data.Tests.Fakers;
 using FluentAssertions;
 using NUnit.Framework;
 
-namespace BindOpen.Data.Meta;
+namespace BindOpen.Data.Tests.Meta;
 
 /// <summary>
 /// Contains unit tests for <see cref="IBdoMetaObject"/>, focusing on object-to-metadata mapping and reflection.

@@ -1,11 +1,12 @@
 ﻿using BindOpen.Data.Fluent;
+using BindOpen.Logging;
+using BindOpen.Logging.Events;
 using BindOpen.Logging.Formatters;
 using BindOpen.Logging.Logs;
-using BindOpen.Logging.Tests;
 using NUnit.Framework;
 using System;
 
-namespace BindOpen.Logging;
+namespace BindOpen.Logging.Tests.Logging;
 
 /// <summary>
 /// Contains unit tests for log and log event formatting using specialized logger formatters
@@ -80,7 +81,7 @@ public class LogFormatTests
     public void LogEventToStringTest()
     {
         BdoLog log = _testData.log;
-        var logEvent = log._Events?[0];
+        var logEvent = log.Events?[0];
         var st = logEvent.ToString<BdoSnapLoggerFormatter>();
         var st_expected = "- Error: Error0" + Environment.NewLine;
 

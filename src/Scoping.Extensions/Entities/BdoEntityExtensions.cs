@@ -4,10 +4,9 @@ using BindOpen.Data.Meta;
 using BindOpen.Data.Meta.Reflection;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
-using BindOpen.Scoping.Entities;
 using System;
 
-namespace BindOpen.Scoping;
+namespace BindOpen.Scoping.Entities;
 
 /// <summary>
 /// This class provides extension methods for creating entities within a <see cref="IBdoScope"/>.

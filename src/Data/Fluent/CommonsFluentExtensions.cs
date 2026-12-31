@@ -268,11 +268,11 @@ public static class CommonsFluentExtensions
         {
             if (children == null)
             {
-                parent._Children = null;
+                parent.Children = null;
             }
             else
             {
-                parent._Children = BdoData.NewItemSet(children?.Length > 0 ? children : null);
+                parent.Children = BdoData.NewItemSet(children?.Length > 0 ? children : null);
             }
         }
 
@@ -295,10 +295,10 @@ public static class CommonsFluentExtensions
     {
         if (parent != null)
         {
-            parent._Children ??= BdoData.NewItemSet<TChild>();
+            parent.Children ??= BdoData.NewItemSet<TChild>();
             foreach (var child in children)
             {
-                parent._Children.Insert(child);
+                parent.Children.Insert(child);
             }
         }
 

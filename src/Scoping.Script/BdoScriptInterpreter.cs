@@ -7,6 +7,7 @@ using BindOpen.Data.Objects;
 using BindOpen.Logging.Events;
 using BindOpen.Logging.Logs;
 using BindOpen.Scoping.Fluent;
+using BindOpen.Scoping.Functions;
 using System;
 
 namespace BindOpen.Scoping.Script;
@@ -169,10 +170,10 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
             && currentWord.Detail != null
             && currentWord.Detail.Count > 0;
 
-        bool needsContextWrapper = hasParameters || parent != null;
+        bool needsContextBinder = hasParameters || parent != null;
 
         IBdoScriptword executionWord = currentWord;
-        if (needsContextWrapper)
+        if (needsContextBinder)
         {
             var cloned = BdoScript.NewWord(currentWord.TokenKind, currentWord.Name)
                 .WithDataType(BdoExtensionKinds.Scriptword, currentWord.DataType?.DefinitionUniqueName);
@@ -263,6 +264,12 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
 
             case BdoReferenceKind.MetaData:
                 return reference?.MetaData?.GetData(_scope, varSet, log);
+            case BdoReferenceKind.Any:
+                break;
+            case BdoReferenceKind.None:
+                break;
+            case null:
+                break;
         }
 
         return null;
@@ -332,7 +339,7 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
     /// <summary>
     /// Finds the next script words at the specified index.
     /// </summary>
-    private IBdoScriptword FindNextWord(
+    private static IBdoScriptword FindNextWord(
         string script,
         IBdoScriptword parentScriptword,
         ref int index,
@@ -534,7 +541,17 @@ public class BdoScriptInterpreter : BdoObject, IBdoScriptInterpreter
                     return varSet?.GetData(scriptword.Name, _scope, varSet, log);
 
                 var parentData = precomputedParentData ?? scriptword.Parent.GetData(_scope, varSet, log);
-                return parentData?.GetPropertyValue(scriptword.Name, typeof(BdoPropertyAttribute));
+                if (parentData == null) return null;
+
+                var propValue = parentData.GetPropertyValue(scriptword.Name, typeof(BdoPropertyAttribute));
+                if (propValue != null) return propValue;
+
+                if (parentData is IBdoMetaObject metaObj)
+                    return metaObj.Detail?.GetData(scriptword.Name, _scope, varSet, log);
+                if (parentData is IBdoMetaSet metaSet)
+                    return metaSet.GetData(scriptword.Name, _scope, varSet, log);
+
+                return null;
         }
 
         return null;

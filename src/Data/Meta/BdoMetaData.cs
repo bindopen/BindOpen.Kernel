@@ -451,18 +451,14 @@ public abstract class BdoMetaData : BdoObject, IBdoMetaData
     /// Updates this instance from the specified item.
     /// </summary>
     /// <param name="item">The item to update from.</param>
-    /// <param name="areas">The areas to consider.</param>
     /// <param name="updateModes">The update modes to consider.</param>
-    /// <param name="log">The log to populate.</param>
     public virtual void Update(
         object item,
-        string[] areas = null,
-        UpdateModes[] updateModes = null,
-        IBdoLog log = null)
+        UpdateModes[] updateModes = null)
     {
         if (item is IBdoMetaData meta)
         {
-            BdoMetaDataExtensions.Update(this, meta, areas, updateModes, log);
+            BdoMetaDataExtensions.Update(this, meta, updateModes);
         }
     }
 }

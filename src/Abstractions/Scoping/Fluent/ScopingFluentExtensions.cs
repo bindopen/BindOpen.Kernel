@@ -203,7 +203,7 @@ public static class ScopingFluentExtensions
     public static T WithVariableSet<T>(
         this T function,
         IBdoMetaSet variableSet)
-        where T : IBdoScriptDomain
+        where T : IBdoScriptContext
     {
         ArgumentNullException.ThrowIfNull(function);
         function.VariableSet = variableSet;
@@ -221,7 +221,7 @@ public static class ScopingFluentExtensions
     public static T WithLog<T>(
         this T function,
         IBdoLog log)
-        where T : IBdoScriptDomain
+        where T : IBdoScriptContext
     {
         ArgumentNullException.ThrowIfNull(function);
         function.Log = log;
@@ -239,7 +239,7 @@ public static class ScopingFluentExtensions
     public static T WithScriptword<T>(
         this T function,
         IBdoScriptword word)
-        where T : IBdoScriptDomain
+        where T : IBdoScriptContext
     {
         ArgumentNullException.ThrowIfNull(function);
         function.Scriptword = word;

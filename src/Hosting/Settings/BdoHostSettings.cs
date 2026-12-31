@@ -5,7 +5,7 @@ namespace BindOpen.Hosting.Settings;
 /// <summary>
 /// This class represents the settings of a BindOpen host.
 /// </summary>
-public class BdoHostSettings : BdoMetaWrapper<BdoConfiguration>, IBdoSettings
+public class BdoHostSettings : BdoMetaBinder<BdoConfiguration>, IBdoSettings
 {        
     // -------------------------------------------------------
     // PROPERTIES

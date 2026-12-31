@@ -4,178 +4,27 @@
         <name>BindOpen.Hosting.Tests</name>
     </assembly>
     <members>
-        <member name="T:BindOpen.Hosting.AppHostTests">
-            <summary>
-            Contains unit tests for application host initialization and execution state management within BindOpen Hosting.
-            </summary>
-            <remarks>
-            These tests verify that both the global application host and newly instantiated host instances
-            initialize and transition to the expected <see cref="T:BindOpen.Logging.Process.BdoProcessExecutionState"/>.
-            </remarks>
-        </member>
-        <member name="M:BindOpen.Hosting.AppHostTests.Setup">
-            <summary>
-            Performs one-time setup before any tests in this fixture are executed.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.AppHostTests.TestAppHost">
-            <summary>
-            Verifies that the global application host (<see cref="P:BindOpen.Hosting.Tests.GlobalVariables.AppHost"/>)
-            is initialized in the <see cref="F:BindOpen.Logging.Process.BdoProcessExecutionState.Pending"/> state.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.AppHostTests.TestAppHostWithNoOptions">
-            <summary>
-            Verifies that a host instantiated without explicit options via <see cref="M:BindOpen.Hosting.BdoHosting.NewHost(System.Action{BindOpen.Hosting.Settings.IBdoHostOptions})"/>
-            starts cleanly and reaches the <see cref="F:BindOpen.Logging.Process.BdoProcessExecutionState.Pending"/> state.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Hosting.ConfigurationTests">
-            <summary>
-            Contains unit tests for host configuration loading, strongly-typed settings casting,
-            and multi-file XML configuration merging within BindOpen Hosting.
-            </summary>
-            <remarks>
-            These tests verify that host options properly apply programmatic settings, instantiate
-            custom settings types, and merge properties from single or multiple external configuration files.
-            </remarks>
-        </member>
-        <member name="M:BindOpen.Hosting.ConfigurationTests.Setup">
-            <summary>
-            Performs one-time setup before any tests in this fixture are executed.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.ConfigurationTests.DefaultConfigurationTest">
-            <summary>
-            Verifies that programmatic host settings configured via <c>SetSettings</c>
-            are applied and preserved once the host starts.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.ConfigurationTests.CastingConfigTest">
-            <summary>
-            Verifies that configuring the host with a custom strongly-typed settings class
-            (<see cref="T:BindOpen.Hosting.Tests.TestSettings"/>) properly instantiates and exposes that settings type.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.ConfigurationTests.KernelConfigFileTest">
-            <summary>
-            Verifies that the host loads and resolves strongly-typed <see cref="T:BindOpen.Hosting.Tests.TestSettings"/>
-            from the default kernel configuration file without initialization errors.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.ConfigurationTests.SeveralFilesTest">
-            <summary>
-            Verifies that loading multiple sequential configuration files (<c>appconfig.xml</c> and <c>appconfig2.xml</c>)
-            merges scalar properties and aggregates collection entries into <see cref="T:BindOpen.Hosting.Tests.TestSettings"/>.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Hosting.DatasourcesTests">
-            <summary>
-            Contains unit tests for datasource instantiation, registration, and depot resolution
-            within BindOpen Hosting.
-            </summary>
-            <remarks>
-            These tests verify that datasources can be instantiated from metadata wrappers as well as
-            registered into the host's depot store from .NET Core configurations and BindOpen XML settings files.
-            </remarks>
-        </member>
-        <member name="M:BindOpen.Hosting.DatasourcesTests.Setup">
-            <summary>
-            Performs one-time setup before any tests in this fixture are executed.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.DatasourcesTests.CreateDatasourceTest">
-            <summary>
-            Verifies that a <see cref="T:BindOpen.Data.Stores.BdoDatasource"/> wrapper can be instantiated from an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/>
-            and properly exposes its connection string and <see cref="T:BindOpen.Data.Stores.DatasourceKind"/>.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.DatasourcesTests.AddFromConnectionStringsTest">
-            <summary>
-            Verifies that datasources defined in the .NET Core <see cref="P:BindOpen.Hosting.Tests.GlobalVariables.NetCoreConfiguration"/>
-            are registered into the host's datasource depot and retain their inferred types and connection strings.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.DatasourcesTests.AddFromSettingsTest">
-            <summary>
-            Verifies that datasources configured across multiple BindOpen XML settings files
-            (<c>appconfig.xml</c> and <c>appconfig2.xml</c>) are registered and merged into the host's datasource depot.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Hosting.Loggers.LoggersTests">
-            <summary>
-            Contains unit tests for logger configuration and registration within BindOpen Hosting.
-            </summary>
-            <remarks>
-            These tests verify that host instances can be configured with custom or built-in
-            <see cref="!:IBdoLogger"/> implementations and start without initialization errors.
-            </remarks>
-        </member>
-        <member name="M:BindOpen.Hosting.Loggers.LoggersTests.Setup">
-            <summary>
-            Performs one-time setup before any tests in this fixture are executed.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.Loggers.LoggersTests.DefaultConfigurationTest">
-            <summary>
-            Verifies that a host configured with a <see cref="!:BdoTraceLogger"/> via <c>SetLogger</c>
-            starts properly and reaches the <see cref="F:BindOpen.Logging.Process.BdoProcessExecutionState.Pending"/> state.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Hosting.Settings.PathTests">
-            <summary>
-            Contains unit tests for host path resolution, including root and library folder configurations
-            within BindOpen Hosting.
-            </summary>
-            <remarks>
-            These tests verify that <see cref="T:BindOpen.Hosting.Settings.BdoHostPathKind"/> locations (such as the root folder and library folder)
-            are accurately resolved across conditional overrides, relative paths, and default application paths.
-            </remarks>
-        </member>
-        <member name="M:BindOpen.Hosting.Settings.PathTests.Setup">
-            <summary>
-            Performs one-time setup before any tests in this fixture are executed.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.Settings.PathTests.RootFolderTest">
-            <summary>
-            Verifies that conditional <c>AddRootFolder</c> predicates override the base root folder
-            only when their condition evaluates to <see langword="true"/>, falling back to the default root folder otherwise.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.Settings.PathTests.DefaultRootFolderTest">
-            <summary>
-            Verifies that relative root paths resolve against <see cref="M:BindOpen.Data.Helpers.FileHelper.GetAppRootFolderPath"/>
-            and that omitting <c>SetRootFolder</c> defaults directly to the application's root directory.
-            </summary>
-        </member>
-        <member name="M:BindOpen.Hosting.Settings.PathTests.LibraryFolderTest">
-            <summary>
-            Verifies that the library folder (<see cref="F:BindOpen.Hosting.Settings.BdoHostPathKind.LibraryFolder"/>) resolves
-            relative to the host's configured root directory.
-            </summary>
-        </member>
-        <member name="T:BindOpen.Hosting.Tests.TestSettings">
+        <member name="T:BindOpen.Hosting.Tests.Fakes.TestSettings">
             <summary>
             This class represents a website application settings.
             </summary>
         </member>
-        <member name="P:BindOpen.Hosting.Tests.TestSettings.FolderPath">
+        <member name="P:BindOpen.Hosting.Tests.Fakes.TestSettings.FolderPath">
             <summary>
             The ReCaptcha public key of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Hosting.Tests.TestSettings.SecretKey">
+        <member name="P:BindOpen.Hosting.Tests.Fakes.TestSettings.SecretKey">
             <summary>
             The ReCaptcha secret key of this instance.
             </summary>
         </member>
-        <member name="P:BindOpen.Hosting.Tests.TestSettings.NewsUris">
+        <member name="P:BindOpen.Hosting.Tests.Fakes.TestSettings.NewsUris">
             <summary>
             The News URIs of this instance.
             </summary>
         </member>
-        <member name="M:BindOpen.Hosting.Tests.TestSettings.#ctor">
+        <member name="M:BindOpen.Hosting.Tests.Fakes.TestSettings.#ctor">
             <summary>
             Instantiates a new instance of the WebsiteAppSettings class.
             </summary>
@@ -230,6 +79,157 @@
             <value>
             The lazily constructed <see cref="T:Microsoft.Extensions.Configuration.IConfiguration"/> instance with optional file loading and reload-on-change enabled.
             </value>
+        </member>
+        <member name="T:BindOpen.Hosting.Tests.Hosts.AppHostTests">
+            <summary>
+            Contains unit tests for application host initialization and execution state management within BindOpen Hosting.
+            </summary>
+            <remarks>
+            These tests verify that both the global application host and newly instantiated host instances
+            initialize and transition to the expected <see cref="T:BindOpen.Logging.Process.BdoProcessExecutionState"/>.
+            </remarks>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Hosts.AppHostTests.Setup">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Hosts.AppHostTests.TestAppHost">
+            <summary>
+            Verifies that the global application host (<see cref="P:BindOpen.Hosting.Tests.GlobalVariables.AppHost"/>)
+            is initialized in the <see cref="F:BindOpen.Logging.Process.BdoProcessExecutionState.Pending"/> state.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Hosts.AppHostTests.TestAppHostWithNoOptions">
+            <summary>
+            Verifies that a host instantiated without explicit options via <see cref="M:BindOpen.Hosting.BdoHosting.NewHost(System.Action{BindOpen.Hosting.Settings.IBdoHostOptions})"/>
+            starts cleanly and reaches the <see cref="F:BindOpen.Logging.Process.BdoProcessExecutionState.Pending"/> state.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.Tests.Hosts.ConfigurationTests">
+            <summary>
+            Contains unit tests for host configuration loading, strongly-typed settings casting,
+            and multi-file XML configuration merging within BindOpen Hosting.
+            </summary>
+            <remarks>
+            These tests verify that host options properly apply programmatic settings, instantiate
+            custom settings types, and merge properties from single or multiple external configuration files.
+            </remarks>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Hosts.ConfigurationTests.Setup">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Hosts.ConfigurationTests.DefaultConfigurationTest">
+            <summary>
+            Verifies that programmatic host settings configured via <c>SetSettings</c>
+            are applied and preserved once the host starts.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Hosts.ConfigurationTests.CastingConfigTest">
+            <summary>
+            Verifies that configuring the host with a custom strongly-typed settings class
+            (<see cref="T:BindOpen.Hosting.Tests.Fakes.TestSettings"/>) properly instantiates and exposes that settings type.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Hosts.ConfigurationTests.KernelConfigFileTest">
+            <summary>
+            Verifies that the host loads and resolves strongly-typed <see cref="T:BindOpen.Hosting.Tests.Fakes.TestSettings"/>
+            from the default kernel configuration file without initialization errors.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Hosts.ConfigurationTests.SeveralFilesTest">
+            <summary>
+            Verifies that loading multiple sequential configuration files (<c>appconfig.xml</c> and <c>appconfig2.xml</c>)
+            merges scalar properties and aggregates collection entries into <see cref="T:BindOpen.Hosting.Tests.Fakes.TestSettings"/>.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.Tests.Hosts.DatasourcesTests">
+            <summary>
+            Contains unit tests for datasource instantiation, registration, and depot resolution
+            within BindOpen Hosting.
+            </summary>
+            <remarks>
+            These tests verify that datasources can be instantiated from metadata binders as well as
+            registered into the host's depot store from .NET Core configurations and BindOpen XML settings files.
+            </remarks>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Hosts.DatasourcesTests.Setup">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Hosts.DatasourcesTests.CreateDatasourceTest">
+            <summary>
+            Verifies that a <see cref="T:BindOpen.Data.Stores.BdoDatasource"/> binder can be instantiated from an <see cref="T:BindOpen.Data.Meta.IBdoMetaSet"/>
+            and properly exposes its connection string and <see cref="T:BindOpen.Data.Stores.DatasourceKind"/>.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Hosts.DatasourcesTests.AddFromConnectionStringsTest">
+            <summary>
+            Verifies that datasources defined in the .NET Core <see cref="P:BindOpen.Hosting.Tests.GlobalVariables.NetCoreConfiguration"/>
+            are registered into the host's datasource depot and retain their inferred types and connection strings.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Hosts.DatasourcesTests.AddFromSettingsTest">
+            <summary>
+            Verifies that datasources configured across multiple BindOpen XML settings files
+            (<c>appconfig.xml</c> and <c>appconfig2.xml</c>) are registered and merged into the host's datasource depot.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.Tests.Loggers.LoggersTests">
+            <summary>
+            Contains unit tests for logger configuration and registration within BindOpen Hosting.
+            </summary>
+            <remarks>
+            These tests verify that host instances can be configured with custom or built-in
+            <see cref="!:IBdoLogger"/> implementations and start without initialization errors.
+            </remarks>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Loggers.LoggersTests.Setup">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Loggers.LoggersTests.DefaultConfigurationTest">
+            <summary>
+            Verifies that a host configured with a <see cref="!:BdoTraceLogger"/> via <c>SetLogger</c>
+            starts properly and reaches the <see cref="F:BindOpen.Logging.Process.BdoProcessExecutionState.Pending"/> state.
+            </summary>
+        </member>
+        <member name="T:BindOpen.Hosting.Tests.Settings.PathTests">
+            <summary>
+            Contains unit tests for host path resolution, including root and library folder configurations
+            within BindOpen Hosting.
+            </summary>
+            <remarks>
+            These tests verify that <see cref="T:BindOpen.Hosting.Settings.BdoHostPathKind"/> locations (such as the root folder and library folder)
+            are accurately resolved across conditional overrides, relative paths, and default application paths.
+            </remarks>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Settings.PathTests.Setup">
+            <summary>
+            Performs one-time setup before any tests in this fixture are executed.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Settings.PathTests.RootFolderTest">
+            <summary>
+            Verifies that conditional <c>AddRootFolder</c> predicates override the base root folder
+            only when their condition evaluates to <see langword="true"/>, falling back to the default root folder otherwise.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Settings.PathTests.DefaultRootFolderTest">
+            <summary>
+            Verifies that relative root paths resolve against <see cref="M:BindOpen.Data.Helpers.FileHelper.GetAppRootFolderPath"/>
+            and that omitting <c>SetRootFolder</c> defaults directly to the application's root directory.
+            </summary>
+        </member>
+        <member name="M:BindOpen.Hosting.Tests.Settings.PathTests.LibraryFolderTest">
+            <summary>
+            Verifies that the library folder (<see cref="F:BindOpen.Hosting.Settings.BdoHostPathKind.LibraryFolder"/>) resolves
+            relative to the host's configured root directory.
+            </summary>
         </member>
     </members>
 </doc>

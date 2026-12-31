@@ -5,7 +5,7 @@ namespace BindOpen.Data.Stores;
 /// <summary>
 /// This class represents a data source.
 /// </summary>
-public class BdoDatasource : BdoMetaWrapper<BdoMetaSet>, IBdoDatasource
+public class BdoDatasource : BdoMetaBinder<BdoMetaSet>, IBdoDatasource
 {
     /// <summary>
     /// The name of this data source.
@@ -32,13 +32,10 @@ public class BdoDatasource : BdoMetaWrapper<BdoMetaSet>, IBdoDatasource
     /// <summary>
     /// The detail of this data source.
     /// </summary>
-    public new IBdoMetaSet Detail
+    IBdoMetaSet IBdoMetaBinder<IBdoMetaSet>.Detail
     {
         get => base.Detail;
-        set
-        {
-            base.Detail = value as BdoMetaSet;
-        }
+        set => base.Detail = value as BdoMetaSet;
     }
 
     /// <summary>

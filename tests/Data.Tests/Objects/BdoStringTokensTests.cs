@@ -1,10 +1,9 @@
-﻿using BindOpen.Data.Helpers;
-using BindOpen.Data.Meta;
+﻿using BindOpen.Data.Meta;
 using BindOpen.Data.Schema;
 using Bogus;
 using NUnit.Framework;
 
-namespace BindOpen.Data;
+namespace BindOpen.Data.Tests.Objects;
 
 /// <summary>
 /// Contains unit tests for string tokenization and metadata extraction.

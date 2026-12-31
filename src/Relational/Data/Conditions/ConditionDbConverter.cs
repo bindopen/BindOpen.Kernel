@@ -63,15 +63,15 @@ public static class ConditionDbConverter
                 {
                     dbItem.CompositionKind = compositeCondition.CompositionKind;
                     dbItem.Conditions ??= [];
-                    dbItem.Conditions.RemoveAll(q => compositeCondition._Children?.Any(p => p?.Identifier == q?.Identifier) != true);
+                    dbItem.Conditions.RemoveAll(q => compositeCondition.Children?.Any(p => p?.Identifier == q?.Identifier) != true);
                     dbItem.Identifier = compositeCondition.Identifier;
                     dbItem.Name = compositeCondition.Name;
                     dbItem.Operator = DataOperators.None;
                     dbItem.ParentId = compositeCondition.Parent?.Identifier;
 
-                    if (compositeCondition?._Children?.Count > 0)
+                    if (compositeCondition?.Children?.Count > 0)
                     {
-                        foreach (var subCondition in compositeCondition._Children)
+                        foreach (var subCondition in compositeCondition.Children)
                         {
                             var dbSubCondition = context.Upsert(subCondition);
 
@@ -126,7 +126,7 @@ public static class ConditionDbConverter
                 return new BdoCompositeCondition()
                 {
                     CompositionKind = dbItem.CompositionKind,
-                    _Children = new BdoSet<IBdoCondition>(dbItem.Conditions?.Select(q => q.ToPoco())),
+                    Children = new BdoSet<IBdoCondition>(dbItem.Conditions?.Select(q => q.ToPoco())),
                     Identifier = dbItem.Identifier,
                     Name = dbItem.Name,
                     Parent = null

@@ -1,6 +1,7 @@
 ﻿using BindOpen.Data.Meta;
 using BindOpen.Logging.Logs;
 using BindOpen.Scoping;
+using BindOpen.Scoping.Script;
 using System.Linq;
 
 namespace BindOpen.Data.Schema;

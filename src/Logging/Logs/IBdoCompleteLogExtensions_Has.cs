@@ -89,7 +89,7 @@ public static partial class IBdoCompleteLogExtensions
 
     private static bool HasSingleEventKind(IBdoCompleteLog log, bool isRecursive, BdoEventKinds kind)
     {
-        var events = log._Events;
+        var events = log.Events;
         if (events == null)
         {
             return false;
@@ -123,7 +123,7 @@ public static partial class IBdoCompleteLogExtensions
         BdoEventKinds first,
         BdoEventKinds second)
     {
-        var events = log._Events;
+        var events = log.Events;
         if (events == null)
         {
             return false;
@@ -159,7 +159,7 @@ public static partial class IBdoCompleteLogExtensions
         BdoEventKinds second,
         BdoEventKinds third)
     {
-        var events = log._Events;
+        var events = log.Events;
         if (events == null)
         {
             return false;
@@ -190,7 +190,7 @@ public static partial class IBdoCompleteLogExtensions
 
     private static bool HasSpanEventKind(IBdoCompleteLog log, bool isRecursive, ReadOnlySpan<BdoEventKinds> kinds)
     {
-        var events = log._Events;
+        var events = log.Events;
         if (events == null)
         {
             return false;

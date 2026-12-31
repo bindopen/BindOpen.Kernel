@@ -51,9 +51,9 @@ public static partial class BdoMetaReflectionExtension
 
         ((IBdoMetaSet)config).UpdateTrees(onlyMetaAttributes, includeNullValues);
 
-        if (config._Children != null)
+        if (config.Children != null)
         {
-            foreach (var child in config._Children)
+            foreach (var child in config.Children)
             {
                 child?.UpdateTrees(onlyMetaAttributes, includeNullValues);
             }
@@ -99,7 +99,6 @@ public static partial class BdoMetaReflectionExtension
                     && !typeof(IBdoObjectNotMetable).IsAssignableFrom(type))
                 {
                     var properties = GetTreeProperties(type);
-                    var config = metaObject as IBdoConfiguration;
 
                     foreach (var prop in properties)
                     {
@@ -124,7 +123,7 @@ public static partial class BdoMetaReflectionExtension
                                     subMeta.WithSchema(prop.SchemaTemplate.Clone<BdoSchema>());
                                 }
 
-                                if (config != null && subMeta is IBdoConfiguration childConfig)
+                                if (metaObject is IBdoConfiguration config && subMeta is IBdoConfiguration childConfig)
                                 {
                                     config.AddChildren(childConfig);
                                 }

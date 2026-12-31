@@ -25,7 +25,7 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
     /// <summary>
     /// Gets a thread-safe snapshot of the events contained in this log.
     /// </summary>
-    public IList<IBdoLogEvent> _Events
+    public IList<IBdoLogEvent> Events
     {
         get
         {
@@ -308,7 +308,7 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
     // ------------------------------------------
 
     [JsonIgnore]
-    public IBdoSet<IBdoLog> _Children
+    public IBdoSet<IBdoLog> Children
     {
         get => BdoData.NewItemSet(this.Children()?.ToArray());
         set
@@ -586,10 +586,7 @@ public class BdoLog() : BdoObject(), IBdoCompleteLog
             }
 
             ev.Parent = this;
-            if (ev.Log is not null)
-            {
-                ev.Log.Parent = this;
-            }
+            ev.Log?.Parent = this;
 
             _events ??= [];
             _events.Add(ev);

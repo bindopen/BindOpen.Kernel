@@ -159,7 +159,7 @@ public static class BdoHostOptionsExtensions
         return options;
     }
 
-    public static T ThrowExceptionOnInitFailure<T>(this T options, bool throwException = false)
+    public static T ThrowExceptionOnInitFailure<T>(this T options)
         where T : IBdoHostOptions
     {
         options?.ExecuteOnInitFailure(_ => throw new BdoHostLoadException("BindOpen options failed while loading"));
@@ -167,7 +167,7 @@ public static class BdoHostOptionsExtensions
         return options;
     }
 
-    public static T ThrowExceptionOnExecutionFailure<T>(this T options, bool throwException = false)
+    public static T ThrowExceptionOnExecutionFailure<T>(this T options)
         where T : IBdoHostOptions
     {
         options?.ExecuteOnExecutionFailure(_ => throw new BdoHostLoadException("BindOpen options failed while loading"));
