@@ -1,4 +1,4 @@
-﻿import { BdoItemKinds } from "../_core/enums/BdoItemKinds";
+﻿import { BdoItemKinds } from "./enums/BdoItemKinds";
 
 
 export interface BdoItemDto {

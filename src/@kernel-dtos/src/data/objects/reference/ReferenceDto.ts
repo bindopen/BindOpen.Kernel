@@ -1,10 +1,10 @@
-﻿import { BdoReferenceKind } from "../../_core/enums/BdoReferenceKind";
+﻿import { BdoReferenceKind } from "../enums/BdoReferenceKind";
 import { MetaDataDto } from "../../meta/MetaDataDto";
-
+import { ExpressionDto } from "../expression/ExpressionDto";
 
 export interface ReferenceDto {
+    id: string;
     kind: BdoReferenceKind;
-    identifier: string;
-    text: string;
-    metaData: MetaDataDto;
+    expression: ExpressionDto;
+    meta: MetaDataDto;
 }

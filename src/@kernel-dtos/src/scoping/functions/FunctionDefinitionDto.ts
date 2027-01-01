@@ -1,6 +1,6 @@
 ﻿
 
-import { DataValueTypes } from "../../data/_core/enums/DataValueTypes";
+import { DataValueTypes } from "../../data/enums/DataValueTypes";
 import { DictionaryDto } from "../../data/objects/dictionary/DictionaryDto";
 import { ExtensionDefinitionDto } from "./../ExtensionDefinitionDto";
 

@@ -1,8 +1,6 @@
 ﻿
 
-import { BdoItemDto } from "../objects/BdoItemDto";
-import { MetaNodeDto } from "./MetaNodeDto";
+import { MetaSetDto } from "./MetaSetDto";
 
-export interface MetaObjectDto extends MetaNodeDto {
-    item: BdoItemDto;
+export interface MetaObjectDto extends MetaSetDto {
 }

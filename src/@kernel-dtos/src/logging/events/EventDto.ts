@@ -2,7 +2,7 @@
 
 import { EventKinds } from "../enums/EventKinds";
 import { MetaSetDto } from "../../data/meta/MetaSetDto";
-import { Criticalities } from "../../data/_core/enums/Criticalities";
+import { Criticalities } from "../enums/Criticalities";
 
 export interface EventDto {
     title: string;

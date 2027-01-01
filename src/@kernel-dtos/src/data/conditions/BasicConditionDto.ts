@@ -1,10 +1,11 @@
 ﻿
 
-import { DataOperators } from "../_core/enums/DataOperators";
+import { DataOperators } from "./_enums/DataOperators";
+import { MetaDataDto } from "../meta/MetaDataDto";
 import { ConditionDto } from "./ConditionDto";
 
 export interface BasicConditionDto extends ConditionDto {
-    argument1: any;
+    arg1: MetaDataDto;
     operator: DataOperators;
-    argument2: any;
+    arg2: MetaDataDto;
 }
