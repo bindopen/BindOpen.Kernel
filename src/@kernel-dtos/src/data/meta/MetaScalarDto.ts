@@ -2,5 +2,5 @@
 
 export interface MetaScalarDto extends MetaDataDto {
     item: string;
-    items: any[];
+    items: string[];
 }

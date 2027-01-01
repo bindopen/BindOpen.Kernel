@@ -1,7 +1,7 @@
 ﻿
 
-export interface MetaSetDto {
-    id: string;
-    name: string;
-    items: any[];
+import { MetaDataDto } from "./MetaDataDto";
+
+export interface MetaSetDto extends MetaDataDto {
+    items: MetaDataDto[];
 }

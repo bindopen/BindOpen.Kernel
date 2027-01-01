@@ -1,9 +1,5 @@
-﻿import { BdoConditionKind } from "./_enums/BdoConditionKind";
-
-
-export interface ConditionDto {
+﻿export interface ConditionDto {
     id: string;
+    name: string;
     parentId: string;
-    kind: BdoConditionKind;
-    trueValue: boolean;
 }

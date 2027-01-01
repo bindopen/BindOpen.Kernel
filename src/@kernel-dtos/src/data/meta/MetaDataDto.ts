@@ -1,16 +1,17 @@
 ﻿
 
+import { ClassReferenceDto } from "../assemblies/ClassReferenceDto";
+import { DataValueTypes } from "../enums/DataValueTypes";
 import { ReferenceDto } from "../objects/reference/ReferenceDto";
 import { SchemaDto } from "../schema/SchemaDto";
-import { IBdoDataTyped } from "../assemblies/IBdoDataTyped";
-import { BdoMetaDataKinds } from "./enums/BdoMetaDataKinds";
 
-export interface MetaDataDto extends IBdoDataTyped {
+export interface MetaDataDto {
     id: string;
-    parentId: string;
-    metaKind: BdoMetaDataKinds;
     name: string;
     index?: number;
-    reference: ReferenceDto;
+    ref: ReferenceDto;
     schema: SchemaDto;
+    valueType: DataValueTypes;
+    definition: string;
+    class: ClassReferenceDto;
 }

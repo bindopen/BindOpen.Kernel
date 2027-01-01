@@ -1,7 +1,5 @@
-﻿import { BdoItemDto } from "../BdoItemDto";
-
-
-export interface MergerDto extends BdoItemDto {
-    addedValues: any[];
-    removedValues: any[];
+﻿export interface MergerDto {
+    id: string;
+    add: string[];
+    remove: string[];
 }

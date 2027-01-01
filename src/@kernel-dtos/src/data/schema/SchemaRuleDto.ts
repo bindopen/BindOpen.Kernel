@@ -40,7 +40,7 @@ export interface SchemaRuleDto
     /// </summary>
     resultCode: string;
 
-    resultEventKind: EventKinds; 
+    resultEventLevel: EventKinds;
 
     resultTitle: string;
 

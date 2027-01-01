@@ -1,7 +1,6 @@
-﻿import { BdoItemDto } from "../BdoItemDto";
-import { KeyValuePairDto } from "./KeyValuePairDto";
+﻿import { KeyValuePairDto } from "./KeyValuePairDto";
 
-export interface DictionaryDto extends BdoItemDto {
+export interface DictionaryDto {
     id: string;
     values: KeyValuePairDto[];
 }
